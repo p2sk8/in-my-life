@@ -5,6 +5,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 import appCss from '../styles.css?url'
 import { AuthProvider } from '../components/auth-provider'
+import { Navbar } from '../components/navbar'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -33,10 +34,12 @@ export const Route = createRootRoute({
 
 function NotFound() {
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold">Not Found</h1>
-      <p className="mt-2">The page you're looking for doesn't exist.</p>
-      <Link to="/" className="mt-4 inline-block text-blue-500 underline">
+    <div className="p-4 md:p-8">
+      <h1 className="text-xl md:text-2xl font-bold">Not Found</h1>
+      <p className="mt-2 text-sm md:text-base text-base-content/70">
+        The page you're looking for doesn't exist.
+      </p>
+      <Link to="/" className="mt-4 inline-block text-blue-500 underline text-sm md:text-base">
         Go home
       </Link>
     </div>
@@ -50,7 +53,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <div className="flex min-h-dvh flex-col">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+          </div>
+        </AuthProvider>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

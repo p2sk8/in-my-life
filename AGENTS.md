@@ -35,13 +35,14 @@ Both `#/*` and `@/*` map to `./src/*`.
 ```
 src/
   routes/              # file-based routes (TanStack Router)
-    __root.tsx         # root layout with Devtools, AuthProvider wrapper
-    index.tsx          # public route /
+    __root.tsx         # root layout with Navbar, Devtools, AuthProvider wrapper
+    index.tsx          # public route / — Beatles "In My Life" lyrics
     auth/
       login.tsx        # Google sign-in page
       callback.tsx     # OAuth redirect handler
   components/
     auth-provider.tsx  # AuthContext with useAuth() hook
+    navbar.tsx         # responsive daisyUI navbar, auth-aware
   lib/
     auth.ts            # server fn: getUser(), requireAuth()
   utils/
@@ -63,10 +64,18 @@ src/
 - **Flow**: `/auth/login` → Google OAuth → `/auth/callback` exchanges code → sets cookies → redirects to `/`
 
 ## Architecture notes
-- Root layout wraps children in `<AuthProvider>`, renders `<TanStackDevtools>` bottom-right
+- Root layout wraps app in `<AuthProvider>` → `<Navbar>` + `<main>` (flex column, `min-h-dvh`)
 - Routes use `createFileRoute('/path')` pattern
 - `createServerFn` with `getRequest()`/`setCookie()` is used for server-side Supabase operations
 - No tests or CI workflows exist yet
+
+## Mobile-first design (target viewport: 360px)
+- Tailwind v4 is mobile-first by default; base (no prefix) = mobile, then `sm:`, `md:`, `lg:`, etc.
+- Navbar fits within 360px with compact padding (`px-3`), expands on `md:` (`px-6`)
+- All pages use responsive padding (`p-4 md:p-8` / `px-4 md:px-8`)
+- Typography: `text-xs md:text-sm` / `text-sm md:text-base` / `text-base md:text-lg`
+- Bottom nav bar pattern for future mobile tabs if needed
+- Interactive elements use daisyUI `btn-xs md:btn-sm` sizing — touch-friendly on mobile
 
 ## TanStack Query
 - **Setup**: `QueryClient` created in `src/router.tsx` with 5-min staleTime, integrated via `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)

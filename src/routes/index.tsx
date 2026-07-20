@@ -1,39 +1,55 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { supabase } from '../utils/supabase'
-import { useAuth } from '../components/auth-provider'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({
-  loader: async () => {
-    const { data: todos } = await supabase.from('todos').select()
-    return { todos }
-  },
   component: Home,
 })
 
+const lyrics = [
+  'There are places I\'ll remember',
+  'All my life, though some have changed',
+  'Some forever, not for better',
+  'Some have gone and some remain',
+  '',
+  'All these places had their moments',
+  'With lovers and friends, I still can recall',
+  'Some are dead and some are living',
+  'In my life, I\'ve loved them all',
+  '',
+  'But of all these friends and lovers',
+  'There is no one compares with you',
+  'And these memories lose their meaning',
+  'When I think of love as something new',
+  '',
+  'Though I know I\'ll never lose affection',
+  'For people and things that went before',
+  'I know I\'ll often stop and think about them',
+  'In my life, I\'ll love you more',
+  '',
+  'Though I know I\'ll never lose affection',
+  'For people and things that went before',
+  'I know I\'ll often stop and think about them',
+  'In my life, I\'ll love you more',
+  '',
+  'In my life, I\'ll love you more',
+]
+
 function Home() {
-  const { todos } = Route.useLoaderData()
-  const { user, isAuthenticated, signOut } = useAuth()
-
   return (
-    <div className="p-8">
-      {isAuthenticated && user && (
-        <div className="mb-4 flex items-center gap-4">
-          <span>Signed in as {user.email}</span>
-          <button
-            onClick={signOut}
-            className="rounded bg-gray-200 px-3 py-1 text-sm hover:bg-gray-300"
-          >
-            Sign out
-          </button>
-        </div>
-      )}
+    <div className="mx-auto max-w-lg px-4 py-8 md:py-12">
+      <h1 className="text-center text-2xl md:text-3xl font-bold tracking-tight">In My Life</h1>
+      <p className="mt-1 text-center text-xs text-base-content/50">The Beatles</p>
 
-      <ul>
-        {todos?.map((todo) => (
-          <li key={todo.id}>{todo.name}</li>
-        ))}
-      </ul>
-      <Link to="/test1">test1</Link>
+      <div className="mt-8 md:mt-10 space-y-5 md:space-y-6">
+        {lyrics.map((line, i) =>
+          line === '' ? (
+            <div key={i} className="h-3 md:h-4" />
+          ) : (
+            <p key={i} className="text-center text-sm md:text-base leading-relaxed text-base-content/80">
+              {line}
+            </p>
+          ),
+        )}
+      </div>
     </div>
   )
 }

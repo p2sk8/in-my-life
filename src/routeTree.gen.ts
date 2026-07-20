@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExpensesTrackerRouteImport } from './routes/expenses-tracker'
 import { Route as Test1RouteImport } from './routes/test1'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
@@ -17,6 +18,11 @@ import { Route as AuthLoginRouteImport } from './routes/auth/login'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpensesTrackerRoute = ExpensesTrackerRouteImport.update({
+  id: '/expenses-tracker',
+  path: '/expenses-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Test1Route = Test1RouteImport.update({
@@ -37,12 +43,14 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/expenses-tracker': typeof ExpensesTrackerRoute
   '/test1': typeof Test1Route
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/expenses-tracker': typeof ExpensesTrackerRoute
   '/test1': typeof Test1Route
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
@@ -50,20 +58,29 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/expenses-tracker': typeof ExpensesTrackerRoute
   '/test1': typeof Test1Route
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/test1' | '/auth/callback' | '/auth/login'
+  fullPaths:
+    '/' | '/expenses-tracker' | '/test1' | '/auth/callback' | '/auth/login'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/test1' | '/auth/callback' | '/auth/login'
-  id: '__root__' | '/' | '/test1' | '/auth/callback' | '/auth/login'
+  to: '/' | '/expenses-tracker' | '/test1' | '/auth/callback' | '/auth/login'
+  id:
+    | '__root__'
+    | '/'
+    | '/expenses-tracker'
+    | '/test1'
+    | '/auth/callback'
+    | '/auth/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExpensesTrackerRoute: typeof ExpensesTrackerRoute
   Test1Route: typeof Test1Route
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
@@ -76,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expenses-tracker': {
+      id: '/expenses-tracker'
+      path: '/expenses-tracker'
+      fullPath: '/expenses-tracker'
+      preLoaderRoute: typeof ExpensesTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/test1': {
@@ -104,6 +128,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExpensesTrackerRoute: ExpensesTrackerRoute,
   Test1Route: Test1Route,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
