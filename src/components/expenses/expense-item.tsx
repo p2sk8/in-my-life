@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pencil, Trash2, Check, X } from 'lucide-react'
+import { Pencil, Trash2, Check, X, ChevronDown } from 'lucide-react'
 import {
   CATEGORY_COLORS,
   CATEGORY_ICONS,
@@ -133,15 +133,34 @@ function TransactionEditForm({
             onChange={(e) => setAmount(e.target.value)}
             className="input input-bordered input-xs flex-1"
           />
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="select select-bordered select-xs w-30"
-          >
-            {ALL_CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
+          <div className="dropdown dropdown-bottom dropdown-end">
+            <label
+              tabIndex={0}
+              className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
+            >
+              {category}
+              <ChevronDown className="size-4" />
+            </label>
+            <ul
+              tabIndex={0}
+              className="dropdown-content z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1.5 shadow-lg"
+            >
+              {ALL_CATEGORIES.map((cat) => (
+                <li key={cat}>
+                  <button
+                    onClick={() => setCategory(cat)}
+                    className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
+                      category === cat
+                        ? 'bg-primary/10 text-primary font-medium'
+                        : 'text-base-content/70 hover:bg-base-200'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div className="flex gap-2">
           <input
