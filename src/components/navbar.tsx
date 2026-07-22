@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useAuth } from './auth-provider'
-import { Settings } from 'lucide-react'
+import { Settings, ChevronDown } from 'lucide-react'
 
 const THEMES = [
   'light',
@@ -69,29 +69,40 @@ export function Navbar() {
 }
 
 function ThemeSelector() {
+  const [theme, setTheme] = useState(getInitialTheme())
+
   useEffect(() => {
-    const saved = localStorage.getItem('theme')
-    if (saved) {
-      document.documentElement.setAttribute('data-theme', saved)
-    }
-  }, [])
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   return (
-    <select
-      defaultValue={getInitialTheme()}
-      onChange={(e) => {
-        const theme = e.target.value
-        document.documentElement.setAttribute('data-theme', theme)
-        localStorage.setItem('theme', theme)
-      }}
-      className="select select-bordered select-sm w-full capitalize"
-    >
-      {THEMES.map((t) => (
-        <option key={t} value={t}>
-          {t}
-        </option>
-      ))}
-    </select>
+    <div className="dropdown dropdown-bottom dropdown-end w-full">
+      <label
+        tabIndex={0}
+        className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 w-full capitalize transition-all duration-200"
+      >
+        {theme}
+        <ChevronDown className="size-4" />
+      </label>
+      <ul
+        tabIndex={0}
+        className="dropdown-content menu z-10 mt-1 w-full rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg"
+      >
+        {THEMES.map((t) => (
+          <li key={t}>
+            <button
+              onClick={() => setTheme(t)}
+              className={`text-sm capitalize ${
+                theme === t ? 'active bg-primary/10 text-primary' : ''
+              }`}
+            >
+              {t}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

@@ -41,7 +41,7 @@ export function QuickTransaction({
         <button
           onClick={() => submit('income')}
           disabled={isPending}
-          className="flex size-12 md:size-14 shrink-0 items-center justify-center rounded-2xl bg-success/10 text-success hover:bg-success/20 transition-all duration-200 active:scale-90 disabled:opacity-50"
+          className="btn btn-circle bg-success/10 text-success border-0 hover:bg-success/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
           aria-label="Add income"
         >
           <Plus className="size-5 md:size-6" />
@@ -54,14 +54,14 @@ export function QuickTransaction({
           placeholder="0"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className="w-1 flex-1 bg-transparent text-center text-2xl md:text-3xl font-bold text-base-content outline-none placeholder:text-base-content/20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="input text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           autoFocus
         />
 
         <button
           onClick={() => submit('expense')}
           disabled={isPending}
-          className="flex size-12 md:size-14 shrink-0 items-center justify-center rounded-2xl bg-error/10 text-error hover:bg-error/20 transition-all duration-200 active:scale-90 disabled:opacity-50"
+          className="btn btn-circle bg-error/10 text-error border-0 hover:bg-error/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
           aria-label="Add expense"
         >
           <Minus className="size-5 md:size-6" />
@@ -86,16 +86,16 @@ export function QuickTransaction({
           </label>
           <ul
             tabIndex={0}
-            className="dropdown-content z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1.5 shadow-lg"
+            className="dropdown-content menu z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg"
           >
             {ALL_CATEGORIES.map((cat) => (
               <li key={cat}>
                 <button
                   onClick={() => setCategory(cat)}
-                  className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
+                  className={`text-sm ${
                     category === cat
-                      ? 'bg-primary/10 text-primary font-medium'
-                      : 'text-base-content/70 hover:bg-base-200'
+                      ? 'active bg-primary/10 text-primary'
+                      : ''
                   }`}
                 >
                   {cat}

@@ -30,15 +30,15 @@ export function FilterBar({
           </label>
           <ul
             tabIndex={0}
-            className="dropdown-content z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1.5 shadow-lg"
+            className="dropdown-content menu z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg"
           >
             <li>
               <button
                 onClick={() => onCategoryChange(null)}
-                className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
+                className={`text-sm ${
                   selectedCategory === null
-                    ? 'bg-primary/10 text-primary font-medium'
-                    : 'text-base-content/70 hover:bg-base-200'
+                    ? 'active bg-primary/10 text-primary'
+                    : ''
                 }`}
               >
                 All
@@ -48,10 +48,10 @@ export function FilterBar({
               <li key={cat}>
                 <button
                   onClick={() => onCategoryChange(cat)}
-                  className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
+                  className={`text-sm ${
                     selectedCategory === cat
-                      ? 'bg-primary/10 text-primary font-medium'
-                      : 'text-base-content/70 hover:bg-base-200'
+                      ? 'active bg-primary/10 text-primary'
+                      : ''
                   }`}
                 >
                   {cat}
@@ -83,7 +83,7 @@ export function FilterBar({
           {searchQuery && (
             <button
               onClick={() => onSearchChange('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/30 hover:text-base-content/60"
+              className="btn btn-ghost btn-xs absolute right-1 top-1/2 -translate-y-1/2 text-base-content/30"
             >
               <X className="size-4" />
             </button>
