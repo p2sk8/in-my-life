@@ -84,30 +84,27 @@ export function QuickTransaction({
             {category}
             <ChevronDown className="size-4" />
           </label>
-          <ul
+          <div
             tabIndex={0}
-            className="dropdown-content menu z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg"
+            className="dropdown-content z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto"
           >
             {ALL_CATEGORIES.map((cat) => {
               const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
               const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
               return (
-                <li key={cat}>
-                  <button
-                    onClick={() => setCategory(cat)}
-                    className={`text-sm ${
-                      category === cat
-                        ? 'active bg-primary/10 text-primary'
-                        : ''
-                    }`}
-                  >
-                    <Icon className="size-4" style={{ color }} />
-                    {cat}
-                  </button>
-                </li>
+                <button
+                  key={cat}
+                  onClick={() => setCategory(cat)}
+                  className={`btn btn-ghost btn-xs justify-start text-left ${
+                    category === cat ? 'bg-primary/10 text-primary' : ''
+                  }`}
+                >
+                  <Icon className="size-4 shrink-0" style={{ color }} />
+                  {cat}
+                </button>
               )
             })}
-          </ul>
+          </div>
         </div>
       </div>
 
