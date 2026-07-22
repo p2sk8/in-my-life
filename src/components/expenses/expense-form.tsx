@@ -25,6 +25,7 @@ export function QuickTransaction({
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('Other')
   const [date, setDate] = useState(todayStr)
+  const [isOpen, setIsOpen] = useState(false)
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
@@ -87,25 +88,33 @@ export function QuickTransaction({
           onChange={(e) => setDescription(e.target.value)}
           className="input input-bordered input-sm flex-1"
         />
-        <div className="dropdown dropdown-bottom dropdown-end">
+        <div
+          className={`dropdown dropdown-bottom dropdown-end ${isOpen ? 'dropdown-open' : ''}`}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setIsOpen(false)
+            }
+          }}
+        >
           <label
             tabIndex={0}
+            onClick={() => setIsOpen(!isOpen)}
             className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
           >
             {category}
             <ChevronDown className="size-4" />
           </label>
-          <div
-            tabIndex={0}
-            className="dropdown-content z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto"
-          >
+          <div className="dropdown-content z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto">
             {ALL_CATEGORIES.map((cat) => {
               const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
               const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
               return (
                 <button
                   key={cat}
-                  onClick={() => setCategory(cat)}
+                  onClick={() => {
+                    setCategory(cat)
+                    setIsOpen(false)
+                  }}
                   className={`btn btn-ghost btn-xs justify-start text-left ${
                     category === cat ? 'bg-primary/10 text-primary' : ''
                   }`}
