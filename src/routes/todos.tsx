@@ -83,6 +83,7 @@ function Todos() {
       deleteMutation.mutate(pendingDelete.id)
     }
     setPendingDelete(null)
+    deleteDialogRef.current?.close()
   }
 
   function handleCancelDelete() {

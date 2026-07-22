@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Minus, Plus, ChevronDown } from 'lucide-react'
+import { Minus, Plus, ChevronDown, Calendar } from 'lucide-react'
 import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
 
 interface QuickTransactionProps {
@@ -24,15 +24,17 @@ export function QuickTransaction({
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('Other')
+  const [date, setDate] = useState(todayStr)
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
     if (isNaN(amt) || amt <= 0) return
     const desc = description.trim() || (type === 'expense' ? 'Expense' : 'Income')
-    onAdd({ amount: amt, type, description: desc, category, date: todayStr })
+    onAdd({ amount: amt, type, description: desc, category, date })
     setAmount('')
     setDescription('')
     setCategory('Other')
+    setDate(todayStr)
   }
 
   return (
@@ -69,6 +71,15 @@ export function QuickTransaction({
       </div>
 
       <div className="flex gap-2">
+        <label className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/50 transition-all duration-200 active:scale-95 cursor-pointer relative shrink-0">
+          <Calendar className="size-4" />
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="absolute inset-0 opacity-0 cursor-pointer"
+          />
+        </label>
         <input
           type="text"
           placeholder="Description (optional)"

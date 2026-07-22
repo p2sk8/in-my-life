@@ -150,6 +150,7 @@ function ExpensesTracker() {
       deleteMutation.mutate(pendingDelete.id)
     }
     setPendingDelete(null)
+    deleteDialogRef.current?.close()
   }
 
   function handleCancelDelete() {
