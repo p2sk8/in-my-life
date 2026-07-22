@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, Search, X } from 'lucide-react'
-import { ALL_CATEGORIES } from './types'
+import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
 
 interface FilterBarProps {
   selectedCategory: string | null
@@ -44,20 +44,25 @@ export function FilterBar({
                 All
               </button>
             </li>
-            {ALL_CATEGORIES.map((cat) => (
-              <li key={cat}>
-                <button
-                  onClick={() => onCategoryChange(cat)}
-                  className={`text-sm ${
-                    selectedCategory === cat
-                      ? 'active bg-primary/10 text-primary'
-                      : ''
-                  }`}
-                >
-                  {cat}
-                </button>
-              </li>
-            ))}
+            {ALL_CATEGORIES.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
+              const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
+              return (
+                <li key={cat}>
+                  <button
+                    onClick={() => onCategoryChange(cat)}
+                    className={`text-sm ${
+                      selectedCategory === cat
+                        ? 'active bg-primary/10 text-primary'
+                        : ''
+                    }`}
+                  >
+                    <Icon className="size-4" style={{ color }} />
+                    {cat}
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         </div>
 

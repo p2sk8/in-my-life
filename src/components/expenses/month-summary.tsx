@@ -4,6 +4,8 @@ import { formatCurrency, getMonthYear } from './types'
 interface HeaderProps {
   currentMonth: Date
   monthlyTotal: number
+  totalIncome: number
+  totalExpense: number
   onPrevMonth: () => void
   onNextMonth: () => void
 }
@@ -11,34 +13,54 @@ interface HeaderProps {
 export function Header({
   currentMonth,
   monthlyTotal,
+  totalIncome,
+  totalExpense,
   onPrevMonth,
   onNextMonth,
 }: HeaderProps) {
   return (
-    <div className="flex items-center justify-between rounded-2xl bg-base-100 p-5 shadow-xs border border-base-200">
-      <div className="flex items-center gap-2">
-        <button
-          onClick={onPrevMonth}
-          className="btn btn-ghost btn-sm btn-square text-base-content/40"
-          aria-label="Previous month"
-        >
-          <ChevronLeft className="size-5" />
-        </button>
-        <p className="text-lg font-bold text-base-content">
-          {getMonthYear(currentMonth)}
-        </p>
-        <button
-          onClick={onNextMonth}
-          className="btn btn-ghost btn-sm btn-square text-base-content/40"
-          aria-label="Next month"
-        >
-          <ChevronRight className="size-5" />
-        </button>
+    <div className="rounded-2xl bg-base-100 p-5 shadow-xs border border-base-200 space-y-3">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={onPrevMonth}
+            className="btn btn-ghost btn-sm btn-square text-base-content/40"
+            aria-label="Previous month"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <p className="text-lg font-bold text-base-content">
+            {getMonthYear(currentMonth)}
+          </p>
+          <button
+            onClick={onNextMonth}
+            className="btn btn-ghost btn-sm btn-square text-base-content/40"
+            aria-label="Next month"
+          >
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
+        <div className="text-right">
+          <p className="text-2xl font-bold text-base-content">
+            {formatCurrency(monthlyTotal)}
+          </p>
+        </div>
       </div>
-      <div className="text-right">
-        <p className="text-2xl font-bold text-base-content">
-          {formatCurrency(monthlyTotal)}
-        </p>
+      <div className="flex items-center justify-between border-t border-base-200 pt-3">
+        <div className="flex items-center gap-1.5 text-sm">
+          <span className="size-2 rounded-full bg-success" />
+          <span className="text-base-content/60">Receive</span>
+          <span className="font-medium text-success">
+            {formatCurrency(totalIncome)}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 text-sm">
+          <span className="size-2 rounded-full bg-error" />
+          <span className="text-base-content/60">Spend</span>
+          <span className="font-medium text-error">
+            {formatCurrency(totalExpense)}
+          </span>
+        </div>
       </div>
     </div>
   )

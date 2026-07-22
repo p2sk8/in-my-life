@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Minus, Plus, ChevronDown } from 'lucide-react'
-import { ALL_CATEGORIES } from './types'
+import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
 
 interface QuickTransactionProps {
   onAdd: (data: {
@@ -74,7 +74,7 @@ export function QuickTransaction({
           placeholder="Description (optional)"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="input input-bordered input-xs flex-1"
+          className="input input-bordered input-sm flex-1"
         />
         <div className="dropdown dropdown-bottom dropdown-end">
           <label
@@ -88,20 +88,25 @@ export function QuickTransaction({
             tabIndex={0}
             className="dropdown-content menu z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg"
           >
-            {ALL_CATEGORIES.map((cat) => (
-              <li key={cat}>
-                <button
-                  onClick={() => setCategory(cat)}
-                  className={`text-sm ${
-                    category === cat
-                      ? 'active bg-primary/10 text-primary'
-                      : ''
-                  }`}
-                >
-                  {cat}
-                </button>
-              </li>
-            ))}
+            {ALL_CATEGORIES.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
+              const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
+              return (
+                <li key={cat}>
+                  <button
+                    onClick={() => setCategory(cat)}
+                    className={`text-sm ${
+                      category === cat
+                        ? 'active bg-primary/10 text-primary'
+                        : ''
+                    }`}
+                  >
+                    <Icon className="size-4" style={{ color }} />
+                    {cat}
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </div>

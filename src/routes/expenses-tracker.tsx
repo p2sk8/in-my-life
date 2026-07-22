@@ -65,6 +65,14 @@ function ExpensesTracker() {
     return e.type === 'income' ? sum + Number(e.amount) : sum - Number(e.amount)
   }, 0)
 
+  const totalIncome = monthlyExpenses
+    .filter((e) => e.type === 'income')
+    .reduce((sum, e) => sum + Number(e.amount), 0)
+
+  const totalExpense = monthlyExpenses
+    .filter((e) => e.type === 'expense')
+    .reduce((sum, e) => sum + Number(e.amount), 0)
+
   const filtered = monthlyExpenses.filter((e) => {
     if (selectedCategory && e.category !== selectedCategory) return false
     if (
@@ -163,6 +171,8 @@ function ExpensesTracker() {
         <Header
           currentMonth={currentMonth}
           monthlyTotal={monthlyTotal}
+          totalIncome={totalIncome}
+          totalExpense={totalExpense}
           onPrevMonth={() => setMonthOffset((m) => m - 1)}
           onNextMonth={() => setMonthOffset((m) => m + 1)}
         />
