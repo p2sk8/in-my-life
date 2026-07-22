@@ -25,7 +25,7 @@ export const Route = createFileRoute('/expenses-tracker')({
 })
 
 function formatCurrency(amount: number) {
-  return '$' + amount.toFixed(2)
+  return '\u0e3f' + amount.toFixed(2)
 }
 
 function formatDate(dateStr: string) {

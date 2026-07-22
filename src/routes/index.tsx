@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -38,6 +38,13 @@ function Home() {
     <div className="mx-auto max-w-lg px-4 py-8 md:py-12">
       <h1 className="text-center text-2xl md:text-3xl font-bold tracking-tight">In My Life</h1>
       <p className="mt-1 text-center text-xs text-base-content/50">The Beatles</p>
+
+      <Link to="/expenses-tracker" className="card card-bordered card-compact bg-base-100 block mt-6 mb-8">
+        <div className="card-body">
+          <h2 className="card-title text-base">Expenses Tracker</h2>
+          <p className="text-xs text-base-content/50">Track your monthly spending</p>
+        </div>
+      </Link>
 
       <div className="mt-8 md:mt-10 space-y-5 md:space-y-6">
         {lyrics.map((line, i) =>
