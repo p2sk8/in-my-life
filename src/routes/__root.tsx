@@ -1,4 +1,9 @@
-import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import {
+  HeadContent,
+  Link,
+  Scripts,
+  createRootRoute,
+} from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -18,13 +23,50 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'In My Life',
+      },
+      {
+        name: 'description',
+        content:
+          'A personal app inspired by The Beatles — track expenses, memories, and more.',
+      },
+      {
+        property: 'og:title',
+        content: 'In My Life',
+      },
+      {
+        property: 'og:description',
+        content:
+          'A personal app inspired by The Beatles — track expenses, memories, and more.',
+      },
+      {
+        property: 'og:type',
+        content: 'website',
+      },
+    ],
+    scripts: [
+      {
+        children:
+          "(function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}})()",
       },
     ],
     links: [
       {
         rel: 'stylesheet',
         href: appCss,
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossOrigin: 'anonymous',
+      },
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@400;500;600;700&display=swap',
       },
     ],
   }),
@@ -34,13 +76,15 @@ export const Route = createRootRoute({
 
 function NotFound() {
   return (
-    <div className="p-4 md:p-8">
-      <h1 className="text-xl md:text-2xl font-bold">Not Found</h1>
-      <p className="mt-2 text-sm md:text-base text-base-content/70">
-        The page you're looking for doesn't exist.
+    <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
+      <h1 className="font-['DM_Serif_Display'] text-6xl md:text-8xl text-base-content/20">
+        404
+      </h1>
+      <p className="mt-2 text-lg md:text-xl text-base-content/60 text-balance">
+        This page went out of tune.
       </p>
-      <Link to="/" className="mt-4 inline-block text-blue-500 underline text-sm md:text-base">
-        Go home
+      <Link to="/" className="btn btn-primary btn-sm md:btn-md mt-6">
+        Play it again
       </Link>
     </div>
   )
@@ -48,15 +92,23 @@ function NotFound() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:btn focus:btn-primary"
+        >
+          Skip to content
+        </a>
         <AuthProvider>
           <div className="flex min-h-dvh flex-col">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
           </div>
         </AuthProvider>
         <TanStackDevtools

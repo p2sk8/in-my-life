@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ExpensesTrackerRouteImport } from './routes/expenses-tracker'
-import { Route as Test1RouteImport } from './routes/test1'
+import { Route as TodosRouteImport } from './routes/todos'
+import { Route as VocabularyBuilderRouteImport } from './routes/vocabulary-builder'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 
@@ -20,14 +22,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExpensesTrackerRoute = ExpensesTrackerRouteImport.update({
   id: '/expenses-tracker',
   path: '/expenses-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Test1Route = Test1RouteImport.update({
-  id: '/test1',
-  path: '/test1',
+const TodosRoute = TodosRouteImport.update({
+  id: '/todos',
+  path: '/todos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VocabularyBuilderRoute = VocabularyBuilderRouteImport.update({
+  id: '/vocabulary-builder',
+  path: '/vocabulary-builder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -43,45 +55,68 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
   '/expenses-tracker': typeof ExpensesTrackerRoute
-  '/test1': typeof Test1Route
+  '/todos': typeof TodosRoute
+  '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
   '/expenses-tracker': typeof ExpensesTrackerRoute
-  '/test1': typeof Test1Route
+  '/todos': typeof TodosRoute
+  '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
   '/expenses-tracker': typeof ExpensesTrackerRoute
-  '/test1': typeof Test1Route
+  '/todos': typeof TodosRoute
+  '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/expenses-tracker' | '/test1' | '/auth/callback' | '/auth/login'
+    | '/'
+    | '/calendar'
+    | '/expenses-tracker'
+    | '/todos'
+    | '/vocabulary-builder'
+    | '/auth/callback'
+    | '/auth/login'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/expenses-tracker' | '/test1' | '/auth/callback' | '/auth/login'
+  to:
+    | '/'
+    | '/calendar'
+    | '/expenses-tracker'
+    | '/todos'
+    | '/vocabulary-builder'
+    | '/auth/callback'
+    | '/auth/login'
   id:
     | '__root__'
     | '/'
+    | '/calendar'
     | '/expenses-tracker'
-    | '/test1'
+    | '/todos'
+    | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalendarRoute: typeof CalendarRoute
   ExpensesTrackerRoute: typeof ExpensesTrackerRoute
-  Test1Route: typeof Test1Route
+  TodosRoute: typeof TodosRoute
+  VocabularyBuilderRoute: typeof VocabularyBuilderRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
 }
@@ -95,6 +130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/expenses-tracker': {
       id: '/expenses-tracker'
       path: '/expenses-tracker'
@@ -102,11 +144,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpensesTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/test1': {
-      id: '/test1'
-      path: '/test1'
-      fullPath: '/test1'
-      preLoaderRoute: typeof Test1RouteImport
+    '/todos': {
+      id: '/todos'
+      path: '/todos'
+      fullPath: '/todos'
+      preLoaderRoute: typeof TodosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vocabulary-builder': {
+      id: '/vocabulary-builder'
+      path: '/vocabulary-builder'
+      fullPath: '/vocabulary-builder'
+      preLoaderRoute: typeof VocabularyBuilderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -128,8 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalendarRoute: CalendarRoute,
   ExpensesTrackerRoute: ExpensesTrackerRoute,
-  Test1Route: Test1Route,
+  TodosRoute: TodosRoute,
+  VocabularyBuilderRoute: VocabularyBuilderRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
 }
