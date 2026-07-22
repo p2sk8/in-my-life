@@ -1,0 +1,472 @@
+import { useEffect, useState } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/settings')({
+  component: Settings,
+})
+
+const SWATCHES = [
+  { label: 'Primary', var: '--color-primary' },
+  { label: 'Secondary', var: '--color-secondary' },
+  { label: 'Accent', var: '--color-accent' },
+  { label: 'Neutral', var: '--color-neutral' },
+  { label: 'Base 100', var: '--color-base-100' },
+  { label: 'Base 200', var: '--color-base-200' },
+  { label: 'Base 300', var: '--color-base-300' },
+  { label: 'Info', var: '--color-info' },
+  { label: 'Success', var: '--color-success' },
+  { label: 'Warning', var: '--color-warning' },
+  { label: 'Error', var: '--color-error' },
+]
+
+function useThemeColors() {
+  const [colors, setColors] = useState<{ label: string; value: string }[]>([])
+
+  useEffect(() => {
+    const style = getComputedStyle(document.documentElement)
+    setColors(
+      SWATCHES.map((s) => ({
+        label: s.label,
+        value: style.getPropertyValue(s.var).trim(),
+      })),
+    )
+  }, [])
+
+  return colors
+}
+
+function PaletteGrid() {
+  const colors = useThemeColors()
+
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+      {colors.map((c) => (
+        <div key={c.label} className="card card-border card-sm bg-base-100">
+          <div
+            className="h-14 rounded-t-box"
+            style={{ backgroundColor: c.value || 'transparent' }}
+          />
+          <div className="card-body px-3 py-2">
+            <p className="text-xs font-medium">{c.label}</p>
+            <p className="text-[10px] text-base-content/40 truncate">
+              {c.value || '—'}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="card card-border bg-base-100">
+      <div className="card-body">
+        <h2 className="card-title text-base md:text-lg">{title}</h2>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function Settings() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-6 md:py-10 space-y-6">
+      <div>
+        <h1 className="font-['DM_Serif_Display'] text-2xl md:text-3xl">Settings</h1>
+        <p className="text-sm text-base-content/50 mt-1">
+          Preview daisyUI components and colors for the current theme.
+        </p>
+      </div>
+
+      <Section title="Color Palette">
+        <PaletteGrid />
+      </Section>
+
+      <Section title="Buttons">
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <button className="btn">Default</button>
+            <button className="btn btn-neutral">Neutral</button>
+            <button className="btn btn-primary">Primary</button>
+            <button className="btn btn-secondary">Secondary</button>
+            <button className="btn btn-accent">Accent</button>
+            <button className="btn btn-info">Info</button>
+            <button className="btn btn-success">Success</button>
+            <button className="btn btn-warning">Warning</button>
+            <button className="btn btn-error">Error</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button className="btn btn-outline">Outline</button>
+            <button className="btn btn-primary btn-outline">Primary</button>
+            <button className="btn btn-secondary btn-outline">Secondary</button>
+            <button className="btn btn-accent btn-outline">Accent</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button className="btn btn-dash">Dash</button>
+            <button className="btn btn-primary btn-dash">Primary</button>
+            <button className="btn btn-soft">Soft</button>
+            <button className="btn btn-primary btn-soft">Primary</button>
+            <button className="btn btn-ghost">Ghost</button>
+            <button className="btn btn-link">Link</button>
+          </div>
+          <div className="flex flex-wrap items-end gap-2">
+            <button className="btn btn-xs">xs</button>
+            <button className="btn btn-sm">sm</button>
+            <button className="btn btn-md">md</button>
+            <button className="btn btn-lg">lg</button>
+            <button className="btn btn-xl">xl</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button className="btn btn-square btn-primary" aria-label="Square">
+              <span className="icon-[lucide--settings] size-4" />
+            </button>
+            <button className="btn btn-circle btn-primary" aria-label="Circle">
+              <span className="icon-[lucide--settings] size-4" />
+            </button>
+            <button className="btn btn-primary btn-wide">Wide</button>
+            <button className="btn btn-primary btn-block">Block</button>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Form Elements">
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-3">
+            <input type="text" placeholder="Default input" className="input" />
+            <input type="text" placeholder="Bordered" className="input input-bordered" />
+            <input type="text" placeholder="Ghost" className="input input-ghost" />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <input
+              type="text"
+              placeholder="Primary"
+              className="input input-primary"
+            />
+            <input
+              type="text"
+              placeholder="Secondary"
+              className="input input-secondary"
+            />
+            <input
+              type="text"
+              placeholder="Accent"
+              className="input input-accent"
+            />
+            <input type="text" placeholder="Info" className="input input-info" />
+            <input
+              type="text"
+              placeholder="Success"
+              className="input input-success"
+            />
+            <input
+              type="text"
+              placeholder="Warning"
+              className="input input-warning"
+            />
+            <input type="text" placeholder="Error" className="input input-error" />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <textarea className="textarea" placeholder="Textarea"></textarea>
+            <textarea
+              className="textarea textarea-bordered"
+              placeholder="Bordered"
+            ></textarea>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <select className="select">
+              <option>Default</option>
+              <option>Option 1</option>
+              <option>Option 2</option>
+            </select>
+            <select className="select select-primary">
+              <option>Primary</option>
+              <option>Option 1</option>
+              <option>Option 2</option>
+            </select>
+            <select className="select select-ghost">
+              <option>Ghost</option>
+              <option>Option 1</option>
+              <option>Option 2</option>
+            </select>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" className="checkbox" />
+              Default
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="checkbox checkbox-primary"
+                defaultChecked
+              />
+              Primary
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" className="checkbox checkbox-secondary" />
+              Secondary
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="checkbox checkbox-accent"
+                defaultChecked
+              />
+              Accent
+            </label>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="flex items-center gap-2 text-sm">
+              <input type="radio" name="radio-demo" className="radio" />
+              Default
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="radio-demo"
+                className="radio radio-primary"
+                defaultChecked
+              />
+              Primary
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="radio-demo2"
+                className="radio radio-secondary"
+              />
+              Secondary
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="radio-demo2"
+                className="radio radio-accent"
+                defaultChecked
+              />
+              Accent
+            </label>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" className="toggle" />
+              Default
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="toggle toggle-primary"
+                defaultChecked
+              />
+              Primary
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" className="toggle toggle-secondary" />
+              Secondary
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="toggle toggle-accent"
+                defaultChecked
+              />
+              Accent
+            </label>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <input
+              type="range"
+              min={0}
+              max={100}
+              defaultValue={40}
+              className="range w-40"
+            />
+            <input
+              type="range"
+              min={0}
+              max={100}
+              defaultValue={60}
+              className="range range-primary w-40"
+            />
+            <input
+              type="range"
+              min={0}
+              max={100}
+              defaultValue={80}
+              className="range range-secondary w-40"
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Data Display">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="badge">Default</span>
+            <span className="badge badge-neutral">Neutral</span>
+            <span className="badge badge-primary">Primary</span>
+            <span className="badge badge-secondary">Secondary</span>
+            <span className="badge badge-accent">Accent</span>
+            <span className="badge badge-info">Info</span>
+            <span className="badge badge-success">Success</span>
+            <span className="badge badge-warning">Warning</span>
+            <span className="badge badge-error">Error</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="badge badge-outline">Outline</span>
+            <span className="badge badge-primary badge-outline">Primary</span>
+            <span className="badge badge-dash">Dash</span>
+            <span className="badge badge-soft">Soft</span>
+            <span className="badge badge-ghost">Ghost</span>
+            <span className="badge badge-xs">xs</span>
+            <span className="badge badge-sm">sm</span>
+            <span className="badge badge-md">md</span>
+            <span className="badge badge-lg">lg</span>
+            <span className="badge badge-xl">xl</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="avatar">
+              <div className="w-10 rounded-full">
+                <img
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                  alt="avatar"
+                />
+              </div>
+            </div>
+            <div className="avatar avatar-online">
+              <div className="w-10 rounded-full">
+                <img
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                  alt="avatar"
+                />
+              </div>
+            </div>
+            <div className="avatar avatar-offline">
+              <div className="w-10 rounded-full">
+                <img
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                  alt="avatar"
+                />
+              </div>
+            </div>
+            <div className="avatar avatar-placeholder">
+              <div className="w-10 rounded-full bg-neutral text-neutral-content">
+                <span className="text-sm">JD</span>
+              </div>
+            </div>
+            <div className="avatar-group -space-x-4">
+              <div className="avatar">
+                <div className="w-8">
+                  <img
+                    src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                    alt="avatar"
+                  />
+                </div>
+              </div>
+              <div className="avatar">
+                <div className="w-8">
+                  <img
+                    src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                    alt="avatar"
+                  />
+                </div>
+              </div>
+              <div className="avatar avatar-placeholder">
+                <div className="w-8 rounded-full bg-neutral text-neutral-content">
+                  <span className="text-xs">+2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1">
+            <kbd className="kbd">Ctrl</kbd>
+            <span className="text-xs">+</span>
+            <kbd className="kbd">K</kbd>
+            <kbd className="kbd kbd-xs">xs</kbd>
+            <kbd className="kbd kbd-sm">sm</kbd>
+            <kbd className="kbd kbd-md">md</kbd>
+            <kbd className="kbd kbd-lg">lg</kbd>
+            <kbd className="kbd kbd-xl">xl</kbd>
+          </div>
+          <div className="space-y-2">
+            <progress className="progress w-full" value={20} max={100}></progress>
+            <progress
+              className="progress progress-primary w-full"
+              value={40}
+              max={100}
+            ></progress>
+            <progress
+              className="progress progress-secondary w-full"
+              value={60}
+              max={100}
+            ></progress>
+            <progress
+              className="progress progress-accent w-full"
+              value={80}
+              max={100}
+            ></progress>
+            <progress
+              className="progress progress-info w-full"
+              value={30}
+              max={100}
+            ></progress>
+            <progress
+              className="progress progress-success w-full"
+              value={50}
+              max={100}
+            ></progress>
+            <progress
+              className="progress progress-warning w-full"
+              value={70}
+              max={100}
+            ></progress>
+            <progress
+              className="progress progress-error w-full"
+              value={90}
+              max={100}
+            ></progress>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Feedback">
+        <div className="space-y-2">
+          <div role="alert" className="alert">
+            <span>Default alert — a simple notification.</span>
+          </div>
+          <div role="alert" className="alert alert-info">
+            <span>Info alert — something informative.</span>
+          </div>
+          <div role="alert" className="alert alert-success">
+            <span>Success alert — everything went well.</span>
+          </div>
+          <div role="alert" className="alert alert-warning">
+            <span>Warning alert — proceed with caution.</span>
+          </div>
+          <div role="alert" className="alert alert-error">
+            <span>Error alert — something went wrong.</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Loading">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="loading loading-spinner"></span>
+          <span className="loading loading-dots"></span>
+          <span className="loading loading-ring"></span>
+          <span className="loading loading-ball"></span>
+          <span className="loading loading-bars"></span>
+          <span className="loading loading-infinity"></span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="loading loading-spinner loading-xs"></span>
+          <span className="loading loading-spinner loading-sm"></span>
+          <span className="loading loading-spinner loading-md"></span>
+          <span className="loading loading-spinner loading-lg"></span>
+          <span className="loading loading-spinner loading-xl"></span>
+        </div>
+      </Section>
+    </div>
+  )
+}

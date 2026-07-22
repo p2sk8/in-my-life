@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ExpensesTrackerRouteImport } from './routes/expenses-tracker'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TodosRouteImport } from './routes/todos'
 import { Route as VocabularyBuilderRouteImport } from './routes/vocabulary-builder'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
@@ -30,6 +31,11 @@ const CalendarRoute = CalendarRouteImport.update({
 const ExpensesTrackerRoute = ExpensesTrackerRouteImport.update({
   id: '/expenses-tracker',
   path: '/expenses-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TodosRoute = TodosRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
   '/expenses-tracker': typeof ExpensesTrackerRoute
+  '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
   '/expenses-tracker': typeof ExpensesTrackerRoute
+  '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
   '/expenses-tracker': typeof ExpensesTrackerRoute
+  '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/calendar'
     | '/expenses-tracker'
+    | '/settings'
     | '/todos'
     | '/vocabulary-builder'
     | '/auth/callback'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/calendar'
     | '/expenses-tracker'
+    | '/settings'
     | '/todos'
     | '/vocabulary-builder'
     | '/auth/callback'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/calendar'
     | '/expenses-tracker'
+    | '/settings'
     | '/todos'
     | '/vocabulary-builder'
     | '/auth/callback'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalendarRoute: typeof CalendarRoute
   ExpensesTrackerRoute: typeof ExpensesTrackerRoute
+  SettingsRoute: typeof SettingsRoute
   TodosRoute: typeof TodosRoute
   VocabularyBuilderRoute: typeof VocabularyBuilderRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/expenses-tracker'
       fullPath: '/expenses-tracker'
       preLoaderRoute: typeof ExpensesTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/todos': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalendarRoute: CalendarRoute,
   ExpensesTrackerRoute: ExpensesTrackerRoute,
+  SettingsRoute: SettingsRoute,
   TodosRoute: TodosRoute,
   VocabularyBuilderRoute: VocabularyBuilderRoute,
   AuthCallbackRoute: AuthCallbackRoute,

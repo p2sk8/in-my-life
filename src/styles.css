@@ -2,6 +2,10 @@
 @plugin "daisyui" {
   themes: all;
 }
+@plugin "./themes/catppuccin-latte.ts";
+@plugin "./themes/catppuccin-frappe.ts";
+@plugin "./themes/catppuccin-macchiato.ts";
+@plugin "./themes/catppuccin-mocha.ts";
 @plugin "@tailwindcss/typography";
 
 * {
