@@ -1,11 +1,18 @@
 import { useState } from 'react'
 import { Pencil, Trash2, Check, X } from 'lucide-react'
-import { CATEGORIES, formatCurrency, formatDate } from './types'
+import {
+  CATEGORY_COLORS,
+  CATEGORY_ICONS,
+  ALL_CATEGORIES,
+  formatCurrency,
+  formatDate,
+} from './types'
 import type { Expense } from './types'
 
-interface ExpenseItemProps {
+interface TransactionCardProps {
   expense: Expense
   isEditing: boolean
+  isSaving: boolean
   onStartEdit: () => void
   onSave: (data: {
     amount: number
@@ -15,21 +22,20 @@ interface ExpenseItemProps {
   }) => void
   onCancelEdit: () => void
   onDelete: () => void
-  isSaving: boolean
 }
 
-export function ExpenseItem({
+export function TransactionCard({
   expense,
   isEditing,
+  isSaving,
   onStartEdit,
   onSave,
   onCancelEdit,
   onDelete,
-  isSaving,
-}: ExpenseItemProps) {
+}: TransactionCardProps) {
   if (isEditing) {
     return (
-      <ExpenseEditForm
+      <TransactionEditForm
         expense={expense}
         onSave={onSave}
         onCancel={onCancelEdit}
@@ -38,43 +44,57 @@ export function ExpenseItem({
     )
   }
 
+  const Icon = CATEGORY_ICONS[expense.category] ?? CATEGORY_ICONS.Other
+  const color = CATEGORY_COLORS[expense.category] ?? CATEGORY_COLORS.Other
+  const isIncome = expense.type === 'income'
+
   return (
-    <div className="rounded-xl bg-base-100 p-3 md:p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-xs text-base-content/40">
-            <span>{formatDate(expense.date)}</span>
-            <span className="badge badge-xs">{expense.category}</span>
-          </div>
-          <p className="mt-0.5 truncate text-sm md:text-base">
-            {expense.description}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
-          <span className="text-sm md:text-base font-semibold">
-            {formatCurrency(Number(expense.amount))}
-          </span>
-          <button
-            onClick={onStartEdit}
-            className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
-            aria-label="Edit"
-          >
-            <Pencil className="size-3.5" />
-          </button>
-          <button
-            onClick={onDelete}
-            className="btn btn-ghost btn-xs btn-square text-error transition-all duration-200 active:scale-90"
-            aria-label="Delete"
-          >
-            <Trash2 className="size-3.5" />
-          </button>
-        </div>
+    <div className="flex items-center gap-3 rounded-box bg-base-100 p-3 shadow-xs border border-base-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0">
+      <div
+        className="flex size-10 shrink-0 items-center justify-center rounded-lg"
+        style={{ backgroundColor: color + '18' }}
+      >
+        <Icon className="size-5" style={{ color }} />
+      </div>
+
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium text-base-content truncate">
+          {expense.description}
+        </p>
+        <p className="text-xs text-base-content/50">
+          {expense.category} &middot; {formatDate(expense.date)}
+        </p>
+      </div>
+
+      <div className="flex items-center gap-1">
+        <span
+          className={`text-sm font-bold ${
+            isIncome ? 'text-success' : 'text-error'
+          }`}
+        >
+          {isIncome ? '+' : '-'}
+          {formatCurrency(Number(expense.amount))}
+        </span>
+        <button
+          onClick={onStartEdit}
+          className="btn btn-ghost btn-xs btn-square text-base-content/30 transition-all duration-200 active:scale-90"
+          aria-label="Edit"
+        >
+          <Pencil className="size-3.5" />
+        </button>
+        <button
+          onClick={onDelete}
+          className="btn btn-ghost btn-xs btn-square text-base-content/30 hover:text-error transition-all duration-200 active:scale-90"
+          aria-label="Delete"
+        >
+          <Trash2 className="size-3.5" />
+        </button>
       </div>
     </div>
   )
 }
 
-function ExpenseEditForm({
+function TransactionEditForm({
   expense,
   onSave,
   onCancel,
@@ -103,60 +123,60 @@ function ExpenseEditForm({
   }
 
   return (
-    <div className="rounded-xl bg-base-100 p-3 md:p-4 shadow-sm">
+    <div className="rounded-box bg-base-100 p-3 shadow-xs border border-base-200">
       <div className="space-y-2">
-        <div className="grid grid-cols-2 gap-2">
+        <div className="flex gap-2">
           <input
             type="number"
             step="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="input input-bordered input-xs md:input-sm"
+            className="input input-bordered input-xs flex-1"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="select select-bordered select-xs md:select-sm"
+            className="select select-bordered select-xs w-30"
           >
-            {CATEGORIES.map((c) => (
+            {ALL_CATEGORIES.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
         </div>
-        <input
-          type="text"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          className="input input-bordered input-xs md:input-sm w-full"
-        />
-        <div className="flex items-center justify-between">
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="input input-bordered input-xs flex-1"
+          />
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="input input-bordered input-xs md:input-sm max-w-36 flex-1"
+            className="input input-bordered input-xs max-w-28"
           />
-          <div className="flex gap-1">
-            <button
-              onClick={handleSave}
-              disabled={isSaving}
-              className="btn btn-ghost btn-xs btn-square text-success transition-all duration-200 active:scale-90"
-              aria-label="Save"
-            >
-              {isSaving ? (
-                <span className="loading loading-spinner loading-xs" />
-              ) : (
-                <Check className="size-3.5" />
-              )}
-            </button>
-            <button
-              onClick={onCancel}
-              className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
-              aria-label="Cancel"
-            >
-              <X className="size-3.5" />
-            </button>
-          </div>
+        </div>
+        <div className="flex justify-end gap-1">
+          <button
+            onClick={handleSave}
+            disabled={isSaving}
+            className="btn btn-ghost btn-xs btn-square text-success transition-all duration-200 active:scale-90"
+            aria-label="Save"
+          >
+            {isSaving ? (
+              <span className="loading loading-spinner loading-xs" />
+            ) : (
+              <Check className="size-3.5" />
+            )}
+          </button>
+          <button
+            onClick={onCancel}
+            className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
+            aria-label="Cancel"
+          >
+            <X className="size-3.5" />
+          </button>
         </div>
       </div>
     </div>

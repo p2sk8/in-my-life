@@ -1,105 +1,95 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
-import { CATEGORIES } from './types'
+import { Minus, Plus } from 'lucide-react'
+import { ALL_CATEGORIES } from './types'
 
-interface ExpenseFormProps {
+interface QuickTransactionProps {
   onAdd: (data: {
     amount: number
+    type: 'income' | 'expense'
     description: string
     category: string
     date: string
   }) => void
   isPending: boolean
-  isError: boolean
+  errorMessage: string | null
 }
 
-const today = new Date()
-const todayStr = today.toISOString().split('T')[0]
+const todayStr = new Date().toISOString().split('T')[0]
 
-export function ExpenseForm({ onAdd, isPending, isError }: ExpenseFormProps) {
+export function QuickTransaction({
+  onAdd,
+  isPending,
+  errorMessage,
+}: QuickTransactionProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
-  const [category, setCategory] = useState('Food')
-  const [date, setDate] = useState(todayStr)
+  const [category, setCategory] = useState('Other')
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
+  function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
     if (isNaN(amt) || amt <= 0) return
-    if (!description.trim()) return
-    onAdd({ amount: amt, description: description.trim(), category, date })
+    const desc = description.trim() || (type === 'expense' ? 'Expense' : 'Income')
+    onAdd({ amount: amt, type, description: desc, category, date: todayStr })
     setAmount('')
     setDescription('')
-    setCategory('Food')
-    setDate(todayStr)
+    setCategory('Other')
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-xl bg-base-100 p-4 md:p-6 shadow-sm"
-    >
-      <div className="space-y-3">
-        <h3 className="text-sm md:text-base font-medium">Add Expense</h3>
-
-        <div className="grid grid-cols-2 gap-3">
-          <input
-            type="number"
-            step="0.01"
-            min="0"
-            placeholder="Amount"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            className="input input-bordered input-sm md:input-md col-span-2 md:col-span-1 transition-all duration-200 focus:outline-2 focus:outline-offset-0"
-            required
-          />
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="select select-bordered select-sm md:select-md col-span-2 md:col-span-1"
-          >
-            {CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </div>
+    <div className="rounded-2xl bg-base-100 p-5 shadow-xs border border-base-200 space-y-3">
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => submit('income')}
+          disabled={isPending}
+          className="flex size-12 md:size-14 shrink-0 items-center justify-center rounded-2xl bg-success/10 text-success hover:bg-success/20 transition-all duration-200 active:scale-90 disabled:opacity-50"
+          aria-label="Add income"
+        >
+          <Plus className="size-5 md:size-6" />
+        </button>
 
         <input
-          type="text"
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          className="input input-bordered input-sm md:input-md w-full transition-all duration-200 focus:outline-2 focus:outline-offset-0"
-          required
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="0"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          className="w-1 flex-1 bg-transparent text-center text-2xl md:text-3xl font-bold text-base-content outline-none placeholder:text-base-content/20 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          autoFocus
         />
 
-        {isError && (
-          <p className="text-xs text-error">
-            Failed to add expense. Please try again.
-          </p>
-        )}
-
-        <div className="flex items-center gap-3">
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="input input-bordered input-sm md:input-md flex-1"
-          />
-          <button
-            type="submit"
-            disabled={isPending}
-            className="btn btn-primary btn-sm md:btn-md transition-all duration-200 active:scale-[0.97]"
-          >
-            {isPending ? (
-              <span className="loading loading-spinner loading-sm" />
-            ) : (
-              <Plus className="size-4" />
-            )}
-            Add
-          </button>
-        </div>
+        <button
+          onClick={() => submit('expense')}
+          disabled={isPending}
+          className="flex size-12 md:size-14 shrink-0 items-center justify-center rounded-2xl bg-error/10 text-error hover:bg-error/20 transition-all duration-200 active:scale-90 disabled:opacity-50"
+          aria-label="Add expense"
+        >
+          <Minus className="size-5 md:size-6" />
+        </button>
       </div>
-    </form>
+
+      <div className="flex gap-2">
+        <input
+          type="text"
+          placeholder="Description (optional)"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          className="input input-bordered input-xs flex-1"
+        />
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="select select-bordered select-xs w-28"
+        >
+          {ALL_CATEGORIES.map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+      </div>
+
+      {errorMessage && (
+        <p className="text-xs text-error">{errorMessage}</p>
+      )}
+    </div>
   )
 }

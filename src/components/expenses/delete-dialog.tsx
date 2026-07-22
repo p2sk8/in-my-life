@@ -18,7 +18,7 @@ export function DeleteDialog({
   return (
     <dialog ref={dialogRef} className="modal">
       <div className="modal-box">
-        <h3 className="text-lg font-semibold">Delete expense?</h3>
+        <h3 className="text-lg font-semibold">Delete transaction?</h3>
         <p className="py-3 text-sm text-base-content/60">
           This will permanently delete &ldquo;{pendingDescription}&rdquo;.
         </p>

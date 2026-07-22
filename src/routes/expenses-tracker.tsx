@@ -1,13 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Receipt } from 'lucide-react'
 
 import { requireAuth } from '../lib/auth'
 import { supabase } from '../utils/supabase'
-import { MonthSummary } from '../components/expenses/month-summary'
-import { ExpenseForm } from '../components/expenses/expense-form'
-import { ExpenseItem } from '../components/expenses/expense-item'
+import { Header } from '../components/expenses/month-summary'
+import { QuickTransaction } from '../components/expenses/expense-form'
+import { TransactionCard } from '../components/expenses/expense-item'
+import { FilterBar } from '../components/expenses/filter-bar'
 import { DeleteDialog } from '../components/expenses/delete-dialog'
 import type { Expense } from '../components/expenses/types'
 
@@ -28,6 +29,8 @@ function ExpensesTracker() {
     desc: string
   } | null>(null)
   const [monthOffset, setMonthOffset] = useState(0)
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
   const [editingId, setEditingId] = useState<number | null>(null)
 
   const currentMonth = new Date(
@@ -58,20 +61,24 @@ function ExpensesTracker() {
       )
     }) ?? []
 
-  const monthlyTotal = monthlyExpenses.reduce(
-    (sum, e) => sum + Number(e.amount),
-    0,
-  )
+  const monthlyTotal = monthlyExpenses.reduce((sum, e) => {
+    return e.type === 'income' ? sum + Number(e.amount) : sum - Number(e.amount)
+  }, 0)
 
-  const categoryTotals: Record<string, number> = {}
-  for (const e of monthlyExpenses) {
-    categoryTotals[e.category] =
-      (categoryTotals[e.category] || 0) + Number(e.amount)
-  }
+  const filtered = monthlyExpenses.filter((e) => {
+    if (selectedCategory && e.category !== selectedCategory) return false
+    if (
+      searchQuery &&
+      !e.description.toLowerCase().includes(searchQuery.toLowerCase())
+    )
+      return false
+    return true
+  })
 
   const addMutation = useMutation({
     mutationFn: async (data: {
       amount: number
+      type: 'income' | 'expense'
       description: string
       category: string
       date: string
@@ -80,7 +87,19 @@ function ExpensesTracker() {
       if (error) throw error
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['expenses'] }),
+    onError: (err) => console.error('Add transaction error:', err),
   })
+
+  const [addError, setAddError] = useState<string | null>(null)
+  useEffect(() => {
+    if (addMutation.isError && addMutation.error) {
+      setAddError(
+        addMutation.error.message ?? 'Failed to add transaction.',
+      )
+      const timer = setTimeout(() => setAddError(null), 5000)
+      return () => clearTimeout(timer)
+    }
+  }, [addMutation.isError, addMutation.error])
 
   const deleteMutation = useMutation({
     mutationFn: async (id: number) => {
@@ -131,66 +150,73 @@ function ExpensesTracker() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 md:py-8 space-y-6">
-      <DeleteDialog
-        dialogRef={deleteDialogRef}
-        pendingDescription={pendingDelete?.desc ?? null}
-        isPending={deleteMutation.isPending}
-        onConfirm={handleConfirmDelete}
-        onCancel={handleCancelDelete}
-      />
+    <div className="min-h-dvh bg-base-200">
+      <div className="mx-auto max-w-lg px-4 py-6 space-y-4">
+        <DeleteDialog
+          dialogRef={deleteDialogRef}
+          pendingDescription={pendingDelete?.desc ?? null}
+          isPending={deleteMutation.isPending}
+          onConfirm={handleConfirmDelete}
+          onCancel={handleCancelDelete}
+        />
 
-      <MonthSummary
-        currentMonth={currentMonth}
-        monthlyTotal={monthlyTotal}
-        categoryTotals={categoryTotals}
-        onPrevMonth={() => setMonthOffset((m) => m - 1)}
-        onNextMonth={() => setMonthOffset((m) => m + 1)}
-      />
+        <Header
+          currentMonth={currentMonth}
+          monthlyTotal={monthlyTotal}
+          onPrevMonth={() => setMonthOffset((m) => m - 1)}
+          onNextMonth={() => setMonthOffset((m) => m + 1)}
+        />
 
-      <ExpenseForm
-        onAdd={(data) => addMutation.mutate(data)}
-        isPending={addMutation.isPending}
-        isError={addMutation.isError}
-      />
+        <QuickTransaction
+          onAdd={(data) => addMutation.mutate(data)}
+          isPending={addMutation.isPending}
+          errorMessage={addError}
+        />
 
-      <div>
-        <h3 className="mb-3 text-sm md:text-base font-medium">Expenses</h3>
-        {isLoading ? (
-          <div className="space-y-2">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="skeleton h-14 w-full rounded-lg" />
-            ))}
-          </div>
-        ) : monthlyExpenses.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 py-12 text-center">
-            <Receipt className="size-8 text-base-content/20" />
-            <p className="text-sm text-base-content/40">
-              No expenses this month
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {monthlyExpenses.map((expense) => (
-              <ExpenseItem
-                key={expense.id}
-                expense={expense}
-                isEditing={editingId === expense.id}
-                isSaving={updateMutation.isPending}
-                onStartEdit={() => {
-                  setEditingId(expense.id)
-                }}
-                onSave={(data) =>
-                  updateMutation.mutate({ id: expense.id, ...data })
-                }
-                onCancelEdit={() => setEditingId(null)}
-                onDelete={() =>
-                  handlePromptDelete(expense.id, expense.description)
-                }
-              />
-            ))}
-          </div>
-        )}
+        <FilterBar
+          selectedCategory={selectedCategory}
+          searchQuery={searchQuery}
+          onCategoryChange={setSelectedCategory}
+          onSearchChange={setSearchQuery}
+        />
+
+        <div>
+          {isLoading ? (
+            <div className="space-y-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="skeleton h-16 w-full rounded-box" />
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="flex flex-col items-center gap-2 py-12 text-center">
+              <Receipt className="size-8 text-base-content/20" />
+              <p className="text-sm text-base-content/40">
+                {monthlyExpenses.length === 0
+                  ? 'No transactions this month'
+                  : 'No matching transactions'}
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {filtered.map((expense) => (
+                <TransactionCard
+                  key={expense.id}
+                  expense={expense}
+                  isEditing={editingId === expense.id}
+                  isSaving={updateMutation.isPending}
+                  onStartEdit={() => setEditingId(expense.id)}
+                  onSave={(data) =>
+                    updateMutation.mutate({ id: expense.id, ...data })
+                  }
+                  onCancelEdit={() => setEditingId(null)}
+                  onDelete={() =>
+                    handlePromptDelete(expense.id, expense.description)
+                  }
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )
