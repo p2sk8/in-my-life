@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useAuth } from './auth-provider'
-import { Settings, ChevronDown, Palette } from 'lucide-react'
+import { Settings, Palette } from 'lucide-react'
 
 const DAISY_THEMES = [
   { id: 'light', label: 'Light', icon: '💡' },
@@ -115,31 +115,18 @@ function ThemeSelector() {
   }, [theme])
 
   return (
-    <div className="dropdown dropdown-bottom dropdown-end w-full">
-      <label
-        tabIndex={0}
-        className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 w-full capitalize transition-all duration-200"
-      >
-        {THEMES.find((t) => t.id === theme)?.icon} {theme}
-        <ChevronDown className="size-4" />
-      </label>
-      <ul
-        tabIndex={0}
-        className="dropdown-content menu z-10 mt-1 w-full rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg"
-      >
-        {THEMES.map((t) => (
-          <li key={t.id}>
-            <button
-              onClick={() => setTheme(t.id)}
-              className={`text-sm ${
-                theme === t.id ? 'active bg-primary/10 text-primary' : ''
-              }`}
-            >
-              {t.icon} {t.label}
-            </button>
-          </li>
-        ))}
-      </ul>
+    <div className="flex flex-col w-full max-h-48 overflow-y-auto rounded-xl border border-base-300 bg-base-100 p-1">
+      {THEMES.map((t) => (
+        <button
+          key={t.id}
+          onClick={() => setTheme(t.id)}
+          className={`btn btn-ghost btn-xs justify-start text-left ${
+            theme === t.id ? 'bg-primary/10 text-primary' : ''
+          }`}
+        >
+          {t.icon} {t.label}
+        </button>
+      ))}
     </div>
   )
 }
