@@ -79,7 +79,7 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
 }
 
 export function formatCurrency(amount: number) {
-  return '$' + amount.toFixed(2)
+  return '\u0e3f' + amount.toFixed(2)
 }
 
 export function formatDate(dateStr: string) {
