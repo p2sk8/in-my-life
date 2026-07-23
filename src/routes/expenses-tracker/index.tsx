@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, useMatch, useNavigate } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import { Receipt } from 'lucide-react'
+import { ArrowDownUp, Receipt } from 'lucide-react'
 
 import { requireAuth } from '#/lib/auth'
 import { supabase } from '#/utils/supabase'
@@ -35,6 +35,9 @@ function ExpensesTracker() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [editingId, setEditingId] = useState<number | null>(null)
+  const [sortBy, setSortBy] = useState('newest')
+  const [showSort, setShowSort] = useState(false)
+  const sortRef = useRef<HTMLDivElement>(null)
 
   const currentMonth = new Date(
     today.getFullYear(),
@@ -79,6 +82,23 @@ function ExpensesTracker() {
   const incomeBreakdown = computeCategoryBreakdown(monthlyExpenses, 'income')
   const expenseBreakdown = computeCategoryBreakdown(monthlyExpenses, 'expense')
 
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (sortRef.current && !sortRef.current.contains(e.target as Node)) {
+        setShowSort(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const sortOptions = [
+    { value: 'newest', label: 'Newest' },
+    { value: 'oldest', label: 'Oldest' },
+    { value: 'highest', label: 'Highest' },
+    { value: 'lowest', label: 'Lowest' },
+  ]
+
   const filtered = monthlyExpenses.filter((e) => {
     if (selectedCategory && e.category !== selectedCategory) return false
     if (
@@ -87,6 +107,19 @@ function ExpensesTracker() {
     )
       return false
     return true
+  })
+
+  const sorted = [...filtered].sort((a, b) => {
+    switch (sortBy) {
+      case 'oldest':
+        return new Date(a.date).getTime() - new Date(b.date).getTime()
+      case 'highest':
+        return Number(b.amount) - Number(a.amount)
+      case 'lowest':
+        return Number(a.amount) - Number(b.amount)
+      default:
+        return new Date(b.date).getTime() - new Date(a.date).getTime()
+    }
   })
 
   const addMutation = useMutation({
@@ -187,13 +220,45 @@ function ExpensesTracker() {
       />
 
       <div>
+        <div className="mb-2 flex items-center justify-between">
+          <p className="text-xs font-medium text-base-content/40">
+            {sorted.length} transaction{sorted.length !== 1 ? 's' : ''}
+          </p>
+          <div ref={sortRef} className="relative">
+            <button
+              onClick={() => setShowSort(!showSort)}
+              className="btn btn-ghost btn-xs gap-1 text-base-content/40"
+            >
+              <ArrowDownUp className="size-3.5" />
+              {sortOptions.find((o) => o.value === sortBy)?.label}
+            </button>
+            {showSort && (
+              <div className="absolute right-0 z-10 mt-1 w-32 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg">
+                {sortOptions.map((opt) => (
+                  <button
+                    key={opt.value}
+                    onClick={() => {
+                      setSortBy(opt.value)
+                      setShowSort(false)
+                    }}
+                    className={`btn btn-ghost btn-xs w-full justify-start text-left ${
+                      sortBy === opt.value ? 'bg-primary/10 text-primary' : ''
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
         {isLoading ? (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
               <div key={i} className="skeleton h-16 w-full rounded-box" />
             ))}
           </div>
-        ) : filtered.length === 0 ? (
+        ) : sorted.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-12 text-center">
             <Receipt className="size-8 text-base-content/20" />
             <p className="text-sm text-base-content/40">
@@ -204,7 +269,7 @@ function ExpensesTracker() {
           </div>
         ) : (
           <div className="space-y-2">
-            {filtered.map((expense) => (
+            {sorted.map((expense) => (
               <TransactionCard
                 key={expense.id}
                 expense={expense}
