@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, useMatch, useNavigate } from '@tanstack/react-
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownUp, Receipt } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
 
 import { requireAuth } from '#/lib/auth'
 import { expensesQueryOptions, useCreateExpense, useUpdateExpense, useDeleteExpense } from '#/queries/expenses'
@@ -151,59 +152,81 @@ function ExpensesTracker() {
               <ArrowDownUp className="size-3.5" />
               {sortOptions.find((o) => o.value === sortBy)?.label}
             </button>
-            {showSort && (
-              <div className="absolute right-0 z-10 mt-1 w-32 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg">
-                {sortOptions.map((opt) => (
-                  <button
-                    key={opt.value}
-                    onClick={() => {
-                      setSortBy(opt.value)
-                      setShowSort(false)
-                    }}
-                    className={`btn btn-ghost btn-xs w-full justify-start text-left ${
-                      sortBy === opt.value ? 'bg-primary/10 text-primary' : ''
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            )}
+            <AnimatePresence>
+              {showSort && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                  className="absolute right-0 z-10 mt-1 w-32 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg origin-top-right"
+                >
+                  {sortOptions.map((opt) => (
+                    <button
+                      key={opt.value}
+                      onClick={() => {
+                        setSortBy(opt.value)
+                        setShowSort(false)
+                      }}
+                      className={`btn btn-ghost btn-xs w-full justify-start text-left ${
+                        sortBy === opt.value ? 'bg-primary/10 text-primary' : ''
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
         {isLoading ? (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="skeleton h-16 w-full rounded-box" />
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: i * 0.08 }}
+              >
+                <div className="skeleton h-16 w-full rounded-box animate-pulse" />
+              </motion.div>
             ))}
           </div>
         ) : sorted.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 py-12 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="flex flex-col items-center gap-2 py-12 text-center"
+          >
             <Receipt className="size-8 text-base-content/20" />
             <p className="text-sm text-base-content/40">
               {monthlyExpenses.length === 0
                 ? 'No transactions this month'
                 : 'No matching transactions'}
             </p>
-          </div>
+          </motion.div>
         ) : (
           <div className="space-y-2">
-            {sorted.map((expense) => (
-              <TransactionCard
-                key={expense.id}
-                expense={expense}
-                isEditing={editingId === expense.id}
-                isSaving={updateExpense.isPending}
-                onStartEdit={() => setEditingId(expense.id)}
-                onSave={(data) =>
-                  handleUpdateAndClose(expense.id, data)
-                }
-                onCancelEdit={() => setEditingId(null)}
-                onDelete={() =>
-                  handlePromptDelete(expense.id, expense.description)
-                }
-              />
-            ))}
+            <AnimatePresence mode="popLayout">
+              {sorted.map((expense) => (
+                <TransactionCard
+                  key={expense.id}
+                  expense={expense}
+                  isEditing={editingId === expense.id}
+                  isSaving={updateExpense.isPending}
+                  onStartEdit={() => setEditingId(expense.id)}
+                  onSave={(data) =>
+                    handleUpdateAndClose(expense.id, data)
+                  }
+                  onCancelEdit={() => setEditingId(null)}
+                  onDelete={() =>
+                    handlePromptDelete(expense.id, expense.description)
+                  }
+                />
+              ))}
+            </AnimatePresence>
           </div>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 
 import { CATEGORY_ICONS, formatCurrency, getMonthYear } from './types'
 import type { CategoryBreakdownItem } from './types'
@@ -107,12 +108,12 @@ function CategoryList({
               </div>
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-base-200">
-              <div
-                className="h-full rounded-full transition-all"
-                style={{
-                  width: `${pct}%`,
-                  backgroundColor: item.color,
-                }}
+              <motion.div
+                className="h-full rounded-full"
+                initial={{ width: 0 }}
+                animate={{ width: `${pct}%` }}
+                transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
+                style={{ backgroundColor: item.color }}
               />
             </div>
           </div>

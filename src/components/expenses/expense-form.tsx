@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Minus, Plus, ChevronDown, Calendar } from 'lucide-react'
 import { DayPicker } from 'react-day-picker'
+import { motion, AnimatePresence } from 'framer-motion'
 import 'react-day-picker/style.css'
 
 import { useClickOutside } from '#/hooks/use-click-outside'
@@ -98,25 +99,33 @@ export function QuickTransaction({
             <Calendar className="size-4" aria-hidden="true" />
             {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </button>
-          {dateOpen && (
-            <div className="absolute left-0 z-20 mt-1">
-              <DayPicker
-                mode="single"
-                selected={date}
-                onSelect={(d) => {
-                  if (d) setDate(d)
-                  setDateOpen(false)
-                }}
-                className="react-day-picker rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg!"
-                style={
-                  {
-                    '--rdp-accent-color': 'oklch(var(--p))',
-                    '--rdp-background-color': 'oklch(var(--pc) / 0.1)',
-                  } as React.CSSProperties
-                }
-              />
-            </div>
-          )}
+          <AnimatePresence>
+            {dateOpen && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="absolute left-0 z-20 mt-1 origin-top-left"
+              >
+                <DayPicker
+                  mode="single"
+                  selected={date}
+                  onSelect={(d) => {
+                    if (d) setDate(d)
+                    setDateOpen(false)
+                  }}
+                  className="react-day-picker rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg!"
+                  style={
+                    {
+                      '--rdp-accent-color': 'oklch(var(--p))',
+                      '--rdp-background-color': 'oklch(var(--pc) / 0.1)',
+                    } as React.CSSProperties
+                  }
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <input
           type="text"
@@ -134,35 +143,47 @@ export function QuickTransaction({
             {category}
             <ChevronDown className="size-4" />
           </button>
-          {isOpen && (
-            <div className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto">
-              {ALL_CATEGORIES.map((cat) => {
-                const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
-                const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
-                return (
-                  <button
-                    type="button"
-                    key={cat}
-                    onClick={() => {
-                      setCategory(cat)
-                      setIsOpen(false)
-                    }}
-                    className={`btn btn-ghost btn-xs justify-start text-left ${
-                      category === cat ? 'bg-primary/10 text-primary' : ''
-                    }`}
-                  >
-                    <Icon className="size-4 shrink-0" style={{ color }} />
-                    {cat}
-                  </button>
-                )
-              })}
-            </div>
-          )}
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto origin-top-right"
+              >
+                {ALL_CATEGORIES.map((cat) => {
+                  const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
+                  const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
+                  return (
+                    <button
+                      type="button"
+                      key={cat}
+                      onClick={() => {
+                        setCategory(cat)
+                        setIsOpen(false)
+                      }}
+                      className={`btn btn-ghost btn-xs justify-start text-left ${
+                        category === cat ? 'bg-primary/10 text-primary' : ''
+                      }`}
+                    >
+                      <Icon className="size-4 shrink-0" style={{ color }} />
+                      {cat}
+                    </button>
+                  )
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
       {errorMessage && (
-        <div role="alert" className="alert alert-error py-2 text-sm">
+        <div
+          role="alert"
+          key={errorMessage}
+          className="alert alert-error py-2 text-sm animate-shake"
+        >
           <span>{errorMessage}</span>
         </div>
       )}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { LogOut, LogIn } from 'lucide-react'
 import { useAuth } from './auth-provider'
+import { useReducedMotion } from './reduced-motion-provider'
 import { ThemeSelector } from './theme-selector'
 import { FontSelector } from './font-selector'
 
@@ -71,6 +72,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export function SettingsContent({ onClose }: { onClose?: () => void }) {
   const { user, isAuthenticated, isPending, signOut } = useAuth()
+  const { reducedMotion, setReducedMotion } = useReducedMotion()
 
   return (
     <div className="space-y-6">
@@ -138,6 +140,23 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
               jugs.
             </p>
           </div>
+        </div>
+      </Section>
+
+      <Section title="Accessibility">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-medium">Reduce motion</p>
+            <p className="text-xs text-base-content/50">
+              Disable animations and transitions
+            </p>
+          </div>
+          <input
+            type="checkbox"
+            className="toggle toggle-primary"
+            checked={reducedMotion}
+            onChange={(e) => setReducedMotion(e.target.checked)}
+          />
         </div>
       </Section>
 

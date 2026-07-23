@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useRef, useState } from 'react'
 import { ListTodo } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
 
 import { requireAuth } from '../lib/auth'
 import { todosQueryOptions, useCreateTodo, useUpdateTodo, useToggleTodo, useDeleteTodo } from '../queries/todos'
@@ -71,14 +72,26 @@ function Todos() {
       {isLoading ? (
         <div className="space-y-2">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-14 w-full rounded-lg" />
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: i * 0.08 }}
+            >
+              <div className="skeleton h-14 w-full rounded-lg animate-pulse" />
+            </motion.div>
           ))}
         </div>
       ) : todos && todos.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 py-12 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="flex flex-col items-center gap-2 py-12 text-center"
+        >
           <ListTodo className="size-8 text-base-content/20" />
           <p className="text-sm text-base-content/40">No todos yet</p>
-        </div>
+        </motion.div>
       ) : (
         <div className="space-y-6">
           {activeTodos.length > 0 && (
@@ -87,23 +100,25 @@ function Todos() {
                 To do ({activeTodos.length})
               </h3>
               <div className="space-y-2">
-                {activeTodos.map((todo) => (
-                  <TodoItem
-                    key={todo.id}
-                    todo={todo}
-                    isEditing={editingId === todo.id}
-                    isSaving={updateTodo.isPending}
-                    onStartEdit={() => setEditingId(todo.id)}
-                    onSave={(name) =>
-                      updateTodo.mutate({ id: todo.id, name })
-                    }
-                    onCancelEdit={() => setEditingId(null)}
-                    onToggle={() =>
-                      toggleTodo.mutate({ id: todo.id, is_done: true })
-                    }
-                    onDelete={() => handlePromptDelete(todo.id, todo.name)}
-                  />
-                ))}
+                <AnimatePresence mode="popLayout">
+                  {activeTodos.map((todo) => (
+                    <TodoItem
+                      key={todo.id}
+                      todo={todo}
+                      isEditing={editingId === todo.id}
+                      isSaving={updateTodo.isPending}
+                      onStartEdit={() => setEditingId(todo.id)}
+                      onSave={(name) =>
+                        updateTodo.mutate({ id: todo.id, name })
+                      }
+                      onCancelEdit={() => setEditingId(null)}
+                      onToggle={() =>
+                        toggleTodo.mutate({ id: todo.id, is_done: true })
+                      }
+                      onDelete={() => handlePromptDelete(todo.id, todo.name)}
+                    />
+                  ))}
+                </AnimatePresence>
               </div>
             </div>
           )}
@@ -114,23 +129,25 @@ function Todos() {
                 Done ({completedTodos.length})
               </h3>
               <div className="space-y-2">
-                {completedTodos.map((todo) => (
-                  <TodoItem
-                    key={todo.id}
-                    todo={todo}
-                    isEditing={editingId === todo.id}
-                    isSaving={updateTodo.isPending}
-                    onStartEdit={() => setEditingId(todo.id)}
-                    onSave={(name) =>
-                      updateTodo.mutate({ id: todo.id, name })
-                    }
-                    onCancelEdit={() => setEditingId(null)}
-                    onToggle={() =>
-                      toggleTodo.mutate({ id: todo.id, is_done: false })
-                    }
-                    onDelete={() => handlePromptDelete(todo.id, todo.name)}
-                  />
-                ))}
+                <AnimatePresence mode="popLayout">
+                  {completedTodos.map((todo) => (
+                    <TodoItem
+                      key={todo.id}
+                      todo={todo}
+                      isEditing={editingId === todo.id}
+                      isSaving={updateTodo.isPending}
+                      onStartEdit={() => setEditingId(todo.id)}
+                      onSave={(name) =>
+                        updateTodo.mutate({ id: todo.id, name })
+                      }
+                      onCancelEdit={() => setEditingId(null)}
+                      onToggle={() =>
+                        toggleTodo.mutate({ id: todo.id, is_done: false })
+                      }
+                      onDelete={() => handlePromptDelete(todo.id, todo.name)}
+                    />
+                  ))}
+                </AnimatePresence>
               </div>
             </div>
           )}

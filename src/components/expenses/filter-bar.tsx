@@ -63,14 +63,14 @@ export function FilterBar({
           </ul>
         </div>
 
-        <div className="relative flex-1">
+        <div className="relative flex-1 transition-all duration-200 focus-within:scale-[1.02]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-base-content/30" />
           <input
             type="text"
             placeholder="Search transactions..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="input input-sm w-full rounded-xl border border-base-300 bg-base-100 pl-9 pr-8 text-sm text-base-content placeholder:text-base-content/30"
+            className="input input-sm w-full rounded-xl border border-base-300 bg-base-100 pl-9 pr-8 text-sm text-base-content placeholder:text-base-content/30 transition-all duration-200 focus:border-primary/50 focus:ring-2 focus:ring-primary/10"
           />
           {searchQuery && (
             <button

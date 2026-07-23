@@ -297,7 +297,123 @@ body::after {
   }
 }
 
-/* Reduce motion support */
+/* ====== Animation Utilities ====== */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 10%, transparent);
+  }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@utility animate-fade-slide-up {
+  animation: fadeSlideUp 0.3s ease-out;
+}
+@utility animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+@utility animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+@utility animate-slide-down {
+  animation: slideDown 0.2s ease-out;
+}
+@utility animate-shake {
+  animation: shake 0.4s ease-out;
+}
+@utility animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+@utility animate-progress-fill {
+  animation: progressFill 0.6s ease-out;
+}
+
+/* View transition API support */
+::view-transition-old(root) {
+  animation: fadeIn 0.15s ease-out reverse both;
+}
+::view-transition-new(root) {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+/* Manual reduced-motion toggle (setting) */
+[data-reduced-motion='true'] {
+  --animate-pulse: none;
+  scroll-behavior: auto;
+}
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+[data-reduced-motion='true'] .cat-eyelid {
+  display: none;
+}
+
+/* OS-level reduce motion support */
 @media (prefers-reduced-motion: reduce) {
   .cat-container,
   .cat-tail,
@@ -311,5 +427,13 @@ body::after {
   }
   .cat-eyelid {
     display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Settings } from 'lucide-react'
 import { SettingsModal } from './settings-modal'
@@ -6,9 +6,21 @@ import { CatSvg } from './cute-cat'
 
 export function Navbar() {
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <div className="navbar bg-base-200 border-b border-base-300 min-h-13 md:min-h-16 px-3 md:px-6">
+    <div
+      className={`navbar bg-base-200 border-b border-base-300 min-h-13 md:min-h-16 px-3 md:px-6 transition-shadow duration-300 ${
+        scrolled ? 'shadow-sm' : ''
+      }`}
+    >
       <div className="navbar-start gap-2">
         <Link to="/" className="flex items-center gap-4" translate="no">
           <CatSvg className="size-7 md:size-8 cat-navbar-svg scale-180" />

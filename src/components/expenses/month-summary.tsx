@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, BarChart3 } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 
+import { AnimatedNumber } from '#/components/animated-number'
 import { formatCurrency, getMonthYear } from './types'
 
 interface HeaderProps {
@@ -56,7 +57,10 @@ export function Header({
         </div>
         <div className="text-right">
           <p className="text-2xl font-bold text-base-content">
-            {formatCurrency(monthlyTotal)}
+            <AnimatedNumber
+              value={Math.round(monthlyTotal)}
+              format={(v) => formatCurrency(v)}
+            />
           </p>
         </div>
       </div>
@@ -65,14 +69,20 @@ export function Header({
           <span className="size-2 rounded-full bg-success" />
           <span className="text-base-content/60">Receive</span>
           <span className="font-medium text-success">
-            {formatCurrency(totalIncome)}
+            <AnimatedNumber
+              value={Math.round(totalIncome)}
+              format={(v) => formatCurrency(v)}
+            />
           </span>
         </div>
         <div className="flex items-center gap-1.5 text-sm">
           <span className="size-2 rounded-full bg-error" />
           <span className="text-base-content/60">Spend</span>
           <span className="font-medium text-error">
-            {formatCurrency(totalExpense)}
+            <AnimatedNumber
+              value={Math.round(totalExpense)}
+              format={(v) => formatCurrency(v)}
+            />
           </span>
         </div>
       </div>
