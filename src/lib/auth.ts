@@ -13,3 +13,8 @@ export async function requireAuth() {
   if (!user) throw redirect({ to: '/auth/login' })
   return user
 }
+
+export async function redirectIfAuthenticated() {
+  const user = await getUser()
+  if (user) throw redirect({ to: '/' })
+}

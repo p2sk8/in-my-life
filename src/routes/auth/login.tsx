@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useAuth } from '../../components/auth-provider'
+import { redirectIfAuthenticated } from '../../lib/auth'
 
 export const Route = createFileRoute('/auth/login')({
+  beforeLoad: async () => {
+    await redirectIfAuthenticated()
+  },
   component: Login,
 })
 
