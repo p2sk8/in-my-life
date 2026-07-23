@@ -11,6 +11,8 @@ import appCss from '../styles.css?url'
 import { AuthProvider } from '../components/auth-provider'
 import { Navbar } from '../components/navbar'
 
+const OG_IMAGE = '/og-image.svg'
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -41,6 +43,39 @@ export const Route = createRootRoute({
       {
         property: 'og:type',
         content: 'website',
+      },
+      {
+        property: 'og:image',
+        content: OG_IMAGE,
+      },
+      {
+        property: 'og:image:width',
+        content: '1200',
+      },
+      {
+        property: 'og:image:height',
+        content: '630',
+      },
+      {
+        property: 'og:site_name',
+        content: 'In My Life',
+      },
+      {
+        name: 'twitter:card',
+        content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:title',
+        content: 'In My Life',
+      },
+      {
+        name: 'twitter:description',
+        content:
+          'A personal app inspired by The Beatles — track expenses, memories, and more.',
+      },
+      {
+        name: 'twitter:image',
+        content: OG_IMAGE,
       },
     ],
     scripts: [
