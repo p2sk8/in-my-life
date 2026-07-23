@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Receipt, BookOpen, Calendar, ListTodo, ArrowRight } from 'lucide-react'
+import { Receipt, BookOpen, Calendar, ListTodo, ArrowRight, LogIn } from 'lucide-react'
 import { CuteCat } from '../components/cute-cat'
+import { useAuth } from '../components/auth-provider'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -58,9 +59,32 @@ const apps = [
 ]
 
 function Home() {
+  const { isAuthenticated, isPending } = useAuth()
+
   return (
     <div className="mx-auto max-w-lg px-4 py-8 md:py-16">
       <div className="space-y-3">
+        {!isPending && !isAuthenticated && (
+          <Link
+            to="/auth/login"
+            className="group flex items-center gap-4 rounded-xl border border-primary/20 bg-primary/5 px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-primary/40 active:translate-y-0 active:shadow-sm"
+          >
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary md:size-12">
+              <LogIn className="size-5 md:size-6" aria-hidden="true" />
+            </div>
+            <div className="flex-1">
+              <p className="text-sm md:text-base font-semibold text-primary">
+                Sign in
+              </p>
+              <p className="text-xs text-base-content/50">
+                Sign in to access all features
+              </p>
+            </div>
+            <span className="text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5">
+              <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
+            </span>
+          </Link>
+        )}
         <h1 className="text-xs font-medium uppercase tracking-wider text-base-content/30">
           Apps
         </h1>
