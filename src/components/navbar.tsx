@@ -107,7 +107,12 @@ export function Navbar() {
 }
 
 function ThemeSelector() {
-  const [theme, setTheme] = useState(getInitialTheme())
+  const [theme, setTheme] = useState('light')
+
+  useEffect(() => {
+    const stored = getInitialTheme()
+    setTheme(stored)
+  }, [])
 
   useEffect(() => {
     localStorage.setItem('theme', theme)

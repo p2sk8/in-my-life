@@ -1,14 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useRef, useState } from 'react'
 import { ListTodo } from 'lucide-react'
 
 import { requireAuth } from '../lib/auth'
-import { supabase } from '../utils/supabase'
+import { todosQueryOptions, useCreateTodo, useUpdateTodo, useToggleTodo, useDeleteTodo } from '../queries/todos'
 import { TodoForm } from '../components/todos/todo-form'
 import { TodoItem } from '../components/todos/todo-item'
 import { DeleteDialog } from '../components/todos/delete-dialog'
-import type { Todo } from '../components/todos/types'
 
 export const Route = createFileRoute('/todos')({
   beforeLoad: async () => {
@@ -18,7 +17,6 @@ export const Route = createFileRoute('/todos')({
 })
 
 function Todos() {
-  const queryClient = useQueryClient()
   const deleteDialogRef = useRef<HTMLDialogElement>(null)
   const [pendingDelete, setPendingDelete] = useState<{
     id: number
@@ -26,52 +24,12 @@ function Todos() {
   } | null>(null)
   const [editingId, setEditingId] = useState<number | null>(null)
 
-  const { data: todos, isLoading } = useQuery({
-    queryKey: ['todos'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('todos')
-        .select('*')
-        .order('created_at', { ascending: false })
-      if (error) throw error
-      return data as Todo[]
-    },
-  })
+  const { data: todos, isLoading } = useQuery(todosQueryOptions)
 
-  const addMutation = useMutation({
-    mutationFn: async (name: string) => {
-      const { error } = await supabase.from('todos').insert({ name })
-      if (error) throw error
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos'] }),
-  })
-
-  const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
-      const { error } = await supabase.from('todos').delete().eq('id', id)
-      if (error) throw error
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos'] }),
-  })
-
-  const updateMutation = useMutation({
-    mutationFn: async ({ id, ...data }: { id: number } & Partial<Pick<Todo, 'name' | 'is_done'>>) => {
-      const { error } = await supabase.from('todos').update(data).eq('id', id)
-      if (error) throw error
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['todos'] })
-      setEditingId(null)
-    },
-  })
-
-  const toggleMutation = useMutation({
-    mutationFn: async ({ id, is_done }: { id: number; is_done: boolean }) => {
-      const { error } = await supabase.from('todos').update({ is_done }).eq('id', id)
-      if (error) throw error
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos'] }),
-  })
+  const createTodo = useCreateTodo()
+  const updateTodo = useUpdateTodo()
+  const toggleTodo = useToggleTodo()
+  const deleteTodo = useDeleteTodo()
 
   function handlePromptDelete(id: number, name: string) {
     setPendingDelete({ id, name })
@@ -80,7 +38,7 @@ function Todos() {
 
   function handleConfirmDelete() {
     if (pendingDelete) {
-      deleteMutation.mutate(pendingDelete.id)
+      deleteTodo.mutate(pendingDelete.id)
     }
     setPendingDelete(null)
     deleteDialogRef.current?.close()
@@ -99,15 +57,15 @@ function Todos() {
       <DeleteDialog
         dialogRef={deleteDialogRef}
         pendingName={pendingDelete?.name ?? null}
-        isPending={deleteMutation.isPending}
+        isPending={deleteTodo.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
       />
 
       <TodoForm
-        onAdd={(name) => addMutation.mutate(name)}
-        isPending={addMutation.isPending}
-        isError={addMutation.isError}
+        onAdd={(name) => createTodo.mutate(name)}
+        isPending={createTodo.isPending}
+        isError={createTodo.isError}
       />
 
       {isLoading ? (
@@ -134,14 +92,14 @@ function Todos() {
                     key={todo.id}
                     todo={todo}
                     isEditing={editingId === todo.id}
-                    isSaving={updateMutation.isPending}
+                    isSaving={updateTodo.isPending}
                     onStartEdit={() => setEditingId(todo.id)}
                     onSave={(name) =>
-                      updateMutation.mutate({ id: todo.id, name })
+                      updateTodo.mutate({ id: todo.id, name })
                     }
                     onCancelEdit={() => setEditingId(null)}
                     onToggle={() =>
-                      toggleMutation.mutate({ id: todo.id, is_done: true })
+                      toggleTodo.mutate({ id: todo.id, is_done: true })
                     }
                     onDelete={() => handlePromptDelete(todo.id, todo.name)}
                   />
@@ -161,14 +119,14 @@ function Todos() {
                     key={todo.id}
                     todo={todo}
                     isEditing={editingId === todo.id}
-                    isSaving={updateMutation.isPending}
+                    isSaving={updateTodo.isPending}
                     onStartEdit={() => setEditingId(todo.id)}
                     onSave={(name) =>
-                      updateMutation.mutate({ id: todo.id, name })
+                      updateTodo.mutate({ id: todo.id, name })
                     }
                     onCancelEdit={() => setEditingId(null)}
                     onToggle={() =>
-                      toggleMutation.mutate({ id: todo.id, is_done: false })
+                      toggleTodo.mutate({ id: todo.id, is_done: false })
                     }
                     onDelete={() => handlePromptDelete(todo.id, todo.name)}
                   />

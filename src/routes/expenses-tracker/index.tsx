@@ -1,18 +1,18 @@
 import { createFileRoute, Outlet, useMatch, useNavigate } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownUp, Receipt } from 'lucide-react'
 
 import { requireAuth } from '#/lib/auth'
-import { supabase } from '#/utils/supabase'
+import { expensesQueryOptions, useCreateExpense, useUpdateExpense, useDeleteExpense } from '#/queries/expenses'
+import { useMonthParams, useMonthlyExpenses, useMonthlyTotals } from '#/hooks/use-month-params'
+import { useClickOutside } from '#/hooks/use-click-outside'
 import { Header } from '#/components/expenses/month-summary'
 import { QuickTransaction } from '#/components/expenses/expense-form'
 import { TransactionCard } from '#/components/expenses/expense-item'
 import { FilterBar } from '#/components/expenses/filter-bar'
 import { DeleteDialog } from '#/components/expenses/delete-dialog'
 import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
-import { computeCategoryBreakdown } from '#/components/expenses/types'
-import type { Expense } from '#/components/expenses/types'
 
 export const Route = createFileRoute('/expenses-tracker/')({
   beforeLoad: async () => {
@@ -21,94 +21,52 @@ export const Route = createFileRoute('/expenses-tracker/')({
   component: ExpensesTracker,
 })
 
-const today = new Date()
+const sortOptions = [
+  { value: 'newest', label: 'Newest' },
+  { value: 'oldest', label: 'Oldest' },
+  { value: 'highest', label: 'Highest' },
+  { value: 'lowest', label: 'Lowest' },
+  { value: 'income', label: 'Income first' },
+  { value: 'expense', label: 'Expense first' },
+  { value: 'category', label: 'Category A-Z' },
+] as const
 
 function ExpensesTracker() {
-  const queryClient = useQueryClient()
   const navigate = useNavigate()
   const deleteDialogRef = useRef<HTMLDialogElement>(null)
   const [pendingDelete, setPendingDelete] = useState<{
     id: number
     desc: string
   } | null>(null)
-  const [monthOffset, setMonthOffset] = useState(0)
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [editingId, setEditingId] = useState<number | null>(null)
   const [sortBy, setSortBy] = useState('newest')
   const [showSort, setShowSort] = useState(false)
-  const sortRef = useRef<HTMLDivElement>(null)
+  const sortRef = useClickOutside<HTMLDivElement>(() => setShowSort(false), showSort)
 
-  const currentMonth = new Date(
-    today.getFullYear(),
-    today.getMonth() + monthOffset,
-    1,
-  )
+  const { currentMonth, goPrevMonth, goNextMonth } = useMonthParams()
+  const { data: expenses, isLoading } = useQuery(expensesQueryOptions)
+  const monthlyExpenses = useMonthlyExpenses(expenses, currentMonth)
+  const { total: monthlyTotal, totalIncome, totalExpense, incomeBreakdown, expenseBreakdown } =
+    useMonthlyTotals(monthlyExpenses)
 
-  const { data: expenses, isLoading } = useQuery({
-    queryKey: ['expenses'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('expenses')
-        .select('*')
-        .order('date', { ascending: false })
-        .order('created_at', { ascending: false })
-      if (error) throw error
-      return data as Expense[]
-    },
-  })
+  const createExpense = useCreateExpense()
+  const updateExpense = useUpdateExpense()
+  const deleteExpense = useDeleteExpense()
 
-  const monthlyExpenses =
-    expenses?.filter((e) => {
-      const d = new Date(e.date)
-      return (
-        d.getMonth() === currentMonth.getMonth() &&
-        d.getFullYear() === currentMonth.getFullYear()
-      )
-    }) ?? []
-
-  const monthlyTotal = monthlyExpenses.reduce((sum, e) => {
-    return e.type === 'income' ? sum + Number(e.amount) : sum - Number(e.amount)
-  }, 0)
-
-  const totalIncome = monthlyExpenses
-    .filter((e) => e.type === 'income')
-    .reduce((sum, e) => sum + Number(e.amount), 0)
-
-  const totalExpense = monthlyExpenses
-    .filter((e) => e.type === 'expense')
-    .reduce((sum, e) => sum + Number(e.amount), 0)
-
-  const incomeBreakdown = computeCategoryBreakdown(monthlyExpenses, 'income')
-  const expenseBreakdown = computeCategoryBreakdown(monthlyExpenses, 'expense')
-
+  const [addError, setAddError] = useState<string | null>(null)
   useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (sortRef.current && !sortRef.current.contains(e.target as Node)) {
-        setShowSort(false)
-      }
+    if (createExpense.isError) {
+      setAddError(createExpense.error.message)
+      const timer = setTimeout(() => setAddError(null), 5000)
+      return () => clearTimeout(timer)
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  const sortOptions = [
-    { value: 'newest', label: 'Newest' },
-    { value: 'oldest', label: 'Oldest' },
-    { value: 'highest', label: 'Highest' },
-    { value: 'lowest', label: 'Lowest' },
-    { value: 'income', label: 'Income first' },
-    { value: 'expense', label: 'Expense first' },
-    { value: 'category', label: 'Category A-Z' },
-  ]
+  }, [createExpense.isError, createExpense.error])
 
   const filtered = monthlyExpenses.filter((e) => {
     if (selectedCategory && e.category !== selectedCategory) return false
-    if (
-      searchQuery &&
-      !e.description.toLowerCase().includes(searchQuery.toLowerCase())
-    )
-      return false
+    if (searchQuery && !e.description.toLowerCase().includes(searchQuery.toLowerCase())) return false
     return true
   })
 
@@ -131,61 +89,6 @@ function ExpensesTracker() {
     }
   })
 
-  const addMutation = useMutation({
-    mutationFn: async (data: {
-      amount: number
-      type: 'income' | 'expense'
-      description: string
-      category: string
-      date: string
-    }) => {
-      const { error } = await supabase.from('expenses').insert(data)
-      if (error) throw error
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['expenses'] }),
-    onError: (err) => console.error('Add transaction error:', err),
-  })
-
-  const [addError, setAddError] = useState<string | null>(null)
-  useEffect(() => {
-    if (addMutation.isError) {
-      setAddError(addMutation.error.message)
-      const timer = setTimeout(() => setAddError(null), 5000)
-      return () => clearTimeout(timer)
-    }
-  }, [addMutation.isError, addMutation.error])
-
-  const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
-      const { error } = await supabase.from('expenses').delete().eq('id', id)
-      if (error) throw error
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['expenses'] }),
-  })
-
-  const updateMutation = useMutation({
-    mutationFn: async ({
-      id,
-      ...data
-    }: {
-      id: number
-      amount: number
-      description: string
-      category: string
-      date: string
-    }) => {
-      const { error } = await supabase
-        .from('expenses')
-        .update(data)
-        .eq('id', id)
-      if (error) throw error
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['expenses'] })
-      setEditingId(null)
-    },
-  })
-
   function handlePromptDelete(id: number, desc: string) {
     setPendingDelete({ id, desc })
     deleteDialogRef.current?.showModal()
@@ -193,7 +96,7 @@ function ExpensesTracker() {
 
   function handleConfirmDelete() {
     if (pendingDelete) {
-      deleteMutation.mutate(pendingDelete.id)
+      deleteExpense.mutate(pendingDelete.id)
     }
     setPendingDelete(null)
     deleteDialogRef.current?.close()
@@ -202,6 +105,13 @@ function ExpensesTracker() {
   function handleCancelDelete() {
     setPendingDelete(null)
     deleteDialogRef.current?.close()
+  }
+
+  function handleUpdateAndClose(id: number, data: { amount: number; description: string; category: string; date: string }) {
+    updateExpense.mutate(
+      { id, ...data },
+      { onSuccess: () => setEditingId(null) },
+    )
   }
 
   const isSummaryRoute = useMatch({
@@ -216,8 +126,8 @@ function ExpensesTracker() {
   const mainContent = (
     <>
       <QuickTransaction
-        onAdd={(data) => addMutation.mutate(data)}
-        isPending={addMutation.isPending}
+        onAdd={(data) => createExpense.mutate(data)}
+        isPending={createExpense.isPending}
         errorMessage={addError}
       />
 
@@ -283,10 +193,10 @@ function ExpensesTracker() {
                 key={expense.id}
                 expense={expense}
                 isEditing={editingId === expense.id}
-                isSaving={updateMutation.isPending}
+                isSaving={updateExpense.isPending}
                 onStartEdit={() => setEditingId(expense.id)}
                 onSave={(data) =>
-                  updateMutation.mutate({ id: expense.id, ...data })
+                  handleUpdateAndClose(expense.id, data)
                 }
                 onCancelEdit={() => setEditingId(null)}
                 onDelete={() =>
@@ -314,7 +224,7 @@ function ExpensesTracker() {
         <DeleteDialog
           dialogRef={deleteDialogRef}
           pendingDescription={pendingDelete?.desc ?? null}
-          isPending={deleteMutation.isPending}
+          isPending={deleteExpense.isPending}
           onConfirm={handleConfirmDelete}
           onCancel={handleCancelDelete}
         />
@@ -324,8 +234,8 @@ function ExpensesTracker() {
           monthlyTotal={monthlyTotal}
           totalIncome={totalIncome}
           totalExpense={totalExpense}
-          onPrevMonth={() => setMonthOffset((m) => m - 1)}
-          onNextMonth={() => setMonthOffset((m) => m + 1)}
+          onPrevMonth={goPrevMonth}
+          onNextMonth={goNextMonth}
           onOpenSummary={handleOpenSummary}
         />
 
@@ -338,8 +248,8 @@ function ExpensesTracker() {
                 totalExpense={totalExpense}
                 incomeBreakdown={incomeBreakdown}
                 expenseBreakdown={expenseBreakdown}
-                onPrevMonth={() => setMonthOffset((m) => m - 1)}
-                onNextMonth={() => setMonthOffset((m) => m + 1)}
+                onPrevMonth={goPrevMonth}
+                onNextMonth={goNextMonth}
                 isSidebar
               />
             </div>

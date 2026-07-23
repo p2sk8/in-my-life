@@ -1,13 +1,11 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
 
 import { requireAuth } from '#/lib/auth'
-import { supabase } from '#/utils/supabase'
+import { expensesQueryOptions } from '#/queries/expenses'
+import { useMonthParams, useMonthlyExpenses, useMonthlyTotals } from '#/hooks/use-month-params'
 import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
-import { computeCategoryBreakdown } from '#/components/expenses/types'
-import type { Expense } from '#/components/expenses/types'
 
 export const Route = createFileRoute('/expenses-tracker/summary')({
   beforeLoad: async () => {
@@ -16,50 +14,13 @@ export const Route = createFileRoute('/expenses-tracker/summary')({
   component: SummaryPage,
 })
 
-const today = new Date()
-
 function SummaryPage() {
   const navigate = useNavigate()
-  const [monthOffset, setMonthOffset] = useState(0)
-
-  const currentMonth = new Date(
-    today.getFullYear(),
-    today.getMonth() + monthOffset,
-    1,
-  )
-
-  const { data: expenses } = useQuery({
-    queryKey: ['expenses'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('expenses')
-        .select('*')
-        .order('date', { ascending: false })
-        .order('created_at', { ascending: false })
-      if (error) throw error
-      return data as Expense[]
-    },
-  })
-
-  const monthlyExpenses =
-    expenses?.filter((e) => {
-      const d = new Date(e.date)
-      return (
-        d.getMonth() === currentMonth.getMonth() &&
-        d.getFullYear() === currentMonth.getFullYear()
-      )
-    }) ?? []
-
-  const totalIncome = monthlyExpenses
-    .filter((e) => e.type === 'income')
-    .reduce((sum, e) => sum + Number(e.amount), 0)
-
-  const totalExpense = monthlyExpenses
-    .filter((e) => e.type === 'expense')
-    .reduce((sum, e) => sum + Number(e.amount), 0)
-
-  const incomeBreakdown = computeCategoryBreakdown(monthlyExpenses, 'income')
-  const expenseBreakdown = computeCategoryBreakdown(monthlyExpenses, 'expense')
+  const { currentMonth, goPrevMonth, goNextMonth } = useMonthParams()
+  const { data: expenses } = useQuery(expensesQueryOptions)
+  const monthlyExpenses = useMonthlyExpenses(expenses, currentMonth)
+  const { totalIncome, totalExpense, incomeBreakdown, expenseBreakdown } =
+    useMonthlyTotals(monthlyExpenses)
 
   return (
     <div className="min-h-dvh bg-base-200">
@@ -79,8 +40,8 @@ function SummaryPage() {
             totalExpense={totalExpense}
             incomeBreakdown={incomeBreakdown}
             expenseBreakdown={expenseBreakdown}
-            onPrevMonth={() => setMonthOffset((m) => m - 1)}
-            onNextMonth={() => setMonthOffset((m) => m + 1)}
+            onPrevMonth={goPrevMonth}
+            onNextMonth={goNextMonth}
           />
         </div>
       </div>

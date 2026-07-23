@@ -1,8 +1,9 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { Minus, Plus, ChevronDown, Calendar } from 'lucide-react'
 import { DayPicker } from 'react-day-picker'
 import 'react-day-picker/style.css'
 
+import { useClickOutside } from '#/hooks/use-click-outside'
 import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
 
 function dateToString(date: Date): string {
@@ -32,28 +33,8 @@ export function QuickTransaction({
   const [date, setDate] = useState(new Date())
   const [isOpen, setIsOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
-  const dateRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setIsOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (dateRef.current && !dateRef.current.contains(e.target as Node)) {
-        setDateOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+  const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
+  const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
