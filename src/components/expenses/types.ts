@@ -11,8 +11,8 @@ import {
   Gift,
   RotateCcw,
   MoreHorizontal,
-  type LucideIcon,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
 export interface Expense {
   id: number
@@ -76,6 +76,38 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Gift,
   Refund: RotateCcw,
   Other: MoreHorizontal,
+}
+
+export interface CategoryBreakdownItem {
+  category: string
+  type: 'income' | 'expense'
+  amount: number
+  percentage: number
+  color: string
+}
+
+export function computeCategoryBreakdown(
+  expenses: Expense[],
+  type: 'income' | 'expense',
+): CategoryBreakdownItem[] {
+  const filtered = expenses.filter((e) => e.type === type)
+  const total = filtered.reduce((sum, e) => sum + Number(e.amount), 0)
+  if (total === 0) return []
+
+  const grouped = new Map<string, number>()
+  for (const e of filtered) {
+    grouped.set(e.category, (grouped.get(e.category) || 0) + Number(e.amount))
+  }
+
+  return Array.from(grouped.entries())
+    .map(([category, amount]) => ({
+      category,
+      type,
+      amount,
+      percentage: (amount / total) * 100,
+      color: CATEGORY_COLORS[category] || '#6B7280',
+    }))
+    .sort((a, b) => b.amount - a.amount)
 }
 
 export function formatCurrency(amount: number) {

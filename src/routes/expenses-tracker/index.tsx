@@ -1,18 +1,20 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Outlet, useMatch, useNavigate } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Receipt } from 'lucide-react'
 
-import { requireAuth } from '../lib/auth'
-import { supabase } from '../utils/supabase'
-import { Header } from '../components/expenses/month-summary'
-import { QuickTransaction } from '../components/expenses/expense-form'
-import { TransactionCard } from '../components/expenses/expense-item'
-import { FilterBar } from '../components/expenses/filter-bar'
-import { DeleteDialog } from '../components/expenses/delete-dialog'
-import type { Expense } from '../components/expenses/types'
+import { requireAuth } from '#/lib/auth'
+import { supabase } from '#/utils/supabase'
+import { Header } from '#/components/expenses/month-summary'
+import { QuickTransaction } from '#/components/expenses/expense-form'
+import { TransactionCard } from '#/components/expenses/expense-item'
+import { FilterBar } from '#/components/expenses/filter-bar'
+import { DeleteDialog } from '#/components/expenses/delete-dialog'
+import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
+import { computeCategoryBreakdown } from '#/components/expenses/types'
+import type { Expense } from '#/components/expenses/types'
 
-export const Route = createFileRoute('/expenses-tracker')({
+export const Route = createFileRoute('/expenses-tracker/')({
   beforeLoad: async () => {
     await requireAuth()
   },
@@ -23,6 +25,7 @@ const today = new Date()
 
 function ExpensesTracker() {
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
   const deleteDialogRef = useRef<HTMLDialogElement>(null)
   const [pendingDelete, setPendingDelete] = useState<{
     id: number
@@ -73,6 +76,9 @@ function ExpensesTracker() {
     .filter((e) => e.type === 'expense')
     .reduce((sum, e) => sum + Number(e.amount), 0)
 
+  const incomeBreakdown = computeCategoryBreakdown(monthlyExpenses, 'income')
+  const expenseBreakdown = computeCategoryBreakdown(monthlyExpenses, 'expense')
+
   const filtered = monthlyExpenses.filter((e) => {
     if (selectedCategory && e.category !== selectedCategory) return false
     if (
@@ -100,10 +106,8 @@ function ExpensesTracker() {
 
   const [addError, setAddError] = useState<string | null>(null)
   useEffect(() => {
-    if (addMutation.isError && addMutation.error) {
-      setAddError(
-        addMutation.error.message ?? 'Failed to add transaction.',
-      )
+    if (addMutation.isError) {
+      setAddError(addMutation.error.message)
       const timer = setTimeout(() => setAddError(null), 5000)
       return () => clearTimeout(timer)
     }
@@ -158,9 +162,81 @@ function ExpensesTracker() {
     deleteDialogRef.current?.close()
   }
 
+  const isSummaryRoute = useMatch({
+    from: '/expenses-tracker/summary',
+    shouldThrow: false,
+  })
+
+  function handleOpenSummary() {
+    navigate({ to: '/expenses-tracker/summary' })
+  }
+
+  const mainContent = (
+    <>
+      <QuickTransaction
+        onAdd={(data) => addMutation.mutate(data)}
+        isPending={addMutation.isPending}
+        errorMessage={addError}
+      />
+
+      <FilterBar
+        selectedCategory={selectedCategory}
+        searchQuery={searchQuery}
+        onCategoryChange={setSelectedCategory}
+        onSearchChange={setSearchQuery}
+      />
+
+      <div>
+        {isLoading ? (
+          <div className="space-y-2">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="skeleton h-16 w-full rounded-box" />
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="flex flex-col items-center gap-2 py-12 text-center">
+            <Receipt className="size-8 text-base-content/20" />
+            <p className="text-sm text-base-content/40">
+              {monthlyExpenses.length === 0
+                ? 'No transactions this month'
+                : 'No matching transactions'}
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {filtered.map((expense) => (
+              <TransactionCard
+                key={expense.id}
+                expense={expense}
+                isEditing={editingId === expense.id}
+                isSaving={updateMutation.isPending}
+                onStartEdit={() => setEditingId(expense.id)}
+                onSave={(data) =>
+                  updateMutation.mutate({ id: expense.id, ...data })
+                }
+                onCancelEdit={() => setEditingId(null)}
+                onDelete={() =>
+                  handlePromptDelete(expense.id, expense.description)
+                }
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  )
+
+  if (isSummaryRoute) {
+    return (
+      <div className="min-h-dvh bg-base-200">
+        <Outlet />
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-dvh bg-base-200">
-      <div className="mx-auto max-w-lg px-4 py-6 space-y-4">
+      <div className="mx-auto max-w-5xl px-4 py-6">
         <DeleteDialog
           dialogRef={deleteDialogRef}
           pendingDescription={pendingDelete?.desc ?? null}
@@ -176,57 +252,26 @@ function ExpensesTracker() {
           totalExpense={totalExpense}
           onPrevMonth={() => setMonthOffset((m) => m - 1)}
           onNextMonth={() => setMonthOffset((m) => m + 1)}
+          onOpenSummary={handleOpenSummary}
         />
 
-        <QuickTransaction
-          onAdd={(data) => addMutation.mutate(data)}
-          isPending={addMutation.isPending}
-          errorMessage={addError}
-        />
+        <div className="mt-4 flex flex-col gap-6 md:flex-row">
+          <aside className="hidden md:sticky md:top-6 md:block md:w-72 md:shrink-0 md:self-start">
+            <div className="rounded-2xl border border-base-200 bg-base-100 p-5 shadow-xs">
+              <SummaryDashboard
+                currentMonth={currentMonth}
+                totalIncome={totalIncome}
+                totalExpense={totalExpense}
+                incomeBreakdown={incomeBreakdown}
+                expenseBreakdown={expenseBreakdown}
+                onPrevMonth={() => setMonthOffset((m) => m - 1)}
+                onNextMonth={() => setMonthOffset((m) => m + 1)}
+                isSidebar
+              />
+            </div>
+          </aside>
 
-        <FilterBar
-          selectedCategory={selectedCategory}
-          searchQuery={searchQuery}
-          onCategoryChange={setSelectedCategory}
-          onSearchChange={setSearchQuery}
-        />
-
-        <div>
-          {isLoading ? (
-            <div className="space-y-2">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="skeleton h-16 w-full rounded-box" />
-              ))}
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center gap-2 py-12 text-center">
-              <Receipt className="size-8 text-base-content/20" />
-              <p className="text-sm text-base-content/40">
-                {monthlyExpenses.length === 0
-                  ? 'No transactions this month'
-                  : 'No matching transactions'}
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {filtered.map((expense) => (
-                <TransactionCard
-                  key={expense.id}
-                  expense={expense}
-                  isEditing={editingId === expense.id}
-                  isSaving={updateMutation.isPending}
-                  onStartEdit={() => setEditingId(expense.id)}
-                  onSave={(data) =>
-                    updateMutation.mutate({ id: expense.id, ...data })
-                  }
-                  onCancelEdit={() => setEditingId(null)}
-                  onDelete={() =>
-                    handlePromptDelete(expense.id, expense.description)
-                  }
-                />
-              ))}
-            </div>
-          )}
+          <div className="flex-1 space-y-4">{mainContent}</div>
         </div>
       </div>
     </div>
