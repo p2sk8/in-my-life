@@ -1,15 +1,15 @@
 # In My Life
 
 <p>
-  <img src="https://img.shields.io/badge/TanStack_Start-React_19-61DAFB?logo=react&labelColor=111" alt="TanStack Start" />
-  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&labelColor=111" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/daisyUI-5-5A0EF8?logo=daisyui&labelColor=111" alt="daisyUI" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&labelColor=111" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&labelColor=111" alt="Supabase" />
-  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?logo=cloudflare&labelColor=111" alt="Cloudflare Workers" />
-  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&labelColor=111" alt="Vite" />
-  <img src="https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&labelColor=111" alt="Vitest" />
-  <img src="https://img.shields.io/badge/Playwright-45ba4b?logo=playwright&labelColor=111" alt="Playwright" />
+  <img src="https://img.shields.io/badge/TanStack_Start-React_19-61DAFB?style=for-the-badge&logo=tanstack&logoColor=white&labelColor=%2320232a" alt="TanStack Start" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=%2320232a" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/daisyUI-5-5A0EF8?style=for-the-badge&logo=daisyui&logoColor=white&labelColor=%2320232a" alt="daisyUI" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=%2320232a" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white&labelColor=%2320232a" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=%2320232a" alt="Cloudflare Workers" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white&labelColor=%2320232a" alt="Vite" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white&labelColor=%2320232a" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-45ba4b?style=for-the-badge&logo=playwright&logoColor=white&labelColor=%2320232a" alt="Playwright" />
 </p>
 
 <!-- AI Agent should never edit this section -->
