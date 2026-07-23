@@ -18,12 +18,10 @@ A personal web app built with TanStack Start — currently includes an expenses 
 
 | App | Route | Auth | Status |
 |-----|-------|------|--------|
-| **Expenses Tracker** | `/expenses-tracker` | Required | CRUD, month navigation, category filter, search, sort, donut chart summary |
-| **Summary Dashboard** | `/expenses-tracker/summary` | Required | Full-page breakdown with pie/donut charts |
-| **Todos** | `/todos` | Required | CRUD, inline edit, toggle done/undone |
-| **Theme Showcase** | `/settings` | Public | daisyUI component preview + color palette viewer |
-| Vocabulary Builder | `/vocabulary-builder` | Public | Coming soon |
-| Calendar | `/calendar` | Public | Coming soon |
+| 💰 **Expenses Tracker** | `/expenses-tracker` | Required | ✅ Live |
+| ✅ **Todos** | `/todos` | Required | ✅ Live |
+| 📖 Vocabulary Builder | `/vocabulary-builder` | Public | 🚧 Coming soon |
+| 📅 Calendar | `/calendar` | Public | 🚧 Coming soon |
 
 ## Tech Stack
 
