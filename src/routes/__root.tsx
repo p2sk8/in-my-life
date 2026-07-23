@@ -29,7 +29,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'A personal app inspired by The Beatles — track expenses, memories, and more.',
+          "Web application with tools I use \"In My Life\". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽",
       },
       {
         property: 'og:title',
@@ -38,7 +38,7 @@ export const Route = createRootRoute({
       {
         property: 'og:description',
         content:
-          'A personal app inspired by The Beatles — track expenses, memories, and more.',
+          "Web application with tools I use \"In My Life\". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽",
       },
       {
         property: 'og:type',
@@ -71,7 +71,7 @@ export const Route = createRootRoute({
       {
         name: 'twitter:description',
         content:
-          'A personal app inspired by The Beatles — track expenses, memories, and more.',
+          "Web application with tools I use \"In My Life\". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽",
       },
       {
         name: 'twitter:image',
