@@ -1,5 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { Pencil, Trash2, Check, X, ChevronDown } from 'lucide-react'
+import { DayPicker } from 'react-day-picker'
+import 'react-day-picker/style.css'
+
 import {
   CATEGORY_COLORS,
   CATEGORY_ICONS,
@@ -113,9 +116,11 @@ function TransactionEditForm({
   const [amount, setAmount] = useState(String(expense.amount))
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
-  const [date, setDate] = useState(expense.date)
+  const [date, setDate] = useState(new Date(expense.date))
   const [isOpen, setIsOpen] = useState(false)
+  const [dateOpen, setDateOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const dateRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -127,11 +132,26 @@ function TransactionEditForm({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dateRef.current && !dateRef.current.contains(e.target as Node)) {
+        setDateOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   function handleSave() {
     const amt = parseFloat(amount)
     if (isNaN(amt) || amt <= 0) return
     if (!description.trim()) return
-    onSave({ amount: amt, description: description.trim(), category, date })
+    onSave({
+      amount: amt,
+      description: description.trim(),
+      category,
+      date: date.toISOString().split('T')[0],
+    })
   }
 
   return (
@@ -187,12 +207,28 @@ function TransactionEditForm({
             onChange={(e) => setDescription(e.target.value)}
             className="input input-bordered input-sm flex-1"
           />
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="input input-bordered input-sm max-w-28"
-          />
+          <div ref={dateRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setDateOpen(!dateOpen)}
+              className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95 shrink-0"
+            >
+              {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+            </button>
+            {dateOpen && (
+              <div className="absolute right-0 z-20 mt-1">
+                <DayPicker
+                  mode="single"
+                  selected={date}
+                  onSelect={(d) => {
+                    if (d) setDate(d)
+                    setDateOpen(false)
+                  }}
+                  className="react-day-picker rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg!"
+                />
+              </div>
+            )}
+          </div>
         </div>
         <div className="flex justify-end gap-1">
           <button
