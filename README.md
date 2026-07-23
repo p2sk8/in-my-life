@@ -1,5 +1,17 @@
 # In My Life
 
+<p>
+  <img src="https://img.shields.io/badge/TanStack_Start-React_19-61DAFB?logo=react&labelColor=111" alt="TanStack Start" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&labelColor=111" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/daisyUI-5-5A0EF8?logo=daisyui&labelColor=111" alt="daisyUI" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&labelColor=111" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&labelColor=111" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?logo=cloudflare&labelColor=111" alt="Cloudflare Workers" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&labelColor=111" alt="Vite" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&labelColor=111" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-45ba4b?logo=playwright&labelColor=111" alt="Playwright" />
+</p>
+
 A personal web app built with TanStack Start — currently includes an expenses tracker and a todos manager.
 
 ## Apps
