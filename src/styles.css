@@ -101,3 +101,211 @@ body::after {
   background-repeat: repeat;
   background-size: 256px 256px;
 }
+
+/* ====== Cute Cat Component ====== */
+
+:root {
+  --cat-body: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  --cat-stroke: var(--color-base-content);
+  --cat-ear-inner: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  --cat-nose: var(--color-secondary);
+  --cat-nose-highlight: color-mix(in srgb, var(--color-secondary) 40%, transparent);
+  --cat-blush: color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  --cat-belly: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  --cat-heart: var(--color-secondary);
+}
+
+.cat-svg {
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--color-base-content) 12%, transparent));
+}
+
+/* Gentle idle bounce */
+.cat-container {
+  animation: catFloat 3s ease-in-out infinite;
+}
+
+@keyframes catFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Tail wag */
+.cat-tail {
+  transform-origin: 135px 110px;
+  animation: tailWag 2.5s ease-in-out infinite;
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* Ear twitch */
+.cat-ear {
+  transform-origin: center bottom;
+  animation: earTwitch 4s ease-in-out infinite;
+}
+
+.cat-ear:first-of-type {
+  animation-delay: 0.5s;
+}
+
+@keyframes earTwitch {
+  0%,
+  94%,
+  100% {
+    transform: rotate(0deg);
+  }
+  95% {
+    transform: rotate(-5deg);
+  }
+  97% {
+    transform: rotate(3deg);
+  }
+}
+
+/* Blink */
+.cat-eyelid {
+  animation: blink 4s ease-in-out infinite;
+}
+
+.cat-eyelid.right {
+  animation-delay: 0.05s;
+}
+
+@keyframes blink {
+  0%,
+  96%,
+  100% {
+    ry: 0;
+    transform: translateY(0);
+  }
+  97% {
+    ry: 10;
+    transform: translateY(-10px);
+  }
+  98% {
+    ry: 0;
+    transform: translateY(0);
+  }
+}
+
+/* Heart beat */
+.cat-heart {
+  transform-origin: 100px 28px;
+  animation: heartBeat 2s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.2);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+/* Paw idle */
+.cat-paw {
+  animation: pawTap 4s ease-in-out infinite;
+}
+
+.cat-paw:last-of-type {
+  animation-delay: 2s;
+}
+
+@keyframes pawTap {
+  0%,
+  90%,
+  100% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(-2px);
+  }
+  95% {
+    transform: translateY(0);
+  }
+}
+
+/* Whiskers subtle twitch */
+.cat-whiskers {
+  animation: whiskerTwitch 5s ease-in-out infinite;
+}
+
+.cat-whiskers:last-of-type {
+  animation-delay: 0.3s;
+}
+
+@keyframes whiskerTwitch {
+  0%,
+  80%,
+  100% {
+    transform: translateX(0);
+  }
+  82% {
+    transform: translateX(2px);
+  }
+  84% {
+    transform: translateX(0);
+  }
+}
+
+/* Head gentle sway */
+.cat-head {
+  transform-origin: 100px 75px;
+  animation: headSway 6s ease-in-out infinite;
+}
+
+@keyframes headSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  .cat-container,
+  .cat-tail,
+  .cat-ear,
+  .cat-eyelid,
+  .cat-heart,
+  .cat-paw,
+  .cat-whiskers,
+  .cat-head {
+    animation: none;
+  }
+  .cat-eyelid {
+    display: none;
+  }
+}
