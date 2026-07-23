@@ -2,15 +2,19 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Settings } from 'lucide-react'
 import { SettingsModal } from './settings-modal'
+import { CatSvg } from './cute-cat'
 
 export function Navbar() {
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   return (
     <div className="navbar bg-base-200 border-b border-base-300 min-h-13 md:min-h-16 px-3 md:px-6">
-      <div className="navbar-start">
-        <Link to="/" className="text-lg md:text-xl font-bold tracking-tight" translate="no">
-          In My Life
+      <div className="navbar-start gap-2">
+        <Link to="/" className="flex items-center gap-2" translate="no">
+          <CatSvg className="size-7 md:size-8 cat-navbar-svg" />
+          <span className="text-lg md:text-xl font-bold tracking-tight">
+            In My Life
+          </span>
         </Link>
       </div>
       <div className="navbar-end">

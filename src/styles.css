@@ -119,6 +119,10 @@ body::after {
   filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--color-base-content) 12%, transparent));
 }
 
+.cat-navbar-svg {
+  filter: none;
+}
+
 /* Gentle idle bounce */
 .cat-container {
   animation: catFloat 3s ease-in-out infinite;
