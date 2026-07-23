@@ -67,21 +67,21 @@ function Home() {
         {!isPending && !isAuthenticated && (
           <Link
             to="/auth/login"
-            className="group flex items-center gap-4 rounded-xl border border-primary/20 bg-primary/5 px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-primary/40 active:translate-y-0 active:shadow-sm"
+            className="group flex items-center gap-4 rounded-2xl border-2 border-dashed border-primary/25 bg-primary/[0.04] px-5 py-5 md:px-6 md:py-6 transition-all duration-200 hover:scale-[1.02] hover:border-primary/40 hover:bg-primary/[0.07] active:scale-[0.98] mb-8"
           >
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary md:size-12">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary md:size-14">
               <LogIn className="size-5 md:size-6" aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-sm md:text-base font-semibold text-primary">
+              <p className="text-base md:text-lg font-bold text-primary">
                 Sign in
               </p>
               <p className="text-xs text-base-content/50">
-                Sign in to access all features
+                Access all features
               </p>
             </div>
-            <span className="text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5">
-              <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
+            <span className="text-primary/30 transition-all duration-200 group-hover:translate-x-1">
+              <ArrowRight className="size-5 md:size-6" aria-hidden="true" />
             </span>
           </Link>
         )}

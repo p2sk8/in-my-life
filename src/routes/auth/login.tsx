@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useAuth } from '../../components/auth-provider'
 import { redirectIfAuthenticated } from '../../lib/auth'
+import { CatSvg } from '../../components/cute-cat'
 
 export const Route = createFileRoute('/auth/login')({
   beforeLoad: async () => {
@@ -16,6 +17,7 @@ function Login() {
     <div className="flex min-h-[calc(100dvh-3.25rem)] items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="rounded-xl border border-base-200 bg-base-100 px-6 py-8 md:px-8 md:py-10 text-center shadow-sm">
+          <CatSvg className="cat-svg mx-auto mb-2 size-48 md:size-60" />
           <h1 className="font-display text-3xl md:text-4xl">
             In My Life
           </h1>
