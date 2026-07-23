@@ -4,13 +4,22 @@ import { DayPicker } from 'react-day-picker'
 import 'react-day-picker/style.css'
 
 import {
+  ALL_CATEGORIES,
   CATEGORY_COLORS,
   CATEGORY_ICONS,
-  ALL_CATEGORIES,
   formatCurrency,
   formatDate,
 } from './types'
 import type { Expense } from './types'
+
+function parseDate(dateStr: string): Date {
+  const [y, m, d] = dateStr.split('-').map(Number)
+  return new Date(y, m - 1, d)
+}
+
+function dateToString(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
 
 interface TransactionCardProps {
   expense: Expense
@@ -116,7 +125,7 @@ function TransactionEditForm({
   const [amount, setAmount] = useState(String(expense.amount))
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
-  const [date, setDate] = useState(new Date(expense.date))
+  const [date, setDate] = useState(parseDate(expense.date))
   const [isOpen, setIsOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
@@ -150,7 +159,7 @@ function TransactionEditForm({
       amount: amt,
       description: description.trim(),
       category,
-      date: date.toISOString().split('T')[0],
+      date: dateToString(date),
     })
   }
 
@@ -225,6 +234,12 @@ function TransactionEditForm({
                     setDateOpen(false)
                   }}
                   className="react-day-picker rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg!"
+                  style={
+                    {
+                      '--rdp-accent-color': 'oklch(var(--p))',
+                      '--rdp-background-color': 'oklch(var(--pc) / 0.1)',
+                    } as React.CSSProperties
+                  }
                 />
               </div>
             )}

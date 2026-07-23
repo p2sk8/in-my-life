@@ -97,6 +97,9 @@ function ExpensesTracker() {
     { value: 'oldest', label: 'Oldest' },
     { value: 'highest', label: 'Highest' },
     { value: 'lowest', label: 'Lowest' },
+    { value: 'income', label: 'Income first' },
+    { value: 'expense', label: 'Expense first' },
+    { value: 'category', label: 'Category A-Z' },
   ]
 
   const filtered = monthlyExpenses.filter((e) => {
@@ -117,6 +120,12 @@ function ExpensesTracker() {
         return Number(b.amount) - Number(a.amount)
       case 'lowest':
         return Number(a.amount) - Number(b.amount)
+      case 'income':
+        return a.type === 'income' ? -1 : 1
+      case 'expense':
+        return a.type === 'expense' ? -1 : 1
+      case 'category':
+        return a.category.localeCompare(b.category)
       default:
         return new Date(b.date).getTime() - new Date(a.date).getTime()
     }

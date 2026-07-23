@@ -119,7 +119,7 @@ export function computeCategoryBreakdown(
 }
 
 export function formatCurrency(amount: number) {
-  return '\u0e3f' + amount.toFixed(2)
+  return '\u0e3f' + amount.toFixed(0)
 }
 
 export function formatDate(dateStr: string) {

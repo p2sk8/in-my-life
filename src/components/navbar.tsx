@@ -110,16 +110,20 @@ function ThemeSelector() {
   const [theme, setTheme] = useState(getInitialTheme())
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  const handleThemeChange = (themeId: string) => {
+    document.documentElement.setAttribute('data-theme', themeId)
+    setTheme(themeId)
+  }
 
   return (
     <div className="flex flex-col w-full max-h-48 overflow-y-auto rounded-xl border border-base-300 bg-base-100 p-1">
       {THEMES.map((t) => (
         <button
           key={t.id}
-          onClick={() => setTheme(t.id)}
+          onClick={() => handleThemeChange(t.id)}
           className={`btn btn-ghost btn-xs justify-start text-left ${
             theme === t.id ? 'bg-primary/10 text-primary' : ''
           }`}
@@ -133,7 +137,11 @@ function ThemeSelector() {
 
 function getInitialTheme() {
   if (typeof window !== 'undefined') {
-    return localStorage.getItem('theme') || 'light'
+    return (
+      document.documentElement.getAttribute('data-theme') ||
+      localStorage.getItem('theme') ||
+      'light'
+    )
   }
   return 'light'
 }

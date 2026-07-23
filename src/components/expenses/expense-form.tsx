@@ -5,6 +5,10 @@ import 'react-day-picker/style.css'
 
 import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
 
+function dateToString(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
 interface QuickTransactionProps {
   onAdd: (data: {
     amount: number
@@ -60,7 +64,7 @@ export function QuickTransaction({
       type,
       description: desc,
       category,
-      date: date.toISOString().split('T')[0],
+      date: dateToString(date),
     })
     setAmount('')
     setDescription('')
@@ -121,6 +125,12 @@ export function QuickTransaction({
                   setDateOpen(false)
                 }}
                 className="react-day-picker rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg!"
+                style={
+                  {
+                    '--rdp-accent-color': 'oklch(var(--p))',
+                    '--rdp-background-color': 'oklch(var(--pc) / 0.1)',
+                  } as React.CSSProperties
+                }
               />
             </div>
           )}

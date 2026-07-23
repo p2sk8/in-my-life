@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ChevronDown, Search, X } from 'lucide-react'
 import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
 
@@ -15,8 +14,6 @@ export function FilterBar({
   onCategoryChange,
   onSearchChange,
 }: FilterBarProps) {
-  const [showSearch, setShowSearch] = useState(false)
-
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
@@ -66,17 +63,7 @@ export function FilterBar({
           </ul>
         </div>
 
-        <button
-          onClick={() => setShowSearch((s) => !s)}
-          className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 flex-1 gap-1.5 transition-all duration-200 active:scale-95"
-        >
-          <Search className="size-4" />
-          {showSearch ? 'Hide search' : 'Details'}
-        </button>
-      </div>
-
-      {showSearch && (
-        <div className="relative">
+        <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-base-content/30" />
           <input
             type="text"
@@ -94,7 +81,7 @@ export function FilterBar({
             </button>
           )}
         </div>
-      )}
+      </div>
     </div>
   )
 }
