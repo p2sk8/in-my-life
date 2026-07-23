@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Pencil, Trash2, Check, X, ChevronDown } from 'lucide-react'
 import {
   CATEGORY_COLORS,
@@ -114,6 +114,18 @@ function TransactionEditForm({
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
   const [date, setDate] = useState(expense.date)
+  const [isOpen, setIsOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   function handleSave() {
     const amt = parseFloat(amount)
@@ -133,38 +145,39 @@ function TransactionEditForm({
             onChange={(e) => setAmount(e.target.value)}
             className="input input-bordered input-sm flex-1"
           />
-          <div className="dropdown dropdown-bottom dropdown-end">
-            <label
-              tabIndex={0}
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
               className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
             >
               {category}
               <ChevronDown className="size-4" />
-            </label>
-            <ul
-              tabIndex={0}
-              className="dropdown-content menu z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg"
-            >
-              {ALL_CATEGORIES.map((cat) => {
-                const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
-                const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
-                return (
-                  <li key={cat}>
+            </button>
+            {isOpen && (
+              <div className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto">
+                {ALL_CATEGORIES.map((cat) => {
+                  const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
+                  const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
+                  return (
                     <button
-                      onClick={() => setCategory(cat)}
-                      className={`text-sm ${
-                        category === cat
-                          ? 'active bg-primary/10 text-primary'
-                          : ''
+                      type="button"
+                      key={cat}
+                      onClick={() => {
+                        setCategory(cat)
+                        setIsOpen(false)
+                      }}
+                      className={`btn btn-ghost btn-xs justify-start text-left ${
+                        category === cat ? 'bg-primary/10 text-primary' : ''
                       }`}
                     >
-                      <Icon className="size-4" style={{ color }} />
+                      <Icon className="size-4 shrink-0" style={{ color }} />
                       {cat}
                     </button>
-                  </li>
-                )
-              })}
-            </ul>
+                  )
+                })}
+              </div>
+            )}
           </div>
         </div>
         <div className="flex gap-2">

@@ -10,6 +10,8 @@ import {
   TrendingUp,
   Gift,
   RotateCcw,
+  ShoppingBasket,
+  GraduationCap,
   MoreHorizontal,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -32,6 +34,8 @@ export const EXPENSE_CATEGORIES = [
   'Entertainment',
   'Shopping',
   'Health',
+  'Necessities',
+  'Education',
   'Other',
 ] as const
 
@@ -55,6 +59,8 @@ export const CATEGORY_COLORS: Record<string, string> = {
   Entertainment: '#EC4899',
   Shopping: '#8B5CF6',
   Health: '#10B981',
+  Necessities: '#84CC16',
+  Education: '#F97316',
   Salary: '#10B981',
   Freelance: '#3B82F6',
   Investment: '#8B5CF6',
@@ -70,6 +76,8 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Entertainment: Film,
   Shopping: ShoppingBag,
   Health: Heart,
+  Necessities: ShoppingBasket,
+  Education: GraduationCap,
   Salary: Briefcase,
   Freelance: Laptop,
   Investment: TrendingUp,
