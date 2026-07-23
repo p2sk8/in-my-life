@@ -11,11 +11,17 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    ...(process.env.VITEST ? [] : [cloudflare({ viteEnvironment: { name: 'ssr' } })]),
     tailwindcss(),
-    tanstackStart(),
+    ...(process.env.VITEST ? [] : [tanstackStart()]),
     viteReact(),
   ],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test-setup.ts'],
+    css: true,
+    include: ['src/**/*.test.{ts,tsx}'],
+  },
 })
 
 export default config

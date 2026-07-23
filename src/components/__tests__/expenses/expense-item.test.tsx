@@ -1,0 +1,90 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, it, expect, vi } from 'vitest'
+import { TransactionCard } from '../../expenses/expense-item'
+import type { Expense } from '../../expenses/types'
+
+const expense: Expense = {
+  id: 1,
+  user_id: '1',
+  type: 'expense',
+  amount: 750,
+  description: 'Dinner',
+  category: 'Food',
+  date: '2026-07-15',
+  created_at: '',
+}
+
+const income: Expense = {
+  ...expense,
+  type: 'income',
+  amount: 5000,
+  description: 'Salary',
+  category: 'Salary',
+}
+
+function renderCard(overrides = {}) {
+  const defaults = {
+    expense,
+    isEditing: false,
+    isSaving: false,
+    onStartEdit: vi.fn(),
+    onSave: vi.fn(),
+    onCancelEdit: vi.fn(),
+    onDelete: vi.fn(),
+  }
+  return render(<TransactionCard {...defaults} {...overrides} />)
+}
+
+describe('TransactionCard', () => {
+  it('renders expense description and category', () => {
+    renderCard()
+    expect(screen.getByText('Dinner')).toBeInTheDocument()
+    expect(screen.getByText(/Food/)).toBeInTheDocument()
+  })
+
+  it('renders formatted amount', () => {
+    renderCard()
+    expect(screen.getByText(/฿750/)).toBeInTheDocument()
+  })
+
+  it('shows minus sign for expenses', () => {
+    renderCard()
+    expect(screen.getByText('-฿750')).toBeInTheDocument()
+  })
+
+  it('shows plus sign for income', () => {
+    renderCard({ expense: income })
+    expect(screen.getByText('+฿5000')).toBeInTheDocument()
+  })
+
+  it('renders edit and delete buttons', () => {
+    renderCard()
+    expect(screen.getByLabelText('Edit')).toBeInTheDocument()
+    expect(screen.getByLabelText('Delete')).toBeInTheDocument()
+  })
+
+  it('calls onStartEdit when edit is clicked', async () => {
+    const onStartEdit = vi.fn()
+    const user = userEvent.setup()
+    renderCard({ onStartEdit })
+
+    await user.click(screen.getByLabelText('Edit'))
+    expect(onStartEdit).toHaveBeenCalledTimes(1)
+  })
+
+  it('calls onDelete when delete is clicked', async () => {
+    const onDelete = vi.fn()
+    const user = userEvent.setup()
+    renderCard({ onDelete })
+
+    await user.click(screen.getByLabelText('Delete'))
+    expect(onDelete).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders edit form when isEditing is true', () => {
+    renderCard({ isEditing: true })
+    expect(screen.getByDisplayValue('750')).toBeInTheDocument()
+    expect(screen.getByDisplayValue('Dinner')).toBeInTheDocument()
+  })
+})
