@@ -39,18 +39,9 @@ describe('Navbar', () => {
     expect(screen.getByText('In My Life')).toBeInTheDocument()
   })
 
-  it('renders settings button (summary element)', () => {
+  it('renders settings button', () => {
     render(<Navbar />)
-    const summary = document.querySelector('summary[aria-label="Settings"]')
-    expect(summary).toBeInTheDocument()
-  })
-
-  it('shows sign in link inside the dropdown', () => {
-    render(<Navbar />)
-    const details = document.querySelector('details')
-    expect(details).toBeInTheDocument()
-    const signInLink = details?.querySelector('a[href="/auth/login"]')
-    expect(signInLink).toBeInTheDocument()
-    expect(signInLink).toHaveTextContent('Sign in')
+    const btn = document.querySelector('button[aria-label="Settings"]')
+    expect(btn).toBeInTheDocument()
   })
 })

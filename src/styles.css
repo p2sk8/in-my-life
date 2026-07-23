@@ -8,6 +8,30 @@
 @plugin "./themes/catppuccin-mocha.ts";
 @plugin "@tailwindcss/typography";
 
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+:root {
+  --font-body: 'Geist', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', serif;
+}
+
+[data-font-pair="inter"] {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+[data-font-pair="outfit"] {
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+}
+
+[data-font-pair="jakarta"] {
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -41,7 +65,7 @@ body,
 
 body {
   margin: 0;
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 
 .text-balance {

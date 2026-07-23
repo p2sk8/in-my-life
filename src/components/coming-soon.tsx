@@ -15,7 +15,7 @@ export function ComingSoon({ icon, title, description }: ComingSoonProps) {
           <div className="flex size-16 items-center justify-center rounded-xl bg-primary/10 text-primary/40 shadow-sm md:size-20">
             {icon}
           </div>
-          <h1 className="font-['DM_Serif_Display'] text-2xl md:text-3xl">
+          <h1 className="font-display text-2xl md:text-3xl">
             {title}
           </h1>
           <p className="text-sm text-base-content/50">{description}</p>

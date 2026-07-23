@@ -47,7 +47,7 @@ export const Route = createRootRoute({
     scripts: [
       {
         children:
-          "(function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}})()",
+          "(function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}var f=localStorage.getItem('font-pair');if(f){document.documentElement.setAttribute('data-font-pair',f)}})()",
       },
     ],
     links: [
@@ -66,7 +66,7 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@400;500;600;700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
       },
     ],
   }),
@@ -77,7 +77,7 @@ export const Route = createRootRoute({
 function NotFound() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-      <h1 className="font-['DM_Serif_Display'] text-6xl md:text-8xl text-base-content/20">
+      <h1 className="font-display text-6xl md:text-8xl text-base-content/20">
         404
       </h1>
       <p className="mt-2 text-lg md:text-xl text-base-content/60 text-balance">

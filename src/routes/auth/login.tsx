@@ -12,7 +12,7 @@ function Login() {
     <div className="flex min-h-[calc(100dvh-3.25rem)] items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="rounded-xl border border-base-200 bg-base-100 px-6 py-8 md:px-8 md:py-10 text-center shadow-sm">
-          <h1 className="font-['DM_Serif_Display'] text-3xl md:text-4xl">
+          <h1 className="font-display text-3xl md:text-4xl">
             In My Life
           </h1>
           <p className="mt-2 text-sm text-base-content/50">
