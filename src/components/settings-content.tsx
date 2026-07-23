@@ -329,7 +329,7 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
               <div className="w-10 rounded-full">
                 <img
                   src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                  alt="avatar"
+                  alt="Demo user avatar"
                 />
               </div>
             </div>
@@ -337,7 +337,7 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
               <div className="w-10 rounded-full">
                 <img
                   src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                  alt="avatar"
+                  alt="Demo user avatar"
                 />
               </div>
             </div>
@@ -345,7 +345,7 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
               <div className="w-10 rounded-full">
                 <img
                   src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                  alt="avatar"
+                  alt="Demo user avatar"
                 />
               </div>
             </div>

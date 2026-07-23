@@ -91,7 +91,7 @@ export function ThemeSelector() {
           }`}
         >
           <span className="flex items-center gap-2">
-            <span className="text-base">{t.icon}</span>
+            <span className="text-base" aria-hidden="true">{t.icon}</span>
             {t.label}
           </span>
         </button>

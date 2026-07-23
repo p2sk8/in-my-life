@@ -74,6 +74,8 @@ export function QuickTransaction({
           onChange={(e) => setAmount(e.target.value)}
           className="input text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           autoFocus
+          inputMode="decimal"
+          autoComplete="off"
         />
 
         <button
@@ -93,7 +95,7 @@ export function QuickTransaction({
             onClick={() => setDateOpen(!dateOpen)}
             className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/50 gap-1 transition-all duration-200 active:scale-95"
           >
-            <Calendar className="size-4" />
+            <Calendar className="size-4" aria-hidden="true" />
             {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </button>
           {dateOpen && (
@@ -160,7 +162,9 @@ export function QuickTransaction({
       </div>
 
       {errorMessage && (
-        <p className="text-xs text-error">{errorMessage}</p>
+        <div role="alert" className="alert alert-error py-2 text-sm">
+          <span>{errorMessage}</span>
+        </div>
       )}
     </div>
   )

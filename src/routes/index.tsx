@@ -60,9 +60,9 @@ function Home() {
   return (
     <div className="mx-auto max-w-lg px-4 py-8 md:py-16">
       <div className="space-y-3">
-        <p className="text-xs font-medium uppercase tracking-wider text-base-content/30">
+        <h1 className="text-xs font-medium uppercase tracking-wider text-base-content/30">
           Apps
-        </p>
+        </h1>
         {apps.map(
           ({
             to,
@@ -84,7 +84,7 @@ function Home() {
               <div
                 className={`flex size-10 shrink-0 items-center justify-center rounded-lg md:size-12 ${iconBgClass} ${iconColorClass}`}
               >
-                <Icon className="size-5 md:size-6" />
+                <Icon className="size-5 md:size-6" aria-hidden="true" />
               </div>
               <div className="flex-1">
                 <p
@@ -97,7 +97,7 @@ function Home() {
               <span
                 className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${arrowClass}`}
               >
-                <ArrowRight className="size-4 md:size-5" />
+                <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
               </span>
             </Link>
           ),

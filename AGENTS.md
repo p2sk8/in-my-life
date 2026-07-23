@@ -149,6 +149,7 @@ src/
 ## Architecture notes
 
 - Root layout (`__root.tsx`) wraps app in `<AuthProvider>` → `<Navbar>` + `<main>` (flex column, `min-h-dvh`)
+- **No footer.** Do not add a footer to any layout or page.
 - Routes use `createFileRoute('/path')` pattern; private routes call `requireAuth()` in `beforeLoad`
 - `createServerFn` with `getRequest()`/`setCookie()` for server-side Supabase operations
 - Router (`src/router.tsx`) has `scrollRestoration: true`, `defaultPreload: 'intent'`, `defaultPreloadStaleTime: 0`

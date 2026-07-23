@@ -66,6 +66,11 @@ body,
 body {
   margin: 0;
   font-family: var(--font-body);
+  touch-action: manipulation;
+}
+
+dialog.modal {
+  overscroll-behavior: contain;
 }
 
 .text-balance {

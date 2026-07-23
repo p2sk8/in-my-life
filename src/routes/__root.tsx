@@ -7,7 +7,6 @@ import {
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-
 import appCss from '../styles.css?url'
 import { AuthProvider } from '../components/auth-provider'
 import { Navbar } from '../components/navbar'

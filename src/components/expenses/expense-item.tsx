@@ -154,6 +154,8 @@ function TransactionEditForm({
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             className="input input-bordered input-sm flex-1"
+            inputMode="decimal"
+            autoComplete="off"
           />
           <div ref={dropdownRef} className="relative">
             <button
@@ -196,6 +198,7 @@ function TransactionEditForm({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className="input input-bordered input-sm flex-1"
+            autoComplete="off"
           />
           <div ref={dateRef} className="relative">
             <button
@@ -236,7 +239,7 @@ function TransactionEditForm({
             {isSaving ? (
               <span className="loading loading-spinner loading-xs" />
             ) : (
-              <Check className="size-3.5" />
+<Check className="size-3.5" aria-hidden="true" />
             )}
           </button>
           <button
@@ -244,7 +247,7 @@ function TransactionEditForm({
             className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
             aria-label="Cancel"
           >
-            <X className="size-3.5" />
+            <X className="size-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>

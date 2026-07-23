@@ -27,6 +27,7 @@ export function TodoForm({ onAdd, isPending, isError }: TodoFormProps) {
           onChange={(e) => setName(e.target.value)}
           className="input input-bordered input-sm md:input-md flex-1 transition-all duration-200 focus:outline-2 focus:outline-offset-0"
           required
+          autoComplete="off"
         />
         <button
           type="submit"
