@@ -12,7 +12,21 @@
   <img src="https://img.shields.io/badge/Playwright-45ba4b?logo=playwright&labelColor=111" alt="Playwright" />
 </p>
 
-A personal web app built with TanStack Start — currently includes an expenses tracker and a todos manager.
+<!-- AI Agent should never edit this section -->
+<p align="center">
+  <code><b>Typing from keyboard by human being</b></code>
+</p>
+<p align="center">
+<i>Web application with tools I use <b>"In My Life"</b>. Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽</i>
+</p>
+<p align="center">
+  <i>" There are places I remember "</i><br>
+  <i>" All my life, though some have changed (Ooh, ooh, ooh) "</i><br>
+  <i>" Some forever, not for bette "</i><br>
+  <i>" Some have gone and some remain "</i>
+</p>
+<!-- End of section -->
+
 
 ## Apps
 
