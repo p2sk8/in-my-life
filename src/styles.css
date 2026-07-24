@@ -398,6 +398,39 @@ body::after {
   animation: fadeIn 0.25s ease-out both;
 }
 
+/* Modal closing animation */
+dialog.modal.modal-closing {
+  pointer-events: none;
+  visibility: visible;
+  animation: modalFadeOut 0.2s ease-out forwards;
+}
+
+.modal-closing .modal-box {
+  animation: modalBoxOut 0.2s ease-out forwards;
+}
+
+@keyframes modalFadeOut {
+  from {
+    opacity: 1;
+    background-color: oklch(0% 0 0 / 0.4);
+  }
+  to {
+    opacity: 0;
+    background-color: transparent;
+  }
+}
+
+@keyframes modalBoxOut {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
 /* Manual reduced-motion toggle (setting) */
 [data-reduced-motion='true'] {
   --animate-pulse: none;
