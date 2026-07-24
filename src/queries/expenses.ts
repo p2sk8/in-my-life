@@ -41,6 +41,7 @@ export function useUpdateExpense() {
     }: {
       id: number
       amount: number
+      type?: 'income' | 'expense'
       description: string
       category: string
       date: string

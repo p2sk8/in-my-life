@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { LogOut, LogIn } from 'lucide-react'
+import { Settings, LogOut, LogIn } from 'lucide-react'
 import { useAuth } from './auth-provider'
 import { useReducedMotion } from './reduced-motion-provider'
 import { ThemeSelector } from './theme-selector'
@@ -22,6 +22,7 @@ const SWATCHES = [
 
 function useThemeColors() {
   const [colors, setColors] = useState<{ label: string; value: string }[]>([])
+  const [, forceUpdate] = useState(0)
 
   useEffect(() => {
     const style = getComputedStyle(document.documentElement)
@@ -31,6 +32,24 @@ function useThemeColors() {
         value: style.getPropertyValue(s.var).trim(),
       })),
     )
+  }, [])
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const style = getComputedStyle(document.documentElement)
+      setColors(
+        SWATCHES.map((s) => ({
+          label: s.label,
+          value: style.getPropertyValue(s.var).trim(),
+        })),
+      )
+      forceUpdate((n) => n + 1)
+    })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+    return () => observer.disconnect()
   }, [])
 
   return colors
@@ -196,10 +215,10 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <button className="btn btn-square btn-primary" aria-label="Square">
-              <span className="icon-[lucide--settings] size-4" />
+              <Settings className="size-4" />
             </button>
             <button className="btn btn-circle btn-primary" aria-label="Circle">
-              <span className="icon-[lucide--settings] size-4" />
+              <Settings className="size-4" />
             </button>
             <button className="btn btn-primary btn-wide">Wide</button>
             <button className="btn btn-primary btn-block">Block</button>

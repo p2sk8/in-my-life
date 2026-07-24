@@ -30,6 +30,7 @@ interface TransactionCardProps {
   onStartEdit: () => void
   onSave: (data: {
     amount: number
+    type?: 'income' | 'expense'
     description: string
     category: string
     date: string
@@ -141,6 +142,7 @@ function TransactionEditForm({
   expense: Expense
   onSave: (data: {
     amount: number
+    type?: 'income' | 'expense'
     description: string
     category: string
     date: string
@@ -152,6 +154,7 @@ function TransactionEditForm({
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
   const [date, setDate] = useState(parseDate(expense.date))
+  const [type, setType] = useState(expense.type)
   const [isOpen, setIsOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
   const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
@@ -163,6 +166,7 @@ function TransactionEditForm({
     if (!description.trim()) return
     onSave({
       amount: amt,
+      type,
       description: description.trim(),
       category,
       date: dateToString(date),
@@ -173,6 +177,22 @@ function TransactionEditForm({
     <div className="rounded-box bg-base-100 p-3 shadow-xs border border-base-200">
       <div className="space-y-2">
         <div className="flex gap-2">
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setType('income')}
+              className={`btn btn-xs rounded-lg border-0 ${type === 'income' ? 'bg-success/15 text-success' : 'bg-base-200 text-base-content/40'}`}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              onClick={() => setType('expense')}
+              className={`btn btn-xs rounded-lg border-0 ${type === 'expense' ? 'bg-error/15 text-error' : 'bg-base-200 text-base-content/40'}`}
+            >
+              &minus;
+            </button>
+          </div>
           <input
             type="number"
             step="0.01"

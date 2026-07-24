@@ -1,11 +1,30 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FONT_PAIRS, FONT_PAIR_STORAGE_KEY, getDefaultFontPair } from '../lib/fonts'
+
+const FONT_LINK_ID = 'dynamic-font-stylesheet'
+
+function injectFontStylesheet(url: string) {
+  const existing = document.getElementById(FONT_LINK_ID)
+  if (existing) existing.remove()
+  const link = document.createElement('link')
+  link.id = FONT_LINK_ID
+  link.rel = 'stylesheet'
+  link.href = url
+  document.head.appendChild(link)
+}
 
 export function FontSelector() {
   const [fontPair, setFontPair] = useState('geist')
+  const injected = useRef(false)
 
   useEffect(() => {
-    setFontPair(getDefaultFontPair())
+    const id = getDefaultFontPair()
+    setFontPair(id)
+    if (!injected.current) {
+      const pair = FONT_PAIRS.find((fp) => fp.id === id)
+      if (pair) injectFontStylesheet(pair.googleFontsUrl)
+      injected.current = true
+    }
   }, [])
 
   useEffect(() => {
@@ -14,6 +33,8 @@ export function FontSelector() {
 
   const handleChange = (id: string) => {
     document.documentElement.setAttribute('data-font-pair', id)
+    const pair = FONT_PAIRS.find((fp) => fp.id === id)
+    if (pair) injectFontStylesheet(pair.googleFontsUrl)
     setFontPair(id)
   }
 

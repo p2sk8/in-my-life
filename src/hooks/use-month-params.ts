@@ -1,26 +1,51 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Expense } from '#/components/expenses/types'
 import { computeCategoryBreakdown } from '#/components/expenses/types'
 
 const today = new Date()
+const STORAGE_KEY = 'expenses-month-offset'
+
+function getStoredOffset(): number {
+  try {
+    return Number(localStorage.getItem(STORAGE_KEY)) || 0
+  } catch {
+    return 0
+  }
+}
+
+function storeOffset(offset: number) {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(offset))
+  } catch {}
+}
 
 export function useMonthParams() {
-  const [monthOffset, setMonthOffset] = useState(0)
+  const [monthOffset, setMonthOffset] = useState(getStoredOffset)
+
+  useEffect(() => {
+    storeOffset(monthOffset)
+  }, [monthOffset])
 
   const currentMonth = useMemo(
     () => new Date(today.getFullYear(), today.getMonth() + monthOffset, 1),
     [monthOffset],
   )
 
-  const goPrevMonth = useCallback(
-    () => setMonthOffset((m) => m - 1),
-    [],
-  )
+  const goPrevMonth = useCallback(() => {
+    setMonthOffset((m) => {
+      const next = m - 1
+      storeOffset(next)
+      return next
+    })
+  }, [])
 
-  const goNextMonth = useCallback(
-    () => setMonthOffset((m) => m + 1),
-    [],
-  )
+  const goNextMonth = useCallback(() => {
+    setMonthOffset((m) => {
+      const next = m + 1
+      storeOffset(next)
+      return next
+    })
+  }, [])
 
   return { monthOffset, setMonthOffset, currentMonth, goPrevMonth, goNextMonth }
 }

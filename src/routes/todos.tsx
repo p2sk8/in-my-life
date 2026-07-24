@@ -24,6 +24,7 @@ function Todos() {
     name: string
   } | null>(null)
   const [editingId, setEditingId] = useState<number | null>(null)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const { data: todos, isLoading } = useQuery(todosQueryOptions)
 
@@ -38,11 +39,19 @@ function Todos() {
   }
 
   function handleConfirmDelete() {
-    if (pendingDelete) {
-      deleteTodo.mutate(pendingDelete.id)
-    }
-    setPendingDelete(null)
-    deleteDialogRef.current?.close()
+    if (!pendingDelete) return
+    deleteTodo.mutate(pendingDelete.id, {
+      onSuccess: () => {
+        setPendingDelete(null)
+        setDeleteError(null)
+        deleteDialogRef.current?.close()
+      },
+      onError: (err) => {
+        setDeleteError(err.message)
+        setPendingDelete(null)
+        deleteDialogRef.current?.close()
+      },
+    })
   }
 
   function handleCancelDelete() {

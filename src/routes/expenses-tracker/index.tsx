@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useMatch, useNavigate } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownUp, Receipt } from 'lucide-react'
@@ -42,6 +42,7 @@ function ExpensesTracker() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [editingId, setEditingId] = useState<number | null>(null)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
   const [sortBy, setSortBy] = useState('newest')
   const [showSort, setShowSort] = useState(false)
   const sortRef = useClickOutside<HTMLDivElement>(() => setShowSort(false), showSort)
@@ -96,11 +97,19 @@ function ExpensesTracker() {
   }
 
   function handleConfirmDelete() {
-    if (pendingDelete) {
-      deleteExpense.mutate(pendingDelete.id)
-    }
-    setPendingDelete(null)
-    deleteDialogRef.current?.close()
+    if (!pendingDelete) return
+    deleteExpense.mutate(pendingDelete.id, {
+      onSuccess: () => {
+        setPendingDelete(null)
+        setDeleteError(null)
+        deleteDialogRef.current?.close()
+      },
+      onError: (err) => {
+        setDeleteError(err.message)
+        setPendingDelete(null)
+        deleteDialogRef.current?.close()
+      },
+    })
   }
 
   function handleCancelDelete() {
@@ -108,17 +117,12 @@ function ExpensesTracker() {
     deleteDialogRef.current?.close()
   }
 
-  function handleUpdateAndClose(id: number, data: { amount: number; description: string; category: string; date: string }) {
+  function handleUpdateAndClose(id: number, data: { amount: number; type?: 'income' | 'expense'; description: string; category: string; date: string }) {
     updateExpense.mutate(
       { id, ...data },
       { onSuccess: () => setEditingId(null) },
     )
   }
-
-  const isSummaryRoute = useMatch({
-    from: '/expenses-tracker/summary',
-    shouldThrow: false,
-  })
 
   function handleOpenSummary() {
     navigate({ to: '/expenses-tracker/summary' })
@@ -232,14 +236,6 @@ function ExpensesTracker() {
       </div>
     </>
   )
-
-  if (isSummaryRoute) {
-    return (
-      <div className="min-h-dvh bg-base-200">
-        <Outlet />
-      </div>
-    )
-  }
 
   return (
     <div className="min-h-dvh bg-base-200">

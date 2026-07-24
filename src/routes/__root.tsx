@@ -4,6 +4,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import appCss from '../styles.css?url'
 import { AuthProvider } from '../components/auth-provider'
+import { ErrorBoundary } from '../components/error-boundary'
 import { Navbar } from '../components/navbar'
 import { ReducedMotionProvider } from '../components/reduced-motion-provider'
 
@@ -77,7 +78,7 @@ export const Route = createRootRoute({
     scripts: [
       {
         children:
-          "(function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}var f=localStorage.getItem('font-pair');if(f){document.documentElement.setAttribute('data-font-pair',f)}var r=localStorage.getItem('reducedMotion');if(r){document.documentElement.setAttribute('data-reduced-motion',r)}})()",
+          "(function(){var u={'geist':'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@400;500;600;700&display=swap','inter':'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap','outfit':'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap','jakarta':'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'};var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}var f=localStorage.getItem('font-pair');if(f){document.documentElement.setAttribute('data-font-pair',f)}else{f='geist'}var l=document.createElement('link');l.rel='stylesheet';l.href=u[f];document.head.appendChild(l);var r=localStorage.getItem('reducedMotion');if(r){document.documentElement.setAttribute('data-reduced-motion',r)}})()",
       },
     ],
     links: [
@@ -93,10 +94,6 @@ export const Route = createRootRoute({
         rel: 'preconnect',
         href: 'https://fonts.gstatic.com',
         crossOrigin: 'anonymous',
-      },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
       },
     ],
   }),
@@ -138,7 +135,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <div className="flex min-h-dvh flex-col">
               <Navbar />
               <main id="main-content" className="flex-1">
-                {children}
+                <ErrorBoundary>{children}</ErrorBoundary>
               </main>
             </div>
           </ReducedMotionProvider>
