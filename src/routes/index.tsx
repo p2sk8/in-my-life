@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Receipt, BookOpen, Calendar, ListTodo, ArrowRight, LogIn } from 'lucide-react'
-import { motion } from 'framer-motion'
 import { CuteCat } from '../components/cute-cat'
 import { useAuth } from '../components/auth-provider'
 
@@ -59,51 +58,32 @@ const apps = [
   },
 ]
 
-const container = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.07, delayChildren: 0.05 },
-  },
-}
-
-const item = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
-}
-
 function Home() {
   const { isAuthenticated, isPending } = useAuth()
 
   return (
     <div className="mx-auto max-w-lg px-4 py-8 md:py-16">
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="space-y-3"
-      >
+      <div className="space-y-3">
         {!isPending && !isAuthenticated && (
-          <motion.div variants={item}>
-            <Link
-              to="/auth/login"
-              className="group flex items-center gap-4 rounded-2xl border-2 border-dashed border-primary/25 bg-primary/[0.04] px-5 py-5 md:px-6 md:py-6 transition-all duration-200 hover:scale-[1.02] hover:border-primary/40 hover:bg-primary/[0.07] active:scale-[0.98] mb-8"
-            >
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary md:size-14">
-                <LogIn className="size-5 md:size-6" aria-hidden="true" />
-              </div>
-              <div className="flex-1">
-                <p className="text-base md:text-lg font-bold text-primary">
-                  Sign in
-                </p>
-                <p className="text-xs text-base-content/50">
-                  Access all features
-                </p>
-              </div>
-              <span className="text-primary/30 transition-all duration-200 group-hover:translate-x-1">
-                <ArrowRight className="size-5 md:size-6" aria-hidden="true" />
-              </span>
-            </Link>
-          </motion.div>
+          <Link
+            to="/auth/login"
+            className="group flex items-center gap-4 rounded-2xl border-2 border-dashed border-primary/25 bg-primary/[0.04] px-5 py-5 md:px-6 md:py-6 transition-all duration-200 hover:scale-[1.02] hover:border-primary/40 hover:bg-primary/[0.07] active:scale-[0.98] mb-8"
+          >
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary md:size-14">
+              <LogIn className="size-5 md:size-6" aria-hidden="true" />
+            </div>
+            <div className="flex-1">
+              <p className="text-base md:text-lg font-bold text-primary">
+                Sign in
+              </p>
+              <p className="text-xs text-base-content/50">
+                Access all features
+              </p>
+            </div>
+            <span className="text-primary/30 transition-all duration-200 group-hover:translate-x-1">
+              <ArrowRight className="size-5 md:size-6" aria-hidden="true" />
+            </span>
+          </Link>
         )}
         <h1 className="text-xs font-medium uppercase tracking-wider text-base-content/30">
           Apps
@@ -121,41 +101,34 @@ function Home() {
             iconColorClass,
             arrowClass,
           }) => (
-            <motion.div key={to} variants={item}>
-              <Link
-                to={to}
-                className={`group flex items-center gap-4 rounded-xl border px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm ${borderClass} ${bgClass}`}
+            <Link
+              key={to}
+              to={to}
+              className={`group flex items-center gap-4 rounded-xl border px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm ${borderClass} ${bgClass}`}
+            >
+              <div
+                className={`flex size-10 shrink-0 items-center justify-center rounded-lg md:size-12 ${iconBgClass} ${iconColorClass}`}
               >
-                <div
-                  className={`flex size-10 shrink-0 items-center justify-center rounded-lg md:size-12 ${iconBgClass} ${iconColorClass}`}
+                <Icon className="size-5 md:size-6" aria-hidden="true" />
+              </div>
+              <div className="flex-1">
+                <p
+                  className={`text-sm md:text-base font-semibold ${textClass}`}
                 >
-                  <Icon className="size-5 md:size-6" aria-hidden="true" />
-                </div>
-                <div className="flex-1">
-                  <p
-                    className={`text-sm md:text-base font-semibold ${textClass}`}
-                  >
-                    {label}
-                  </p>
-                  <p className="text-xs text-base-content/50">{description}</p>
-                </div>
-                <span
-                  className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${arrowClass}`}
-                >
-                  <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
-                </span>
-              </Link>
-            </motion.div>
+                  {label}
+                </p>
+                <p className="text-xs text-base-content/50">{description}</p>
+              </div>
+              <span
+                className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${arrowClass}`}
+              >
+                <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
+              </span>
+            </Link>
           ),
         )}
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.5, ease: 'easeOut' }}
-      >
-        <CuteCat />
-      </motion.div>
+      </div>
+      <CuteCat />
     </div>
   )
 }

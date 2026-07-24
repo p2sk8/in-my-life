@@ -1,34 +1,11 @@
-import {
-  HeadContent,
-  Link,
-  Scripts,
-  createRootRoute,
-  useMatches,
-  useLocation,
-} from '@tanstack/react-router'
+import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import { AnimatePresence, motion } from 'framer-motion'
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
 import appCss from '../styles.css?url'
 import { AuthProvider } from '../components/auth-provider'
 import { Navbar } from '../components/navbar'
 import { ReducedMotionProvider } from '../components/reduced-motion-provider'
-
-type Direction = 'forward' | 'backward'
-
-const NavigationDirectionContext = createContext<Direction>('forward')
-
-export function useNavigationDirection() {
-  return useContext(NavigationDirectionContext)
-}
 
 const OG_IMAGE = '/og-image.svg'
 
@@ -144,27 +121,6 @@ function NotFound() {
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const matches = useMatches()
-  const location = useLocation()
-  const routeId = matches[matches.length - 1]?.routeId ?? 'root'
-  const prevPathRef = useRef(location.pathname)
-  const [direction, setDirection] = useState<Direction>('forward')
-
-  useEffect(() => {
-    const prev = prevPathRef.current
-    const curr = location.pathname
-    if (prev !== curr) {
-      setDirection('forward')
-      prevPathRef.current = curr
-    }
-  }, [location.pathname])
-
-  useEffect(() => {
-    const onPopState = () => setDirection('backward')
-    window.addEventListener('popstate', onPopState)
-    return () => window.removeEventListener('popstate', onPopState)
-  }, [])
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -182,20 +138,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <div className="flex min-h-dvh flex-col">
               <Navbar />
               <main id="main-content" className="flex-1">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={routeId}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                    className="flex min-h-full flex-col"
-                  >
-                    <NavigationDirectionContext.Provider value={direction}>
-                      {children}
-                    </NavigationDirectionContext.Provider>
-                  </motion.div>
-                </AnimatePresence>
+                {children}
               </main>
             </div>
           </ReducedMotionProvider>
