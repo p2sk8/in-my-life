@@ -208,6 +208,41 @@ createTodo.mutate('Buy groceries')
 4. **Selector UI** — `src/components/navbar.tsx:109` renders a scrollable dropdown of all themes, calls `document.documentElement.setAttribute('data-theme', id)` and saves to localStorage
 5. **Adding a Catppuccin variant** — create a file like `src/themes/catppuccin-latte.ts` that exports `createCatppuccinPlugin('latte')`, then add `@plugin "./themes/catppuccin-latte.ts"` in `styles.css`
 
+## Motion & Animations
+
+### Architecture
+
+Animations use **framer-motion** for JS-driven component animations and **Tailwind/daisyUI CSS transitions** for hover/active states. The two layers are independent — framer-motion never replaces daisyUI classes.
+
+### What animates
+
+| Pattern | Location | Mechanism |
+|---------|----------|-----------|
+| **List add/remove/reorder** | `expenses-tracker/index.tsx`, `todos.tsx` | `AnimatePresence mode="popLayout"` + `motion.div layout` on each item |
+| **View/edit toggle** | `expense-item.tsx`, `todo-item.tsx` | `AnimatePresence mode="wait"` with fade-up keyed children |
+| **Dropdown menus** | `expense-form.tsx`, `expense-item.tsx`, `expenses-tracker/index.tsx` | `AnimatePresence` with `opacity` + `scale` + `y` |
+| **Count-up numbers** | `month-summary.tsx` → `animated-number.tsx` | `AnimatedNumber` component using `animate` + `useMotionValue`/`useTransform` |
+| **Progress bars** | `summary-dashboard.tsx` | `motion.div` animating `width` from `0` → target `%` |
+| **Skeleton loaders** | `expenses-tracker/index.tsx`, `todos.tsx` | `motion.div` with staggered `delay` for sequential fade-in |
+| **Empty states** | `expenses-tracker/index.tsx`, `todos.tsx` | `motion.div` fade-up on mount |
+| **Error shake** | `expense-form.tsx` | CSS `animate-shake` utility class |
+| **Hover/active** | All interactive elements | Tailwind `transition-all duration-200` + `hover:-translate-y-0.5` etc. |
+| **Scroll shadow** | `navbar.tsx` | Conditional `shadow-sm` class on `window.scrollY > 50` |
+
+### What does NOT animate (and why)
+
+- **Route transitions** — were removed due to SSR hydration flicker (framer-motion `initial` styles clash with server-rendered DOM). Navigation is instant.
+- **Page entrance animations** (home card stagger, CuteCat slide-up) — removed for same SSR flash reason.
+
+### Reduce motion
+
+The **Reduce motion** toggle in Settings → Accessibility controls two layers:
+
+1. **framer-motion** — `<MotionConfig reducedMotion="always">` tells framer-motion to skip all JS animations and snap to final state instantly. When OFF, uses `"user"` (respects OS `prefers-reduced-motion`).
+2. **CSS** — `[data-reduced-motion="true"]` on `<html>` applies `animation: none !important; transition: none !important` to all elements, disables smooth scrolling, and hides the cat's blinking eyelids.
+
+The `<ReducedMotionProvider>` in `reduced-motion-provider.tsx` handles persistence (`localStorage` key `reducedMotion`) and hydration-safe initialization (reads storage in `useEffect` to avoid SSR mismatch). An inline script in `__root.tsx` reads the value before React hydrates to set `data-reduced-motion` immediately.
+
 ### Styling react-day-picker
 
 In `src/styles.css`, DayPicker accent colors are mapped to daisyUI CSS variables:
