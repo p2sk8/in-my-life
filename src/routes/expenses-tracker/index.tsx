@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownUp, Receipt } from 'lucide-react'
+import { formatCurrency } from '#/components/expenses/types'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { requireAuth } from '#/lib/auth'
@@ -90,6 +91,19 @@ function ExpensesTracker() {
         return new Date(b.date).getTime() - new Date(a.date).getTime()
     }
   })
+
+  const isDateSort = sortBy === 'newest' || sortBy === 'oldest'
+
+  const groupedByDay = (() => {
+    if (!isDateSort) return null
+    const groups = new Map<string, typeof sorted>()
+    for (const exp of sorted) {
+      const existing = groups.get(exp.date)
+      if (existing) existing.push(exp)
+      else groups.set(exp.date, [exp])
+    }
+    return groups
+  })()
 
   function handlePromptDelete(id: number, desc: string) {
     setPendingDelete({ id, desc })
@@ -211,6 +225,76 @@ function ExpensesTracker() {
                 : 'No matching transactions'}
             </p>
           </motion.div>
+        ) : isDateSort && groupedByDay ? (
+          <div className="space-y-4">
+            {Array.from(groupedByDay.entries()).map(([date, dayExpenses]) => {
+              const dayIncome = dayExpenses
+                .filter((e) => e.type === 'income')
+                .reduce((s, e) => s + Number(e.amount), 0)
+              const dayExpense = dayExpenses
+                .filter((e) => e.type === 'expense')
+                .reduce((s, e) => s + Number(e.amount), 0)
+              const dayNet = dayIncome - dayExpense
+              return (
+                <div key={date}>
+                  <div className="mb-1.5 flex items-center justify-between border-b border-base-300 pb-1.5">
+                    <span className="text-xs font-semibold text-base-content/60">
+                      {new Date(date).toLocaleDateString('en-US', {
+                        weekday: 'short',
+                        month: 'short',
+                        day: 'numeric',
+                      })}
+                    </span>
+                    <div className="flex items-center gap-2 text-xs">
+                      {dayIncome > 0 && (
+                        <span className="text-success">
+                          +{formatCurrency(dayIncome)}
+                        </span>
+                      )}
+                      {dayExpense > 0 && (
+                        <span className="text-error">
+                          -{formatCurrency(dayExpense)}
+                        </span>
+                      )}
+                      {dayIncome > 0 && dayExpense > 0 && (
+                        <span
+                          className={
+                            dayNet >= 0 ? 'text-base-content/50' : 'text-error'
+                          }
+                        >
+                          {dayNet >= 0 ? '+' : ''}
+                          {formatCurrency(dayNet)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <AnimatePresence mode="popLayout">
+                      {dayExpenses.map((expense) => (
+                        <TransactionCard
+                          key={expense.id}
+                          expense={expense}
+                          isEditing={editingId === expense.id}
+                          isSaving={updateExpense.isPending}
+                          onStartEdit={() => setEditingId(expense.id)}
+                          onSave={(data) =>
+                            handleUpdateAndClose(expense.id, data)
+                          }
+                          onCancelEdit={() => setEditingId(null)}
+                          onDelete={() =>
+                            handlePromptDelete(
+                              expense.id,
+                              expense.description,
+                            )
+                          }
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         ) : (
           <div className="space-y-2">
             <AnimatePresence mode="popLayout">

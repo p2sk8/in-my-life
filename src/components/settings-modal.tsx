@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from '@tanstack/react-router'
 import { X, ExternalLink } from 'lucide-react'
 import { SettingsContent } from './settings-content'
@@ -10,60 +10,22 @@ interface SettingsModalProps {
 
 export function SettingsModal({ open, onClose }: SettingsModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const closingRef = useRef(false)
-  const [closing, setClosing] = useState(false)
-
-  const animateClose = useCallback(() => {
-    if (closingRef.current) return
-    closingRef.current = true
-    setClosing(true)
-  }, [])
-
-  const finishClose = useCallback(() => {
-    closingRef.current = false
-    const dialog = dialogRef.current
-    if (!dialog) return
-    dialog.style.setProperty('display', 'none', 'important')
-    setClosing(false)
-    onClose()
-  }, [onClose])
 
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
     if (open) {
-      closingRef.current = false
-      setClosing(false)
-      dialog.style.display = ''
       if (!dialog.open) dialog.showModal()
     } else {
-      if (dialog.open) {
-        dialog.style.display = ''
-        dialog.close()
-      }
+      if (dialog.open) dialog.close()
     }
   }, [open])
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    const handleCancel = (e: Event) => {
-      e.preventDefault()
-      animateClose()
-    }
-    dialog.addEventListener('cancel', handleCancel)
-    return () => dialog.removeEventListener('cancel', handleCancel)
-  }, [animateClose])
 
   return (
     <dialog
       ref={dialogRef}
-      className={`modal${closing ? ' modal-closing' : ''}`}
-      onAnimationEnd={(e) => {
-        if (e.animationName === 'modalFadeOut' && closing) {
-          finishClose()
-        }
-      }}
+      className="modal"
+      onClose={onClose}
     >
       <div className="modal-box max-w-5xl w-full max-h-[85vh] overflow-y-hidden p-0 flex flex-col">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-base-100 border-b border-base-200 px-4 md:px-6 py-3 md:py-4 shrink-0">
@@ -80,7 +42,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               <span className="hidden sm:inline">Open full page</span>
             </Link>
             <button
-              onClick={animateClose}
+              onClick={onClose}
               className="btn btn-sm btn-circle btn-ghost"
               aria-label="Close"
             >
@@ -93,7 +55,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
         </div>
       </div>
       <form className="modal-backdrop">
-        <button onClick={animateClose}>close</button>
+        <button onClick={onClose}>close</button>
       </form>
     </dialog>
   )
