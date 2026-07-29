@@ -23,7 +23,17 @@ export interface Expense {
   amount: number
   description: string
   category: string
+  brand_id?: number | null
   date: string
+  created_at: string
+}
+
+export interface Brand {
+  id: number
+  user_id: string
+  name: string
+  logo_url?: string | null
+  category: string
   created_at: string
 }
 

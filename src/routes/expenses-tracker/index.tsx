@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 import { requireAuth } from '#/lib/auth'
 import { expensesQueryOptions, useCreateExpense, useUpdateExpense, useDeleteExpense } from '#/queries/expenses'
+import { brandsQueryOptions } from '#/queries/brands'
 import { useMonthParams, useMonthlyExpenses, useMonthlyTotals } from '#/hooks/use-month-params'
 import { useClickOutside } from '#/hooks/use-click-outside'
 import { Header } from '#/components/expenses/month-summary'
@@ -14,6 +15,7 @@ import { QuickTransaction } from '#/components/expenses/expense-form'
 import { TransactionCard } from '#/components/expenses/expense-item'
 import { FilterBar } from '#/components/expenses/filter-bar'
 import { DeleteDialog } from '#/components/expenses/delete-dialog'
+import { ExpensesChart } from '#/components/expenses/expenses-chart'
 import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
 
 export const Route = createFileRoute('/expenses-tracker/')({
@@ -50,6 +52,7 @@ function ExpensesTracker() {
 
   const { currentMonth, goPrevMonth, goNextMonth } = useMonthParams()
   const { data: expenses, isLoading } = useQuery(expensesQueryOptions)
+  const { data: brands } = useQuery(brandsQueryOptions)
   const monthlyExpenses = useMonthlyExpenses(expenses, currentMonth)
   const { total: monthlyTotal, totalIncome, totalExpense, incomeBreakdown, expenseBreakdown } =
     useMonthlyTotals(monthlyExpenses)
@@ -146,9 +149,16 @@ function ExpensesTracker() {
     <>
       <QuickTransaction
         onAdd={(data) => createExpense.mutate(data)}
+        brands={brands ?? []}
         isPending={createExpense.isPending}
         errorMessage={addError}
       />
+
+      <div className="hidden md:block">
+        <div className="rounded-2xl border border-base-200 bg-base-100 p-5 shadow-xs">
+          <ExpensesChart expenses={expenses ?? []} currentMonth={currentMonth} />
+        </div>
+      </div>
 
       <FilterBar
         selectedCategory={selectedCategory}
@@ -274,6 +284,7 @@ function ExpensesTracker() {
                         <TransactionCard
                           key={expense.id}
                           expense={expense}
+                          brands={brands ?? []}
                           isEditing={editingId === expense.id}
                           isSaving={updateExpense.isPending}
                           onStartEdit={() => setEditingId(expense.id)}

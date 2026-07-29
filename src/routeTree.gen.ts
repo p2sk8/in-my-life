@@ -17,6 +17,7 @@ import { Route as VocabularyBuilderRouteImport } from './routes/vocabulary-build
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as ExpensesTrackerIndexRouteImport } from './routes/expenses-tracker/index'
+import { Route as ExpensesTrackerAddSpecialCategoryRouteImport } from './routes/expenses-tracker/add-special-category'
 import { Route as ExpensesTrackerSummaryRouteImport } from './routes/expenses-tracker/summary'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,12 @@ const ExpensesTrackerIndexRoute = ExpensesTrackerIndexRouteImport.update({
   path: '/expenses-tracker/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpensesTrackerAddSpecialCategoryRoute =
+  ExpensesTrackerAddSpecialCategoryRouteImport.update({
+    id: '/expenses-tracker/add-special-category',
+    path: '/expenses-tracker/add-special-category',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ExpensesTrackerSummaryRoute = ExpensesTrackerSummaryRouteImport.update({
   id: '/expenses-tracker/summary',
   path: '/expenses-tracker/summary',
@@ -73,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
+  '/expenses-tracker/add-special-category': typeof ExpensesTrackerAddSpecialCategoryRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
 }
@@ -84,6 +92,7 @@ export interface FileRoutesByTo {
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
+  '/expenses-tracker/add-special-category': typeof ExpensesTrackerAddSpecialCategoryRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker': typeof ExpensesTrackerIndexRoute
 }
@@ -96,6 +105,7 @@ export interface FileRoutesById {
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
+  '/expenses-tracker/add-special-category': typeof ExpensesTrackerAddSpecialCategoryRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
 }
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
+    | '/expenses-tracker/add-special-category'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
+    | '/expenses-tracker/add-special-category'
     | '/expenses-tracker/summary'
     | '/expenses-tracker'
   id:
@@ -131,6 +143,7 @@ export interface FileRouteTypes {
     | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
+    | '/expenses-tracker/add-special-category'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/'
   fileRoutesById: FileRoutesById
@@ -143,6 +156,7 @@ export interface RootRouteChildren {
   VocabularyBuilderRoute: typeof VocabularyBuilderRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
+  ExpensesTrackerAddSpecialCategoryRoute: typeof ExpensesTrackerAddSpecialCategoryRoute
   ExpensesTrackerSummaryRoute: typeof ExpensesTrackerSummaryRoute
   ExpensesTrackerIndexRoute: typeof ExpensesTrackerIndexRoute
 }
@@ -205,6 +219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpensesTrackerIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/expenses-tracker/add-special-category': {
+      id: '/expenses-tracker/add-special-category'
+      path: '/expenses-tracker/add-special-category'
+      fullPath: '/expenses-tracker/add-special-category'
+      preLoaderRoute: typeof ExpensesTrackerAddSpecialCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/expenses-tracker/summary': {
       id: '/expenses-tracker/summary'
       path: '/expenses-tracker/summary'
@@ -223,6 +244,8 @@ const rootRouteChildren: RootRouteChildren = {
   VocabularyBuilderRoute: VocabularyBuilderRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
+  ExpensesTrackerAddSpecialCategoryRoute:
+    ExpensesTrackerAddSpecialCategoryRoute,
   ExpensesTrackerSummaryRoute: ExpensesTrackerSummaryRoute,
   ExpensesTrackerIndexRoute: ExpensesTrackerIndexRoute,
 }

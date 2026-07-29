@@ -6,8 +6,10 @@ import 'react-day-picker/style.css'
 
 import { useClickOutside } from '#/hooks/use-click-outside'
 import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
+import type { Brand } from './types'
 import { useCategoryPickerMode } from './category-picker-provider'
 import { CategoryPickerModal } from './category-picker-modal'
+import { BrandSelector } from './brand-selector'
 
 function dateToString(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
@@ -19,27 +21,35 @@ interface QuickTransactionProps {
     type: 'income' | 'expense'
     description: string
     category: string
+    brand_id?: number | null
     date: string
   }) => void
+  brands: Brand[]
   isPending: boolean
   errorMessage: string | null
 }
 
 export function QuickTransaction({
   onAdd,
+  brands,
   isPending,
   errorMessage,
 }: QuickTransactionProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('Other')
+  const [brand, setBrand] = useState<number | null>(null)
   const [date, setDate] = useState(new Date())
   const [isOpen, setIsOpen] = useState(false)
+  const [brandOpen, setBrandOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
   const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
+  const brandDropdownRef = useClickOutside<HTMLDivElement>(() => setBrandOpen(false))
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
   const { mode } = useCategoryPickerMode()
   const categoryModalRef = useRef<HTMLDialogElement>(null)
+  const brandModalRef = useRef<HTMLDialogElement>(null)
+  const selectedBrand = brand ? brands.find((b) => b.id === brand) : undefined
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
@@ -50,12 +60,23 @@ export function QuickTransaction({
       type,
       description: desc,
       category,
+      brand_id: brand,
       date: dateToString(date),
     })
     setAmount('')
     setDescription('')
     setCategory('Other')
+    setBrand(null)
     setDate(new Date())
+  }
+
+  function handleBrandSelect(selected: Brand | null) {
+    if (selected) {
+      setBrand(selected.id)
+      setCategory(selected.category)
+    } else {
+      setBrand(null)
+    }
   }
 
   return (
@@ -92,6 +113,14 @@ export function QuickTransaction({
           <Minus className="size-5 md:size-6" />
         </button>
       </div>
+
+      <input
+        type="text"
+        placeholder="Description (optional)"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        className="input input-bordered input-sm w-full"
+      />
 
       <div className="flex gap-2">
         <div ref={dateRef} className="relative shrink-0">
@@ -131,13 +160,6 @@ export function QuickTransaction({
             )}
           </AnimatePresence>
         </div>
-        <input
-          type="text"
-          placeholder="Description (optional)"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          className="input input-bordered input-sm flex-1"
-        />
         {mode === 'modal' ? (
           <div className="relative">
             <button
@@ -145,7 +167,18 @@ export function QuickTransaction({
               onClick={() => categoryModalRef.current?.showModal()}
               className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
             >
-              {category}
+              {selectedBrand ? (
+                <span className="flex items-center gap-1.5">
+                  {selectedBrand.logo_url ? (
+                    <img src={selectedBrand.logo_url} alt="" className="size-4 rounded-full object-contain" />
+                  ) : (
+                    (() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" /> })()
+                  )}
+                  <span>{selectedBrand.name}</span>
+                </span>
+              ) : (
+                category
+              )}
               <ChevronDown className="size-4" />
             </button>
             <CategoryPickerModal
@@ -164,7 +197,18 @@ export function QuickTransaction({
               onClick={() => setIsOpen(!isOpen)}
               className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
             >
-              {category}
+              {selectedBrand ? (
+                <span className="flex items-center gap-1.5">
+                  {selectedBrand.logo_url ? (
+                    <img src={selectedBrand.logo_url} alt="" className="size-4 rounded-full object-contain" />
+                  ) : (
+                    (() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" /> })()
+                  )}
+                  <span>{selectedBrand.name}</span>
+                </span>
+              ) : (
+                category
+              )}
               <ChevronDown className="size-4" />
             </button>
             <AnimatePresence>
@@ -201,6 +245,16 @@ export function QuickTransaction({
             </AnimatePresence>
           </div>
         )}
+        <BrandSelector
+          brands={brands}
+          value={brand}
+          onChange={handleBrandSelect}
+          isOpen={brandOpen}
+          onToggle={() => setBrandOpen(!brandOpen)}
+          onClose={() => setBrandOpen(false)}
+          dropdownRef={brandDropdownRef}
+          dialogRef={brandModalRef}
+        />
       </div>
 
       {errorMessage && (

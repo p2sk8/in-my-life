@@ -4,6 +4,10 @@ import { describe, it, expect, vi } from 'vitest'
 import { TransactionCard } from '../../expenses/expense-item'
 import type { Expense } from '../../expenses/types'
 
+vi.mock('@tanstack/react-router', () => ({
+  useNavigate: () => vi.fn(),
+}))
+
 const expense: Expense = {
   id: 1,
   user_id: '1',
@@ -26,6 +30,7 @@ const income: Expense = {
 function renderCard(overrides = {}) {
   const defaults = {
     expense,
+    brands: [],
     isEditing: false,
     isSaving: false,
     onStartEdit: vi.fn(),

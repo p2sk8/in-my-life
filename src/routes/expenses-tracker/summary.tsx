@@ -42,6 +42,7 @@ function SummaryPage() {
             expenseBreakdown={expenseBreakdown}
             onPrevMonth={goPrevMonth}
             onNextMonth={goNextMonth}
+            expenses={expenses}
           />
         </div>
       </div>

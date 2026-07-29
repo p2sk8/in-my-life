@@ -12,9 +12,10 @@ import {
   formatCurrency,
   formatDate,
 } from './types'
-import type { Expense } from './types'
+import type { Expense, Brand } from './types'
 import { useCategoryPickerMode } from './category-picker-provider'
 import { CategoryPickerModal } from './category-picker-modal'
+import { BrandSelector } from './brand-selector'
 
 function parseDate(dateStr: string): Date {
   const [y, m, d] = dateStr.split('-').map(Number)
@@ -27,6 +28,7 @@ function dateToString(date: Date): string {
 
 interface TransactionCardProps {
   expense: Expense
+  brands: Brand[]
   isEditing: boolean
   isSaving: boolean
   onStartEdit: () => void
@@ -35,6 +37,7 @@ interface TransactionCardProps {
     type?: 'income' | 'expense'
     description: string
     category: string
+    brand_id?: number | null
     date: string
   }) => void
   onCancelEdit: () => void
@@ -43,6 +46,7 @@ interface TransactionCardProps {
 
 export function TransactionCard({
   expense,
+  brands,
   isEditing,
   isSaving,
   onStartEdit,
@@ -53,6 +57,7 @@ export function TransactionCard({
   const Icon = CATEGORY_ICONS[expense.category] ?? CATEGORY_ICONS.Other
   const color = CATEGORY_COLORS[expense.category] ?? CATEGORY_COLORS.Other
   const isIncome = expense.type === 'income'
+  const brandData = expense.brand_id ? brands.find((b) => b.id === expense.brand_id) : undefined
 
   return (
     <motion.div
@@ -71,12 +76,13 @@ export function TransactionCard({
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2 }}
           >
-            <TransactionEditForm
-              expense={expense}
-              onSave={onSave}
-              onCancel={onCancelEdit}
-              isSaving={isSaving}
-            />
+              <TransactionEditForm
+                expense={expense}
+                brands={brands}
+                onSave={onSave}
+                onCancel={onCancelEdit}
+                isSaving={isSaving}
+              />
           </motion.div>
         ) : (
           <motion.div
@@ -88,18 +94,31 @@ export function TransactionCard({
           >
             <div className="flex items-center gap-3 rounded-box bg-base-100 p-3 shadow-xs border border-base-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0">
               <div
-                className="flex size-10 shrink-0 items-center justify-center rounded-lg"
-                style={{ backgroundColor: color + '18' }}
+                className="flex size-10 shrink-0 items-center justify-center rounded-lg overflow-hidden"
+                style={brandData?.logo_url ? { backgroundColor: CATEGORY_COLORS.Other + '18' } : { backgroundColor: color + '18' }}
               >
-                <Icon className="size-5" style={{ color }} />
+                {brandData?.logo_url ? (
+                  <img src={brandData.logo_url} alt={brandData.name} className="size-full object-contain p-1.5" />
+                ) : (
+                  <Icon className="size-5" style={{ color }} />
+                )}
               </div>
 
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-base-content truncate">
                   {expense.description}
                 </p>
-                <p className="text-xs text-base-content/50">
-                  {expense.category} &middot; {formatDate(expense.date)}
+                <p className="text-xs text-base-content/50 flex items-center gap-1.5">
+                  {brandData && (
+                    <span className="flex items-center gap-1">
+                      <Icon className="size-3" style={{ color }} />
+                      <span className="hidden sm:inline">{brandData.name}</span>
+                      <span aria-hidden="true" className="hidden sm:inline">&middot;</span>
+                    </span>
+                  )}
+                  <span>{expense.category}</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{formatDate(expense.date)}</span>
                 </p>
               </div>
 
@@ -137,16 +156,19 @@ export function TransactionCard({
 
 function TransactionEditForm({
   expense,
+  brands,
   onSave,
   onCancel,
   isSaving,
 }: {
   expense: Expense
+  brands: Brand[]
   onSave: (data: {
     amount: number
     type?: 'income' | 'expense'
     description: string
     category: string
+    brand_id?: number | null
     date: string
   }) => void
   onCancel: () => void
@@ -155,14 +177,18 @@ function TransactionEditForm({
   const [amount, setAmount] = useState(String(expense.amount))
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
+  const [brand, setBrand] = useState<number | null>(expense.brand_id ?? null)
   const [date, setDate] = useState(parseDate(expense.date))
   const [type, setType] = useState(expense.type)
   const [isOpen, setIsOpen] = useState(false)
+  const [brandOpen, setBrandOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
   const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
+  const brandDropdownRef = useClickOutside<HTMLDivElement>(() => setBrandOpen(false))
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
   const { mode } = useCategoryPickerMode()
   const categoryModalRef = useRef<HTMLDialogElement>(null)
+  const brandModalRef = useRef<HTMLDialogElement>(null)
 
   function handleSave() {
     const amt = parseFloat(amount)
@@ -173,8 +199,18 @@ function TransactionEditForm({
       type,
       description: description.trim(),
       category,
+      brand_id: brand,
       date: dateToString(date),
     })
+  }
+
+  function handleBrandSelect(selected: Brand | null) {
+    if (selected) {
+      setBrand(selected.id)
+      setCategory(selected.category)
+    } else {
+      setBrand(null)
+    }
   }
 
   return (
@@ -269,6 +305,16 @@ function TransactionEditForm({
               </AnimatePresence>
             </div>
           )}
+          <BrandSelector
+            brands={brands}
+            value={brand}
+            onChange={handleBrandSelect}
+            isOpen={brandOpen}
+            onToggle={() => setBrandOpen(!brandOpen)}
+            onClose={() => setBrandOpen(false)}
+            dropdownRef={brandDropdownRef}
+            dialogRef={brandModalRef}
+          />
         </div>
         <div className="flex gap-2">
           <input
