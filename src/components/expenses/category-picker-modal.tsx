@@ -14,12 +14,12 @@ export function CategoryPickerModal({
 }: CategoryPickerModalProps) {
   return (
     <dialog ref={dialogRef} className="modal">
-      <div className="modal-box">
+      <div className="modal-box shadow-none">
         <h3 className="text-lg font-semibold">Select category</h3>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button
             onClick={() => onSelect(null)}
-            className={`btn btn-sm justify-start gap-2 border text-left font-normal ${
+            className={`btn btn-sm justify-start gap-2 border text-left font-normal shadow-none ${
               selected === null
                 ? 'border-primary bg-primary/10 text-primary'
                 : 'border-base-300 bg-base-100 text-base-content'
@@ -35,7 +35,7 @@ export function CategoryPickerModal({
               <button
                 key={cat}
                 onClick={() => onSelect(cat)}
-                className={`btn btn-sm justify-start gap-2 border text-left font-normal ${
+                className={`btn btn-sm justify-start gap-2 border text-left font-normal shadow-none ${
                   isSelected
                     ? 'border-primary bg-primary/10 text-primary'
                     : 'border-base-300 bg-base-100 text-base-content'
