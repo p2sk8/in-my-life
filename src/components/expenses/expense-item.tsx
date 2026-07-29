@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { Pencil, Trash2, Check, X, ChevronDown } from 'lucide-react'
 import { DayPicker } from 'react-day-picker'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -13,6 +13,8 @@ import {
   formatDate,
 } from './types'
 import type { Expense } from './types'
+import { useCategoryPickerMode } from './category-picker-provider'
+import { CategoryPickerModal } from './category-picker-modal'
 
 function parseDate(dateStr: string): Date {
   const [y, m, d] = dateStr.split('-').map(Number)
@@ -159,6 +161,8 @@ function TransactionEditForm({
   const [dateOpen, setDateOpen] = useState(false)
   const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
+  const { mode } = useCategoryPickerMode()
+  const categoryModalRef = useRef<HTMLDialogElement>(null)
 
   function handleSave() {
     const amt = parseFloat(amount)
@@ -202,48 +206,69 @@ function TransactionEditForm({
             inputMode="decimal"
             autoComplete="off"
           />
-          <div ref={dropdownRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
-            >
-              {category}
-              <ChevronDown className="size-4" />
-            </button>
-            <AnimatePresence>
-              {isOpen && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: -4 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: -4 }}
-                  transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto origin-top-right"
-                >
-                  {ALL_CATEGORIES.map((cat) => {
-                    const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
-                    const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
-                    return (
-                      <button
-                        type="button"
-                        key={cat}
-                        onClick={() => {
-                          setCategory(cat)
-                          setIsOpen(false)
-                        }}
-                        className={`btn btn-ghost btn-xs justify-start text-left ${
-                          category === cat ? 'bg-primary/10 text-primary' : ''
-                        }`}
-                      >
-                        <Icon className="size-4 shrink-0" style={{ color }} />
-                        {cat}
-                      </button>
-                    )
-                  })}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {mode === 'modal' ? (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => categoryModalRef.current?.showModal()}
+                className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
+              >
+                {category}
+                <ChevronDown className="size-4" />
+              </button>
+              <CategoryPickerModal
+                dialogRef={categoryModalRef}
+                selected={category}
+                onSelect={(cat) => {
+                  if (cat) setCategory(cat)
+                  categoryModalRef.current?.close()
+                }}
+              />
+            </div>
+          ) : (
+            <div ref={dropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
+              >
+                {category}
+                <ChevronDown className="size-4" />
+              </button>
+              <AnimatePresence>
+                {isOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
+                    className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto origin-top-right"
+                  >
+                    {ALL_CATEGORIES.map((cat) => {
+                      const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
+                      const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
+                      return (
+                        <button
+                          type="button"
+                          key={cat}
+                          onClick={() => {
+                            setCategory(cat)
+                            setIsOpen(false)
+                          }}
+                          className={`btn btn-ghost btn-xs justify-start text-left ${
+                            category === cat ? 'bg-primary/10 text-primary' : ''
+                          }`}
+                        >
+                          <Icon className="size-4 shrink-0" style={{ color }} />
+                          {cat}
+                        </button>
+                      )
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
         <div className="flex gap-2">
           <input

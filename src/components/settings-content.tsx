@@ -5,6 +5,7 @@ import { useAuth } from './auth-provider'
 import { useReducedMotion } from './reduced-motion-provider'
 import { ThemeSelector } from './theme-selector'
 import { FontSelector } from './font-selector'
+import { useCategoryPickerMode } from './expenses/category-picker-provider'
 
 const SWATCHES = [
   { label: 'Primary', var: '--color-primary' },
@@ -92,6 +93,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export function SettingsContent({ onClose }: { onClose?: () => void }) {
   const { user, isAuthenticated, isPending, signOut } = useAuth()
   const { reducedMotion, setReducedMotion } = useReducedMotion()
+  const { mode, setMode } = useCategoryPickerMode()
 
   return (
     <div className="space-y-6">
@@ -158,6 +160,58 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
               The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor
               jugs.
             </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Expenses Tracker">
+        <div className="space-y-3">
+          <p className="text-sm text-base-content/60">
+            Choose how to pick categories when adding or filtering transactions.
+          </p>
+          <div className="flex gap-3">
+            <label
+              className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-all ${
+                mode === 'dropdown'
+                  ? 'border-primary bg-primary/5'
+                  : 'border-base-300 bg-base-100'
+              }`}
+            >
+              <input
+                type="radio"
+                name="categoryPickerMode"
+                className="radio radio-primary radio-sm"
+                checked={mode === 'dropdown'}
+                onChange={() => setMode('dropdown')}
+              />
+              <div>
+                <p className="text-sm font-medium">Dropdown</p>
+                <p className="text-xs text-base-content/50">
+                  Quick inline list below the button
+                </p>
+              </div>
+            </label>
+            <label
+              className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-all ${
+                mode === 'modal'
+                  ? 'border-primary bg-primary/5'
+                  : 'border-base-300 bg-base-100'
+              }`}
+            >
+              <input
+                type="radio"
+                name="categoryPickerMode"
+                className="radio radio-primary radio-sm"
+                checked={mode === 'modal'}
+                onChange={() => setMode('modal')}
+              />
+              <div>
+                <p className="text-sm font-medium">Modal</p>
+                <p className="text-xs text-base-content/50">
+                  Full screen-centered popup
+                </p>
+              </div>
+            </label>
           </div>
         </div>
       </Section>

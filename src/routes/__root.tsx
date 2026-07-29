@@ -7,6 +7,7 @@ import { AuthProvider } from '../components/auth-provider'
 import { ErrorBoundary } from '../components/error-boundary'
 import { Navbar } from '../components/navbar'
 import { ReducedMotionProvider } from '../components/reduced-motion-provider'
+import { CategoryPickerProvider } from '../components/expenses/category-picker-provider'
 
 const OG_IMAGE = '/og-image.svg'
 
@@ -132,12 +133,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         </a>
         <AuthProvider>
           <ReducedMotionProvider>
-            <div className="flex min-h-dvh flex-col">
-              <Navbar />
-              <main id="main-content" className="flex-1">
-                <ErrorBoundary>{children}</ErrorBoundary>
-              </main>
-            </div>
+            <CategoryPickerProvider>
+              <div className="flex min-h-dvh flex-col">
+                <Navbar />
+                <main id="main-content" className="flex-1">
+                  <ErrorBoundary>{children}</ErrorBoundary>
+                </main>
+              </div>
+            </CategoryPickerProvider>
           </ReducedMotionProvider>
         </AuthProvider>
         <TanStackDevtools
