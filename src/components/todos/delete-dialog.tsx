@@ -1,4 +1,5 @@
 import type { RefObject } from 'react'
+import { Modal } from '../modal'
 
 interface DeleteDialogProps {
   dialogRef: RefObject<HTMLDialogElement | null>
@@ -16,32 +17,27 @@ export function DeleteDialog({
   onCancel,
 }: DeleteDialogProps) {
   return (
-    <dialog ref={dialogRef} className="modal">
-      <div className="modal-box">
-        <h3 className="text-lg font-semibold">Delete todo?</h3>
-        <p className="py-3 text-sm text-base-content/60">
-          This will permanently delete &ldquo;{pendingName}&rdquo;.
-        </p>
-        <div className="modal-action">
-          <button onClick={onCancel} className="btn btn-ghost btn-sm">
-            Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={isPending}
-            className="btn btn-error btn-sm"
-          >
-            {isPending ? (
-              <span className="loading loading-spinner loading-sm" />
-            ) : (
-              'Delete'
-            )}
-          </button>
-        </div>
-      </div>
-      <form method="dialog" className="modal-backdrop">
-        <button onClick={onCancel}>close</button>
-      </form>
-    </dialog>
+    <Modal dialogRef={dialogRef} onClose={onCancel}>
+      <h3 className="text-lg font-semibold">Delete todo?</h3>
+      <p className="py-3 text-sm text-base-content/60">
+        This will permanently delete &ldquo;{pendingName}&rdquo;.
+      </p>
+      <Modal.Actions>
+        <button onClick={onCancel} className="btn btn-ghost btn-sm">
+          Cancel
+        </button>
+        <button
+          onClick={onConfirm}
+          disabled={isPending}
+          className="btn btn-error btn-sm"
+        >
+          {isPending ? (
+            <span className="loading loading-spinner loading-sm" />
+          ) : (
+            'Delete'
+          )}
+        </button>
+      </Modal.Actions>
+    </Modal>
   )
 }

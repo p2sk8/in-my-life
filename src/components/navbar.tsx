@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Settings } from 'lucide-react'
 import { SettingsModal } from './settings-modal'
 import { CatSvg } from './cute-cat'
 
 export function Navbar() {
-  const [settingsOpen, setSettingsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -39,16 +37,8 @@ export function Navbar() {
         </Link>
       </div>
       <div className="navbar-end">
-        <button
-          onClick={() => setSettingsOpen(true)}
-          className="btn btn-ghost btn-xs md:btn-sm btn-square"
-          aria-label="Settings"
-        >
-          <Settings className="size-4 md:size-5" aria-hidden="true" />
-        </button>
+        <SettingsModal />
       </div>
-
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   )
 }

@@ -72,6 +72,13 @@ body {
 dialog.modal {
   overscroll-behavior: contain;
 }
+dialog.modal .modal-box {
+  transition-duration: 100ms !important;
+}
+dialog.modal::backdrop,
+dialog.modal + .modal-backdrop {
+  transition-duration: 100ms !important;
+}
 
 .text-balance {
   text-wrap: balance;

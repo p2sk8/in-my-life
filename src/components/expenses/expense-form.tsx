@@ -167,18 +167,10 @@ export function QuickTransaction({
               onClick={() => categoryModalRef.current?.showModal()}
               className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
             >
-              {selectedBrand ? (
-                <span className="flex items-center gap-1.5">
-                  {selectedBrand.logo_url ? (
-                    <img src={selectedBrand.logo_url} alt="" className="size-4 rounded-full object-contain" />
-                  ) : (
-                    (() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" /> })()
-                  )}
-                  <span>{selectedBrand.name}</span>
-                </span>
-              ) : (
-                category
-              )}
+                  <span className="flex items-center gap-1.5">
+                    {(() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" style={{ color: CATEGORY_COLORS[category] }} /> })()}
+                    <span>{category}</span>
+                  </span>
               <ChevronDown className="size-4" />
             </button>
             <CategoryPickerModal
@@ -197,18 +189,10 @@ export function QuickTransaction({
               onClick={() => setIsOpen(!isOpen)}
               className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
             >
-              {selectedBrand ? (
-                <span className="flex items-center gap-1.5">
-                  {selectedBrand.logo_url ? (
-                    <img src={selectedBrand.logo_url} alt="" className="size-4 rounded-full object-contain" />
-                  ) : (
-                    (() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" /> })()
-                  )}
-                  <span>{selectedBrand.name}</span>
-                </span>
-              ) : (
-                category
-              )}
+              <span className="flex items-center gap-1.5">
+                    {(() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" style={{ color: CATEGORY_COLORS[category] }} /> })()}
+                    <span>{category}</span>
+                  </span>
               <ChevronDown className="size-4" />
             </button>
             <AnimatePresence>
