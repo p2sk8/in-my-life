@@ -9,12 +9,13 @@ import { requireAuth } from '#/lib/auth'
 import { expensesQueryOptions, useCreateExpense, useUpdateExpense, useDeleteExpense } from '#/queries/expenses'
 import { brandsQueryOptions } from '#/queries/brands'
 import { useMonthParams, useMonthlyExpenses, useMonthlyTotals } from '#/hooks/use-month-params'
+import { useMediaQuery } from '#/hooks/use-media-query'
 import { useClickOutside } from '#/hooks/use-click-outside'
 import { Header } from '#/components/expenses/month-summary'
 import { QuickTransaction } from '#/components/expenses/expense-form'
 import { TransactionCard } from '#/components/expenses/expense-item'
 import { FilterBar } from '#/components/expenses/filter-bar'
-import { DeleteDialog } from '#/components/expenses/delete-dialog'
+import { ConfirmDeleteDialog } from '#/components/shared/confirm-delete-dialog'
 import { ExpensesChart } from '#/components/expenses/expenses-chart'
 import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
 
@@ -37,6 +38,7 @@ const sortOptions = [
 
 function ExpensesTracker() {
   const navigate = useNavigate()
+  const isDesktop = useMediaQuery('(min-width: 768px)')
   const deleteDialogRef = useRef<HTMLDialogElement>(null)
   const [pendingDelete, setPendingDelete] = useState<{
     id: number
@@ -154,11 +156,11 @@ function ExpensesTracker() {
         errorMessage={addError}
       />
 
-      <div className="hidden md:block">
+      {isDesktop && (
         <div className="rounded-2xl border border-base-200 bg-base-100 p-5 shadow-xs">
           <ExpensesChart expenses={expenses ?? []} currentMonth={currentMonth} />
         </div>
-      </div>
+      )}
 
       <FilterBar
         selectedCategory={selectedCategory}
@@ -335,9 +337,10 @@ function ExpensesTracker() {
   return (
     <div className="min-h-dvh bg-base-200">
       <div className="mx-auto max-w-5xl px-4 py-6">
-        <DeleteDialog
+        <ConfirmDeleteDialog
           dialogRef={deleteDialogRef}
-          pendingDescription={pendingDelete?.desc ?? null}
+          itemName={pendingDelete?.desc ?? null}
+          itemLabel="transaction"
           isPending={deleteExpense.isPending}
           onConfirm={handleConfirmDelete}
           onCancel={handleCancelDelete}

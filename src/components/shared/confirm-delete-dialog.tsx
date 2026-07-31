@@ -1,26 +1,28 @@
 import type { RefObject } from 'react'
 import { Modal } from '../modal'
 
-interface DeleteDialogProps {
+interface ConfirmDeleteDialogProps {
   dialogRef: RefObject<HTMLDialogElement | null>
-  pendingName: string | null
+  itemName: string | null
+  itemLabel: string
   isPending: boolean
   onConfirm: () => void
   onCancel: () => void
 }
 
-export function DeleteDialog({
+export function ConfirmDeleteDialog({
   dialogRef,
-  pendingName,
+  itemName,
+  itemLabel,
   isPending,
   onConfirm,
   onCancel,
-}: DeleteDialogProps) {
+}: ConfirmDeleteDialogProps) {
   return (
     <Modal dialogRef={dialogRef} onClose={onCancel}>
-      <h3 className="text-lg font-semibold">Delete todo?</h3>
+      <h3 className="text-lg font-semibold">Delete {itemLabel}?</h3>
       <p className="py-3 text-sm text-base-content/60">
-        This will permanently delete &ldquo;{pendingName}&rdquo;.
+        This will permanently delete &ldquo;{itemName}&rdquo;.
       </p>
       <Modal.Actions>
         <button onClick={onCancel} className="btn btn-ghost btn-sm">

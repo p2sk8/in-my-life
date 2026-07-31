@@ -8,7 +8,7 @@ import { requireAuth } from '../lib/auth'
 import { todosQueryOptions, useCreateTodo, useUpdateTodo, useToggleTodo, useDeleteTodo } from '../queries/todos'
 import { TodoForm } from '../components/todos/todo-form'
 import { TodoItem } from '../components/todos/todo-item'
-import { DeleteDialog } from '../components/todos/delete-dialog'
+import { ConfirmDeleteDialog } from '../components/shared/confirm-delete-dialog'
 
 export const Route = createFileRoute('/todos')({
   beforeLoad: async () => {
@@ -64,9 +64,10 @@ function Todos() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 md:py-8 space-y-6">
-      <DeleteDialog
+      <ConfirmDeleteDialog
         dialogRef={deleteDialogRef}
-        pendingName={pendingDelete?.name ?? null}
+        itemName={pendingDelete?.name ?? null}
+        itemLabel="todo"
         isPending={deleteTodo.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}

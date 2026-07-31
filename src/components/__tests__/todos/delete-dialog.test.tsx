@@ -2,27 +2,28 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { createRef } from 'react'
-import { DeleteDialog } from '../../todos/delete-dialog'
+import { ConfirmDeleteDialog } from '../../shared/confirm-delete-dialog'
 
 function renderDialog(overrides = {}) {
   const defaults = {
     dialogRef: createRef<HTMLDialogElement>(),
-    pendingName: 'Test todo',
+    itemName: 'Test todo',
+    itemLabel: 'todo',
     isPending: false,
     onConfirm: vi.fn(),
     onCancel: vi.fn(),
   }
-  return render(<DeleteDialog {...defaults} {...overrides} />)
+  return render(<ConfirmDeleteDialog {...defaults} {...overrides} />)
 }
 
-describe('DeleteDialog', () => {
+describe('ConfirmDeleteDialog', () => {
   it('renders the dialog with title', () => {
     renderDialog()
     expect(screen.getByText('Delete todo?')).toBeInTheDocument()
   })
 
-  it('shows the pending name', () => {
-    renderDialog({ pendingName: 'Buy milk' })
+  it('shows the item name', () => {
+    renderDialog({ itemName: 'Buy milk' })
     expect(screen.getByText(/Buy milk/)).toBeInTheDocument()
   })
 
@@ -58,7 +59,7 @@ describe('DeleteDialog', () => {
   })
 
   it('shows loading spinner when isPending', () => {
-    renderDialog({ isPending: true, pendingName: null })
+    renderDialog({ isPending: true, itemName: null })
     expect(document.querySelector('.loading')).toBeInTheDocument()
   })
 })

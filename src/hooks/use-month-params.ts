@@ -32,19 +32,11 @@ export function useMonthParams() {
   )
 
   const goPrevMonth = useCallback(() => {
-    setMonthOffset((m) => {
-      const next = m - 1
-      storeOffset(next)
-      return next
-    })
+    setMonthOffset((m) => m - 1)
   }, [])
 
   const goNextMonth = useCallback(() => {
-    setMonthOffset((m) => {
-      const next = m + 1
-      storeOffset(next)
-      return next
-    })
+    setMonthOffset((m) => m + 1)
   }, [])
 
   return { monthOffset, setMonthOffset, currentMonth, goPrevMonth, goNextMonth }

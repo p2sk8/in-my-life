@@ -1,19 +1,12 @@
 import { useState, useRef } from 'react'
-import { Minus, Plus, ChevronDown, Calendar } from 'lucide-react'
-import { DayPicker } from 'react-day-picker'
-import { motion, AnimatePresence } from 'framer-motion'
-import 'react-day-picker/style.css'
+import { Minus, Plus, Calendar } from 'lucide-react'
 
-import { useClickOutside } from '#/hooks/use-click-outside'
-import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from './types'
+import { dateToString } from './types'
 import type { Brand } from './types'
-import { useCategoryPickerMode } from './category-picker-provider'
-import { CategoryPickerModal } from './category-picker-modal'
+import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
+import { CategoryPicker } from '#/components/shared/category-picker'
 import { BrandSelector } from './brand-selector'
-
-function dateToString(date: Date): string {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
+import { useClickOutside } from '#/hooks/use-click-outside'
 
 interface QuickTransactionProps {
   onAdd: (data: {
@@ -40,16 +33,11 @@ export function QuickTransaction({
   const [category, setCategory] = useState('Other')
   const [brand, setBrand] = useState<number | null>(null)
   const [date, setDate] = useState(new Date())
-  const [isOpen, setIsOpen] = useState(false)
   const [brandOpen, setBrandOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
-  const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
   const brandDropdownRef = useClickOutside<HTMLDivElement>(() => setBrandOpen(false))
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
-  const { mode } = useCategoryPickerMode()
-  const categoryModalRef = useRef<HTMLDialogElement>(null)
   const brandModalRef = useRef<HTMLDialogElement>(null)
-  const selectedBrand = brand ? brands.find((b) => b.id === brand) : undefined
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
@@ -132,103 +120,19 @@ export function QuickTransaction({
             <Calendar className="size-4" aria-hidden="true" />
             {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </button>
-          <AnimatePresence>
-            {dateOpen && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: -4 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: -4 }}
-                transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="absolute left-0 z-20 mt-1 origin-top-left"
-              >
-                <DayPicker
-                  mode="single"
-                  selected={date}
-                  onSelect={(d) => {
-                    if (d) setDate(d)
-                    setDateOpen(false)
-                  }}
-                  className="react-day-picker rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg!"
-                  style={
-                    {
-                      '--rdp-accent-color': 'oklch(var(--p))',
-                      '--rdp-background-color': 'oklch(var(--pc) / 0.1)',
-                    } as React.CSSProperties
-                  }
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <AnimatedDatePicker
+            date={date}
+            isOpen={dateOpen}
+            onSelect={(d) => setDate(d)}
+            onClose={() => setDateOpen(false)}
+          />
         </div>
-        {mode === 'modal' ? (
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => categoryModalRef.current?.showModal()}
-              className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
-            >
-                  <span className="flex items-center gap-1.5">
-                    {(() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" style={{ color: CATEGORY_COLORS[category] }} /> })()}
-                    <span>{category}</span>
-                  </span>
-              <ChevronDown className="size-4" />
-            </button>
-            <CategoryPickerModal
-              dialogRef={categoryModalRef}
-              selected={category}
-              onSelect={(cat) => {
-                if (cat) setCategory(cat)
-                categoryModalRef.current?.close()
-              }}
-            />
-          </div>
-        ) : (
-          <div ref={dropdownRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
-            >
-              <span className="flex items-center gap-1.5">
-                    {(() => { const I = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.Other; return <I className="size-4" style={{ color: CATEGORY_COLORS[category] }} /> })()}
-                    <span>{category}</span>
-                  </span>
-              <ChevronDown className="size-4" />
-            </button>
-            <AnimatePresence>
-              {isOpen && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: -4 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: -4 }}
-                  transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg flex flex-col max-h-48 overflow-y-auto origin-top-right"
-                >
-                  {ALL_CATEGORIES.map((cat) => {
-                    const Icon = CATEGORY_ICONS[cat] ?? CATEGORY_ICONS.Other
-                    const color = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.Other
-                    return (
-                      <button
-                        type="button"
-                        key={cat}
-                        onClick={() => {
-                          setCategory(cat)
-                          setIsOpen(false)
-                        }}
-                        className={`btn btn-ghost btn-xs justify-start text-left ${
-                          category === cat ? 'bg-primary/10 text-primary' : ''
-                        }`}
-                      >
-                        <Icon className="size-4 shrink-0" style={{ color }} />
-                        {cat}
-                      </button>
-                    )
-                  })}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
+
+        <CategoryPicker
+          selected={category}
+          onSelect={setCategory}
+        />
+
         <BrandSelector
           brands={brands}
           value={brand}

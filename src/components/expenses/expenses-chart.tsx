@@ -14,62 +14,64 @@ import {
 import { CATEGORY_COLORS } from './types'
 import type { Expense } from './types'
 
+const CHART_MARGIN_LEFT = 44
+const CHART_MARGIN_RIGHT = 8
+
 interface ExpensesChartProps {
   expenses: Expense[]
   currentMonth: Date
 }
 
+type DayEntry = Record<string, number>
+
 export function ExpensesChart({
   expenses,
   currentMonth,
 }: ExpensesChartProps) {
-  const { data, categories, daysInMonth } = useMemo(() => {
+  const chartResult = useMemo(() => {
     const year = currentMonth.getFullYear()
     const month = currentMonth.getMonth()
-    const daysInMonth = new Date(year, month + 1, 0).getDate()
+    const totalDays = new Date(year, month + 1, 0).getDate()
+    const dayTotals = new Map<number, Record<string, number>>()
 
-    const monthly = expenses.filter((e) => {
+    for (const e of expenses) {
       const d = new Date(e.date)
-      return (
-        e.type === 'expense' &&
-        d.getMonth() === month &&
-        d.getFullYear() === year
-      )
-    })
+      if (e.type !== 'expense' || d.getMonth() !== month || d.getFullYear() !== year) continue
 
-    const categories = [...new Set(monthly.map((e) => e.category))].sort()
-
-    const data: Record<string, number>[] = []
-    for (let day = 1; day <= daysInMonth; day++) {
-      const dayExpenses = monthly.filter(
-        (e) => new Date(e.date).getDate() === day,
-      )
-      const entry: Record<string, number> = { day }
-
-      let dailyTotal = 0
-      for (const cat of categories) {
-        const catTotal = dayExpenses
-          .filter((e) => e.category === cat)
-          .reduce((sum, e) => sum + Number(e.amount), 0)
-        entry[cat] = catTotal
-        dailyTotal += catTotal
+      const day = d.getDate()
+      if (!dayTotals.has(day)) {
+        dayTotals.set(day, {})
       }
-      entry.total = dailyTotal
-      data.push(entry)
+      const entry = dayTotals.get(day)!
+      const amount = Number(e.amount)
+      entry[e.category] = (entry[e.category] || 0) + amount
+      entry.total = (entry.total || 0) + amount
     }
 
-    return { data, categories, daysInMonth }
+    const cats = Array.from(
+      new Set(expenses
+        .filter((e) => {
+          const d = new Date(e.date)
+          return e.type === 'expense' && d.getMonth() === month && d.getFullYear() === year
+        })
+        .map((e) => e.category)),
+    ).sort()
+
+    const result: DayEntry[] = []
+    for (let day = 1; day <= totalDays; day++) {
+      result.push({ day, ...dayTotals.get(day) })
+    }
+
+    return { data: result, categories: cats, daysInMonth: totalDays }
   }, [expenses, currentMonth])
 
-  const allKeys = useMemo(() => ['total', ...categories], [categories])
+  const { data, categories, daysInMonth } = chartResult
 
   const chartRef = useRef<HTMLDivElement>(null)
   const isDragging = useRef(false)
   const [hiddenKeys, setHiddenKeys] = useState<Set<string>>(new Set())
   const [zoomDomain, setZoomDomain] = useState<[number, number] | null>(null)
-  const [refArea, setRefArea] = useState<{ x1: number; x2: number } | null>(
-    null,
-  )
+  const [refArea, setRefArea] = useState<{ x1: number; x2: number } | null>(null)
 
   const visibleData = useMemo(() => {
     if (!zoomDomain) return data
@@ -94,15 +96,13 @@ export function ExpensesChart({
     const svg = chartRef.current?.querySelector('svg')
     if (!svg) return null
     const rect = svg.getBoundingClientRect()
-    const plotLeft = 44
-    const plotRight = 8
-    const plotWidth = rect.width - plotLeft - plotRight
+    const plotWidth = rect.width - CHART_MARGIN_LEFT - CHART_MARGIN_RIGHT
     if (plotWidth <= 0) return null
 
     const currentMin = zoomDomain ? zoomDomain[0] : 1
     const currentMax = zoomDomain ? zoomDomain[1] : daysInMonth
 
-    const xInPlot = clientX - rect.left - plotLeft
+    const xInPlot = clientX - rect.left - CHART_MARGIN_LEFT
     const fraction = Math.max(0, Math.min(1, xInPlot / plotWidth))
     return Math.round(currentMin + fraction * (currentMax - currentMin))
   }
@@ -160,35 +160,21 @@ export function ExpensesChart({
         )}
       </div>
       <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 pb-2">
-        {allKeys.map((key) => {
-          const isHidden = hiddenKeys.has(key)
-          const color =
-            key === 'total'
-              ? 'var(--color-base-content)'
-              : CATEGORY_COLORS[key] || '#6B7280'
-          return (
-            <button
-              key={key}
-              onClick={() => toggleKey(key)}
-              className="flex cursor-pointer items-center gap-1.5 text-xs transition-opacity"
-              style={{ opacity: isHidden ? 0.4 : 1 }}
-            >
-              <span
-                className="inline-block rounded-full"
-                style={{ width: 8, height: 8, backgroundColor: color }}
-              />
-              <span
-                className={
-                  isHidden
-                    ? 'line-through text-base-content/40'
-                    : 'text-base-content/70'
-                }
-              >
-                {key === 'total' ? 'Total' : key}
-              </span>
-            </button>
-          )
-        })}
+        <LegendButton
+          label="Total"
+          color="var(--color-base-content)"
+          isHidden={hiddenKeys.has('total')}
+          onClick={() => toggleKey('total')}
+        />
+        {categories.map((key) => (
+          <LegendButton
+            key={key}
+            label={key}
+            color={CATEGORY_COLORS[key] || '#6B7280'}
+            isHidden={hiddenKeys.has(key)}
+            onClick={() => toggleKey(key)}
+          />
+        ))}
       </div>
       <div
         ref={chartRef}
@@ -251,8 +237,7 @@ export function ExpensesChart({
                 fillOpacity={0.08}
               />
             )}
-            {allKeys.map((key) => {
-              if (key === 'total') return null
+            {categories.map((key) => {
               if (hiddenKeys.has(key)) return null
               return (
                 <Bar
@@ -271,5 +256,39 @@ export function ExpensesChart({
         </ResponsiveContainer>
       </div>
     </div>
+  )
+}
+
+function LegendButton({
+  label,
+  color,
+  isHidden,
+  onClick,
+}: {
+  label: string
+  color: string
+  isHidden: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className="flex cursor-pointer items-center gap-1.5 text-xs transition-opacity"
+      style={{ opacity: isHidden ? 0.4 : 1 }}
+    >
+      <span
+        className="inline-block rounded-full"
+        style={{ width: 8, height: 8, backgroundColor: color }}
+      />
+      <span
+        className={
+          isHidden
+            ? 'line-through text-base-content/40'
+            : 'text-base-content/70'
+        }
+      >
+        {label}
+      </span>
+    </button>
   )
 }
