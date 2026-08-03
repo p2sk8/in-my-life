@@ -55,6 +55,13 @@ function ExpensesTracker() {
   const { currentMonth, goPrevMonth, goNextMonth } = useMonthParams()
   const { data: expenses, isLoading } = useQuery(expensesQueryOptions)
   const { data: brands } = useQuery(brandsQueryOptions)
+  const sourceOptions = Array.from(
+    new Set(
+      (expenses ?? [])
+        .map((e) => e.source)
+        .filter((s): s is string => Boolean(s)),
+    ),
+  )
   const monthlyExpenses = useMonthlyExpenses(expenses, currentMonth)
   const { total: monthlyTotal, totalIncome, totalExpense, incomeBreakdown, expenseBreakdown } =
     useMonthlyTotals(monthlyExpenses)
@@ -152,6 +159,7 @@ function ExpensesTracker() {
       <QuickTransaction
         onAdd={(data) => createExpense.mutate(data)}
         brands={brands ?? []}
+        sources={sourceOptions}
         isPending={createExpense.isPending}
         errorMessage={addError}
       />
@@ -287,6 +295,7 @@ function ExpensesTracker() {
                           key={expense.id}
                           expense={expense}
                           brands={brands ?? []}
+                          sources={sourceOptions}
                           isEditing={editingId === expense.id}
                           isSaving={updateExpense.isPending}
                           onStartEdit={() => setEditingId(expense.id)}
@@ -315,6 +324,8 @@ function ExpensesTracker() {
                 <TransactionCard
                   key={expense.id}
                   expense={expense}
+                  brands={brands ?? []}
+                  sources={sourceOptions}
                   isEditing={editingId === expense.id}
                   isSaving={updateExpense.isPending}
                   onStartEdit={() => setEditingId(expense.id)}

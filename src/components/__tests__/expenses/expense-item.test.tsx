@@ -31,6 +31,7 @@ function renderCard(overrides = {}) {
   const defaults = {
     expense,
     brands: [],
+    sources: [],
     isEditing: false,
     isSaving: false,
     onStartEdit: vi.fn(),

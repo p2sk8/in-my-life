@@ -6,6 +6,7 @@ import type { Brand } from './types'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
 import { CategoryPicker } from '#/components/shared/category-picker'
 import { BrandSelector } from './brand-selector'
+import { SourceField } from './source-field'
 import { useClickOutside } from '#/hooks/use-click-outside'
 
 interface QuickTransactionProps {
@@ -15,9 +16,11 @@ interface QuickTransactionProps {
     description: string
     category: string
     brand_id?: number | null
+    source?: string | null
     date: string
   }) => void
   brands: Brand[]
+  sources: string[]
   isPending: boolean
   errorMessage: string | null
 }
@@ -25,6 +28,7 @@ interface QuickTransactionProps {
 export function QuickTransaction({
   onAdd,
   brands,
+  sources,
   isPending,
   errorMessage,
 }: QuickTransactionProps) {
@@ -32,6 +36,7 @@ export function QuickTransaction({
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('Other')
   const [brand, setBrand] = useState<number | null>(null)
+  const [source, setSource] = useState('')
   const [date, setDate] = useState(new Date())
   const [brandOpen, setBrandOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
@@ -49,12 +54,14 @@ export function QuickTransaction({
       description: desc,
       category,
       brand_id: brand,
+      source: source.trim() || null,
       date: dateToString(date),
     })
     setAmount('')
     setDescription('')
     setCategory('Other')
     setBrand(null)
+    setSource('')
     setDate(new Date())
   }
 
@@ -110,7 +117,7 @@ export function QuickTransaction({
         className="input input-bordered input-sm w-full"
       />
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <div ref={dateRef} className="relative shrink-0">
           <button
             type="button"
@@ -142,6 +149,12 @@ export function QuickTransaction({
           onClose={() => setBrandOpen(false)}
           dropdownRef={brandDropdownRef}
           dialogRef={brandModalRef}
+        />
+
+        <SourceField
+          value={source}
+          onChange={setSource}
+          sources={sources}
         />
       </div>
 

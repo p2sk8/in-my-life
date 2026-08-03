@@ -13,6 +13,7 @@ describe('QuickTransaction', () => {
       <QuickTransaction
         onAdd={vi.fn()}
         brands={[]}
+        sources={[]}
         isPending={false}
         errorMessage={null}
         {...props}

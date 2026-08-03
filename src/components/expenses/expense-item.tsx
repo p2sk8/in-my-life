@@ -9,16 +9,20 @@ import {
   parseDate,
   formatCurrency,
   formatDate,
+  getSourceColor,
+  getSourceIcon,
 } from './types'
 import type { Expense, Brand } from './types'
 import { EditableCard } from '#/components/shared/editable-card'
 import { CategoryPicker } from '#/components/shared/category-picker'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
 import { BrandSelector } from './brand-selector'
+import { SourceField } from './source-field'
 
 interface TransactionCardProps {
   expense: Expense
   brands: Brand[]
+  sources: string[]
   isEditing: boolean
   isSaving: boolean
   onStartEdit: () => void
@@ -28,6 +32,7 @@ interface TransactionCardProps {
     description: string
     category: string
     brand_id?: number | null
+    source?: string | null
     date: string
   }) => void
   onCancelEdit: () => void
@@ -37,6 +42,7 @@ interface TransactionCardProps {
 export function TransactionCard({
   expense,
   brands,
+  sources,
   isEditing,
   isSaving,
   onStartEdit,
@@ -48,6 +54,9 @@ export function TransactionCard({
   const color = CATEGORY_COLORS[expense.category] ?? CATEGORY_COLORS.Other
   const isIncome = expense.type === 'income'
   const brandData = expense.brand_id ? brands.find((b) => b.id === expense.brand_id) : undefined
+  const sourceName = expense.source ?? null
+  const SourceIcon = sourceName ? getSourceIcon(sourceName) : null
+  const sourceColor = sourceName ? getSourceColor(sourceName) : ''
 
   const view = (
     <div className="flex items-center gap-3 rounded-box bg-base-100 p-3 shadow-xs border border-base-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0">
@@ -76,6 +85,13 @@ export function TransactionCard({
           )}
           <span>{expense.category}</span>
           <span aria-hidden="true">&middot;</span>
+          {SourceIcon && sourceName && (
+            <span className="flex items-center gap-1">
+              <SourceIcon className="size-3" style={{ color: sourceColor }} />
+              <span className="hidden sm:inline">{sourceName}</span>
+              <span aria-hidden="true" className="hidden sm:inline">&middot;</span>
+            </span>
+          )}
           <span>{formatDate(expense.date)}</span>
         </p>
       </div>
@@ -111,6 +127,7 @@ export function TransactionCard({
     <TransactionEditForm
       expense={expense}
       brands={brands}
+      sources={sources}
       onSave={onSave}
       onCancel={onCancelEdit}
       isSaving={isSaving}
@@ -123,18 +140,21 @@ export function TransactionCard({
 function TransactionEditForm({
   expense,
   brands,
+  sources,
   onSave,
   onCancel,
   isSaving,
 }: {
   expense: Expense
   brands: Brand[]
+  sources: string[]
   onSave: (data: {
     amount: number
     type?: 'income' | 'expense'
     description: string
     category: string
     brand_id?: number | null
+    source?: string | null
     date: string
   }) => void
   onCancel: () => void
@@ -144,6 +164,7 @@ function TransactionEditForm({
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
   const [brand, setBrand] = useState<number | null>(expense.brand_id ?? null)
+  const [source, setSource] = useState(expense.source ?? '')
   const [date, setDate] = useState(parseDate(expense.date))
   const [type, setType] = useState(expense.type)
   const [brandOpen, setBrandOpen] = useState(false)
@@ -162,6 +183,7 @@ function TransactionEditForm({
       description: description.trim(),
       category,
       brand_id: brand,
+      source: source.trim() || null,
       date: dateToString(date),
     })
   }
@@ -178,7 +200,7 @@ function TransactionEditForm({
   return (
     <div className="rounded-box bg-base-100 p-3 shadow-xs border border-base-200">
       <div className="space-y-2">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
@@ -200,7 +222,7 @@ function TransactionEditForm({
             step="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="input input-bordered input-sm flex-1"
+            className="input input-bordered input-sm flex-1 min-w-20"
             inputMode="decimal"
             autoComplete="off"
           />
@@ -218,6 +240,11 @@ function TransactionEditForm({
             onClose={() => setBrandOpen(false)}
             dropdownRef={brandDropdownRef}
             dialogRef={brandModalRef}
+          />
+          <SourceField
+            value={source}
+            onChange={setSource}
+            sources={sources}
           />
         </div>
         <div className="flex gap-2">
