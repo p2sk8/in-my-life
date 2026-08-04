@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Plus, Check, ChevronDown } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 import { useClickOutside } from '#/hooks/use-click-outside'
+import { useCategoryPickerMode } from './category-picker-provider'
 import { DEFAULT_SOURCES, getSourceColor, getSourceIcon } from './types'
+import { SourcePickerModal } from './source-picker-modal'
 
 interface SourceFieldProps {
   value: string
@@ -16,9 +18,18 @@ export function SourceField({ value, onChange, sources }: SourceFieldProps) {
   const [customMode, setCustomMode] = useState(false)
   const [draft, setDraft] = useState('')
   const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
+  const modalRef = useRef<HTMLDialogElement>(null)
+  const { mode } = useCategoryPickerMode()
 
   const defaultSourceList = DEFAULT_SOURCES as readonly string[]
   const customSources = sources.filter((s) => !defaultSourceList.includes(s))
+
+  function startCustom() {
+    setDraft(value)
+    setCustomMode(true)
+    setIsOpen(false)
+    modalRef.current?.close()
+  }
 
   function commitCustom() {
     const trimmed = draft.trim()
@@ -27,8 +38,37 @@ export function SourceField({ value, onChange, sources }: SourceFieldProps) {
       setDraft('')
     }
     setCustomMode(false)
-    setIsOpen(false)
   }
+
+  const trigger = (
+    <button
+      type="button"
+      onClick={() => {
+        if (mode === 'modal') {
+          modalRef.current?.showModal()
+        } else {
+          setIsOpen(!isOpen)
+        }
+      }}
+      className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
+    >
+      <span className="flex items-center gap-1.5">
+        {value ? (
+          <>
+            {(() => {
+              const Icon = getSourceIcon(value)
+              const color = getSourceColor(value)
+              return <Icon className="size-3.5" style={{ color }} />
+            })()}
+            <span className="max-w-20 truncate">{value}</span>
+          </>
+        ) : (
+          <span className="text-base-content/40">Source</span>
+        )}
+      </span>
+      <ChevronDown className="size-4" />
+    </button>
+  )
 
   if (customMode) {
     return (
@@ -60,30 +100,27 @@ export function SourceField({ value, onChange, sources }: SourceFieldProps) {
     )
   }
 
-  const SourceTriggerIcon = value ? getSourceIcon(value) : null
-  const sourceColor = value ? getSourceColor(value) : ''
+  if (mode === 'modal') {
+    return (
+      <div className="relative">
+        {trigger}
+        <SourcePickerModal
+          dialogRef={modalRef}
+          value={value}
+          sources={sources}
+          onSelect={(v) => {
+            onChange(v)
+            modalRef.current?.close()
+          }}
+          onCustom={startCustom}
+        />
+      </div>
+    )
+  }
 
   return (
     <div ref={dropdownRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
-      >
-        <span className="flex items-center gap-1.5">
-          {value ? (
-            <>
-              {SourceTriggerIcon && (
-                <SourceTriggerIcon className="size-3.5" style={{ color: sourceColor }} />
-              )}
-              <span className="max-w-20 truncate">{value}</span>
-            </>
-          ) : (
-            <span className="text-base-content/40">Source</span>
-          )}
-        </span>
-        <ChevronDown className="size-4" />
-      </button>
+      {trigger}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -151,11 +188,7 @@ export function SourceField({ value, onChange, sources }: SourceFieldProps) {
             <div className="border-t border-base-300 my-1" />
             <button
               type="button"
-              onClick={() => {
-                setIsOpen(false)
-                setDraft(value)
-                setCustomMode(true)
-              }}
+              onClick={startCustom}
               className="btn btn-ghost btn-xs justify-start text-left gap-2 text-primary"
             >
               <Plus className="size-3.5" />
