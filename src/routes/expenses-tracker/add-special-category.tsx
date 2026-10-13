@@ -26,7 +26,7 @@ function AddSpecialCategory() {
 
   const [name, setName] = useState('')
   const [logoUrl, setLogoUrl] = useState('')
-  const [category, setCategory] = useState(ALL_CATEGORIES[0])
+  const [category, setCategory] = useState<string>(ALL_CATEGORIES[0])
   const [catOpen, setCatOpen] = useState(false)
   const catDropdownRef = useClickOutside<HTMLDivElement>(() => setCatOpen(false))
   const { mode } = useCategoryPickerMode()

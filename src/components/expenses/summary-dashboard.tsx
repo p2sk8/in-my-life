@@ -65,7 +65,7 @@ function DonutChart({
                 borderRadius: 'var(--radius-box, 0.5rem)',
                 fontSize: '13px',
               }}
-              formatter={(value: number) => formatCurrency(value)}
+              formatter={(value) => formatCurrency(Number(value))}
             />
           </PieChart>
         </ResponsiveContainer>

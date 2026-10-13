@@ -79,6 +79,16 @@ function Todos() {
         isError={createTodo.isError}
       />
 
+      {deleteError && (
+        <ErrorAlert
+          message={`Couldn't delete todo: ${deleteError}`}
+          onDismiss={() => setDeleteError(null)}
+        />
+      )}
+      {(updateTodo.isError || toggleTodo.isError) && (
+        <ErrorAlert message="Couldn't update todo. Please try again." />
+      )}
+
       {isLoading ? (
         <div className="space-y-2">
           {[1, 2, 3].map((i) => (
@@ -100,13 +110,13 @@ function Todos() {
           className="flex flex-col items-center gap-2 py-12 text-center"
         >
           <ListTodo className="size-8 text-base-content/20" />
-          <p className="text-sm text-base-content/40">No todos yet</p>
+          <p className="text-sm text-base-content/50">No todos yet. Add your first task above.</p>
         </motion.div>
       ) : (
         <div className="space-y-6">
           {activeTodos.length > 0 && (
             <div>
-              <h3 className="mb-3 text-sm md:text-base font-medium">
+              <h3 className="mb-3 text-sm md:text-base font-semibold">
                 To do ({activeTodos.length})
               </h3>
               <div className="space-y-2">
@@ -135,7 +145,7 @@ function Todos() {
 
           {completedTodos.length > 0 && (
             <div>
-              <h3 className="mb-3 text-sm md:text-base font-medium text-base-content/40">
+              <h3 className="mb-3 text-sm md:text-base font-semibold text-base-content/50">
                 Done ({completedTodos.length})
               </h3>
               <div className="space-y-2">

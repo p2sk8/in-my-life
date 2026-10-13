@@ -39,7 +39,7 @@ export function Header({
         <div className="flex items-center gap-2">
           <button
             onClick={onPrevMonth}
-            className="btn btn-ghost btn-sm btn-square text-base-content/40"
+            className="btn btn-ghost btn-sm btn-square text-base-content/60"
             aria-label="Previous month"
           >
             <ChevronLeft className="size-5" />
@@ -49,7 +49,7 @@ export function Header({
           </p>
           <button
             onClick={onNextMonth}
-            className="btn btn-ghost btn-sm btn-square text-base-content/40"
+            className="btn btn-ghost btn-sm btn-square text-base-content/60"
             aria-label="Next month"
           >
             <ChevronRight className="size-5" />

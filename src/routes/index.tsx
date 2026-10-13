@@ -85,7 +85,7 @@ function Home() {
             </span>
           </Link>
         )}
-        <h1 className="text-xs font-medium uppercase tracking-wider text-base-content/30">
+        <h1 className="px-1 text-xs font-semibold uppercase tracking-wider text-base-content/50">
           Apps
         </h1>
         {apps.map(
@@ -117,7 +117,7 @@ function Home() {
                 >
                   {label}
                 </p>
-                <p className="text-xs text-base-content/50">{description}</p>
+                <p className="text-xs text-base-content/60">{description}</p>
               </div>
               <span
                 className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${arrowClass}`}
