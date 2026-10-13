@@ -13,6 +13,9 @@ import {
   ShoppingBasket,
   GraduationCap,
   MoreHorizontal,
+  Wallet,
+  Banknote,
+  Smartphone,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -24,6 +27,7 @@ export interface Expense {
   description: string
   category: string
   brand_id?: number | null
+  source?: string | null
   date: string
   created_at: string
 }
@@ -96,6 +100,26 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Other: MoreHorizontal,
 }
 
+export const SOURCE_ICONS: Partial<Record<string, LucideIcon>> = {
+  Cash: Banknote,
+  'Mobile Banking': Smartphone,
+}
+
+export const SOURCE_COLORS: Partial<Record<string, string>> = {
+  Cash: '#10B981',
+  'Mobile Banking': '#3B82F6',
+}
+
+export const DEFAULT_SOURCES = ['Cash', 'Mobile Banking'] as const
+
+export function getSourceIcon(name: string): LucideIcon {
+  return SOURCE_ICONS[name] ?? Wallet
+}
+
+export function getSourceColor(name: string): string {
+  return SOURCE_COLORS[name] ?? '#8B5CF6'
+}
+
 export interface CategoryBreakdownItem {
   category: string
   type: 'income' | 'expense'
@@ -145,4 +169,13 @@ export function formatDate(dateStr: string) {
 
 export function getMonthYear(date: Date) {
   return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+}
+
+export function dateToString(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+export function parseDate(dateStr: string): Date {
+  const [y, m, d] = dateStr.split('-').map(Number)
+  return new Date(y, m - 1, d)
 }

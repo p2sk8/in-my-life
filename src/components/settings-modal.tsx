@@ -1,62 +1,44 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { Link } from '@tanstack/react-router'
-import { X, ExternalLink } from 'lucide-react'
+import { Settings, ExternalLink } from 'lucide-react'
+import { Modal } from './modal'
 import { SettingsContent } from './settings-content'
 
-interface SettingsModalProps {
-  open: boolean
-  onClose: () => void
-}
-
-export function SettingsModal({ open, onClose }: SettingsModalProps) {
+export function SettingsModal() {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (open) {
-      if (!dialog.open) dialog.showModal()
-    } else {
-      if (dialog.open) dialog.close()
-    }
-  }, [open])
+  function close() {
+    dialogRef.current?.close()
+  }
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="modal"
-      onClose={onClose}
-    >
-      <div className="modal-box max-w-5xl w-full max-h-[85vh] overflow-y-hidden p-0 flex flex-col">
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-base-100 border-b border-base-200 px-4 md:px-6 py-3 md:py-4 shrink-0">
-          <div>
-            <h2 className="font-display text-lg md:text-xl">Settings</h2>
-          </div>
+    <>
+      <button
+        onClick={() => dialogRef.current?.showModal()}
+        className="btn btn-ghost btn-xs md:btn-sm btn-square"
+        aria-label="Settings"
+      >
+        <Settings className="size-4 md:size-5" aria-hidden="true" />
+      </button>
+      <Modal dialogRef={dialogRef} boxClassName="max-w-5xl w-full max-h-[85vh] overflow-y-hidden p-0 flex flex-col">
+        <Modal.Header>
+          <Modal.Title>Settings</Modal.Title>
           <div className="flex items-center gap-2">
             <Link
               to="/settings"
-              onClick={onClose}
+              onClick={close}
               className="btn btn-ghost btn-xs md:btn-sm gap-1.5"
             >
               <ExternalLink className="size-3.5" />
               <span className="hidden sm:inline">Open full page</span>
             </Link>
-            <button
-              onClick={onClose}
-              className="btn btn-sm btn-circle btn-ghost"
-              aria-label="Close"
-            >
-              <X className="size-4" />
-            </button>
+            <Modal.Close />
           </div>
-        </div>
-        <div className="overflow-y-auto p-4 md:p-6">
-          <SettingsContent onClose={onClose} />
-        </div>
-      </div>
-      <form className="modal-backdrop">
-        <button onClick={onClose}>close</button>
-      </form>
-    </dialog>
+        </Modal.Header>
+        <Modal.Body>
+          <SettingsContent onClose={close} />
+        </Modal.Body>
+      </Modal>
+    </>
   )
 }

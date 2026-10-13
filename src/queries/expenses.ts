@@ -24,6 +24,7 @@ export function useCreateExpense() {
       description: string
       category: string
       brand_id?: number | null
+      source?: string | null
       date: string
     }) => {
       const { error } = await supabase.from('expenses').insert(data)
@@ -46,6 +47,7 @@ export function useUpdateExpense() {
       description: string
       category: string
       brand_id?: number | null
+      source?: string | null
       date: string
     }) => {
       const { error } = await supabase

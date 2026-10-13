@@ -102,7 +102,13 @@ create table expenses (
   type text default 'expense' check (type in ('income', 'expense')),
   created_at timestamptz default now()
 );
+
+-- Payment source (e.g. Cash, Mobile Banking, or any custom value)
+alter table expenses
+  add column source text;
 ```
+
+The `source` column is a free-text value. `Cash` and `Mobile Banking` are offered as defaults in the UI, and any custom value typed is stored as-is.
 
 ### 3. Enable Row-Level Security
 
