@@ -11,7 +11,7 @@ import {
   YAxis,
 } from 'recharts'
 
-import { CATEGORY_COLORS } from './types'
+import { CATEGORY_COLORS, parseLocalDate } from './types'
 import type { Expense } from './types'
 
 interface ExpensesChartProps {
@@ -29,7 +29,7 @@ export function ExpensesChart({
     const daysInMonth = new Date(year, month + 1, 0).getDate()
 
     const monthly = expenses.filter((e) => {
-      const d = new Date(e.date)
+      const d = parseLocalDate(e.date)
       return (
         e.type === 'expense' &&
         d.getMonth() === month &&
@@ -42,7 +42,7 @@ export function ExpensesChart({
     const data: Record<string, number>[] = []
     for (let day = 1; day <= daysInMonth; day++) {
       const dayExpenses = monthly.filter(
-        (e) => new Date(e.date).getDate() === day,
+        (e) => parseLocalDate(e.date).getDate() === day,
       )
       const entry: Record<string, number> = { day }
 
@@ -233,12 +233,15 @@ export function ExpensesChart({
                 borderRadius: 'var(--radius-box, 0.5rem)',
                 fontSize: '13px',
               }}
-              formatter={(value: number, name: string) =>
-                hiddenKeys.has(name)
+              formatter={(value, name) =>
+                hiddenKeys.has(String(name))
                   ? null
-                  : [`฿${value.toFixed(0)}`, name === 'total' ? 'Total' : name]
+                  : [
+                      `฿${Number(value).toFixed(0)}`,
+                      name === 'total' ? 'Total' : String(name),
+                    ]
               }
-              labelFormatter={(day: number) => `Day ${day}`}
+              labelFormatter={(day) => `Day ${String(day)}`}
               cursor={{ fill: 'var(--color-base-300)', opacity: 0.5 }}
             />
             {refArea && (

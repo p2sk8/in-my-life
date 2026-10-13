@@ -2,7 +2,8 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownUp, Receipt } from 'lucide-react'
-import { formatCurrency } from '#/components/expenses/types'
+import { formatCurrency, parseLocalDate } from '#/components/expenses/types'
+import type { Expense } from '#/components/expenses/types'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { requireAuth } from '#/lib/auth'
@@ -17,6 +18,7 @@ import { FilterBar } from '#/components/expenses/filter-bar'
 import { DeleteDialog } from '#/components/expenses/delete-dialog'
 import { ExpensesChart } from '#/components/expenses/expenses-chart'
 import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
+import { ErrorAlert } from '#/components/error-alert'
 
 export const Route = createFileRoute('/expenses-tracker/')({
   beforeLoad: async () => {
@@ -76,22 +78,27 @@ function ExpensesTracker() {
     return true
   })
 
+  const byNewest = (a: Expense, b: Expense) =>
+    b.date.localeCompare(a.date) || b.created_at.localeCompare(a.created_at)
+
   const sorted = [...filtered].sort((a, b) => {
     switch (sortBy) {
       case 'oldest':
-        return new Date(a.date).getTime() - new Date(b.date).getTime()
+        return -byNewest(a, b)
       case 'highest':
-        return Number(b.amount) - Number(a.amount)
+        return Number(b.amount) - Number(a.amount) || byNewest(a, b)
       case 'lowest':
-        return Number(a.amount) - Number(b.amount)
+        return Number(a.amount) - Number(b.amount) || byNewest(a, b)
       case 'income':
-        return a.type === 'income' ? -1 : 1
       case 'expense':
-        return a.type === 'expense' ? -1 : 1
+        return (
+          (a.type === sortBy ? 0 : 1) - (b.type === sortBy ? 0 : 1) ||
+          byNewest(a, b)
+        )
       case 'category':
-        return a.category.localeCompare(b.category)
+        return a.category.localeCompare(b.category) || byNewest(a, b)
       default:
-        return new Date(b.date).getTime() - new Date(a.date).getTime()
+        return byNewest(a, b)
     }
   })
 
@@ -169,13 +176,15 @@ function ExpensesTracker() {
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-medium text-base-content/40">
+          <p className="text-xs font-medium text-base-content/60">
             {sorted.length} transaction{sorted.length !== 1 ? 's' : ''}
           </p>
           <div ref={sortRef} className="relative">
             <button
               onClick={() => setShowSort(!showSort)}
-              className="btn btn-ghost btn-xs gap-1 text-base-content/40"
+              className="btn btn-ghost btn-xs gap-1 text-base-content/60"
+              aria-haspopup="menu"
+              aria-expanded={showSort}
             >
               <ArrowDownUp className="size-3.5" />
               {sortOptions.find((o) => o.value === sortBy)?.label}
@@ -248,8 +257,8 @@ function ExpensesTracker() {
               return (
                 <div key={date}>
                   <div className="mb-1.5 flex items-center justify-between border-b border-base-300 pb-1.5">
-                    <span className="text-xs font-semibold text-base-content/60">
-                      {new Date(date).toLocaleDateString('en-US', {
+                    <span className="text-xs font-semibold text-base-content/70">
+                      {parseLocalDate(date).toLocaleDateString('en-US', {
                         weekday: 'short',
                         month: 'short',
                         day: 'numeric',
@@ -313,6 +322,7 @@ function ExpensesTracker() {
                 <TransactionCard
                   key={expense.id}
                   expense={expense}
+                  brands={brands ?? []}
                   isEditing={editingId === expense.id}
                   isSaving={updateExpense.isPending}
                   onStartEdit={() => setEditingId(expense.id)}
@@ -352,6 +362,15 @@ function ExpensesTracker() {
           onNextMonth={goNextMonth}
           onOpenSummary={handleOpenSummary}
         />
+
+        {deleteError && (
+          <div className="mt-4">
+            <ErrorAlert
+              message={`Couldn't delete transaction: ${deleteError}`}
+              onDismiss={() => setDeleteError(null)}
+            />
+          </div>
+        )}
 
         <div className="mt-4 flex flex-col gap-6 md:flex-row">
           <aside className="hidden md:sticky md:top-6 md:block md:w-72 md:shrink-0 md:self-start">

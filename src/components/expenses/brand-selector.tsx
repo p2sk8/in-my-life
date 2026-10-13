@@ -3,7 +3,6 @@ import { useNavigate } from '@tanstack/react-router'
 import { ImageIcon, Plus, ChevronDown } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-import { useClickOutside } from '#/hooks/use-click-outside'
 import { useCategoryPickerMode } from './category-picker-provider'
 import type { Brand } from './types'
 import { CATEGORY_COLORS } from './types'

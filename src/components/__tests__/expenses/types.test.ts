@@ -60,7 +60,10 @@ describe('computeCategoryBreakdown', () => {
   })
 
   it('returns empty array when no matching expenses', () => {
-    const result = computeCategoryBreakdown(mockExpenses, 'refund')
+    const result = computeCategoryBreakdown(
+      mockExpenses.filter((e) => e.type === 'expense'),
+      'income',
+    )
     expect(result).toHaveLength(0)
   })
 

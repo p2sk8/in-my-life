@@ -1,6 +1,6 @@
 import type { RefObject } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { ImageIcon, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 import type { Brand } from './types'
 import { CATEGORY_COLORS, CATEGORY_ICONS } from './types'

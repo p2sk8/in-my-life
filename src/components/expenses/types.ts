@@ -132,8 +132,14 @@ export function formatCurrency(amount: number) {
   return '\u0e3f' + amount.toFixed(0)
 }
 
+/** Parse a `YYYY-MM-DD` string as a local date (avoids UTC day shifts). */
+export function parseLocalDate(dateStr: string) {
+  const [y, m, d] = dateStr.split('-').map(Number)
+  return new Date(y, m - 1, d)
+}
+
 export function formatDate(dateStr: string) {
-  const d = new Date(dateStr)
+  const d = parseLocalDate(dateStr)
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
 

@@ -11,16 +11,12 @@ import {
   CATEGORY_ICONS,
   formatCurrency,
   formatDate,
+  parseLocalDate,
 } from './types'
 import type { Expense, Brand } from './types'
 import { useCategoryPickerMode } from './category-picker-provider'
 import { CategoryPickerModal } from './category-picker-modal'
 import { BrandSelector } from './brand-selector'
-
-function parseDate(dateStr: string): Date {
-  const [y, m, d] = dateStr.split('-').map(Number)
-  return new Date(y, m - 1, d)
-}
 
 function dateToString(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
@@ -178,7 +174,7 @@ function TransactionEditForm({
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
   const [brand, setBrand] = useState<number | null>(expense.brand_id ?? null)
-  const [date, setDate] = useState(parseDate(expense.date))
+  const [date, setDate] = useState(parseLocalDate(expense.date))
   const [type, setType] = useState(expense.type)
   const [isOpen, setIsOpen] = useState(false)
   const [brandOpen, setBrandOpen] = useState(false)
