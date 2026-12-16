@@ -13,9 +13,6 @@ import {
   ShoppingBasket,
   GraduationCap,
   MoreHorizontal,
-  Wallet,
-  Banknote,
-  Smartphone,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -26,8 +23,7 @@ export interface Expense {
   amount: number
   description: string
   category: string
-  brand_id?: number | null
-  source?: string | null
+  tag_ids: number[]
   date: string
   created_at: string
 }
@@ -38,17 +34,17 @@ export interface TransactionInput {
   type: 'income' | 'expense'
   description: string
   category: string
-  brand_id?: number | null
-  source?: string | null
+  tag_ids: number[]
   date: string
 }
 
-export interface Brand {
+export interface Tag {
   id: number
-  user_id: string
+  /** Null for universal tags, which every user can use. */
+  user_id: string | null
   name: string
-  logo_url?: string | null
-  category: string
+  icon: string | null
+  logo_url: string | null
   created_at: string
 }
 
@@ -109,26 +105,6 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Gift,
   Refund: RotateCcw,
   Other: MoreHorizontal,
-}
-
-const SOURCE_ICONS: Partial<Record<string, LucideIcon>> = {
-  Cash: Banknote,
-  'Mobile Banking': Smartphone,
-}
-
-const SOURCE_COLORS: Partial<Record<string, string>> = {
-  Cash: '#10B981',
-  'Mobile Banking': '#3B82F6',
-}
-
-export const DEFAULT_SOURCES = ['Cash', 'Mobile Banking'] as const
-
-export function getSourceIcon(name: string): LucideIcon {
-  return SOURCE_ICONS[name] ?? Wallet
-}
-
-export function getSourceColor(name: string): string {
-  return SOURCE_COLORS[name] ?? '#8B5CF6'
 }
 
 export interface CategoryBreakdownItem {

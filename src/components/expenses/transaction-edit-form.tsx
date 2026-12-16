@@ -1,25 +1,22 @@
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import { Check, X } from 'lucide-react'
 
 import { useClickOutside } from '#/hooks/use-click-outside'
 import { dateToString, parseLocalDate } from './types'
-import type { Expense, Brand, TransactionInput } from './types'
+import type { Expense, Tag, TransactionInput } from './types'
 import { CategoryPicker } from '#/components/shared/category-picker'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
-import { BrandSelector } from './brand-selector'
-import { SourceField } from './source-field'
+import { TagPicker } from '#/components/tags/tag-picker'
 
 export function TransactionEditForm({
   expense,
-  brands,
-  sources,
+  tags,
   onSave,
   onCancel,
   isSaving,
 }: {
   expense: Expense
-  brands: Brand[]
-  sources: string[]
+  tags: Tag[]
   onSave: (data: TransactionInput) => void
   onCancel: () => void
   isSaving: boolean
@@ -27,17 +24,11 @@ export function TransactionEditForm({
   const [amount, setAmount] = useState(String(expense.amount))
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
-  const [brand, setBrand] = useState<number | null>(expense.brand_id ?? null)
-  const [source, setSource] = useState(expense.source ?? '')
+  const [tagIds, setTagIds] = useState(expense.tag_ids)
   const [date, setDate] = useState(parseLocalDate(expense.date))
   const [type, setType] = useState(expense.type)
-  const [brandOpen, setBrandOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
-  const brandDropdownRef = useClickOutside<HTMLDivElement>(() =>
-    setBrandOpen(false),
-  )
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
-  const brandModalRef = useRef<HTMLDialogElement>(null)
 
   function handleSave() {
     const amt = parseFloat(amount)
@@ -48,19 +39,9 @@ export function TransactionEditForm({
       type,
       description: description.trim(),
       category,
-      brand_id: brand,
-      source: source.trim() || null,
+      tag_ids: tagIds,
       date: dateToString(date),
     })
-  }
-
-  function handleBrandSelect(selected: Brand | null) {
-    if (selected) {
-      setBrand(selected.id)
-      setCategory(selected.category)
-    } else {
-      setBrand(null)
-    }
   }
 
   return (
@@ -97,17 +78,12 @@ export function TransactionEditForm({
             onSelect={setCategory}
             showIcon={false}
           />
-          <BrandSelector
-            brands={brands}
-            value={brand}
-            onChange={handleBrandSelect}
-            isOpen={brandOpen}
-            onToggle={() => setBrandOpen(!brandOpen)}
-            onClose={() => setBrandOpen(false)}
-            dropdownRef={brandDropdownRef}
-            dialogRef={brandModalRef}
+          <TagPicker
+            tags={tags}
+            selected={tagIds}
+            onChange={setTagIds}
+            align="right"
           />
-          <SourceField value={source} onChange={setSource} sources={sources} />
         </div>
         <div className="flex gap-2">
           <input

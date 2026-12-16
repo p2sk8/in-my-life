@@ -1,12 +1,11 @@
-import type { Expense, Brand, TransactionInput } from './types'
+import type { Expense, Tag, TransactionInput } from './types'
 import { EditableCard } from '#/components/shared/editable-card'
 import { TransactionEditForm } from './transaction-edit-form'
 import { TransactionSummary } from './transaction-summary'
 
 interface TransactionCardProps {
   expense: Expense
-  brands: Brand[]
-  sources: string[]
+  tags: Tag[]
   isEditing: boolean
   isSaving: boolean
   onStartEdit: () => void
@@ -18,8 +17,7 @@ interface TransactionCardProps {
 
 export function TransactionCard({
   expense,
-  brands,
-  sources,
+  tags,
   isEditing,
   isSaving,
   onStartEdit,
@@ -34,7 +32,7 @@ export function TransactionCard({
       view={
         <TransactionSummary
           expense={expense}
-          brands={brands}
+          tags={tags}
           onStartEdit={onStartEdit}
           onDelete={onDelete}
           showDate={showDate}
@@ -43,8 +41,7 @@ export function TransactionCard({
       edit={
         <TransactionEditForm
           expense={expense}
-          brands={brands}
-          sources={sources}
+          tags={tags}
           onSave={onSave}
           onCancel={onCancelEdit}
           isSaving={isSaving}

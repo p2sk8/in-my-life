@@ -132,6 +132,25 @@ describe('Expenses page', () => {
     expect(await screen.findByText('4 transactions')).toBeInTheDocument()
   })
 
+  it('saves the chosen tags with a new expense', async () => {
+    db.tables.tags = [
+      { id: 7, user_id: null, name: 'Cash', icon: 'banknote', logo_url: null },
+      { id: 8, user_id: '1', name: 'Work', icon: 'tag', logo_url: null },
+    ]
+    const user = userEvent.setup()
+    renderPage(ExpensesPage)
+    await screen.findByText('3 transactions')
+
+    await user.type(screen.getByPlaceholderText('0'), '45')
+    await user.click(screen.getByRole('button', { name: 'Tags' }))
+    await user.click(await screen.findByRole('button', { name: 'Cash' }))
+    await user.click(screen.getByRole('button', { name: 'Work' }))
+    await user.click(screen.getByLabelText('Add expense'))
+
+    expect(await screen.findByText('4 transactions')).toBeInTheDocument()
+    expect(db.tables.expense_tags.map((link) => link.tag_id)).toEqual([7, 8])
+  })
+
   it('deletes only after confirmation', async () => {
     const user = userEvent.setup()
     renderPage(ExpensesPage)

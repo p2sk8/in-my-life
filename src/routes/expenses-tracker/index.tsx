@@ -9,7 +9,7 @@ import {
   useUpdateExpense,
   useDeleteExpense,
 } from '#/queries/expenses'
-import { brandsQueryOptions } from '#/queries/brands'
+import { tagsQueryOptions } from '#/queries/tags'
 import {
   useMonthParams,
   useMonthlyExpenses,
@@ -47,14 +47,7 @@ function ExpensesTracker() {
 
   const { currentMonth, goPrevMonth, goNextMonth } = useMonthParams()
   const { data: expenses, isLoading } = useQuery(expensesQueryOptions)
-  const { data: brands } = useQuery(brandsQueryOptions)
-  const sourceOptions = Array.from(
-    new Set(
-      (expenses ?? [])
-        .map((e) => e.source)
-        .filter((s): s is string => Boolean(s)),
-    ),
-  )
+  const { data: tags } = useQuery(tagsQueryOptions)
   const monthlyExpenses = useMonthlyExpenses(expenses, currentMonth)
   const {
     total: monthlyTotal,
@@ -139,8 +132,7 @@ function ExpensesTracker() {
           <div className="flex-1 space-y-4">
             <QuickTransaction
               onAdd={(data) => createExpense.mutate(data)}
-              brands={brands ?? []}
-              sources={sourceOptions}
+              tags={tags ?? []}
               isPending={createExpense.isPending}
               errorMessage={addError}
             />
@@ -171,8 +163,7 @@ function ExpensesTracker() {
               </div>
               <TransactionList
                 expenses={visibleExpenses}
-                brands={brands ?? []}
-                sources={sourceOptions}
+                tags={tags ?? []}
                 isLoading={isLoading}
                 isMonthEmpty={monthlyExpenses.length === 0}
                 groupByDate={sortBy === 'newest' || sortBy === 'oldest'}

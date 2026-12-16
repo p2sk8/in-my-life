@@ -18,6 +18,7 @@ const mockExpenses: Expense[] = [
     description: 'Food',
     category: 'Food',
     date: '2026-07-15',
+    tag_ids: [],
     created_at: '',
   },
   {
@@ -28,6 +29,7 @@ const mockExpenses: Expense[] = [
     description: 'Transport',
     category: 'Transport',
     date: '2026-07-16',
+    tag_ids: [],
     created_at: '',
   },
   {
@@ -38,6 +40,7 @@ const mockExpenses: Expense[] = [
     description: 'Salary',
     category: 'Salary',
     date: '2026-07-01',
+    tag_ids: [],
     created_at: '',
   },
   {
@@ -48,6 +51,7 @@ const mockExpenses: Expense[] = [
     description: 'Food',
     category: 'Food',
     date: '2026-07-20',
+    tag_ids: [],
     created_at: '',
   },
 ]

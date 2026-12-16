@@ -4,12 +4,11 @@ import { Receipt } from 'lucide-react'
 import { DayHeader } from './day-header'
 import { TransactionCard } from './expense-item'
 import { groupByDay } from './sorting'
-import type { Brand, Expense, TransactionInput } from './types'
+import type { Expense, Tag, TransactionInput } from './types'
 
 interface TransactionListProps {
   expenses: Expense[]
-  brands: Brand[]
-  sources: string[]
+  tags: Tag[]
   isLoading: boolean
   isMonthEmpty: boolean
   groupByDate: boolean
@@ -23,8 +22,7 @@ interface TransactionListProps {
 
 export function TransactionList({
   expenses,
-  brands,
-  sources,
+  tags,
   isLoading,
   isMonthEmpty,
   groupByDate,
@@ -45,8 +43,7 @@ export function TransactionList({
           <TransactionCard
             key={expense.id}
             expense={expense}
-            brands={brands}
-            sources={sources}
+            tags={tags}
             isEditing={editingId === expense.id}
             isSaving={isSaving}
             showDate={!groupByDate}

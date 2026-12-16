@@ -35,16 +35,31 @@ export function createFakeSupabase() {
           }
           return query
         },
-        insert: (values: Record<string, unknown>) =>
-          result('insert', () => {
-            rows().push({
-              id: nextId++,
-              is_done: false,
-              created_at: '',
-              ...values,
+        insert(values: Record<string, unknown> | Record<string, unknown>[]) {
+          let inserted: Row | undefined
+          const done = () =>
+            result('insert', () => {
+              for (const value of [values].flat()) {
+                inserted = {
+                  id: nextId++,
+                  is_done: false,
+                  created_at: '',
+                  ...value,
+                }
+                rows().push(inserted)
+              }
+              return null
             })
-            return null
-          }),
+          return {
+            select: () => ({
+              single: () =>
+                done().then(({ error }) => ({ data: inserted ?? null, error })),
+            }),
+            then: <T>(
+              resolve: (value: Awaited<ReturnType<typeof done>>) => T,
+            ) => done().then(resolve),
+          }
+        },
         update: (values: Record<string, unknown>) => ({
           eq: (_column: string, id: number) =>
             result('update', () => {

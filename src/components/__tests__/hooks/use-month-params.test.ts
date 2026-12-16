@@ -21,6 +21,7 @@ const expense = (
   user_id: '1',
   description: '',
   category: type === 'income' ? 'Salary' : 'Food',
+  tag_ids: [],
   created_at: '',
 })
 

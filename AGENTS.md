@@ -66,7 +66,7 @@ src/
     settings-modal.tsx          # Settings in a dialog
     settings-content.tsx        # Account, theme, font, picker mode, reduced motion
     settings/                   # One component per settings section
-    brands/                     # Brand form, category field, list
+    tags/                       # Tag form, list, picker, icon (+ icons.ts)
     theme-selector.tsx          # Theme grid
     font-selector.tsx           # Font pair picker
     reduced-motion-provider.tsx # Reduce-motion preference
@@ -77,7 +77,7 @@ src/
     logo-mark.tsx               # App logo, coloured by the theme
     animated-number.tsx
     expenses/
-      types.ts                  # Expense/Brand types, categories, colors, date + currency helpers
+      types.ts                  # Expense/Tag types, categories, colors, date + currency helpers
       expense-form.tsx          # Quick-add form
       expense-item.tsx          # Transaction card + inline edit form
       expenses-chart.tsx        # Daily spending chart (desktop)
@@ -91,8 +91,6 @@ src/
       summary-dashboard.tsx     # Donut charts + category breakdown
       category-picker-provider.tsx # Dropdown or modal category picking
       category-picker-modal.tsx
-      brand-selector.tsx, brand-picker-modal.tsx
-      source-field.tsx, source-picker-modal.tsx
     shared/                     # Date picker, category picker, confirm delete dialog, editable card
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
@@ -108,7 +106,7 @@ src/
     fonts.ts                    # Font pair definitions
   queries/
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
-    brands.ts                   # brandsQueryOptions + create/delete hooks
+    tags.ts                     # tagsQueryOptions + create/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
   routes/
     __root.tsx                  # Root layout: providers, Navbar, devtools, 404, head scripts
@@ -123,7 +121,7 @@ src/
     expenses-tracker/
       index.tsx                 # Expenses tracker (requireAuth)
       summary.tsx               # Summary full page (requireAuth)
-      add-special-category.tsx  # Manage brands (requireAuth)
+      tags.tsx                  # Manage tags (requireAuth)
   themes/                       # Catppuccin daisyUI plugins
   utils/
     supabase.ts                 # Browser Supabase client
@@ -151,8 +149,8 @@ src/
 
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
-- **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/brands.ts`
-- **Keys**: `['todos']`, `['expenses']` and `['brands']` — all mutations invalidate their query on success
+- **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
+- **Keys**: `['todos']`, `['expenses']` and `['tags']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -171,9 +169,9 @@ src/
 
 - **Route**: `/expenses-tracker` (requireAuth) — full-page single-page app within route
 - **Features**: Month navigation (prev/next), add/edit/delete transactions, filter by category, search by description, sort (newest/oldest/highest/lowest), summary sidebar with donut charts
-- **Data**: Each expense has: id, description, amount, category, date, type (income/expense), optional brand_id and source
+- **Data**: Each expense has: id, description, amount, category, date, type (income/expense), any number of tags (`expense_tags`)
 - **Dates**: `date` is `YYYY-MM-DD`; parse it with `parseLocalDate()`, not `new Date()`, which shifts days across timezones
-- **Brands and sources**: Brands are managed at `/expenses-tracker/add-special-category`; sources default to Cash and Mobile Banking
+- **Tags**: Managed at `/expenses-tracker/tags`. Universal tags (`user_id` null) are read-only in the app and edited in Supabase; a tag has a provided icon or an image link
 - **Currency**: Thai Baht (฿) — `formatCurrency()` in `src/components/expenses/types.ts`
 - **Categories**: Income (Salary, Freelance, Investment, Gift, Refund) + Expense (Food, Transport, Utilities, Entertainment, Shopping, Health, Necessities, Education, Other) — each with a distinct color + Lucide icon
 - **DayPicker**: Used in add/edit forms; styled per daisyUI theme via CSS custom properties

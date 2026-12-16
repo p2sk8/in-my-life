@@ -15,6 +15,7 @@ const expense: Expense = {
   amount: 750,
   description: 'Dinner',
   category: 'Food',
+  tag_ids: [],
   date: '2026-07-15',
   created_at: '',
 }
@@ -30,8 +31,7 @@ const income: Expense = {
 function renderCard(overrides = {}) {
   const defaults = {
     expense,
-    brands: [],
-    sources: [],
+    tags: [],
     isEditing: false,
     isSaving: false,
     onStartEdit: vi.fn(),
@@ -52,6 +52,19 @@ describe('TransactionCard', () => {
   it('renders formatted amount', () => {
     renderCard()
     expect(screen.getByText(/฿750/)).toBeInTheDocument()
+  })
+
+  it('lists the tags on the expense', () => {
+    const tag = {
+      id: 7,
+      user_id: null,
+      name: 'Cash',
+      icon: 'banknote',
+      logo_url: null,
+      created_at: '',
+    }
+    renderCard({ expense: { ...expense, tag_ids: [7] }, tags: [tag] })
+    expect(screen.getByText('Cash')).toBeInTheDocument()
   })
 
   it('shows minus sign for expenses', () => {

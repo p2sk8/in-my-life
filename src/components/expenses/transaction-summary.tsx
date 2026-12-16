@@ -5,14 +5,13 @@ import {
   CATEGORY_ICONS,
   formatCurrency,
   formatDate,
-  getSourceColor,
-  getSourceIcon,
 } from './types'
-import type { Expense, Brand } from './types'
+import type { Expense, Tag } from './types'
+import { TagIcon } from '#/components/tags/tag-icon'
 
 interface TransactionSummaryProps {
   expense: Expense
-  brands: Brand[]
+  tags: Tag[]
   onStartEdit: () => void
   onDelete: () => void
   showDate: boolean
@@ -20,7 +19,7 @@ interface TransactionSummaryProps {
 
 export function TransactionSummary({
   expense,
-  brands,
+  tags,
   onStartEdit,
   onDelete,
   showDate,
@@ -28,29 +27,19 @@ export function TransactionSummary({
   const Icon = CATEGORY_ICONS[expense.category] ?? CATEGORY_ICONS.Other
   const color = CATEGORY_COLORS[expense.category] ?? CATEGORY_COLORS.Other
   const isIncome = expense.type === 'income'
-  const brandData = expense.brand_id
-    ? brands.find((b) => b.id === expense.brand_id)
-    : undefined
-  const sourceName = expense.source ?? null
-  const SourceIcon = sourceName ? getSourceIcon(sourceName) : null
-  const sourceColor = sourceName ? getSourceColor(sourceName) : ''
+  const expenseTags = tags.filter((t) => expense.tag_ids.includes(t.id))
+  const logoTag = expenseTags.find((t) => t.logo_url)
 
   return (
     <div className="flex items-center gap-3 rounded-box bg-base-100 p-3 shadow-xs border border-base-200 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0">
       <div
         className="flex size-10 shrink-0 items-center justify-center rounded-lg overflow-hidden"
-        style={
-          brandData?.logo_url
-            ? { backgroundColor: CATEGORY_COLORS.Other + '18' }
-            : { backgroundColor: color + '18' }
-        }
+        style={{
+          backgroundColor: (logoTag ? CATEGORY_COLORS.Other : color) + '18',
+        }}
       >
-        {brandData?.logo_url ? (
-          <img
-            src={brandData.logo_url}
-            alt={brandData.name}
-            className="size-full object-contain p-1.5"
-          />
+        {logoTag ? (
+          <TagIcon tag={logoTag} className="size-full p-1.5" />
         ) : (
           <Icon className="size-5" style={{ color }} />
         )}
@@ -61,26 +50,15 @@ export function TransactionSummary({
           {expense.description}
         </p>
         <p className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs text-base-content/50">
-          {brandData && (
-            <>
-              <Icon className="size-3 shrink-0" style={{ color }} />
-              <span className="hidden sm:inline">{brandData.name}</span>
-              <span aria-hidden="true" className="hidden sm:inline">
-                &middot;
-              </span>
-            </>
-          )}
+          {logoTag && <Icon className="size-3 shrink-0" style={{ color }} />}
           <span className="truncate">{expense.category}</span>
-          {SourceIcon && sourceName && (
-            <>
+          {expenseTags.map((tag) => (
+            <span key={tag.id} className="flex items-center gap-1">
               <span aria-hidden="true">&middot;</span>
-              <SourceIcon
-                className="size-3 shrink-0"
-                style={{ color: sourceColor }}
-              />
-              <span className="hidden sm:inline">{sourceName}</span>
-            </>
-          )}
+              <TagIcon tag={tag} className="size-3 shrink-0" />
+              <span className="sr-only sm:not-sr-only">{tag.name}</span>
+            </span>
+          ))}
           {showDate && (
             <>
               <span aria-hidden="true">&middot;</span>

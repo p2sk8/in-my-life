@@ -1,42 +1,33 @@
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import { Minus, Plus, Calendar } from 'lucide-react'
 
 import { dateToString } from './types'
-import type { Brand, TransactionInput } from './types'
+import type { Tag, TransactionInput } from './types'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
 import { CategoryPicker } from '#/components/shared/category-picker'
-import { BrandSelector } from './brand-selector'
-import { SourceField } from './source-field'
+import { TagPicker } from '#/components/tags/tag-picker'
 import { useClickOutside } from '#/hooks/use-click-outside'
 
 interface QuickTransactionProps {
   onAdd: (data: TransactionInput) => void
-  brands: Brand[]
-  sources: string[]
+  tags: Tag[]
   isPending: boolean
   errorMessage: string | null
 }
 
 export function QuickTransaction({
   onAdd,
-  brands,
-  sources,
+  tags,
   isPending,
   errorMessage,
 }: QuickTransactionProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('Other')
-  const [brand, setBrand] = useState<number | null>(null)
-  const [source, setSource] = useState('')
+  const [tagIds, setTagIds] = useState<number[]>([])
   const [date, setDate] = useState(new Date())
-  const [brandOpen, setBrandOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
-  const brandDropdownRef = useClickOutside<HTMLDivElement>(() =>
-    setBrandOpen(false),
-  )
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
-  const brandModalRef = useRef<HTMLDialogElement>(null)
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
@@ -48,25 +39,14 @@ export function QuickTransaction({
       type,
       description: desc,
       category,
-      brand_id: brand,
-      source: source.trim() || null,
+      tag_ids: tagIds,
       date: dateToString(date),
     })
     setAmount('')
     setDescription('')
     setCategory('Other')
-    setBrand(null)
-    setSource('')
+    setTagIds([])
     setDate(new Date())
-  }
-
-  function handleBrandSelect(selected: Brand | null) {
-    if (selected) {
-      setBrand(selected.id)
-      setCategory(selected.category)
-    } else {
-      setBrand(null)
-    }
   }
 
   return (
@@ -135,18 +115,12 @@ export function QuickTransaction({
 
         <CategoryPicker selected={category} onSelect={setCategory} />
 
-        <BrandSelector
-          brands={brands}
-          value={brand}
-          onChange={handleBrandSelect}
-          isOpen={brandOpen}
-          onToggle={() => setBrandOpen(!brandOpen)}
-          onClose={() => setBrandOpen(false)}
-          dropdownRef={brandDropdownRef}
-          dialogRef={brandModalRef}
+        <TagPicker
+          tags={tags}
+          selected={tagIds}
+          onChange={setTagIds}
+          className="col-span-2"
         />
-
-        <SourceField value={source} onChange={setSource} sources={sources} />
       </div>
 
       {errorMessage && (

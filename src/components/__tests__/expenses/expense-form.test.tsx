@@ -13,8 +13,7 @@ describe('QuickTransaction', () => {
     return render(
       <QuickTransaction
         onAdd={vi.fn()}
-        brands={[]}
-        sources={[]}
+        tags={[]}
         isPending={false}
         errorMessage={null}
         {...props}
@@ -87,8 +86,7 @@ describe('QuickTransaction', () => {
       type: 'expense',
       description: 'Expense',
       category: 'Other',
-      brand_id: null,
-      source: null,
+      tag_ids: [],
       date: dateToString(new Date()),
     })
     expect(screen.getByPlaceholderText('0')).toHaveValue(null)
