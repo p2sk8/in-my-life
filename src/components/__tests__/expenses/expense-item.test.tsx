@@ -93,4 +93,33 @@ describe('TransactionCard', () => {
     expect(screen.getByDisplayValue('750')).toBeInTheDocument()
     expect(screen.getByDisplayValue('Dinner')).toBeInTheDocument()
   })
+
+  it('saves edited values', async () => {
+    const onSave = vi.fn()
+    const user = userEvent.setup()
+    renderCard({ isEditing: true, onSave })
+
+    await user.clear(screen.getByDisplayValue('750'))
+    await user.type(screen.getByRole('spinbutton'), '800')
+    await user.click(screen.getByLabelText('Save'))
+
+    expect(onSave).toHaveBeenCalledWith(
+      expect.objectContaining({
+        amount: 800,
+        description: 'Dinner',
+        date: '2026-07-15',
+      }),
+    )
+  })
+
+  it('does not save an empty description', async () => {
+    const onSave = vi.fn()
+    const user = userEvent.setup()
+    renderCard({ isEditing: true, onSave })
+
+    await user.clear(screen.getByDisplayValue('Dinner'))
+    await user.click(screen.getByLabelText('Save'))
+
+    expect(onSave).not.toHaveBeenCalled()
+  })
 })

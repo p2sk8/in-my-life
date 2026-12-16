@@ -6,7 +6,9 @@ import { TodoForm } from '../../todos/todo-form'
 describe('TodoForm', () => {
   it('renders input and add button', () => {
     render(<TodoForm onAdd={vi.fn()} isPending={false} isError={false} />)
-    expect(screen.getByPlaceholderText('What needs to be done?')).toBeInTheDocument()
+    expect(
+      screen.getByPlaceholderText('What needs to be done?'),
+    ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument()
   })
 
@@ -15,7 +17,10 @@ describe('TodoForm', () => {
     const user = userEvent.setup()
     render(<TodoForm onAdd={onAdd} isPending={false} isError={false} />)
 
-    await user.type(screen.getByPlaceholderText('What needs to be done?'), 'Buy groceries')
+    await user.type(
+      screen.getByPlaceholderText('What needs to be done?'),
+      '  Buy groceries  ',
+    )
     await user.click(screen.getByRole('button', { name: 'Add' }))
 
     expect(onAdd).toHaveBeenCalledWith('Buy groceries')
@@ -31,6 +36,19 @@ describe('TodoForm', () => {
     await user.click(screen.getByRole('button', { name: 'Add' }))
 
     expect(input).toHaveValue('')
+  })
+
+  it('does not call onAdd for whitespace only', async () => {
+    const onAdd = vi.fn()
+    const user = userEvent.setup()
+    render(<TodoForm onAdd={onAdd} isPending={false} isError={false} />)
+
+    await user.type(
+      screen.getByPlaceholderText('What needs to be done?'),
+      '   {Enter}',
+    )
+
+    expect(onAdd).not.toHaveBeenCalled()
   })
 
   it('does not call onAdd for empty input', async () => {
@@ -50,7 +68,9 @@ describe('TodoForm', () => {
 
   it('shows error message when isError is true', () => {
     render(<TodoForm onAdd={vi.fn()} isPending={false} isError={true} />)
-    expect(screen.getByText('Failed to add todo. Please try again.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Failed to add todo. Please try again.'),
+    ).toBeInTheDocument()
   })
 
   it('shows loading spinner when pending', () => {

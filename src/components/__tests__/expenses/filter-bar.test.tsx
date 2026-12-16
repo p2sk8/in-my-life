@@ -31,26 +31,21 @@ describe('FilterBar', () => {
   it('calls onSearchChange when typing', async () => {
     const onSearchChange = vi.fn()
     const user = userEvent.setup()
-    render(
-      <FilterBar {...defaultProps} onSearchChange={onSearchChange} />,
-    )
+    render(<FilterBar {...defaultProps} onSearchChange={onSearchChange} />)
 
     const input = screen.getByPlaceholderText('Search transactions...')
     await user.type(input, 'groceries')
 
     expect(onSearchChange).toHaveBeenCalledTimes(9)
+    expect(onSearchChange).toHaveBeenLastCalledWith('s')
   })
 
-  it('shows clear button when search has text', () => {
-    render(<FilterBar {...defaultProps} searchQuery="test" />)
-    const clearBtn = screen
-      .getByPlaceholderText('Search transactions...')
-      ?.closest('div')
-      ?.querySelector('button')
-    expect(clearBtn).toBeInTheDocument()
+  it('has no clear button until there is a search', () => {
+    render(<FilterBar {...defaultProps} />)
+    expect(screen.queryByLabelText('Clear search')).not.toBeInTheDocument()
   })
 
-  it('calls onSearchChange with empty string on clear', async () => {
+  it('clears the search', async () => {
     const onSearchChange = vi.fn()
     const user = userEvent.setup()
     render(
@@ -61,11 +56,18 @@ describe('FilterBar', () => {
       />,
     )
 
-    const clearBtn = screen
-      .getByPlaceholderText('Search transactions...')
-      ?.closest('div')
-      ?.querySelector('button')
-    await user.click(clearBtn!)
+    await user.click(screen.getByLabelText('Clear search'))
     expect(onSearchChange).toHaveBeenCalledWith('')
+  })
+
+  it('selects a category, and All resets it', async () => {
+    const onCategoryChange = vi.fn()
+    const user = userEvent.setup()
+    render(<FilterBar {...defaultProps} onCategoryChange={onCategoryChange} />)
+
+    await user.click(screen.getByRole('button', { name: 'Transport' }))
+    expect(onCategoryChange).toHaveBeenLastCalledWith('Transport')
+    await user.click(screen.getByRole('button', { name: 'All' }))
+    expect(onCategoryChange).toHaveBeenLastCalledWith(null)
   })
 })

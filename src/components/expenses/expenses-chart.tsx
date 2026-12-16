@@ -35,7 +35,7 @@ export function ExpensesChart({
     const dayTotals = new Map<number, Record<string, number>>()
 
     for (const e of expenses) {
-      const d = new Date(e.date)
+      const d = parseLocalDate(e.date)
       if (e.type !== 'expense' || d.getMonth() !== month || d.getFullYear() !== year) continue
 
       const day = d.getDate()
@@ -51,7 +51,7 @@ export function ExpensesChart({
     const cats = Array.from(
       new Set(expenses
         .filter((e) => {
-          const d = new Date(e.date)
+          const d = parseLocalDate(e.date)
           return e.type === 'expense' && d.getMonth() === month && d.getFullYear() === year
         })
         .map((e) => e.category)),

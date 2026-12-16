@@ -101,6 +101,7 @@ export function FilterBar({
           {searchQuery && (
             <button
               onClick={() => onSearchChange('')}
+              aria-label="Clear search"
               className="btn btn-ghost btn-xs absolute right-1 top-1/2 -translate-y-1/2 text-base-content/30"
             >
               <X className="size-4" />

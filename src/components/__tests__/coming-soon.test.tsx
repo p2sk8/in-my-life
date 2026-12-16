@@ -9,18 +9,10 @@ describe('ComingSoon', () => {
     description: 'This is coming soon.',
   }
 
-  it('renders the title', () => {
-    render(<ComingSoon {...defaultProps} />)
-    expect(screen.getByText('Test Feature')).toBeInTheDocument()
-  })
-
-  it('renders the description', () => {
-    render(<ComingSoon {...defaultProps} />)
-    expect(screen.getByText('This is coming soon.')).toBeInTheDocument()
-  })
-
-  it('renders the icon', () => {
+  it('shows the icon, title and description', () => {
     render(<ComingSoon {...defaultProps} />)
     expect(screen.getByTestId('mock-icon')).toBeInTheDocument()
+    expect(screen.getByText('Test Feature')).toBeInTheDocument()
+    expect(screen.getByText('This is coming soon.')).toBeInTheDocument()
   })
 })
