@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight, BarChart3 } from 'lucide-react'
-import { useNavigate } from '@tanstack/react-router'
 
 import { AnimatedNumber } from '#/components/animated-number'
 import { formatCurrency, getMonthYear } from './types'
@@ -11,7 +10,7 @@ interface HeaderProps {
   totalExpense: number
   onPrevMonth: () => void
   onNextMonth: () => void
-  onOpenSummary?: () => void
+  onOpenSummary: () => void
 }
 
 export function Header({
@@ -23,16 +22,6 @@ export function Header({
   onNextMonth,
   onOpenSummary,
 }: HeaderProps) {
-  const navigate = useNavigate()
-
-  function handleSummary() {
-    if (onOpenSummary) {
-      onOpenSummary()
-    } else {
-      navigate({ to: '/expenses-tracker/summary' })
-    }
-  }
-
   return (
     <div className="rounded-2xl bg-base-100 p-5 shadow-xs border border-base-200 space-y-3">
       <div className="flex items-center justify-between">
@@ -87,7 +76,7 @@ export function Header({
         </div>
       </div>
       <button
-        onClick={handleSummary}
+        onClick={onOpenSummary}
         className="btn btn-soft btn-sm btn-block flex md:hidden gap-2"
       >
         <BarChart3 className="size-4" />

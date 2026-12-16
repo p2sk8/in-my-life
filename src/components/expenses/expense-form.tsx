@@ -2,7 +2,7 @@ import { useState, useRef } from 'react'
 import { Minus, Plus, Calendar } from 'lucide-react'
 
 import { dateToString } from './types'
-import type { Brand } from './types'
+import type { Brand, TransactionInput } from './types'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
 import { CategoryPicker } from '#/components/shared/category-picker'
 import { BrandSelector } from './brand-selector'
@@ -10,15 +10,7 @@ import { SourceField } from './source-field'
 import { useClickOutside } from '#/hooks/use-click-outside'
 
 interface QuickTransactionProps {
-  onAdd: (data: {
-    amount: number
-    type: 'income' | 'expense'
-    description: string
-    category: string
-    brand_id?: number | null
-    source?: string | null
-    date: string
-  }) => void
+  onAdd: (data: TransactionInput) => void
   brands: Brand[]
   sources: string[]
   isPending: boolean
@@ -40,14 +32,17 @@ export function QuickTransaction({
   const [date, setDate] = useState(new Date())
   const [brandOpen, setBrandOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
-  const brandDropdownRef = useClickOutside<HTMLDivElement>(() => setBrandOpen(false))
+  const brandDropdownRef = useClickOutside<HTMLDivElement>(() =>
+    setBrandOpen(false),
+  )
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
   const brandModalRef = useRef<HTMLDialogElement>(null)
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
     if (isNaN(amt) || amt <= 0) return
-    const desc = description.trim() || (type === 'expense' ? 'Expense' : 'Income')
+    const desc =
+      description.trim() || (type === 'expense' ? 'Expense' : 'Income')
     onAdd({
       amount: amt,
       type,
@@ -125,7 +120,10 @@ export function QuickTransaction({
             className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/50 gap-1 transition-all duration-200 active:scale-95"
           >
             <Calendar className="size-4" aria-hidden="true" />
-            {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+            {date.toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+            })}
           </button>
           <AnimatedDatePicker
             date={date}
@@ -135,10 +133,7 @@ export function QuickTransaction({
           />
         </div>
 
-        <CategoryPicker
-          selected={category}
-          onSelect={setCategory}
-        />
+        <CategoryPicker selected={category} onSelect={setCategory} />
 
         <BrandSelector
           brands={brands}
@@ -151,11 +146,7 @@ export function QuickTransaction({
           dialogRef={brandModalRef}
         />
 
-        <SourceField
-          value={source}
-          onChange={setSource}
-          sources={sources}
-        />
+        <SourceField value={source} onChange={setSource} sources={sources} />
       </div>
 
       {errorMessage && (

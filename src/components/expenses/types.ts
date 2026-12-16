@@ -32,6 +32,17 @@ export interface Expense {
   created_at: string
 }
 
+/** Fields the add and edit forms submit. */
+export interface TransactionInput {
+  amount: number
+  type: 'income' | 'expense'
+  description: string
+  category: string
+  brand_id?: number | null
+  source?: string | null
+  date: string
+}
+
 export interface Brand {
   id: number
   user_id: string
@@ -41,7 +52,7 @@ export interface Brand {
   created_at: string
 }
 
-export const EXPENSE_CATEGORIES = [
+const EXPENSE_CATEGORIES = [
   'Food',
   'Transport',
   'Utilities',
@@ -53,7 +64,7 @@ export const EXPENSE_CATEGORIES = [
   'Other',
 ] as const
 
-export const INCOME_CATEGORIES = [
+const INCOME_CATEGORIES = [
   'Salary',
   'Freelance',
   'Investment',
@@ -100,12 +111,12 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Other: MoreHorizontal,
 }
 
-export const SOURCE_ICONS: Partial<Record<string, LucideIcon>> = {
+const SOURCE_ICONS: Partial<Record<string, LucideIcon>> = {
   Cash: Banknote,
   'Mobile Banking': Smartphone,
 }
 
-export const SOURCE_COLORS: Partial<Record<string, string>> = {
+const SOURCE_COLORS: Partial<Record<string, string>> = {
   Cash: '#10B981',
   'Mobile Banking': '#3B82F6',
 }
@@ -173,9 +184,4 @@ export function getMonthYear(date: Date) {
 
 export function dateToString(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
-
-export function parseDate(dateStr: string): Date {
-  const [y, m, d] = dateStr.split('-').map(Number)
-  return new Date(y, m - 1, d)
 }

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Expense } from '#/components/expenses/types'
-import { computeCategoryBreakdown, parseLocalDate } from '#/components/expenses/types'
+import {
+  computeCategoryBreakdown,
+  parseLocalDate,
+} from '#/components/expenses/types'
 
 const today = new Date()
 const STORAGE_KEY = 'expenses-month-offset'
@@ -39,10 +42,13 @@ export function useMonthParams() {
     setMonthOffset((m) => m + 1)
   }, [])
 
-  return { monthOffset, setMonthOffset, currentMonth, goPrevMonth, goNextMonth }
+  return { monthOffset, currentMonth, goPrevMonth, goNextMonth }
 }
 
-export function useMonthlyExpenses(expenses: Expense[] | undefined, currentMonth: Date) {
+export function useMonthlyExpenses(
+  expenses: Expense[] | undefined,
+  currentMonth: Date,
+) {
   return useMemo(() => {
     if (!expenses) return []
     return expenses.filter((e) => {
@@ -77,6 +83,12 @@ export function useMonthlyTotals(monthlyExpenses: Expense[]) {
       'expense',
     )
 
-    return { total, totalIncome, totalExpense, incomeBreakdown, expenseBreakdown }
+    return {
+      total,
+      totalIncome,
+      totalExpense,
+      incomeBreakdown,
+      expenseBreakdown,
+    }
   }, [monthlyExpenses])
 }

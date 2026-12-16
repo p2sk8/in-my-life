@@ -1,4 +1,4 @@
-export interface FontPair {
+interface FontPair {
   id: string
   label: string
   displayLabel: string

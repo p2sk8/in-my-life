@@ -11,7 +11,10 @@ import {
   YAxis,
 } from 'recharts'
 
-import { CATEGORY_COLORS, parseLocalDate } from './types'
+import { useDragZoom } from '#/hooks/use-drag-zoom'
+import { buildDailySpending } from './chart-data'
+import { ChartLegend } from './chart-legend'
+import { CATEGORY_COLORS } from './types'
 import type { Expense } from './types'
 
 const CHART_MARGIN_LEFT = 44
@@ -22,62 +25,23 @@ interface ExpensesChartProps {
   currentMonth: Date
 }
 
-type DayEntry = Record<string, number>
-
-export function ExpensesChart({
-  expenses,
-  currentMonth,
-}: ExpensesChartProps) {
-  const chartResult = useMemo(() => {
-    const year = currentMonth.getFullYear()
-    const month = currentMonth.getMonth()
-    const totalDays = new Date(year, month + 1, 0).getDate()
-    const dayTotals = new Map<number, Record<string, number>>()
-
-    for (const e of expenses) {
-      const d = parseLocalDate(e.date)
-      if (e.type !== 'expense' || d.getMonth() !== month || d.getFullYear() !== year) continue
-
-      const day = d.getDate()
-      if (!dayTotals.has(day)) {
-        dayTotals.set(day, {})
-      }
-      const entry = dayTotals.get(day)!
-      const amount = Number(e.amount)
-      entry[e.category] = (entry[e.category] || 0) + amount
-      entry.total = (entry.total || 0) + amount
-    }
-
-    const cats = Array.from(
-      new Set(expenses
-        .filter((e) => {
-          const d = parseLocalDate(e.date)
-          return e.type === 'expense' && d.getMonth() === month && d.getFullYear() === year
-        })
-        .map((e) => e.category)),
-    ).sort()
-
-    const result: DayEntry[] = []
-    for (let day = 1; day <= totalDays; day++) {
-      result.push({ day, ...dayTotals.get(day) })
-    }
-
-    return { data: result, categories: cats, daysInMonth: totalDays }
-  }, [expenses, currentMonth])
-
-  const { data, categories, daysInMonth } = chartResult
+export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
+  const { data, categories, daysInMonth } = useMemo(
+    () => buildDailySpending(expenses, currentMonth),
+    [expenses, currentMonth],
+  )
 
   const chartRef = useRef<HTMLDivElement>(null)
-  const isDragging = useRef(false)
   const [hiddenKeys, setHiddenKeys] = useState<Set<string>>(new Set())
-  const [zoomDomain, setZoomDomain] = useState<[number, number] | null>(null)
-  const [refArea, setRefArea] = useState<{ x1: number; x2: number } | null>(null)
+  const { zoomDomain, refArea, resetZoom, pointerHandlers } = useDragZoom(
+    chartRef,
+    daysInMonth,
+    { left: CHART_MARGIN_LEFT, right: CHART_MARGIN_RIGHT },
+  )
 
   const visibleData = useMemo(() => {
     if (!zoomDomain) return data
-    return data.filter(
-      (d) => d.day >= zoomDomain[0] && d.day <= zoomDomain[1],
-    )
+    return data.filter((d) => d.day >= zoomDomain[0] && d.day <= zoomDomain[1])
   }, [data, zoomDomain])
 
   function toggleKey(dataKey: string) {
@@ -89,50 +53,6 @@ export function ExpensesChart({
         next.add(dataKey)
       }
       return next
-    })
-  }
-
-  function getDayFromClientX(clientX: number): number | null {
-    const svg = chartRef.current?.querySelector('svg')
-    if (!svg) return null
-    const rect = svg.getBoundingClientRect()
-    const plotWidth = rect.width - CHART_MARGIN_LEFT - CHART_MARGIN_RIGHT
-    if (plotWidth <= 0) return null
-
-    const currentMin = zoomDomain ? zoomDomain[0] : 1
-    const currentMax = zoomDomain ? zoomDomain[1] : daysInMonth
-
-    const xInPlot = clientX - rect.left - CHART_MARGIN_LEFT
-    const fraction = Math.max(0, Math.min(1, xInPlot / plotWidth))
-    return Math.round(currentMin + fraction * (currentMax - currentMin))
-  }
-
-  function handlePointerDown(e: React.PointerEvent): void {
-    const day = getDayFromClientX(e.clientX)
-    if (day == null) return
-    isDragging.current = true
-    setRefArea({ x1: day, x2: day })
-  }
-
-  function handlePointerMove(e: React.PointerEvent) {
-    if (!isDragging.current) return
-    const day = getDayFromClientX(e.clientX)
-    if (day == null) return
-    setRefArea((prev) => (prev ? { ...prev, x2: day } : null))
-  }
-
-  function handlePointerUp() {
-    if (!isDragging.current) return
-    isDragging.current = false
-    setRefArea((prev) => {
-      if (prev) {
-        const x1 = Math.min(prev.x1, prev.x2)
-        const x2 = Math.max(prev.x1, prev.x2)
-        if (x1 !== x2) {
-          setZoomDomain([x1, x2])
-        }
-      }
-      return null
     })
   }
 
@@ -152,37 +72,22 @@ export function ExpensesChart({
         </h3>
         {zoomDomain && (
           <button
-            onClick={() => setZoomDomain(null)}
+            onClick={resetZoom}
             className="btn btn-ghost btn-xs text-base-content/40"
           >
             Reset zoom
           </button>
         )}
       </div>
-      <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 pb-2">
-        <LegendButton
-          label="Total"
-          color="var(--color-base-content)"
-          isHidden={hiddenKeys.has('total')}
-          onClick={() => toggleKey('total')}
-        />
-        {categories.map((key) => (
-          <LegendButton
-            key={key}
-            label={key}
-            color={CATEGORY_COLORS[key] || '#6B7280'}
-            isHidden={hiddenKeys.has(key)}
-            onClick={() => toggleKey(key)}
-          />
-        ))}
-      </div>
+      <ChartLegend
+        categories={categories}
+        hiddenKeys={hiddenKeys}
+        onToggle={toggleKey}
+      />
       <div
         ref={chartRef}
         className="h-80 w-full select-none"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
+        {...pointerHandlers}
         style={{ touchAction: 'none' }}
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -259,39 +164,5 @@ export function ExpensesChart({
         </ResponsiveContainer>
       </div>
     </div>
-  )
-}
-
-function LegendButton({
-  label,
-  color,
-  isHidden,
-  onClick,
-}: {
-  label: string
-  color: string
-  isHidden: boolean
-  onClick: () => void
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className="flex cursor-pointer items-center gap-1.5 text-xs transition-opacity"
-      style={{ opacity: isHidden ? 0.4 : 1 }}
-    >
-      <span
-        className="inline-block rounded-full"
-        style={{ width: 8, height: 8, backgroundColor: color }}
-      />
-      <span
-        className={
-          isHidden
-            ? 'line-through text-base-content/40'
-            : 'text-base-content/70'
-        }
-      >
-        {label}
-      </span>
-    </button>
   )
 }

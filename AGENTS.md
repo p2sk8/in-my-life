@@ -3,7 +3,7 @@
 ## Stack
 
 - **Framework**: TanStack Start (React 19, SSR, file-based routing)
-- **Package manager**: npm (despite `pnpm` field in package.json)
+- **Package manager**: npm
 - **Styling**: Tailwind CSS v4 — `@import "tailwindcss"` in `src/styles.css` (not v3 `@tailwind` directives)
 - **Components**: daisyUI 5 — class-based theme switching via `data-theme` attribute
 - **Data**: TanStack Query + Supabase
@@ -47,6 +47,7 @@ Both `#/*` and `@/*` map to `./src/*`.
 
 ## Code conventions
 
+- Keep route files to data and composition; put UI in `src/components/` and reusable state in `src/hooks/`
 - **Prettier**: no semicolons, single quotes, trailing commas everywhere
 - **ESLint**: `@tanstack/eslint-config` (strict TS, import sorting, etc.)
 - **TypeScript**: strict mode, `verbatimModuleSyntax`, `noUnusedLocals`, `noUnusedParameters`
@@ -60,9 +61,12 @@ public/                         # Icons, manifest.json, sw.js (service worker), 
 src/
   components/
     auth-provider.tsx           # AuthContext with useAuth() hook
+    not-found.tsx               # 404 page
     navbar.tsx                  # Top bar; opens the settings modal
     settings-modal.tsx          # Settings in a dialog
     settings-content.tsx        # Account, theme, font, picker mode, reduced motion
+    settings/                   # One component per settings section
+    brands/                     # Brand form, category field, list
     theme-selector.tsx          # Theme grid
     font-selector.tsx           # Font pair picker
     reduced-motion-provider.tsx # Reduce-motion preference
@@ -79,20 +83,28 @@ src/
       expenses-chart.tsx        # Daily spending chart (desktop)
       filter-bar.tsx            # Category filter + search
       month-summary.tsx         # Month navigation + income/expense/total
+      chart-data.ts, chart-legend.tsx
+      donut-chart.tsx, category-breakdown.tsx
+      sorting.ts, sort-menu.tsx  # Sort, filter and group helpers
+      transaction-list.tsx, day-header.tsx
+      transaction-summary.tsx, transaction-edit-form.tsx
       summary-dashboard.tsx     # Donut charts + category breakdown
       category-picker-provider.tsx # Dropdown or modal category picking
       category-picker-modal.tsx
       brand-selector.tsx, brand-picker-modal.tsx
       source-field.tsx, source-picker-modal.tsx
     shared/                     # Date picker, category picker, confirm delete dialog, editable card
-    todos/                      # types, todo-form, todo-item
+    todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
   hooks/
     use-click-outside.ts
+    use-delete-confirmation.ts  # Confirm-before-delete state
+    use-drag-zoom.ts            # Chart zoom
     use-media-query.ts
     use-month-params.ts         # Month navigation + monthly filtering and totals
   lib/
-    auth.ts                     # getUser(), requireAuth(), redirectIfAuthenticated()
+    auth.ts                     # requireAuth(), redirectIfAuthenticated()
+    head.ts                     # Root meta, scripts and links
     fonts.ts                    # Font pair definitions
   queries/
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
@@ -127,7 +139,7 @@ src/
 - **Provider**: `AuthProvider` in `src/components/auth-provider.tsx` wraps the app tree in `__root.tsx`. It imports the Supabase client lazily to keep it out of the initial bundle
 - **Client**: `createBrowserClient` from `@supabase/ssr` in `src/utils/supabase.ts`
 - **Server**: `createServerClient` from `@supabase/ssr` in `src/utils/supabase-server.ts` (reads/writes cookies via `getRequest()`/`setCookie()`)
-- **Server function**: `getUser()` in `src/lib/auth.ts` — call this in route loaders/beforeLoad
+- **Server function**: `getUser()` is internal to `src/lib/auth.ts`; routes use the guards below
 - **Route guard**: `requireAuth()` in `src/lib/auth.ts` — throws redirect to `/auth/login` if not authenticated
 - **Signed-in redirect**: `redirectIfAuthenticated()` sends signed-in users from `/auth/login` to `/`
 - **Opt-in protection**: Import `requireAuth` and call it in a route's `beforeLoad`; public by default

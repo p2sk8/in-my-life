@@ -31,7 +31,6 @@
     "@tanstack/react-router-devtools": "^1.167.5",
     "@tanstack/react-router-ssr-query": "^1.167.3",
     "@tanstack/react-start": "^1.170.1",
-    "@tanstack/router-plugin": "^1.132.0",
     "daisyui": "^5.8.3",
     "framer-motion": "^12.43.0",
     "lucide-react": "^0.545.0",
@@ -63,11 +62,5 @@
     "vite": "^8.4.4",
     "vitest": "^4.1.12",
     "wrangler": "^4.172.1"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
   }
 }
