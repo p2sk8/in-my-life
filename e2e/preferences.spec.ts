@@ -17,6 +17,19 @@ test.describe('Preferences', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dracula')
   })
 
+  test('a saved catppuccin-* theme is renamed to the flavor name', async ({
+    page,
+  }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem('theme', 'catppuccin-mocha'),
+    )
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'mocha')
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(
+      'mocha',
+    )
+  })
+
   test('settings modal links to the full settings page', async ({ page }) => {
     await gotoHydrated(page, '/')
     await page.getByRole('button', { name: 'Settings' }).click()

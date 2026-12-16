@@ -45,10 +45,10 @@ const DAISY_THEMES: ThemeEntry[] = [
 ]
 
 const CATTUCCIN_THEMES: ThemeEntry[] = [
-  { id: 'catppuccin-latte', label: 'Catppuccin Latte', icon: '☕' },
-  { id: 'catppuccin-frappe', label: 'Catppuccin Frappé', icon: '🪴' },
-  { id: 'catppuccin-macchiato', label: 'Catppuccin Macchiato', icon: '🌺' },
-  { id: 'catppuccin-mocha', label: 'Catppuccin Mocha', icon: '🌿' },
+  { id: 'latte', label: 'Catppuccin Latte', icon: '☕' },
+  { id: 'frappe', label: 'Catppuccin Frappé', icon: '🪴' },
+  { id: 'macchiato', label: 'Catppuccin Macchiato', icon: '🌺' },
+  { id: 'mocha', label: 'Catppuccin Mocha', icon: '🌿' },
 ]
 
 const THEMES = [...DAISY_THEMES, ...CATTUCCIN_THEMES]

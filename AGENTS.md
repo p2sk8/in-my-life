@@ -62,7 +62,7 @@ src/
     auth-provider.tsx           # AuthContext with useAuth() hook
     navbar.tsx                  # Top bar; opens the settings modal
     settings-modal.tsx          # Settings in a dialog
-    settings-content.tsx        # Account, theme, font, motion, picker mode, component showcase
+    settings-content.tsx        # Account, theme, font, picker mode, reduced motion
     theme-selector.tsx          # Theme grid
     font-selector.tsx           # Font pair picker
     reduced-motion-provider.tsx # Reduce-motion preference
@@ -70,7 +70,7 @@ src/
     error-alert.tsx             # Dismissible error message
     error-boundary.tsx
     coming-soon.tsx             # Shared ComingSoon placeholder
-    cute-cat.tsx                # Cat illustration with size slider
+    logo-mark.tsx               # App logo, coloured by the theme
     animated-number.tsx
     expenses/
       types.ts                  # Expense/Brand types, categories, colors, date + currency helpers
@@ -146,7 +146,7 @@ src/
 ## Styling & Theming
 
 - **daisyUI 5**: All built-in themes can be used. Theme switching via `data-theme` attribute on `<html>`.
-- **Catppuccin themes**: 4 variants defined as daisyUI plugins in `src/themes/`. Used via `data-theme="catppuccin-latte"` etc.
+- **Catppuccin themes**: 4 variants defined as daisyUI plugins in `src/themes/`. Used via `data-theme="latte"`, `frappe`, `macchiato`, `mocha` (no `catppuccin-` prefix; the script in `__root.tsx` strips it from older saved values).
 - **Theme persistence**: Theme name stored in `localStorage` key `'theme'`. An inline script in `__root.tsx` reads it before React hydrates to prevent flash.
 - **Settings**: The navbar gear opens a modal; `/settings` shows the same `SettingsContent` as a full page.
 - **Fonts**: Pair stored in `localStorage` key `'font-pair'` and applied as `data-font-pair`; loaded from Google Fonts.

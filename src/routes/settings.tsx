@@ -11,7 +11,7 @@ function Settings() {
       <div>
         <h1 className="font-display text-2xl md:text-3xl">Settings</h1>
         <p className="text-sm text-base-content/50 mt-1">
-          Preview daisyUI components and colors for the current theme.
+          Manage your account and preferences.
         </p>
       </div>
 

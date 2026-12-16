@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { SettingsModal } from './settings-modal'
-import { CatSvg } from './cute-cat'
+import { LogoMark } from './logo-mark'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -29,8 +29,8 @@ export function Navbar() {
       }`}
     >
       <div className="navbar-start gap-2">
-        <Link to="/" className="flex items-center gap-4" translate="no">
-          <CatSvg className="size-7 md:size-8 cat-navbar-svg scale-180" />
+        <Link to="/" className="flex items-center gap-2" translate="no">
+          <LogoMark className="size-7 md:size-8" />
           <span className="text-lg md:text-xl font-bold tracking-tight">
             In My Life
           </span>

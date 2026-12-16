@@ -1,7 +1,7 @@
 // In My Life service worker: makes repeat visits fast by serving static
 // assets and fonts from a local cache. Pages (HTML) and API calls always go
 // to the network so signed-in data is never served stale.
-const VERSION = 'v1'
+const VERSION = 'v2'
 const ASSET_CACHE = `assets-${VERSION}`
 const FONT_CACHE = `fonts-${VERSION}`
 const STATIC_CACHE = `static-${VERSION}`

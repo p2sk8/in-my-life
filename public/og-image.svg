@@ -16,40 +16,11 @@
   <!-- Subtle glow -->
   <circle cx="600" cy="315" r="400" fill="url(#glow)"/>
 
-  <!-- Cat -->
-  <g transform="translate(500, 180) scale(2.2)">
-    <!-- Tail -->
-    <path d="M40 35 C60 30, 70 10, 58 -8 C54 -14, 46 -8, 50 -2 C58 10, 48 25, 36 32" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <!-- Body -->
-    <ellipse cx="10" cy="40" rx="18" ry="14" fill="#fbbf24" opacity="0.9"/>
-    <!-- Paws -->
-    <ellipse cx="-6" cy="52" rx="5" ry="3" fill="#fbbf24" opacity="0.9"/>
-    <ellipse cx="24" cy="52" rx="5" ry="3" fill="#fbbf24" opacity="0.9"/>
-    <!-- Head -->
-    <circle cx="10" cy="15" r="18" fill="#fbbf24" opacity="0.9"/>
-    <!-- Ears -->
-    <path d="M-4 2 L-8 -12 L8 -4" fill="#fbbf24" stroke="#92400e" stroke-width="0.8" stroke-linejoin="round" opacity="0.9"/>
-    <path d="M24 2 L28 -12 L12 -4" fill="#fbbf24" stroke="#92400e" stroke-width="0.8" stroke-linejoin="round" opacity="0.9"/>
-    <!-- Inner ears -->
-    <path d="M-3 1 L-6 -8 L7 -3" fill="#fcd34d" opacity="0.9"/>
-    <path d="M23 1 L26 -8 L13 -3" fill="#fcd34d" opacity="0.9"/>
-    <!-- Eyes -->
-    <ellipse cx="3" cy="12" rx="4" ry="5" fill="#1e1b4b"/>
-    <circle cx="4" cy="10" r="1.5" fill="white"/>
-    <ellipse cx="17" cy="12" rx="4" ry="5" fill="#1e1b4b"/>
-    <circle cx="18" cy="10" r="1.5" fill="white"/>
-    <!-- Nose -->
-    <ellipse cx="10" cy="18" rx="2" ry="1.5" fill="#f472b6"/>
-    <!-- Mouth -->
-    <path d="M6 21 Q10 24 10 21 Q10 24 14 21" stroke="#92400e" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-    <!-- Whiskers -->
-    <line x1="-5" y1="16" x2="-16" y2="14" stroke="#92400e" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
-    <line x1="-5" y1="18" x2="-17" y2="18" stroke="#92400e" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
-    <line x1="25" y1="16" x2="36" y2="14" stroke="#92400e" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
-    <line x1="25" y1="18" x2="37" y2="18" stroke="#92400e" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
-    <!-- Heart -->
-    <path d="M10 -22 C10 -25 7 -28 4 -26 C1 -24 0 -20 4 -16 L10 -10 L16 -16 C20 -20 19 -24 16 -26 C13 -28 10 -25 10 -22Z" fill="#f43f5e"/>
-  </g>
+  <!-- Logo: peek cat -->
+  <g transform="translate(455, 110) scale(2.9)"><g transform="translate(11.0,11.0) scale(0.7799999999999999)">
+  <path d="M19 46 L17 11 Q18 7 22 9 L40 24 Q50 21 60 24 L78 9 Q82 7 83 11 L81 46 Q88 55 88 65 C88 82 71 91 50 91 C29 91 12 82 12 65 Q12 55 19 46Z" fill="#cba6f7"/>
+  <path d="M27 59 q7 -9 14 0 M59 59 q7 -9 14 0" stroke="#1e1b4b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path d="M50 79 C40 73 40 65 45 65 Q49 65 50 69 Q51 65 55 65 C60 65 60 73 50 79Z" fill="#f38ba8"/></g></g>
 
   <!-- Title -->
   <text x="600" y="470" text-anchor="middle" font-family="'DM Serif Display', 'Georgia', serif" font-size="64" font-weight="bold" fill="#f8fafc" letter-spacing="-0.5">

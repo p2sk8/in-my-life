@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { Receipt, BookOpen, Calendar, ListTodo, ArrowRight, LogIn } from 'lucide-react'
-import { CuteCat } from '../components/cute-cat'
 import { useAuth } from '../components/auth-provider'
 
 export const Route = createFileRoute('/')({
@@ -128,7 +127,6 @@ function Home() {
           ),
         )}
       </div>
-      <CuteCat />
     </div>
   )
 }
