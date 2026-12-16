@@ -7,15 +7,20 @@ export function DonutChart({
   items,
   total,
   label,
+  size,
 }: {
   items: CategoryBreakdownItem[]
   total: number
   label: string
+  size: number
 }) {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center gap-1">
-        <div className="relative size-32 rounded-full bg-base-200" />
+        <div
+          className="relative rounded-full bg-base-200"
+          style={{ width: size, height: size }}
+        />
         <p className="text-sm text-base-content/40">{label}</p>
       </div>
     )
@@ -23,8 +28,11 @@ export function DonutChart({
 
   return (
     <div className="flex flex-col items-center gap-1.5">
-      <div className="relative flex size-32 items-center justify-center">
-        <ResponsiveContainer width={128} height={128}>
+      <div
+        className="relative flex items-center justify-center"
+        style={{ width: size, height: size }}
+      >
+        <ResponsiveContainer width={size} height={size}>
           <PieChart>
             <Pie
               data={items}
@@ -32,8 +40,8 @@ export function DonutChart({
               nameKey="category"
               cx="50%"
               cy="50%"
-              innerRadius={36}
-              outerRadius={60}
+              innerRadius={size * 0.3}
+              outerRadius={size * 0.47}
               animationBegin={0}
               animationDuration={700}
               strokeWidth={0}

@@ -14,10 +14,11 @@ import {
 import { useDragZoom } from '#/hooks/use-drag-zoom'
 import { buildDailySpending } from './chart-data'
 import { ChartLegend } from './chart-legend'
-import { CATEGORY_COLORS } from './types'
+import { CATEGORY_COLORS, formatCurrency } from './types'
 import type { Expense } from './types'
 
-const CHART_MARGIN_LEFT = 44
+const Y_AXIS_WIDTH = 44
+const CHART_MARGIN_LEFT = Y_AXIS_WIDTH
 const CHART_MARGIN_RIGHT = 8
 
 interface ExpensesChartProps {
@@ -86,14 +87,14 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
       />
       <div
         ref={chartRef}
-        className="h-80 w-full select-none"
+        className="h-64 w-full select-none"
         {...pointerHandlers}
         style={{ touchAction: 'none' }}
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={visibleData}
-            margin={{ top: 8, right: 8, bottom: 0, left: -12 }}
+            margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
             barCategoryGap={zoomDomain ? '10%' : '2%'}
             barGap={0}
           >
@@ -114,8 +115,10 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
               className="text-base-content/60"
               tickLine={false}
               axisLine={false}
-              tickFormatter={(v: number) => `฿${v}`}
-              width={56}
+              tickFormatter={(v: number) =>
+                `฿${Intl.NumberFormat('en-US', { notation: 'compact' }).format(v)}`
+              }
+              width={Y_AXIS_WIDTH}
             />
             <Tooltip
               contentStyle={{
@@ -128,7 +131,7 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
                 hiddenKeys.has(String(name))
                   ? null
                   : [
-                      `฿${Number(value).toFixed(0)}`,
+                      formatCurrency(Number(value)),
                       name === 'total' ? 'Total' : String(name),
                     ]
               }

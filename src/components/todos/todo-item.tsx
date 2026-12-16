@@ -34,7 +34,7 @@ export function TodoItem({
         aria-label={todo.is_done ? 'Mark as incomplete' : 'Mark as complete'}
       />
       <span
-        className={`flex-1 text-sm md:text-base transition-all duration-200 ${
+        className={`min-w-0 flex-1 break-words text-sm md:text-base transition-all duration-200 ${
           todo.is_done ? 'text-base-content/30 line-through' : ''
         }`}
       >
@@ -43,14 +43,14 @@ export function TodoItem({
       <div className="flex shrink-0 items-center gap-1">
         <button
           onClick={onStartEdit}
-          className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
+          className="btn btn-ghost btn-sm btn-square text-base-content/40 transition-all duration-200 active:scale-90"
           aria-label="Edit"
         >
           <Pencil className="size-3.5" />
         </button>
         <button
           onClick={onDelete}
-          className="btn btn-ghost btn-xs btn-square text-error transition-all duration-200 active:scale-90"
+          className="btn btn-ghost btn-sm btn-square text-base-content/40 hover:text-error transition-all duration-200 active:scale-90"
           aria-label="Delete"
         >
           <Trash2 className="size-3.5" />

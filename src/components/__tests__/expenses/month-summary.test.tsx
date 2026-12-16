@@ -25,13 +25,13 @@ describe('Header (MonthSummary)', () => {
 
   it('renders total income and expense', () => {
     render(<Header {...defaultProps} />)
-    expect(screen.getByText('฿8000')).toBeInTheDocument()
-    expect(screen.getByText('฿3000')).toBeInTheDocument()
+    expect(screen.getByText('฿8,000')).toBeInTheDocument()
+    expect(screen.getByText('฿3,000')).toBeInTheDocument()
   })
 
   it('renders monthly total', () => {
     render(<Header {...defaultProps} />)
-    expect(screen.getByText('฿5000')).toBeInTheDocument()
+    expect(screen.getByText('฿5,000')).toBeInTheDocument()
   })
 
   it('calls onPrevMonth when previous button is clicked', async () => {

@@ -62,7 +62,7 @@ describe('formatCurrency', () => {
   })
 
   it('handles large numbers', () => {
-    expect(formatCurrency(123456)).toBe('\u0e3f123456')
+    expect(formatCurrency(123456)).toBe('\u0e3f123,456')
   })
 })
 

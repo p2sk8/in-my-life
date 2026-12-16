@@ -88,7 +88,7 @@ export function QuickTransaction({
           placeholder="0"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className="flex-1 input text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="min-w-0 flex-1 input h-12 md:h-14 rounded-2xl bg-base-200 focus:outline-2 focus:outline-offset-0 focus:outline-primary/40 text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           autoFocus
           inputMode="decimal"
           autoComplete="off"
@@ -112,7 +112,7 @@ export function QuickTransaction({
         className="input input-bordered input-sm w-full"
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap [&>div>button]:w-full [&>div>button]:justify-between sm:[&>div>button]:w-auto [&>div:first-child>button]:justify-start">
         <div ref={dateRef} className="relative shrink-0">
           <button
             type="button"

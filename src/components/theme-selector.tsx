@@ -81,17 +81,21 @@ export function ThemeSelector() {
   }
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
       {THEMES.map((t) => (
         <button
           key={t.id}
           onClick={() => handleThemeChange(t.id)}
           className={`btn btn-ghost btn-sm justify-start text-left font-normal ${
-            theme === t.id ? 'bg-primary/10 text-primary ring-1 ring-primary/30' : ''
+            theme === t.id
+              ? 'bg-primary/10 text-primary ring-1 ring-primary/30'
+              : ''
           }`}
         >
           <span className="flex items-center gap-2">
-            <span className="text-base" aria-hidden="true">{t.icon}</span>
+            <span className="text-base" aria-hidden="true">
+              {t.icon}
+            </span>
             {t.label}
           </span>
         </button>

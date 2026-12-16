@@ -31,43 +31,45 @@ export function SummaryDashboard({
 }: SummaryDashboardProps) {
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onPrevMonth}
-            className="btn btn-ghost btn-xs btn-square text-base-content/40"
-            aria-label="Previous month"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
+      {!isSidebar && (
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onPrevMonth}
+              className="btn btn-ghost btn-xs btn-square text-base-content/40"
+              aria-label="Previous month"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+            <p className="font-bold text-base-content">
+              {getMonthYear(currentMonth)}
+            </p>
+            <button
+              onClick={onNextMonth}
+              className="btn btn-ghost btn-xs btn-square text-base-content/40"
+              aria-label="Next month"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
           <p className="font-bold text-base-content">
-            {getMonthYear(currentMonth)}
+            {formatCurrency(totalIncome - totalExpense)}
           </p>
-          <button
-            onClick={onNextMonth}
-            className="btn btn-ghost btn-xs btn-square text-base-content/40"
-            aria-label="Next month"
-          >
-            <ChevronRight className="size-4" />
-          </button>
         </div>
-        <p className="font-bold text-base-content">
-          {formatCurrency(totalIncome - totalExpense)}
-        </p>
-      </div>
+      )}
 
-      <div
-        className={`grid gap-6 ${isSidebar ? 'grid-cols-1' : 'grid-cols-2'}`}
-      >
+      <div className={`grid grid-cols-2 ${isSidebar ? 'gap-2' : 'gap-6'}`}>
         <DonutChart
           items={expenseBreakdown}
           total={totalExpense}
           label="Expenses"
+          size={isSidebar ? 112 : 128}
         />
         <DonutChart
           items={incomeBreakdown}
           total={totalIncome}
           label="Income"
+          size={isSidebar ? 112 : 128}
         />
       </div>
 

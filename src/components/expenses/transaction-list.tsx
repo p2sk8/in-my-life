@@ -49,6 +49,7 @@ export function TransactionList({
             sources={sources}
             isEditing={editingId === expense.id}
             isSaving={isSaving}
+            showDate={!groupByDate}
             onStartEdit={() => onStartEdit(expense.id)}
             onSave={(data) => onSave(expense.id, data)}
             onCancelEdit={onCancelEdit}

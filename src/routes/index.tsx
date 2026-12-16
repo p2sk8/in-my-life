@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Receipt, BookOpen, Calendar, ListTodo, ArrowRight, LogIn } from 'lucide-react'
+import {
+  Receipt,
+  BookOpen,
+  Calendar,
+  ListTodo,
+  ArrowRight,
+  LogIn,
+} from 'lucide-react'
 import { useAuth } from '../components/auth-provider'
 
 export const Route = createFileRoute('/')({
@@ -12,7 +19,8 @@ const apps = [
     label: 'Expenses Tracker',
     description: 'Track your monthly spending',
     icon: Receipt,
-    borderClass: 'border-emerald-500/20 hover:border-emerald-500/40 dark:border-emerald-500/30 dark:hover:border-emerald-500/50',
+    borderClass:
+      'border-emerald-500/20 hover:border-emerald-500/40 dark:border-emerald-500/30 dark:hover:border-emerald-500/50',
     bgClass: 'bg-emerald-500/5',
     iconBgClass: 'bg-emerald-500/10',
     textClass: 'text-emerald-600 dark:text-emerald-400',
@@ -24,7 +32,8 @@ const apps = [
     label: 'Vocabulary Builder',
     description: 'Learn new words every day',
     icon: BookOpen,
-    borderClass: 'border-violet-500/20 hover:border-violet-500/40 dark:border-violet-500/30 dark:hover:border-violet-500/50',
+    borderClass:
+      'border-violet-500/20 hover:border-violet-500/40 dark:border-violet-500/30 dark:hover:border-violet-500/50',
     bgClass: 'bg-violet-500/5',
     iconBgClass: 'bg-violet-500/10',
     textClass: 'text-violet-600 dark:text-violet-400',
@@ -36,7 +45,8 @@ const apps = [
     label: 'Calendar',
     description: 'Keep track of important dates',
     icon: Calendar,
-    borderClass: 'border-amber-500/20 hover:border-amber-500/40 dark:border-amber-500/30 dark:hover:border-amber-500/50',
+    borderClass:
+      'border-amber-500/20 hover:border-amber-500/40 dark:border-amber-500/30 dark:hover:border-amber-500/50',
     bgClass: 'bg-amber-500/5',
     iconBgClass: 'bg-amber-500/10',
     textClass: 'text-amber-600 dark:text-amber-400',
@@ -48,7 +58,8 @@ const apps = [
     label: 'Todos',
     description: 'Manage your tasks',
     icon: ListTodo,
-    borderClass: 'border-sky-500/20 hover:border-sky-500/40 dark:border-sky-500/30 dark:hover:border-sky-500/50',
+    borderClass:
+      'border-sky-500/20 hover:border-sky-500/40 dark:border-sky-500/30 dark:hover:border-sky-500/50',
     bgClass: 'bg-sky-500/5',
     iconBgClass: 'bg-sky-500/10',
     textClass: 'text-sky-600 dark:text-sky-400',
@@ -61,7 +72,7 @@ function Home() {
   const { isAuthenticated, isPending } = useAuth()
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-8 md:py-16">
+    <div className="mx-auto max-w-lg px-4 py-8 md:max-w-2xl md:py-16">
       <div className="space-y-3">
         {!isPending && !isAuthenticated && (
           <Link
@@ -87,45 +98,47 @@ function Home() {
         <h1 className="px-1 text-xs font-semibold uppercase tracking-wider text-base-content/50">
           Apps
         </h1>
-        {apps.map(
-          ({
-            to,
-            label,
-            description,
-            icon: Icon,
-            borderClass,
-            bgClass,
-            iconBgClass,
-            textClass,
-            iconColorClass,
-            arrowClass,
-          }) => (
-            <Link
-              key={to}
-              to={to}
-              className={`group flex items-center gap-4 rounded-xl border px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm ${borderClass} ${bgClass}`}
-            >
-              <div
-                className={`flex size-10 shrink-0 items-center justify-center rounded-lg md:size-12 ${iconBgClass} ${iconColorClass}`}
+        <div className="grid gap-3 md:grid-cols-2">
+          {apps.map(
+            ({
+              to,
+              label,
+              description,
+              icon: Icon,
+              borderClass,
+              bgClass,
+              iconBgClass,
+              textClass,
+              iconColorClass,
+              arrowClass,
+            }) => (
+              <Link
+                key={to}
+                to={to}
+                className={`group flex items-center gap-4 rounded-xl border px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm ${borderClass} ${bgClass}`}
               >
-                <Icon className="size-5 md:size-6" aria-hidden="true" />
-              </div>
-              <div className="flex-1">
-                <p
-                  className={`text-sm md:text-base font-semibold ${textClass}`}
+                <div
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-lg md:size-12 ${iconBgClass} ${iconColorClass}`}
                 >
-                  {label}
-                </p>
-                <p className="text-xs text-base-content/60">{description}</p>
-              </div>
-              <span
-                className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${arrowClass}`}
-              >
-                <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
-              </span>
-            </Link>
-          ),
-        )}
+                  <Icon className="size-5 md:size-6" aria-hidden="true" />
+                </div>
+                <div className="flex-1">
+                  <p
+                    className={`text-sm md:text-base font-semibold ${textClass}`}
+                  >
+                    {label}
+                  </p>
+                  <p className="text-xs text-base-content/60">{description}</p>
+                </div>
+                <span
+                  className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${arrowClass}`}
+                >
+                  <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
+                </span>
+              </Link>
+            ),
+          )}
+        </div>
       </div>
     </div>
   )

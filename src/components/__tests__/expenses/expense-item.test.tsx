@@ -61,7 +61,7 @@ describe('TransactionCard', () => {
 
   it('shows plus sign for income', () => {
     renderCard({ expense: income })
-    expect(screen.getByText('+฿5000')).toBeInTheDocument()
+    expect(screen.getByText('+฿5,000')).toBeInTheDocument()
   })
 
   it('renders edit and delete buttons', () => {

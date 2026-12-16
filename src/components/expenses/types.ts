@@ -164,7 +164,7 @@ export function computeCategoryBreakdown(
 }
 
 export function formatCurrency(amount: number) {
-  return '\u0e3f' + amount.toFixed(0)
+  return '\u0e3f' + amount.toLocaleString('en-US', { maximumFractionDigits: 0 })
 }
 
 /** Parse a `YYYY-MM-DD` string as a local date (avoids UTC day shifts). */

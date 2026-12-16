@@ -13,6 +13,7 @@ interface TransactionCardProps {
   onSave: (data: TransactionInput) => void
   onCancelEdit: () => void
   onDelete: () => void
+  showDate?: boolean
 }
 
 export function TransactionCard({
@@ -25,6 +26,7 @@ export function TransactionCard({
   onSave,
   onCancelEdit,
   onDelete,
+  showDate = true,
 }: TransactionCardProps) {
   return (
     <EditableCard
@@ -35,6 +37,7 @@ export function TransactionCard({
           brands={brands}
           onStartEdit={onStartEdit}
           onDelete={onDelete}
+          showDate={showDate}
         />
       }
       edit={

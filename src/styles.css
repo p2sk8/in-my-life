@@ -40,12 +40,20 @@ html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  *,
-  *::before,
-  *::after {
-    transition: background-color 0.2s ease, border-color 0.2s ease,
-      color 0.2s ease, fill 0.2s ease, stroke 0.2s ease;
+/* Layered so daisyUI and utility transitions override it; unlayered, it replaced
+   them and made the page flash when a modal closed. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        fill 0.2s ease,
+        stroke 0.2s ease;
+    }
   }
 }
 
