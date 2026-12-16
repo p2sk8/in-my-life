@@ -9,6 +9,7 @@ import { todosQueryOptions, useCreateTodo, useUpdateTodo, useToggleTodo, useDele
 import { TodoForm } from '../components/todos/todo-form'
 import { TodoItem } from '../components/todos/todo-item'
 import { ConfirmDeleteDialog } from '../components/shared/confirm-delete-dialog'
+import { ErrorAlert } from '../components/error-alert'
 
 export const Route = createFileRoute('/todos')({
   beforeLoad: async () => {

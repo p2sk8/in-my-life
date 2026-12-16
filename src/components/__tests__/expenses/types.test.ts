@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import {
   computeCategoryBreakdown,
+  dateToString,
+  parseLocalDate,
   formatCurrency,
   formatDate,
   getMonthYear,
@@ -8,10 +10,46 @@ import {
 import type { Expense } from '../../expenses/types'
 
 const mockExpenses: Expense[] = [
-  { id: 1, user_id: '1', type: 'expense', amount: 500, description: 'Food', category: 'Food', date: '2026-07-15', created_at: '' },
-  { id: 2, user_id: '1', type: 'expense', amount: 300, description: 'Transport', category: 'Transport', date: '2026-07-16', created_at: '' },
-  { id: 3, user_id: '1', type: 'income', amount: 5000, description: 'Salary', category: 'Salary', date: '2026-07-01', created_at: '' },
-  { id: 4, user_id: '1', type: 'expense', amount: 200, description: 'Food', category: 'Food', date: '2026-07-20', created_at: '' },
+  {
+    id: 1,
+    user_id: '1',
+    type: 'expense',
+    amount: 500,
+    description: 'Food',
+    category: 'Food',
+    date: '2026-07-15',
+    created_at: '',
+  },
+  {
+    id: 2,
+    user_id: '1',
+    type: 'expense',
+    amount: 300,
+    description: 'Transport',
+    category: 'Transport',
+    date: '2026-07-16',
+    created_at: '',
+  },
+  {
+    id: 3,
+    user_id: '1',
+    type: 'income',
+    amount: 5000,
+    description: 'Salary',
+    category: 'Salary',
+    date: '2026-07-01',
+    created_at: '',
+  },
+  {
+    id: 4,
+    user_id: '1',
+    type: 'expense',
+    amount: 200,
+    description: 'Food',
+    category: 'Food',
+    date: '2026-07-20',
+    created_at: '',
+  },
 ]
 
 describe('formatCurrency', () => {
@@ -83,5 +121,15 @@ describe('computeCategoryBreakdown', () => {
     expect(result).toHaveLength(1)
     expect(result[0].category).toBe('Salary')
     expect(result[0].amount).toBe(5000)
+  })
+})
+
+describe('date strings', () => {
+  it('parses as a local date and round-trips', () => {
+    const date = parseLocalDate('2026-07-01')
+    expect([date.getFullYear(), date.getMonth(), date.getDate()]).toEqual([
+      2026, 6, 1,
+    ])
+    expect(dateToString(date)).toBe('2026-07-01')
   })
 })

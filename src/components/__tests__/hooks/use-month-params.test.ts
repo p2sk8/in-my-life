@@ -1,0 +1,68 @@
+import { act, renderHook } from '@testing-library/react'
+import { describe, it, expect, beforeEach } from 'vitest'
+
+import {
+  useMonthParams,
+  useMonthlyExpenses,
+  useMonthlyTotals,
+} from '../../../hooks/use-month-params'
+import type { Expense } from '../../expenses/types'
+
+const expense = (
+  id: number,
+  date: string,
+  amount: number,
+  type: Expense['type'] = 'expense',
+): Expense => ({
+  id,
+  date,
+  amount,
+  type,
+  user_id: '1',
+  description: '',
+  category: type === 'income' ? 'Salary' : 'Food',
+  created_at: '',
+})
+
+describe('useMonthParams', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('remembers the selected month across mounts', () => {
+    const first = renderHook(() => useMonthParams())
+    act(() => first.result.current.goPrevMonth())
+    first.unmount()
+
+    const second = renderHook(() => useMonthParams())
+    expect(second.result.current.monthOffset).toBe(-1)
+  })
+})
+
+describe('useMonthlyExpenses', () => {
+  it('keeps the first and last day of the month and drops neighbours', () => {
+    const all = [
+      expense(1, '2026-06-30', 1),
+      expense(2, '2026-07-01', 1),
+      expense(3, '2026-07-31', 1),
+      expense(4, '2026-08-01', 1),
+      expense(5, '2025-07-15', 1),
+    ]
+    const month = new Date(2026, 6, 1)
+    const { result } = renderHook(() => useMonthlyExpenses(all, month))
+    expect(result.current.map((e) => e.id)).toEqual([2, 3])
+  })
+})
+
+describe('useMonthlyTotals', () => {
+  it('nets income against spending', () => {
+    const rows = [
+      expense(1, '2026-07-01', 1000, 'income'),
+      expense(2, '2026-07-02', 250),
+    ]
+    const { result } = renderHook(() => useMonthlyTotals(rows))
+    expect(result.current).toMatchObject({
+      total: 750,
+      totalIncome: 1000,
+      totalExpense: 250,
+    })
+  })
+})

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { Navbar } from '../navbar'
 
@@ -34,14 +35,21 @@ describe('Navbar', () => {
     document.documentElement.removeAttribute('data-theme')
   })
 
-  it('renders the site name', () => {
+  it('links the site name home', () => {
     render(<Navbar />)
-    expect(screen.getByText('In My Life')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'In My Life' })).toHaveAttribute(
+      'href',
+      '/',
+    )
   })
 
-  it('renders settings button', () => {
+  it('opens the settings dialog', async () => {
+    const showModal = vi.fn()
+    HTMLDialogElement.prototype.showModal = showModal
+    const user = userEvent.setup()
     render(<Navbar />)
-    const btn = document.querySelector('button[aria-label="Settings"]')
-    expect(btn).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Settings' }))
+    expect(showModal).toHaveBeenCalledTimes(1)
   })
 })

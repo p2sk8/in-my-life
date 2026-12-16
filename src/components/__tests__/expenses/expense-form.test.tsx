@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { QuickTransaction } from '../../expenses/expense-form'
+import { dateToString } from '../../expenses/types'
 
 vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => vi.fn(),
@@ -71,5 +72,31 @@ describe('QuickTransaction', () => {
   it('shows error message when provided', () => {
     renderForm({ errorMessage: 'Something went wrong' })
     expect(screen.getByText('Something went wrong')).toBeInTheDocument()
+  })
+
+  it('fills in defaults and resets after adding', async () => {
+    const onAdd = vi.fn()
+    const user = userEvent.setup()
+    renderForm({ onAdd })
+
+    await user.type(screen.getByPlaceholderText('0'), '12.5')
+    await user.click(screen.getByLabelText('Add expense'))
+
+    expect(onAdd).toHaveBeenCalledWith({
+      amount: 12.5,
+      type: 'expense',
+      description: 'Expense',
+      category: 'Other',
+      brand_id: null,
+      source: null,
+      date: dateToString(new Date()),
+    })
+    expect(screen.getByPlaceholderText('0')).toHaveValue(null)
+  })
+
+  it('blocks both buttons while saving', () => {
+    renderForm({ isPending: true })
+    expect(screen.getByLabelText('Add income')).toBeDisabled()
+    expect(screen.getByLabelText('Add expense')).toBeDisabled()
   })
 })
