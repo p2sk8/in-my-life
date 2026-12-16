@@ -1,4 +1,9 @@
-import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import {
+  HeadContent,
+  Link,
+  Scripts,
+  createRootRoute,
+} from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -25,9 +30,13 @@ export const Route = createRootRoute({
         title: 'In My Life',
       },
       {
+        name: 'theme-color',
+        content: '#1e1e2e',
+      },
+      {
         name: 'description',
         content:
-          "Web application with tools I use \"In My Life\". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽",
+          'Web application with tools I use "In My Life". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽',
       },
       {
         property: 'og:title',
@@ -36,7 +45,7 @@ export const Route = createRootRoute({
       {
         property: 'og:description',
         content:
-          "Web application with tools I use \"In My Life\". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽",
+          'Web application with tools I use "In My Life". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽',
       },
       {
         property: 'og:type',
@@ -69,7 +78,7 @@ export const Route = createRootRoute({
       {
         name: 'twitter:description',
         content:
-          "Web application with tools I use \"In My Life\". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽",
+          'Web application with tools I use "In My Life". Most of the codes are written by AI. The era of cool programmers writting codes by hands are gone. 🪽🪽🪽',
       },
       {
         name: 'twitter:image',
@@ -77,6 +86,14 @@ export const Route = createRootRoute({
       },
     ],
     scripts: [
+      ...(import.meta.env.PROD
+        ? [
+            {
+              children:
+                "if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}",
+            },
+          ]
+        : []),
       {
         children:
           "(function(){var u={'geist':'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@400;500;600;700&display=swap','inter':'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap','outfit':'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap','jakarta':'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'};var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}var f=localStorage.getItem('font-pair');if(f){document.documentElement.setAttribute('data-font-pair',f)}else{f='geist'}var l=document.createElement('link');l.rel='stylesheet';l.href=u[f];document.head.appendChild(l);var r=localStorage.getItem('reducedMotion');if(r){document.documentElement.setAttribute('data-reduced-motion',r)}})()",
@@ -86,6 +103,14 @@ export const Route = createRootRoute({
       {
         rel: 'stylesheet',
         href: appCss,
+      },
+      {
+        rel: 'manifest',
+        href: '/manifest.json',
+      },
+      {
+        rel: 'apple-touch-icon',
+        href: '/logo192.png',
       },
       {
         rel: 'preconnect',

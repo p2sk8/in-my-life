@@ -1,8 +1,10 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { supabase } from '../utils/supabase'
 import type { User } from '@supabase/supabase-js'
+
+// Load the Supabase client lazily so it stays out of the initial JS bundle.
+const getSupabase = () => import('../utils/supabase').then((m) => m.supabase)
 
 interface AuthContextValue {
   user: User | null
@@ -20,17 +22,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isPending, setIsPending] = useState(true)
 
   useEffect(() => {
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-      setIsPending(false)
+    let unsubscribe: (() => void) | undefined
+    let cancelled = false
+
+    void getSupabase().then((supabase) => {
+      if (cancelled) return
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((_event, session) => {
+        setUser(session?.user ?? null)
+        setIsPending(false)
+      })
+      unsubscribe = () => subscription.unsubscribe()
     })
 
-    return () => subscription.unsubscribe()
+    return () => {
+      cancelled = true
+      unsubscribe?.()
+    }
   }, [])
 
   async function signInWithGoogle() {
+    const supabase = await getSupabase()
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -40,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   async function signOut() {
+    const supabase = await getSupabase()
     await supabase.auth.signOut()
     setUser(null)
     queryClient.clear()
