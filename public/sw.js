@@ -1,16 +1,16 @@
 // In My Life service worker: makes repeat visits fast by serving static
 // assets and fonts from a local cache. Pages (HTML) and API calls always go
 // to the network so signed-in data is never served stale.
-const VERSION = 'v2'
+const VERSION = 'v3'
 const ASSET_CACHE = `assets-${VERSION}`
 const FONT_CACHE = `fonts-${VERSION}`
 const STATIC_CACHE = `static-${VERSION}`
 const CACHES = [ASSET_CACHE, FONT_CACHE, STATIC_CACHE]
 
 const PRECACHE = [
-  '/favicon.ico',
-  '/logo192.png',
-  '/logo512.png',
+  '/favicon.ico?v=2',
+  '/logo192.png?v=2',
+  '/logo512.png?v=2',
   '/manifest.json',
 ]
 
@@ -82,7 +82,7 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  if (PRECACHE.includes(url.pathname) || url.pathname === '/og-image.svg') {
+  if (PRECACHE.includes(url.pathname + url.search) || url.pathname === '/og-image.svg') {
     event.respondWith(staleWhileRevalidate(request, STATIC_CACHE))
   }
   // Everything else (pages, server functions, auth) goes to the network.

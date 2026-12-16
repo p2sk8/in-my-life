@@ -90,12 +90,17 @@ export const rootHead = () => ({
       href: appCss,
     },
     {
+      rel: 'icon',
+      href: '/favicon.ico?v=2',
+      sizes: '48x48',
+    },
+    {
       rel: 'manifest',
       href: '/manifest.json',
     },
     {
       rel: 'apple-touch-icon',
-      href: '/logo192.png',
+      href: '/logo192.png?v=2',
     },
     {
       rel: 'preconnect',
