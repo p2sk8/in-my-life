@@ -19,12 +19,13 @@ const apps = [
     label: 'Expenses Tracker',
     description: 'Track your monthly spending',
     icon: Receipt,
-    borderClass:
-      'border-emerald-500/20 hover:border-emerald-500/40 dark:border-emerald-500/30 dark:hover:border-emerald-500/50',
+    borderClass: 'border-emerald-500/25 hover:border-emerald-500/50',
     bgClass: 'bg-emerald-500/5',
     iconBgClass: 'bg-emerald-500/10',
-    textClass: 'text-emerald-600 dark:text-emerald-400',
-    iconColorClass: 'text-emerald-600 dark:text-emerald-400',
+    textClass:
+      'text-[light-dark(var(--color-emerald-600),var(--color-emerald-400))]',
+    iconColorClass:
+      'text-[light-dark(var(--color-emerald-600),var(--color-emerald-400))]',
     arrowClass: 'group-hover:text-emerald-500/40',
   },
   {
@@ -32,12 +33,13 @@ const apps = [
     label: 'Vocabulary Builder',
     description: 'Learn new words every day',
     icon: BookOpen,
-    borderClass:
-      'border-violet-500/20 hover:border-violet-500/40 dark:border-violet-500/30 dark:hover:border-violet-500/50',
+    borderClass: 'border-violet-500/25 hover:border-violet-500/50',
     bgClass: 'bg-violet-500/5',
     iconBgClass: 'bg-violet-500/10',
-    textClass: 'text-violet-600 dark:text-violet-400',
-    iconColorClass: 'text-violet-600 dark:text-violet-400',
+    textClass:
+      'text-[light-dark(var(--color-violet-600),var(--color-violet-400))]',
+    iconColorClass:
+      'text-[light-dark(var(--color-violet-600),var(--color-violet-400))]',
     arrowClass: 'group-hover:text-violet-500/40',
   },
   {
@@ -45,12 +47,13 @@ const apps = [
     label: 'Calendar',
     description: 'Keep track of important dates',
     icon: Calendar,
-    borderClass:
-      'border-amber-500/20 hover:border-amber-500/40 dark:border-amber-500/30 dark:hover:border-amber-500/50',
+    borderClass: 'border-amber-500/25 hover:border-amber-500/50',
     bgClass: 'bg-amber-500/5',
     iconBgClass: 'bg-amber-500/10',
-    textClass: 'text-amber-600 dark:text-amber-400',
-    iconColorClass: 'text-amber-600 dark:text-amber-400',
+    textClass:
+      'text-[light-dark(var(--color-amber-600),var(--color-amber-400))]',
+    iconColorClass:
+      'text-[light-dark(var(--color-amber-600),var(--color-amber-400))]',
     arrowClass: 'group-hover:text-amber-500/40',
   },
   {
@@ -58,12 +61,12 @@ const apps = [
     label: 'Todos',
     description: 'Manage your tasks',
     icon: ListTodo,
-    borderClass:
-      'border-sky-500/20 hover:border-sky-500/40 dark:border-sky-500/30 dark:hover:border-sky-500/50',
+    borderClass: 'border-sky-500/25 hover:border-sky-500/50',
     bgClass: 'bg-sky-500/5',
     iconBgClass: 'bg-sky-500/10',
-    textClass: 'text-sky-600 dark:text-sky-400',
-    iconColorClass: 'text-sky-600 dark:text-sky-400',
+    textClass: 'text-[light-dark(var(--color-sky-600),var(--color-sky-400))]',
+    iconColorClass:
+      'text-[light-dark(var(--color-sky-600),var(--color-sky-400))]',
     arrowClass: 'group-hover:text-sky-500/40',
   },
 ]
