@@ -6,7 +6,10 @@
 - **Package manager**: npm (despite `pnpm` field in package.json)
 - **Styling**: Tailwind CSS v4 — `@import "tailwindcss"` in `src/styles.css` (not v3 `@tailwind` directives)
 - **Components**: daisyUI 5 — class-based theme switching via `data-theme` attribute
+- **Data**: TanStack Query + Supabase
 - **Icons**: `lucide-react`
+- **Animation**: `framer-motion`
+- **Charts**: `recharts`
 - **Date picker**: `react-day-picker` v10 — styled via CSS custom properties mapped to daisyUI theme vars
 - **Themes**: Catppuccin (Latte/Frappe/Macchiato/Mocha) via `@catppuccin/daisyui` plugin wrappers in `src/themes/`
 - **Typography**: `@tailwindcss/typography` (`.prose` class available)
@@ -31,6 +34,13 @@ npm run generate-routes  # tsr generate (regenerate route tree)
 
 Route tree generation (`npm run generate-routes`) is needed after adding/renaming routes. The generated file `src/routeTree.gen.ts` is read-only — do not edit manually.
 
+## Verification
+
+- Run tests and builds only before a commit or push, not after every change.
+- Before committing: `npm run test`, `npm run test:e2e`, `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+- There is no CI and no git hook, so these checks run only when run by hand.
+- Known lint errors: `public/sw.js` and `.agents/` files are not in the TypeScript project (parsing errors). Any other lint error is new.
+
 ## Path aliases
 
 Both `#/*` and `@/*` map to `./src/*`.
@@ -45,37 +55,53 @@ Both `#/*` and `@/*` map to `./src/*`.
 ## Project structure
 
 ```
+e2e/                            # Playwright specs: auth, navigation, preferences
+public/                         # Icons, manifest.json, sw.js (service worker), _headers
 src/
   components/
     auth-provider.tsx           # AuthContext with useAuth() hook
+    navbar.tsx                  # Top bar; opens the settings modal
+    settings-modal.tsx          # Settings in a dialog
+    settings-content.tsx        # Account, theme, font, motion, picker mode, component showcase
+    theme-selector.tsx          # Theme grid
+    font-selector.tsx           # Font pair picker
+    reduced-motion-provider.tsx # Reduce-motion preference
+    modal.tsx                   # Compound <Modal> component
+    error-alert.tsx             # Dismissible error message
+    error-boundary.tsx
     coming-soon.tsx             # Shared ComingSoon placeholder
-    navbar.tsx                  # Responsive daisyUI navbar, auth-aware, theme selector
+    cute-cat.tsx                # Cat illustration with size slider
+    animated-number.tsx
     expenses/
-      types.ts                  # Expense interface, categories, icons, colors, currency
-      expense-form.tsx          # Quick-add form with React DayPicker
+      types.ts                  # Expense/Brand types, categories, colors, date + currency helpers
+      expense-form.tsx          # Quick-add form
       expense-item.tsx          # Transaction card + inline edit form
-      filter-bar.tsx            # Category dropdown + always-visible search
+      expenses-chart.tsx        # Daily spending chart (desktop)
+      filter-bar.tsx            # Category filter + search
       month-summary.tsx         # Month navigation + income/expense/total
-      summary-dashboard.tsx     # Donut charts + category breakdown list
-      delete-dialog.tsx         # Modal confirm dialog
-    todos/
-      types.ts                  # Todo interface
-      todo-form.tsx             # Add todo form
-      todo-item.tsx             # Todo row + inline edit
-      delete-dialog.tsx         # Modal confirm dialog
-    __tests__/                  # Vitest unit tests organized by component
+      summary-dashboard.tsx     # Donut charts + category breakdown
+      category-picker-provider.tsx # Dropdown or modal category picking
+      category-picker-modal.tsx
+      brand-selector.tsx, brand-picker-modal.tsx
+      source-field.tsx, source-picker-modal.tsx
+    shared/                     # Date picker, category picker, confirm delete dialog, editable card
+    todos/                      # types, todo-form, todo-item
+    __tests__/                  # Vitest tests (components, hooks/, pages/)
   hooks/
-    use-click-outside.ts        # Generic click-outside detection
-    use-month-params.ts         # Month navigation + monthly aggregation logic
+    use-click-outside.ts
+    use-media-query.ts
+    use-month-params.ts         # Month navigation + monthly filtering and totals
   lib/
-    auth.ts                     # Server fn: getUser(), requireAuth()
+    auth.ts                     # getUser(), requireAuth(), redirectIfAuthenticated()
+    fonts.ts                    # Font pair definitions
   queries/
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
+    brands.ts                   # brandsQueryOptions + create/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
   routes/
-    __root.tsx                  # Root layout — AuthProvider, Navbar, Devtools, 404
-    index.tsx                   # Home page — 4 app cards (Expenses, Vocabulary, Calendar, Todos)
-    settings.tsx                # Theme showcase — all daisyUI component variants
+    __root.tsx                  # Root layout: providers, Navbar, devtools, 404, head scripts
+    index.tsx                   # Home page: 4 app cards
+    settings.tsx                # Full-page settings
     todos.tsx                   # Todos CRUD (requireAuth)
     vocabulary-builder.tsx      # ComingSoon
     calendar.tsx                # ComingSoon
@@ -83,29 +109,27 @@ src/
       login.tsx                 # Google sign-in page
       callback.tsx              # OAuth redirect handler
     expenses-tracker/
-      index.tsx                 # Full expenses tracker (requireAuth)
-      summary.tsx               # Summary dashboard full-page view (requireAuth)
-  themes/
-    catppuccin-latte.ts         # Catppuccin Latte — createCatppuccinPlugin('latte')
-    catppuccin-frappe.ts        # Catppuccin Frappé
-    catppuccin-macchiato.ts     # Catppuccin Macchiato
-    catppuccin-mocha.ts         # Catppuccin Mocha
+      index.tsx                 # Expenses tracker (requireAuth)
+      summary.tsx               # Summary full page (requireAuth)
+      add-special-category.tsx  # Manage brands (requireAuth)
+  themes/                       # Catppuccin daisyUI plugins
   utils/
-    supabase.ts                 # Browser Supabase client (createBrowserClient)
-    supabase-server.ts          # Server Supabase client (uses getRequest/setCookie)
-  router.tsx                    # Router factory — QueryClient, SSR query integration
-  routeTree.gen.ts              # Auto-generated — do not edit
+    supabase.ts                 # Browser Supabase client
+    supabase-server.ts          # Server Supabase client
+  router.tsx                    # Router factory: QueryClient, SSR query integration
+  routeTree.gen.ts              # Auto-generated, do not edit
   styles.css                    # Tailwind v4 + daisyUI + custom styles
-  test-setup.ts                 # Vitest global setup (jest-dom matchers + cleanup)
+  test-setup.ts                 # Vitest global setup
 ```
 
 ## Authentication (Supabase, Google-only)
 
-- **Provider**: `AuthProvider` in `src/components/auth-provider.tsx` wraps the app tree in `__root.tsx`
+- **Provider**: `AuthProvider` in `src/components/auth-provider.tsx` wraps the app tree in `__root.tsx`. It imports the Supabase client lazily to keep it out of the initial bundle
 - **Client**: `createBrowserClient` from `@supabase/ssr` in `src/utils/supabase.ts`
 - **Server**: `createServerClient` from `@supabase/ssr` in `src/utils/supabase-server.ts` (reads/writes cookies via `getRequest()`/`setCookie()`)
 - **Server function**: `getUser()` in `src/lib/auth.ts` — call this in route loaders/beforeLoad
 - **Route guard**: `requireAuth()` in `src/lib/auth.ts` — throws redirect to `/auth/login` if not authenticated
+- **Signed-in redirect**: `redirectIfAuthenticated()` sends signed-in users from `/auth/login` to `/`
 - **Opt-in protection**: Import `requireAuth` and call it in a route's `beforeLoad`; public by default
 - **Auth state**: `useAuth()` hook exposes `user`, `isAuthenticated`, `isPending`, `signInWithGoogle()`, `signOut()`
 - **Sign out**: Clears query cache via `queryClient.clear()`
@@ -115,8 +139,8 @@ src/
 
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
-- **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern)
-- **Keys**: `['todos']` and `['expenses']` — all mutations invalidate their query on success
+- **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/brands.ts`
+- **Keys**: `['todos']`, `['expenses']` and `['brands']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -124,7 +148,10 @@ src/
 - **daisyUI 5**: All built-in themes can be used. Theme switching via `data-theme` attribute on `<html>`.
 - **Catppuccin themes**: 4 variants defined as daisyUI plugins in `src/themes/`. Used via `data-theme="catppuccin-latte"` etc.
 - **Theme persistence**: Theme name stored in `localStorage` key `'theme'`. An inline script in `__root.tsx` reads it before React hydrates to prevent flash.
-- **Theme selector**: In navbar dropdown — scrollable vertical list of all available themes.
+- **Settings**: The navbar gear opens a modal; `/settings` shows the same `SettingsContent` as a full page.
+- **Fonts**: Pair stored in `localStorage` key `'font-pair'` and applied as `data-font-pair`; loaded from Google Fonts.
+- **Reduced motion**: Stored in `localStorage` key `'reducedMotion'`, applied as `data-reduced-motion`.
+- **Category picker mode**: Dropdown or modal, stored in `localStorage` key `'categoryPickerMode'`.
 - **DayPicker styling**: Accent colors mapped to daisyUI CSS vars via `--rdp-accent-color` and `--rdp-background-color`.
 - **Utilities**: `@tailwindcss/typography` (`.prose`), subtle SVG noise overlay in `styles.css`.
 
@@ -132,7 +159,9 @@ src/
 
 - **Route**: `/expenses-tracker` (requireAuth) — full-page single-page app within route
 - **Features**: Month navigation (prev/next), add/edit/delete transactions, filter by category, search by description, sort (newest/oldest/highest/lowest), summary sidebar with donut charts
-- **Data**: Each expense has: id, description, amount, category, date, type (income/expense)
+- **Data**: Each expense has: id, description, amount, category, date, type (income/expense), optional brand_id and source
+- **Dates**: `date` is `YYYY-MM-DD`; parse it with `parseLocalDate()`, not `new Date()`, which shifts days across timezones
+- **Brands and sources**: Brands are managed at `/expenses-tracker/add-special-category`; sources default to Cash and Mobile Banking
 - **Currency**: Thai Baht (฿) — `formatCurrency()` in `src/components/expenses/types.ts`
 - **Categories**: Income (Salary, Freelance, Investment, Gift, Refund) + Expense (Food, Transport, Utilities, Entertainment, Shopping, Health, Necessities, Education, Other) — each with a distinct color + Lucide icon
 - **DayPicker**: Used in add/edit forms; styled per daisyUI theme via CSS custom properties
@@ -140,14 +169,17 @@ src/
 
 ## Testing
 
-- **Unit tests**: Vitest with `jsdom` environment, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`
-- **Setup file**: `src/test-setup.ts` (imports jest-dom matchers, configures cleanup)
-- **Config**: `vite.config.ts` — disables Cloudflare + TanStack Start plugins during `VITEST`; test pattern `src/**/*.test.{ts,tsx}`
-- **E2E tests**: Playwright — Chromium only, `e2e/` directory, auto-starts dev server
-- **Coverage**: Components have unit tests; routes have smoke/E2E tests
+- **Unit tests**: Vitest with `jsdom`, `@testing-library/react`, `jest-dom`, `user-event`
+- **Setup file**: `src/test-setup.ts` (jest-dom matchers, cleanup)
+- **Config**: `vite.config.ts` disables the Cloudflare and TanStack Start plugins during `VITEST`; pattern `src/**/*.test.{ts,tsx}`
+- **Page tests**: `src/components/__tests__/pages/` renders the todos and expenses routes against an in-memory Supabase (`fake-supabase.ts`); extend it when queries use new builder methods
+- **E2E tests**: Playwright, Chromium only, `e2e/`, auto-starts the dev server. Run `npx playwright install` after upgrading Playwright
+- **E2E scope**: Signed-out behavior only (redirects, OAuth start and error, navigation, saved preferences). Signed-in features belong in page tests
+- **Hydration**: In e2e, wait with `gotoHydrated()` from `e2e/helpers.ts` before clicking client-side controls
 
 ## Architecture notes
 
+- PWA: `public/sw.js` is registered in production only; it caches hashed assets, fonts and icons, never pages or API calls
 - Root layout (`__root.tsx`) wraps app in `<AuthProvider>` → `<Navbar>` + `<main>` (flex column, `min-h-dvh`)
 - **No footer.** Do not add a footer to any layout or page.
 - Routes use `createFileRoute('/path')` pattern; private routes call `requireAuth()` in `beforeLoad`
