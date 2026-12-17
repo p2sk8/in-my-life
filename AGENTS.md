@@ -146,6 +146,7 @@ src/
 - **Client**: `createBrowserClient` from `@supabase/ssr` in `src/utils/supabase.ts`
 - **Server**: `createServerClient` from `@supabase/ssr` in `src/utils/supabase-server.ts` (reads/writes cookies via `getRequest()`/`setCookie()`)
 - **Server function**: `getUser()` is internal to `src/lib/auth.ts`; routes use the guards below
+- **Guard speed**: `requireAuth()` calls the server function only during SSR. On client navigation it reads the saved session (no network unless it needs a refresh), so row security is what protects the data
 - **Route guard**: `requireAuth()` in `src/lib/auth.ts` — throws redirect to `/auth/login` if not authenticated
 - **Signed-in redirect**: `redirectIfAuthenticated()` sends signed-in users from `/auth/login` to `/`
 - **Opt-in protection**: Import `requireAuth` and call it in a route's `beforeLoad`; public by default
