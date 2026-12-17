@@ -1,11 +1,10 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { requireAuth } from '#/lib/auth'
 import {
   expensesQueryOptions,
-  useCreateExpense,
   useUpdateExpense,
   useDeleteExpense,
 } from '#/queries/expenses'
@@ -15,6 +14,7 @@ import {
   useMonthlyExpenses,
   useMonthlyTotals,
 } from '#/hooks/use-month-params'
+import { useAddExpense } from '#/hooks/use-add-expense'
 import { useMediaQuery } from '#/hooks/use-media-query'
 import { useDeleteConfirmation } from '#/hooks/use-delete-confirmation'
 import { Header } from '#/components/expenses/month-summary'
@@ -61,19 +61,10 @@ function ExpensesTracker() {
     sortBy,
   )
 
-  const createExpense = useCreateExpense()
+  const newExpense = useAddExpense()
   const updateExpense = useUpdateExpense()
   const deleteExpense = useDeleteExpense()
   const deletion = useDeleteConfirmation(deleteExpense.mutate)
-
-  const [addError, setAddError] = useState<string | null>(null)
-  useEffect(() => {
-    if (createExpense.isError) {
-      setAddError(createExpense.error.message)
-      const timer = setTimeout(() => setAddError(null), 5000)
-      return () => clearTimeout(timer)
-    }
-  }, [createExpense.isError, createExpense.error])
 
   function handleUpdate(id: number, data: TransactionInput) {
     updateExpense.mutate(
@@ -131,10 +122,10 @@ function ExpensesTracker() {
 
           <div className="flex-1 space-y-4">
             <QuickTransaction
-              onAdd={(data) => createExpense.mutate(data)}
+              onAdd={newExpense.add}
               tags={tags ?? []}
-              isPending={createExpense.isPending}
-              errorMessage={addError}
+              isPending={newExpense.isPending}
+              errorMessage={newExpense.errorMessage}
             />
 
             {isDesktop && (

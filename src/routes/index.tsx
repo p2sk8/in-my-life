@@ -8,6 +8,7 @@ import {
   LogIn,
 } from 'lucide-react'
 import { useAuth } from '../components/auth-provider'
+import { HomeWidgets } from '../components/widgets/home-widgets'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -98,6 +99,7 @@ function Home() {
             </span>
           </Link>
         )}
+        {isAuthenticated && <HomeWidgets />}
         <h1 className="px-1 text-xs font-semibold uppercase tracking-wider text-base-content/50">
           Apps
         </h1>

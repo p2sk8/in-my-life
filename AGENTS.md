@@ -86,6 +86,7 @@ src/
     coming-soon.tsx             # Shared ComingSoon placeholder
     logo-mark.tsx               # App logo, coloured by the theme
     animated-number.tsx
+    widgets/                    # Home page widgets (signed in); add new ones to registry.ts
     expenses/
       types.ts                  # Expense/Tag types, categories, colors, date + currency helpers
       expense-form.tsx          # Quick-add form
@@ -107,6 +108,7 @@ src/
   hooks/
     use-swipe.ts                # Horizontal swipe handlers
     use-click-outside.ts
+    use-add-expense.ts          # Save a transaction (tracker page + widget)
     use-delete-confirmation.ts  # Confirm-before-delete state
     use-media-query.ts
     use-month-params.ts         # Month navigation + monthly filtering and totals

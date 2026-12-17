@@ -13,6 +13,8 @@ interface QuickTransactionProps {
   tags: Tag[]
   isPending: boolean
   errorMessage: string | null
+  /** Off where the form is not the point of the page, so no keyboard pops up. */
+  autoFocus?: boolean
 }
 
 export function QuickTransaction({
@@ -20,6 +22,7 @@ export function QuickTransaction({
   tags,
   isPending,
   errorMessage,
+  autoFocus = true,
 }: QuickTransactionProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
@@ -69,7 +72,8 @@ export function QuickTransaction({
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           className="min-w-0 flex-1 input h-12 md:h-14 rounded-2xl bg-base-200 focus:outline-2 focus:outline-offset-0 focus:outline-primary/40 text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-          autoFocus
+          aria-label="Amount"
+          autoFocus={autoFocus}
           inputMode="decimal"
           autoComplete="off"
         />
