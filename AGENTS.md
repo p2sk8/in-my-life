@@ -108,7 +108,6 @@ src/
     use-swipe.ts                # Horizontal swipe handlers
     use-click-outside.ts
     use-delete-confirmation.ts  # Confirm-before-delete state
-    use-drag-zoom.ts            # Chart zoom
     use-media-query.ts
     use-month-params.ts         # Month navigation + monthly filtering and totals
   lib/

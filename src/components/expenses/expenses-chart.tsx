@@ -1,25 +1,21 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Bar,
   BarChart,
   CartesianGrid,
   Legend,
-  ReferenceArea,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts'
 
-import { useDragZoom } from '#/hooks/use-drag-zoom'
 import { buildDailySpending } from './chart-data'
 import { ChartLegend } from './chart-legend'
 import { CATEGORY_COLORS, formatCurrency } from './types'
 import type { Expense } from './types'
 
 const Y_AXIS_WIDTH = 44
-const CHART_MARGIN_LEFT = Y_AXIS_WIDTH
-const CHART_MARGIN_RIGHT = 8
 
 interface ExpensesChartProps {
   expenses: Expense[]
@@ -32,18 +28,7 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
     [expenses, currentMonth],
   )
 
-  const chartRef = useRef<HTMLDivElement>(null)
   const [hiddenKeys, setHiddenKeys] = useState<Set<string>>(new Set())
-  const { zoomDomain, refArea, resetZoom, pointerHandlers } = useDragZoom(
-    chartRef,
-    daysInMonth,
-    { left: CHART_MARGIN_LEFT, right: CHART_MARGIN_RIGHT },
-  )
-
-  const visibleData = useMemo(() => {
-    if (!zoomDomain) return data
-    return data.filter((d) => d.day >= zoomDomain[0] && d.day <= zoomDomain[1])
-  }, [data, zoomDomain])
 
   function toggleKey(dataKey: string) {
     setHiddenKeys((prev) => {
@@ -67,35 +52,20 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
 
   return (
     <div className="w-full">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-base-content/40">
-          Daily Expenses
-        </h3>
-        {zoomDomain && (
-          <button
-            onClick={resetZoom}
-            className="btn btn-ghost btn-xs text-base-content/40"
-          >
-            Reset zoom
-          </button>
-        )}
-      </div>
+      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-base-content/40">
+        Daily Expenses
+      </h3>
       <ChartLegend
         categories={categories}
         hiddenKeys={hiddenKeys}
         onToggle={toggleKey}
       />
-      <div
-        ref={chartRef}
-        className="h-64 w-full select-none"
-        {...pointerHandlers}
-        style={{ touchAction: 'none' }}
-      >
+      <div className="h-64 w-full select-none">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={visibleData}
+            data={data}
             margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
-            barCategoryGap={zoomDomain ? '10%' : '2%'}
+            barCategoryGap="2%"
             barGap={0}
           >
             <CartesianGrid strokeDasharray="3 3" className="stroke-base-300" />
@@ -106,7 +76,7 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
               tickLine={false}
               axisLine={false}
               minTickGap={1}
-              domain={zoomDomain ? zoomDomain : [1, daysInMonth]}
+              domain={[1, daysInMonth]}
               type="number"
               allowDataOverflow
             />
@@ -138,16 +108,6 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
               labelFormatter={(day) => `Day ${String(day)}`}
               cursor={{ fill: 'var(--color-base-300)', opacity: 0.5 }}
             />
-            {refArea && (
-              <ReferenceArea
-                x1={refArea.x1}
-                x2={refArea.x2}
-                strokeOpacity={0.3}
-                stroke="var(--color-primary)"
-                fill="var(--color-primary)"
-                fillOpacity={0.08}
-              />
-            )}
             {categories.map((key) => {
               if (hiddenKeys.has(key)) return null
               return (
