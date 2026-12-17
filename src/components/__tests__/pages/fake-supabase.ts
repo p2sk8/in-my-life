@@ -23,7 +23,18 @@ export function createFakeSupabase() {
     from(table: string) {
       const rows = () => (tables[table] ??= [])
       return {
-        select() {
+        select(columns = '*') {
+          // Embedded link rows, as in `*, calendar_event_tags(tag_id)`.
+          const link = /(\w+)\(tag_id\)/.exec(columns)?.[1]
+          const embed = (row: Row) =>
+            link && link in tables
+              ? {
+                  ...row,
+                  [link]: tables[link].filter(
+                    (l) => l.event_id === row.id || l.expense_id === row.id,
+                  ),
+                }
+              : row
           const query = {
             order: () => query,
             then: <T>(
@@ -31,7 +42,7 @@ export function createFakeSupabase() {
                 data: Row[] | null
                 error: Error | null
               }) => T,
-            ) => result('select', () => [...rows()]).then(resolve),
+            ) => result('select', () => rows().map(embed)).then(resolve),
           }
           return query
         },
@@ -69,12 +80,35 @@ export function createFakeSupabase() {
               return null
             }),
         }),
+        upsert(values: Record<string, unknown>[]) {
+          return result('upsert', () => {
+            for (const value of values) {
+              const exists = rows().some((r) =>
+                Object.entries(value).every(([k, v]) => r[k] === v),
+              )
+              if (!exists) rows().push({ id: nextId++, ...value })
+            }
+            return null
+          })
+        },
         delete: () => ({
-          eq: (_column: string, id: number) =>
-            result('delete', () => {
-              tables[table] = rows().filter((r) => r.id !== id)
-              return null
-            }),
+          eq(column: string, value: unknown) {
+            const remove = (keep: number[] = []) =>
+              result('delete', () => {
+                tables[table] = rows().filter(
+                  (r) =>
+                    r[column] !== value || keep.includes(r.tag_id as number),
+                )
+                return null
+              })
+            return {
+              not: (_column: string, _operator: string, list: string) =>
+                remove(list.slice(1, -1).split(',').map(Number)),
+              then: <T>(
+                resolve: (value: Awaited<ReturnType<typeof remove>>) => T,
+              ) => remove().then(resolve),
+            }
+          },
         }),
       }
     },

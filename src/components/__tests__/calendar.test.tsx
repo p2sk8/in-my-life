@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -9,7 +9,7 @@ import {
   getMonthHolidays,
   getMonthWeeks,
 } from '../calendar/month'
-import { getMonthEvents } from '../calendar/events'
+import { describeWhen, getMonthEvents } from '../calendar/events'
 import type { CalendarEvent } from '../calendar/events'
 import { dateToString, parseLocalDate } from '../expenses/types'
 import { createFakeSupabase } from './pages/fake-supabase'
@@ -46,6 +46,11 @@ const event = (
   title,
   date,
   repeats_yearly,
+  end_date: null,
+  start_time: null,
+  end_time: null,
+  color: 'primary',
+  tag_ids: [],
   note: '',
   user_id: '1',
   created_at: '',
@@ -136,6 +141,19 @@ describe('CalendarView', () => {
     expect(screen.getByText('December 2026')).toBeInTheDocument()
   })
 
+  it('shows the color legend only after the info button is clicked', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    const info = screen.getByRole('button', { name: 'Color legend' })
+    expect(screen.queryByText('Government only')).toBeNull()
+
+    await user.click(info)
+    expect(screen.getByText('Government only')).toBeInTheDocument()
+
+    await user.click(info)
+    expect(screen.queryByText('Government only')).toBeNull()
+  })
+
   it('says when a year has no data', () => {
     vi.setSystemTime(new Date(2028, 0, 10))
     renderPage(CalendarView)
@@ -155,7 +173,7 @@ describe('getMonthEvents', () => {
 
   it('repeats yearly events from their first year', () => {
     expect(
-      getMonthEvents(events, new Date(2027, 11, 1)).map((o) => o.date),
+      getMonthEvents(events, new Date(2027, 11, 1)).map((o) => o.start),
     ).toEqual(['2027-12-03'])
     expect(getMonthEvents(events, new Date(2023, 11, 1))).toEqual([])
   })
@@ -215,5 +233,212 @@ describe('CalendarView events', () => {
     await user.click(screen.getByRole('button', { name: 'Delete' }))
 
     expect(await screen.findByText('No events this month.')).toBeInTheDocument()
+  })
+})
+
+describe('events with times and several days', () => {
+  const trip = {
+    ...event(1, 'Trip', '2026-12-30', true),
+    end_date: '2027-01-02',
+  }
+
+  it('shows a run in every month it touches', () => {
+    for (const month of [new Date(2027, 11, 1), new Date(2028, 0, 1)]) {
+      expect(getMonthEvents([trip], month)).toMatchObject([
+        { start: '2027-12-30', end: '2028-01-02' },
+      ])
+    }
+    expect(getMonthEvents([trip], new Date(2026, 0, 1))).toEqual([])
+  })
+
+  it('describes times and ranges', () => {
+    const timed = {
+      ...event(2, 'Call', '2026-12-20'),
+      start_time: '09:00:00',
+      end_time: '10:30:00',
+    }
+    const [call] = getMonthEvents([timed], new Date(2026, 11, 1))
+    expect(describeWhen(call)).toBe('09:00 – 10:30')
+    const [run] = getMonthEvents([trip], new Date(2026, 11, 1))
+    expect(describeWhen(run)).toBe('30 Dec – 2 Jan')
+  })
+})
+
+describe('CalendarView month jumping and event details', () => {
+  beforeEach(() => {
+    stubBrowserApis()
+    db.reset()
+    fake.signedIn = true
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 16, 9))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('jumps to a picked month', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await user.click(screen.getByRole('button', { name: 'December 2026' }))
+    await user.click(screen.getByRole('button', { name: 'Next year' }))
+    await user.click(screen.getByRole('button', { name: 'Apr' }))
+    expect(
+      screen.getByRole('button', { name: 'April 2027' }),
+    ).toBeInTheDocument()
+  })
+
+  it('changes month on a sideways swipe only', () => {
+    renderPage(CalendarView)
+    const grid = screen.getByRole('table')
+    const swipe = (x: number, y: number) => {
+      fireEvent.touchStart(grid, { touches: [{ clientX: 200, clientY: 200 }] })
+      fireEvent.touchEnd(grid, {
+        changedTouches: [{ clientX: 200 + x, clientY: 200 + y }],
+      })
+    }
+
+    swipe(-20, 0)
+    swipe(-80, 200)
+    expect(screen.getByText('December 2026')).toBeInTheDocument()
+    swipe(-100, 10)
+    expect(screen.getByText('January 2027')).toBeInTheDocument()
+    swipe(100, 10)
+    expect(screen.getByText('December 2026')).toBeInTheDocument()
+  })
+
+  it('saves times, an end date and a color', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    await user.type(screen.getByLabelText('Title'), 'Camp')
+    fireEvent.change(screen.getByLabelText('End date (optional)'), {
+      target: { value: '2026-12-18' },
+    })
+    await user.click(screen.getByLabelText('All day'))
+    fireEvent.change(screen.getByLabelText('Start time'), {
+      target: { value: '08:00' },
+    })
+    await user.click(screen.getByLabelText('accent'))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(await screen.findByText('16 Dec 08:00 – 18 Dec')).toBeInTheDocument()
+    expect(db.tables.calendar_events[0]).toMatchObject({
+      end_date: '2026-12-18',
+      start_time: '08:00',
+      end_time: null,
+      color: 'accent',
+    })
+  })
+
+  it('blocks an end date before the start', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    await user.type(screen.getByLabelText('Title'), 'Camp')
+    fireEvent.change(screen.getByLabelText('End date (optional)'), {
+      target: { value: '2026-12-01' },
+    })
+    expect(screen.getByRole('alert')).toHaveTextContent('end date is before')
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled()
+  })
+})
+
+describe('CalendarView day details', () => {
+  beforeEach(() => {
+    stubBrowserApis()
+    db.reset()
+    db.tables.calendar_events = [
+      { ...event(1, 'Trip', '2026-12-20') },
+      { ...event(2, 'Dentist', '2026-12-10') },
+    ]
+    fake.signedIn = true
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 16, 9))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('shows only what is on the tapped day until it is tapped again', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await screen.findByRole('button', { name: 'Edit Trip' })
+
+    const day = screen.getByRole('button', { name: /^10/ })
+    await user.click(day)
+    expect(
+      screen.getByRole('heading', { name: 'Thu 10 Dec' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Edit Dentist' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Edit Trip' })).toBeNull()
+    // Listed once: the month's holiday list gives way to the day's.
+    expect(screen.getAllByText('วันรัฐธรรมนูญ')).toHaveLength(1)
+
+    await user.click(day)
+    expect(
+      screen.getByRole('button', { name: 'Edit Trip' }),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('CalendarView tags', () => {
+  beforeEach(() => {
+    stubBrowserApis()
+    db.reset()
+    fake.signedIn = true
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 16, 9))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('creates a tag with an icon and color while adding an event', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    await user.type(screen.getByLabelText('Title'), 'Party')
+    await user.click(screen.getByRole('button', { name: 'New tag' }))
+    await user.type(screen.getByLabelText('Tag name'), 'Family')
+    await user.click(screen.getByRole('button', { name: 'cake icon' }))
+    await user.click(screen.getAllByLabelText('red')[1])
+    await user.click(screen.getByRole('button', { name: 'Save tag' }))
+    expect(
+      await screen.findByRole('button', { name: 'Family', pressed: true }),
+    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    await screen.findByRole('button', { name: 'Edit Party' })
+    expect(db.tables.calendar_tags[0]).toMatchObject({
+      name: 'Family',
+      icon: 'cake',
+      color: 'red',
+    })
+    expect(db.tables.calendar_event_tags).toHaveLength(1)
+    expect(screen.getByText('Family')).toBeInTheDocument()
+
+    // Untag it again.
+    await user.click(screen.getByRole('button', { name: 'Edit Party' }))
+    await user.click(screen.getByRole('button', { name: 'Family' }))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await vi.waitFor(() =>
+      expect(db.tables.calendar_event_tags).toHaveLength(0),
+    )
+  })
+
+  it('renames and deletes a tag', async () => {
+    db.tables.calendar_tags = [
+      { id: 1, name: 'Work', icon: 'briefcase', color: 'info' },
+    ]
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await user.click(screen.getByRole('button', { name: 'Manage tags' }))
+    await user.click(
+      await screen.findByRole('button', { name: 'Edit tag Work' }),
+    )
+    await user.clear(screen.getByLabelText('Tag name'))
+    await user.type(screen.getByLabelText('Tag name'), 'Office{Enter}')
+
+    await user.click(
+      await screen.findByRole('button', { name: 'Delete tag Office' }),
+    )
+    await user.click(screen.getByRole('button', { name: 'Delete Office?' }))
+    expect(await screen.findByText('No tags yet.')).toBeInTheDocument()
   })
 })

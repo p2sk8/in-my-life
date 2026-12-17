@@ -2,8 +2,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import type { ComponentType } from 'react'
 
-/** jsdom has neither modal dialogs nor matchMedia. */
+/** jsdom has no modal dialogs, matchMedia or scrolling. */
 export function stubBrowserApis() {
+  Element.prototype.scrollIntoView = () => {}
   HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
     this.open = true
   }

@@ -1,4 +1,5 @@
 import { parseLocalDate } from '#/components/expenses/types'
+import { EVENT_COLOR_STYLES } from './events'
 import type { EventOccurrence } from './events'
 import type { Holiday } from './holidays'
 import { getMonthWeeks } from './month'
@@ -55,9 +56,10 @@ export function MonthGrid({
               const onDay = holidays.filter((h) => h.date === date)
               // A day shared by several holidays takes the widest scope.
               const main = onDay.find((h) => h.scope === 'all') ?? onDay.at(0)
-              const titles = events
-                .filter((e) => e.date === date)
-                .map((e) => e.event.title)
+              const dayEvents = events.filter(
+                (e) => e.start <= date && date <= e.end,
+              )
+              const titles = dayEvents.map((e) => e.event.title)
               const names = [...onDay.map((h) => h.name), ...titles].join(', ')
               const isToday = date === today
               const isWeekend = j === 0 || j === 6
@@ -88,11 +90,15 @@ export function MonthGrid({
                     >
                       {parseLocalDate(date).getDate()}
                     </time>
-                    {titles.length > 0 && (
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full bg-primary"
-                      />
+                    {dayEvents.length > 0 && (
+                      <span aria-hidden="true" className="flex gap-0.5">
+                        {dayEvents.slice(0, 3).map((e) => (
+                          <span
+                            key={`${e.event.id}-${e.start}`}
+                            className={`size-1.5 rounded-full ${EVENT_COLOR_STYLES[e.event.color].solid}`}
+                          />
+                        ))}
+                      </span>
                     )}
                     {names && <span className="sr-only">{names}</span>}
                   </button>

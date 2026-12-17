@@ -1,26 +1,46 @@
-import { Pencil, Repeat, Trash2 } from 'lucide-react'
+import { CalendarPlus, Pencil, Repeat, Trash2 } from 'lucide-react'
 
 import { parseLocalDate } from '#/components/expenses/types'
+import { EVENT_COLOR_STYLES, describeWhen } from './events'
 import type { CalendarEvent, EventOccurrence } from './events'
+import { TagChip } from './tag-chip'
+import type { CalendarTag } from './tags'
 
 interface EventListProps {
   occurrences: EventOccurrence[]
+  tags: CalendarTag[]
+  emptyText: string
   onEdit: (event: CalendarEvent) => void
   onDelete: (id: number, title: string) => void
 }
 
-export function EventList({ occurrences, onEdit, onDelete }: EventListProps) {
+export function EventList({
+  occurrences,
+  tags,
+  emptyText,
+  onEdit,
+  onDelete,
+}: EventListProps) {
   if (occurrences.length === 0) {
-    return <p className="text-sm text-base-content/60">No events this month.</p>
+    return (
+      <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-base-300 py-5 text-base-content/50">
+        <CalendarPlus className="size-6" aria-hidden="true" />
+        <p className="text-sm">{emptyText}</p>
+      </div>
+    )
   }
 
   return (
     <ul className="space-y-2">
-      {occurrences.map(({ date, event }) => {
-        const day = parseLocalDate(date)
+      {occurrences.map((occurrence) => {
+        const { start, event } = occurrence
+        const day = parseLocalDate(start)
+        const when = describeWhen(occurrence)
         return (
-          <li key={event.id} className="flex items-start gap-3">
-            <div className="flex w-12 shrink-0 flex-col items-center rounded-lg bg-primary/15 py-1">
+          <li key={`${event.id}-${start}`} className="flex items-start gap-3">
+            <div
+              className={`flex w-12 shrink-0 flex-col items-center rounded-lg py-1 ${EVENT_COLOR_STYLES[event.color].soft}`}
+            >
               <span className="text-base font-bold tabular-nums">
                 {day.getDate()}
               </span>
@@ -38,6 +58,20 @@ export function EventList({ occurrences, onEdit, onDelete }: EventListProps) {
                   />
                 )}
               </p>
+              {when && (
+                <p className="text-xs tabular-nums text-base-content/80 md:text-sm">
+                  {when}
+                </p>
+              )}
+              {event.tag_ids.length > 0 && (
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {tags
+                    .filter((tag) => event.tag_ids.includes(tag.id))
+                    .map((tag) => (
+                      <TagChip key={tag.id} tag={tag} />
+                    ))}
+                </div>
+              )}
               {event.note && (
                 <p className="text-xs whitespace-pre-line text-base-content/60 md:text-sm">
                   {event.note}
@@ -46,14 +80,14 @@ export function EventList({ occurrences, onEdit, onDelete }: EventListProps) {
             </div>
             <button
               onClick={() => onEdit(event)}
-              className="btn btn-ghost btn-xs btn-square"
+              className="btn btn-ghost btn-sm btn-square text-base-content/60"
               aria-label={`Edit ${event.title}`}
             >
               <Pencil className="size-3.5" />
             </button>
             <button
               onClick={() => onDelete(event.id, event.title)}
-              className="btn btn-ghost btn-xs btn-square text-error"
+              className="btn btn-ghost btn-sm btn-square text-base-content/40 hover:text-error"
               aria-label={`Delete ${event.title}`}
             >
               <Trash2 className="size-3.5" />

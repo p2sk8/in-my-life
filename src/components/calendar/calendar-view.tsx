@@ -1,15 +1,20 @@
 import { useQuery } from '@tanstack/react-query'
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { useAuth } from '#/components/auth-provider'
+import { Modal } from '#/components/modal'
 import { dateToString, getMonthYear } from '#/components/expenses/types'
+import { useSwipe } from '#/hooks/use-swipe'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
+import { CalendarSkeleton } from './calendar-skeleton'
 import { getMonthEvents } from './events'
 import { EventsSection } from './events-section'
 import { HolidayList } from './holiday-list'
 import { YEAR_NOTES } from './holidays'
+import { Legend } from './legend'
 import { MonthGrid } from './month-grid'
+import { MonthPicker } from './month-picker'
 import { COVERED_YEARS, getMonthHolidays } from './month'
 
 export function CalendarView() {
@@ -24,27 +29,45 @@ export function CalendarView() {
     enabled: isAuthenticated,
   })
 
+  const pickerRef = useRef<HTMLDialogElement>(null)
+  const [isPicking, setIsPicking] = useState(false)
+  const swipe = useSwipe(
+    () => setOffset((o) => o + 1),
+    () => setOffset((o) => o - 1),
+  )
+
   useEffect(() => setToday(new Date()), [])
 
-  if (!today) {
-    return (
-      <div className="flex justify-center py-16">
-        <span className="loading loading-spinner" aria-label="Loading" />
-      </div>
-    )
-  }
+  if (!today) return <CalendarSkeleton />
 
   const month = new Date(today.getFullYear(), today.getMonth() + offset, 1)
   const year = month.getFullYear()
+
+  function closePicker() {
+    setIsPicking(false)
+    pickerRef.current?.close()
+  }
+
+  function pickMonth(picked: Date) {
+    if (!today) return
+    setOffset(
+      (picked.getFullYear() - today.getFullYear()) * 12 +
+        picked.getMonth() -
+        today.getMonth(),
+    )
+    closePicker()
+  }
   const holidays = getMonthHolidays(month)
   const occurrences = isAuthenticated
     ? getMonthEvents(events.data ?? [], month)
     : []
-  // A new event starts on the tapped day, else today, else the 1st.
   const monthPrefix = dateToString(month).slice(0, 7)
+  const selectedDay = selected?.startsWith(monthPrefix) ? selected : null
+  // A new event starts on the tapped day, else today, else the 1st.
+  const todayString = dateToString(today)
   const defaultDate =
-    [selected, dateToString(today)].find((d) => d?.startsWith(monthPrefix)) ??
-    dateToString(month)
+    selectedDay ??
+    (todayString.startsWith(monthPrefix) ? todayString : dateToString(month))
   const hasData = COVERED_YEARS.includes(year)
   const note = hasData
     ? YEAR_NOTES[year]
@@ -54,15 +77,11 @@ export function CalendarView() {
     <div className="mx-auto max-w-lg space-y-4 px-4 py-6 md:py-8 lg:max-w-5xl">
       <h1 className="sr-only">Calendar</h1>
 
-      {note && (
-        <div role="status" className="alert alert-soft alert-warning text-sm">
-          <Info className="size-4 shrink-0" aria-hidden="true" />
-          <span className="text-base-content">{note}</span>
-        </div>
-      )}
-
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
-        <section className="rounded-2xl border border-base-200 bg-base-100 p-2 shadow-xs md:p-5">
+        <section
+          {...swipe}
+          className="touch-pan-y rounded-2xl lg:sticky lg:top-4 border border-base-200 bg-base-100 p-2 shadow-xs md:p-5"
+        >
           <div className="mb-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1">
               <button
@@ -76,7 +95,17 @@ export function CalendarView() {
                 aria-live="polite"
                 className="min-w-36 text-center text-base font-bold md:text-lg"
               >
-                {getMonthYear(month)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPicking(true)
+                    pickerRef.current?.showModal()
+                  }}
+                  className="btn btn-ghost btn-sm text-base font-bold md:text-lg"
+                  aria-haspopup="dialog"
+                >
+                  {getMonthYear(month)}
+                </button>
               </h2>
               <button
                 onClick={() => setOffset(offset + 1)}
@@ -86,48 +115,85 @@ export function CalendarView() {
                 <ChevronRight className="size-5" />
               </button>
             </div>
-            <button
-              onClick={() => setOffset(0)}
-              disabled={offset === 0}
-              className="btn btn-soft btn-xs md:btn-sm"
-            >
-              Today
-            </button>
+            <div className="flex items-center gap-1">
+              {offset !== 0 && (
+                <button
+                  onClick={() => setOffset(0)}
+                  className="btn btn-soft btn-primary btn-xs md:btn-sm rounded-full"
+                >
+                  Today
+                </button>
+              )}
+              <Legend />
+            </div>
           </div>
           <MonthGrid
             month={month}
             today={dateToString(today)}
             holidays={holidays}
             events={occurrences}
-            selected={selected}
-            onSelect={setSelected}
+            selected={selectedDay}
+            onSelect={(date) => setSelected(date === selectedDay ? null : date)}
           />
         </section>
 
         <div className="space-y-4">
           <EventsSection
-            occurrences={occurrences}
+            selectedDay={selectedDay}
+            dayHolidays={holidays.filter((h) => h.date === selectedDay)}
+            onShowMonth={() => setSelected(null)}
+            occurrences={
+              selectedDay
+                ? occurrences.filter(
+                    (o) => o.start <= selectedDay && selectedDay <= o.end,
+                  )
+                : occurrences
+            }
             isLoading={events.isLoading}
             isError={events.isError}
             defaultDate={defaultDate}
           />
 
-          <section className="space-y-3 rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5">
-            <h2 className="font-display text-xl">Public holidays</h2>
-            {hasData ? (
-              <HolidayList holidays={holidays} />
-            ) : (
-              <p className="text-sm text-base-content/60">
-                Holidays for {year} are not available.
+          {/* A tapped day lists its own holidays, so the month's are hidden. */}
+          {!selectedDay && (
+            <section className="space-y-3 rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5">
+              <h2 className="font-display text-xl">Public holidays</h2>
+              {hasData ? (
+                <HolidayList holidays={holidays} />
+              ) : (
+                <p className="text-sm text-base-content/60">
+                  Holidays for {year} are not available.
+                </p>
+              )}
+              <p className="border-t border-base-200 pt-3 text-xs text-base-content/50">
+                Private employers set their own list of at least 13 days,
+                including Labour Day.
               </p>
-            )}
-            <p className="border-t border-base-200 pt-3 text-xs text-base-content/50">
-              Private employers set their own list of at least 13 days,
-              including Labour Day.
-            </p>
-          </section>
+            </section>
+          )}
+
+          {note && (
+            <div
+              role="status"
+              className="flex gap-2 rounded-xl bg-warning/10 p-3 text-xs text-base-content/70"
+            >
+              <Info
+                className="size-4 shrink-0 text-warning"
+                aria-hidden="true"
+              />
+              <p>{note}</p>
+            </div>
+          )}
         </div>
       </div>
+
+      <Modal
+        dialogRef={pickerRef}
+        onClose={() => setIsPicking(false)}
+        boxClassName="max-w-xs"
+      >
+        {isPicking && <MonthPicker month={month} onPick={pickMonth} />}
+      </Modal>
     </div>
   )
 }
