@@ -22,7 +22,7 @@
 <p align="center">
   <i>" There are places I remember "</i><br>
   <i>" All my life, though some have changed (Ooh, ooh, ooh) "</i><br>
-  <i>" Some forever, not for bette "</i><br>
+  <i>" Some forever, not for better "</i><br>
   <i>" Some have gone and some remain "</i>
 </p>
 <!-- End of section -->
