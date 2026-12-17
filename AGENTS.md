@@ -38,7 +38,8 @@ Route tree generation (`npm run generate-routes`) is needed after adding/renamin
 
 - Run tests and builds only before a commit or push, not after every change.
 - Before committing: `npm run test`, `npm run test:e2e`, `npx tsc --noEmit`, `npm run lint`, `npm run build`.
-- There is no CI and no git hook, so these checks run only when run by hand.
+- There is no git hook. `.github/workflows/deploy.yml` runs only the type check and unit tests, then deploys every push to `main`; lint and e2e run only when run by hand.
+- The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`.
 - Known lint errors: `public/sw.js` and `.agents/` files are not in the TypeScript project (parsing errors). Any other lint error is new.
 
 ## Path aliases
@@ -66,6 +67,12 @@ src/
     settings-modal.tsx          # Settings in a dialog
     settings-content.tsx        # Account, theme, font, picker mode, reduced motion
     settings/                   # One component per settings section
+    calendar/
+      holidays.ts               # Thai public holiday data + scopes
+      month.ts                  # Month grid + per-month holidays
+      calendar-view.tsx, month-grid.tsx, holiday-list.tsx, scope-styles.ts
+      events.ts                 # CalendarEvent type + which events fall in a month
+      events-section.tsx, event-list.tsx, event-form.tsx
     tags/                       # Tag form, list, picker, icon (+ icons.ts)
     theme-selector.tsx          # Theme grid
     font-selector.tsx           # Font pair picker
@@ -105,6 +112,7 @@ src/
     head.ts                     # Root meta, scripts and links
     fonts.ts                    # Font pair definitions
   queries/
+    calendar-events.ts          # calendarEventsQueryOptions + save/delete hooks
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
     tags.ts                     # tagsQueryOptions + create/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
@@ -114,7 +122,7 @@ src/
     settings.tsx                # Full-page settings
     todos.tsx                   # Todos CRUD (requireAuth)
     vocabulary-builder.tsx      # ComingSoon
-    calendar.tsx                # ComingSoon
+    calendar.tsx                # Calendar with Thai public holidays (public)
     auth/
       login.tsx                 # Google sign-in page
       callback.tsx              # OAuth redirect handler
@@ -150,7 +158,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']` and `['tags']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']` and `['calendar-events']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -176,6 +184,14 @@ src/
 - **Categories**: Income (Salary, Freelance, Investment, Gift, Refund) + Expense (Food, Transport, Utilities, Entertainment, Shopping, Health, Necessities, Education, Other) — each with a distinct color + Lucide icon
 - **DayPicker**: Used in add/edit forms; styled per daisyUI theme via CSS custom properties
 - **Summary dashboard**: Full-page route at `/expenses-tracker/summary` with pie/donut charts + category breakdown
+
+## Calendar
+
+- **Route**: `/calendar` (public) — month view plus the month's holidays in English and Thai
+- **Events**: signed-in users add, edit and delete their own (title, date, note, repeats yearly), stored in the Supabase `calendar_events` table with per-user row security
+- **Data**: `src/components/calendar/holidays.ts`, covering 2026 and 2027; its header lists the sources. Years without data show a notice
+- **Scope**: each holiday is `all` (government and banks), `government`, `banks` (banks and private, not government) or `bangkok`
+- **Updating**: verify dates against the Bank of Thailand notification and the Cabinet list, never from memory. The 2027 government list was not announced as of 2026-12-16: add its days and update `YEAR_NOTES` when it is
 
 ## Testing
 

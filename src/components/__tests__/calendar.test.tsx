@@ -1,0 +1,219 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { CalendarView } from '../calendar/calendar-view'
+import { HOLIDAYS } from '../calendar/holidays'
+import {
+  COVERED_YEARS,
+  getMonthHolidays,
+  getMonthWeeks,
+} from '../calendar/month'
+import { getMonthEvents } from '../calendar/events'
+import type { CalendarEvent } from '../calendar/events'
+import { dateToString, parseLocalDate } from '../expenses/types'
+import { createFakeSupabase } from './pages/fake-supabase'
+import { renderPage, stubBrowserApis } from './pages/render-page'
+
+const fake = vi.hoisted((): { client: unknown; signedIn: boolean } => ({
+  client: null,
+  signedIn: false,
+}))
+vi.mock('#/utils/supabase', () => ({
+  get supabase() {
+    return fake.client
+  },
+}))
+vi.mock('#/components/auth-provider', () => ({
+  useAuth: () => ({ isAuthenticated: fake.signedIn, isPending: false }),
+}))
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
+    <a href={to}>{children}</a>
+  ),
+}))
+
+const db = createFakeSupabase()
+fake.client = db
+
+const event = (
+  id: number,
+  title: string,
+  date: string,
+  repeats_yearly = false,
+): CalendarEvent => ({
+  id,
+  title,
+  date,
+  repeats_yearly,
+  note: '',
+  user_id: '1',
+  created_at: '',
+})
+
+// Role queries over the whole month grid are slow on a busy machine or CI.
+vi.setConfig({ testTimeout: 20_000 })
+
+describe('month helpers', () => {
+  it('lays a month out in Sunday-first weeks', () => {
+    const weeks = getMonthWeeks(new Date(2026, 11, 1))
+    expect(weeks).toHaveLength(5)
+    expect(weeks[0]).toEqual([
+      null,
+      null,
+      '2026-12-01',
+      '2026-12-02',
+      '2026-12-03',
+      '2026-12-04',
+      '2026-12-05',
+    ])
+    expect(weeks[4][4]).toBe('2026-12-31')
+    expect(weeks[4][5]).toBeNull()
+  })
+
+  it('returns only that month’s holidays', () => {
+    expect(getMonthHolidays(new Date(2026, 11, 1)).map((h) => h.date)).toEqual([
+      '2026-12-05',
+      '2026-12-07',
+      '2026-12-10',
+      '2026-12-16',
+      '2026-12-31',
+    ])
+  })
+})
+
+describe('holiday data', () => {
+  it('covers 2026 and 2027 with real dates in order', () => {
+    expect(COVERED_YEARS).toEqual([2026, 2027])
+    const dates = HOLIDAYS.map((h) => h.date)
+    expect(dates).toEqual([...dates].sort())
+    for (const date of dates) {
+      expect(dateToString(parseLocalDate(date))).toBe(date)
+    }
+  })
+
+  it('puts substitute days on weekdays', () => {
+    for (const h of HOLIDAYS.filter((x) => x.name.startsWith('Substitute'))) {
+      expect([0, 6]).not.toContain(parseLocalDate(h.date).getDay())
+    }
+  })
+})
+
+describe('CalendarView', () => {
+  beforeEach(() => {
+    stubBrowserApis()
+    db.reset()
+    fake.signedIn = false
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 16, 9))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('shows this month with today marked and holidays listed', () => {
+    renderPage(CalendarView)
+    expect(screen.getByText('December 2026')).toBeInTheDocument()
+    expect(
+      screen.getByRole('cell', { current: 'date' }).querySelector('time'),
+    ).toHaveAttribute('datetime', '2026-12-16')
+    expect(screen.getByText('วันรัฐธรรมนูญ')).toBeInTheDocument()
+  })
+
+  it('moves between months and says who a holiday applies to', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    // Look the button up once: role queries over the whole grid are slow.
+    const next = screen.getByRole('button', { name: 'Next month' })
+    for (let i = 0; i < 5; i++) {
+      await user.click(next)
+    }
+    expect(screen.getByText('May 2027')).toBeInTheDocument()
+    expect(screen.getAllByText('Banks & private, not government')).toHaveLength(
+      2,
+    )
+    expect(screen.getByRole('status')).toHaveTextContent('not announced yet')
+
+    await user.click(screen.getByRole('button', { name: 'Today' }))
+    expect(screen.getByText('December 2026')).toBeInTheDocument()
+  })
+
+  it('says when a year has no data', () => {
+    vi.setSystemTime(new Date(2028, 0, 10))
+    renderPage(CalendarView)
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'No holiday data for 2028',
+    )
+    expect(screen.queryByText('No holidays this month.')).toBeNull()
+  })
+})
+
+describe('getMonthEvents', () => {
+  const events = [
+    event(1, 'Trip', '2026-12-20'),
+    event(2, 'Birthday', '2024-12-03', true),
+    event(3, 'Leap', '2024-02-29', true),
+  ]
+
+  it('repeats yearly events from their first year', () => {
+    expect(
+      getMonthEvents(events, new Date(2027, 11, 1)).map((o) => o.date),
+    ).toEqual(['2027-12-03'])
+    expect(getMonthEvents(events, new Date(2023, 11, 1))).toEqual([])
+  })
+
+  it('shows 29 February only in leap years', () => {
+    expect(getMonthEvents(events, new Date(2027, 1, 1))).toEqual([])
+    expect(getMonthEvents(events, new Date(2028, 1, 1))).toHaveLength(1)
+  })
+})
+
+describe('CalendarView events', () => {
+  beforeEach(() => {
+    stubBrowserApis()
+    db.reset()
+    db.tables.calendar_events = [{ ...event(1, 'Trip', '2026-12-20') }]
+    fake.signedIn = true
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 16, 9))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('asks signed-out users to sign in', () => {
+    fake.signedIn = false
+    renderPage(CalendarView)
+    expect(screen.getByRole('link', { name: 'Sign in' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Add event' })).toBeNull()
+  })
+
+  it('adds an event on the tapped day', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await screen.findByRole('button', { name: 'Edit Trip' })
+
+    await user.click(screen.getByRole('button', { name: '24' }))
+    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    expect(screen.getByLabelText('Date')).toHaveValue('2026-12-24')
+    await user.type(screen.getByLabelText('Title'), 'Dinner')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(
+      await screen.findByRole('button', { name: 'Edit Dinner' }),
+    ).toBeInTheDocument()
+  })
+
+  it('edits and deletes an event', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+
+    await user.click(await screen.findByRole('button', { name: 'Edit Trip' }))
+    await user.clear(screen.getByLabelText('Title'))
+    await user.type(screen.getByLabelText('Title'), 'Holiday trip')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    await user.click(
+      await screen.findByRole('button', { name: 'Delete Holiday trip' }),
+    )
+    await user.click(screen.getByRole('button', { name: 'Delete' }))
+
+    expect(await screen.findByText('No events this month.')).toBeInTheDocument()
+  })
+})
