@@ -4,7 +4,7 @@ import { Calendar } from 'lucide-react'
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
 import { ErrorAlert } from '#/components/error-alert'
-import { getUpcoming } from './upcoming'
+import { getUpcoming, itemPaint } from './upcoming'
 import { parseLocalDate } from '#/components/expenses/types'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
 
@@ -38,12 +38,16 @@ export function UpcomingWidget({ columns }: WidgetProps) {
         <ul className="min-h-0 space-y-2 overflow-y-auto">
           {items.map((item) => {
             const day = parseLocalDate(item.date)
+            const paint = itemPaint(item.color, 'soft')
             return (
               <li
                 key={`${item.kind}-${item.date}-${item.title}`}
                 className="flex items-center gap-3"
               >
-                <div className="flex w-11 shrink-0 flex-col items-center rounded-lg bg-base-200 py-0.5">
+                <div
+                  className={`flex w-11 shrink-0 flex-col items-center rounded-lg py-0.5 ${paint.className}`}
+                  style={paint.style}
+                >
                   <span className="text-base font-bold tabular-nums">
                     {day.getDate()}
                   </span>

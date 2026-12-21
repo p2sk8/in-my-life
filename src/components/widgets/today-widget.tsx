@@ -4,7 +4,7 @@ import { CalendarDays } from 'lucide-react'
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
 import { ErrorAlert } from '#/components/error-alert'
-import { getToday } from './upcoming'
+import { getToday, itemPaint } from './upcoming'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
 
 const SHOWN = { 1: 3, 2: 5 }
@@ -61,7 +61,8 @@ export function TodayWidget({ columns }: WidgetProps) {
                   className="flex items-start gap-2 text-sm"
                 >
                   <span
-                    className={`mt-1.5 size-2 shrink-0 rounded-full ${item.kind === 'holiday' ? 'bg-warning' : 'bg-primary'}`}
+                    className={`mt-1.5 size-2 shrink-0 rounded-full ${itemPaint(item.color, 'solid').className}`}
+                    style={itemPaint(item.color, 'solid').style}
                   />
                   <span className="min-w-0 flex-1 break-words">
                     {item.title}

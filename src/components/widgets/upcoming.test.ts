@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 
 import type { CalendarEvent } from '#/components/calendar/events'
-import { getToday, getUpcoming } from './upcoming'
+import { getToday, getUpcoming, itemPaint } from './upcoming'
 
 const event = (title: string, date: string, extra = {}): CalendarEvent => ({
   id: 1,
@@ -75,5 +75,19 @@ describe('getToday', () => {
 
   it('is empty on a plain day', () => {
     expect(getToday([], new Date(2026, 11, 22))).toEqual([])
+  })
+})
+
+describe('itemPaint', () => {
+  it('uses the color of the event, or of the holiday scope', () => {
+    const [custom, holiday] = getUpcoming(
+      [event('Trip', '2026-12-28', { color: '#ff8800' })],
+      new Date(2026, 11, 21),
+    )
+    expect(itemPaint(custom.color, 'solid').style).toEqual({
+      backgroundColor: '#ff8800',
+    })
+    expect(holiday.kind).toBe('holiday')
+    expect(itemPaint(holiday.color, 'soft').className).toBe('tint-error/20')
   })
 })

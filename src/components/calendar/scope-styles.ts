@@ -6,3 +6,11 @@ export const SCOPE_STYLES: Record<HolidayScope, string> = {
   banks: 'tint-warning/25',
   bangkok: 'tint-secondary/20',
 }
+
+/** The same colors at full strength, for small dots. */
+export const SCOPE_DOTS: Record<HolidayScope, string> = {
+  all: 'bg-error',
+  government: 'bg-info',
+  banks: 'bg-warning',
+  bangkok: 'bg-secondary',
+}
