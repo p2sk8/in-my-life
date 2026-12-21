@@ -6,28 +6,30 @@ import { formatCurrency } from '#/components/expenses/types'
 import { useAddExpense } from '#/hooks/use-add-expense'
 import { tagsQueryOptions } from '#/queries/tags'
 
+/** The same full form in one column or two, pickers in one row. */
 export function QuickExpenseWidget() {
   const { data: tags } = useQuery(tagsQueryOptions)
   const { add, added, isPending, errorMessage } = useAddExpense()
 
   return (
-    <>
+    <div className="rounded-3xl">
       <QuickTransaction
         onAdd={add}
         tags={tags ?? []}
         isPending={isPending}
         errorMessage={errorMessage}
         autoFocus={false}
+        inlinePickers
       />
       {/* There is no transaction list here, so say that it was saved. */}
       {added && (
-        <p role="status" className="mt-2 px-1 text-xs text-base-content/60">
+        <p role="status" className="mt-1 text-xs text-base-content/60">
           Added {formatCurrency(added.amount)} {added.type}.{' '}
           <Link to="/expenses-tracker" className="link link-primary">
             View all
           </Link>
         </p>
       )}
-    </>
+    </div>
   )
 }

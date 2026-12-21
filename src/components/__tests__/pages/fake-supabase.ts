@@ -72,10 +72,10 @@ export function createFakeSupabase() {
           }
         },
         update: (values: Record<string, unknown>) => ({
-          eq: (_column: string, id: number) =>
+          eq: (column: string, value: unknown) =>
             result('update', () => {
               tables[table] = rows().map((r) =>
-                r.id === id ? { ...r, ...values } : r,
+                r[column] === value ? { ...r, ...values } : r,
               )
               return null
             }),

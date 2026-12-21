@@ -15,6 +15,8 @@ interface QuickTransactionProps {
   errorMessage: string | null
   /** Off where the form is not the point of the page, so no keyboard pops up. */
   autoFocus?: boolean
+  /** Keep the date, category and tags in one wrapping row, as on wide screens. */
+  inlinePickers?: boolean
 }
 
 export function QuickTransaction({
@@ -23,6 +25,7 @@ export function QuickTransaction({
   isPending,
   errorMessage,
   autoFocus = true,
+  inlinePickers = false,
 }: QuickTransactionProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
@@ -96,7 +99,13 @@ export function QuickTransaction({
         className="input input-bordered input-sm w-full"
       />
 
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap [&>div>button]:w-full [&>div>button]:justify-between sm:[&>div>button]:w-auto [&>div:first-child>button]:justify-start">
+      <div
+        className={
+          inlinePickers
+            ? 'flex flex-wrap gap-2'
+            : 'grid grid-cols-2 gap-2 sm:flex sm:flex-wrap [&>div>button]:w-full [&>div>button]:justify-between sm:[&>div>button]:w-auto [&>div:first-child>button]:justify-start'
+        }
+      >
         <div ref={dateRef} className="relative shrink-0">
           <button
             type="button"
@@ -123,7 +132,7 @@ export function QuickTransaction({
           tags={tags}
           selected={tagIds}
           onChange={setTagIds}
-          className="col-span-2"
+          className={inlinePickers ? '' : 'col-span-2'}
         />
       </div>
 

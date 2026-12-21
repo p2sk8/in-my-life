@@ -86,7 +86,7 @@ src/
     coming-soon.tsx             # Shared ComingSoon placeholder
     logo-mark.tsx               # App logo, coloured by the theme
     animated-number.tsx
-    widgets/                    # Home page widgets (signed in); add new ones to registry.ts
+    widgets/                    # Home page widget grid (signed in); add new widgets to registry.ts. layout.ts (pure layout functions), home-tile.tsx, add-widget-dialog.tsx, widget-card.tsx, upcoming.ts
     expenses/
       types.ts                  # Expense/Tag types, categories, colors, date + currency helpers
       expense-form.tsx          # Quick-add form
@@ -106,6 +106,7 @@ src/
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
   hooks/
+    use-long-press.ts           # Press-and-hold handlers
     use-swipe.ts                # Horizontal swipe handlers
     use-click-outside.ts
     use-add-expense.ts          # Save a transaction (tracker page + widget)
@@ -122,6 +123,7 @@ src/
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
     tags.ts                     # tagsQueryOptions + create/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
+    home-layout.ts              # homeLayoutQueryOptions + useSaveHomeLayout (the user's widget grid)
   routes/
     __root.tsx                  # Root layout: providers, Navbar, devtools, 404, head scripts
     index.tsx                   # Home page: 4 app cards
@@ -165,7 +167,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['calendar-events']` and `['calendar-tags']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['calendar-events']`, `['calendar-tags']` and `['home-layout']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -191,6 +193,14 @@ src/
 - **Categories**: Income (Salary, Freelance, Investment, Gift, Refund) + Expense (Food, Transport, Utilities, Entertainment, Shopping, Health, Necessities, Education, Other) — each with a distinct color + Lucide icon
 - **DayPicker**: Used in add/edit forms; styled per daisyUI theme via CSS custom properties
 - **Summary dashboard**: Full-page route at `/expenses-tracker/summary` with pie/donut charts + category breakdown
+
+## Home widget grid
+
+- **What**: the signed-in home page is a phone-home-screen style grid of widgets from the apps: Quick add, Todos, This month, Today and Upcoming. Widgets live in `src/components/widgets/`; register new ones in `registry.ts`. Each widget gets a `columns` prop (1 or 2) and draws itself inside `WidgetCard`
+- **Columns**: the grid is always 2 columns (phone and desktop; the page is `md:max-w-2xl`). A widget takes 1 column (half width) or 2 (full width) and is as tall as its content, so there are no gaps; widgets side by side stretch to the taller one. A widget draws a compact version in 1 column and a fuller one in 2
+- **Layout**: a flat ordered list `[{id, columns}]` (`columns` 1 or 2) saved per user in Supabase `home_layouts` (`user_id` primary key; `widgets` jsonb; `columns` is unused; row security on `user_id`). Widgets not in the list are hidden. `cleanLayout` drops unknown ids and converts older saved shapes (`{id, size}`, rows of `{id, span}`, or `{id, wide}`). With no row, `DEFAULT_LAYOUT` shows, and the first change inserts the row. Layout changes are pure functions in `layout.ts`
+- **Editing**: long-press a widget (`useLongPress`) or tap Edit. Tiles jiggle (`.jiggle`), are dragged to reorder (`@dnd-kit`: mouse after 6px, touch after a 150ms hold so scrolling still works, keyboard), have a remove button and 1/2 column buttons; Add widget opens `AddWidgetDialog`. Widget content is not clickable while editing
+- **Saving**: `useSaveHomeLayout` updates the cache at once and runs one save at a time
 
 ## Calendar
 
