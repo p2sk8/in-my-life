@@ -32,6 +32,66 @@
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
+[data-font-pair="dmsans"] {
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'DM Sans', system-ui, sans-serif;
+}
+
+[data-font-pair="manrope"] {
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Manrope', system-ui, sans-serif;
+}
+
+[data-font-pair="nunito"] {
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-display: 'Nunito', system-ui, sans-serif;
+}
+
+[data-font-pair="poppins"] {
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+}
+
+[data-font-pair="space"] {
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+}
+
+[data-font-pair="fraunces"] {
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces', serif;
+}
+
+[data-font-pair="lora"] {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Lora', serif;
+}
+
+[data-font-pair="mono"] {
+  --font-body: 'JetBrains Mono', system-ui, sans-serif;
+  --font-display: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-font-pair="sarabun"] {
+  --font-body: 'Sarabun', system-ui, sans-serif;
+  --font-display: 'Sarabun', system-ui, sans-serif;
+}
+
+[data-font-pair="prompt"] {
+  --font-body: 'Prompt', system-ui, sans-serif;
+  --font-display: 'Prompt', system-ui, sans-serif;
+}
+
+[data-font-pair="kanit"] {
+  --font-body: 'Sarabun', system-ui, sans-serif;
+  --font-display: 'Kanit', system-ui, sans-serif;
+}
+
+[data-font-pair="plexthai"] {
+  --font-body: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans Thai', system-ui, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
