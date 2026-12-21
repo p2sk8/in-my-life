@@ -1,4 +1,5 @@
 import { AccessibilitySection } from './settings/accessibility-section'
+import { AppColorsSection } from './settings/app-colors-section'
 import { AccountSection } from './settings/account-section'
 import { CategoryPickerSection } from './settings/category-picker-section'
 import { Section } from './settings/section'
@@ -15,6 +16,7 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
       <Section title="Font">
         <FontSelector />
       </Section>
+      <AppColorsSection />
       <CategoryPickerSection />
       <AccessibilitySection />
     </div>

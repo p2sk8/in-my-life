@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
@@ -29,6 +30,14 @@ vi.mock('@tanstack/react-router', () => ({
   ),
 }))
 
+function renderNavbar() {
+  return render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Navbar />
+    </QueryClientProvider>,
+  )
+}
+
 describe('Navbar', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -36,7 +45,7 @@ describe('Navbar', () => {
   })
 
   it('links the site name home', () => {
-    render(<Navbar />)
+    renderNavbar()
     expect(screen.getByRole('link', { name: 'In My Life' })).toHaveAttribute(
       'href',
       '/',
@@ -47,7 +56,7 @@ describe('Navbar', () => {
     const showModal = vi.fn()
     HTMLDialogElement.prototype.showModal = showModal
     const user = userEvent.setup()
-    render(<Navbar />)
+    renderNavbar()
 
     await user.click(screen.getByRole('button', { name: 'Settings' }))
     expect(showModal).toHaveBeenCalledTimes(1)

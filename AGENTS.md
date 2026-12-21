@@ -180,6 +180,7 @@ src/
 - **Reduced motion**: Stored in `localStorage` key `'reducedMotion'`, applied as `data-reduced-motion`.
 - **Category picker mode**: Dropdown or modal, stored in `localStorage` key `'categoryPickerMode'`.
 - **DayPicker styling**: Accent colors mapped to daisyUI CSS vars via `--rdp-accent-color` and `--rdp-background-color`.
+- **Light and dark**: every color must read well on both light and dark themes (all daisyUI and Catppuccin themes, not just one). Prefer daisyUI theme tokens (`base-*`, `primary`, `text-base-content`); for fixed hues use `text-[light-dark(var(--color-X-600),var(--color-X-400))]` with low-opacity fills (`/5` to `/25`), never a bare `-500` text or a `dark:` variant (it follows the phone's system mode, not the app theme). Check contrast in at least one light and one dark theme before shipping
 - **Utilities**: `@tailwindcss/typography` (`.prose`), subtle SVG noise overlay in `styles.css`.
 
 ## Expenses tracker
