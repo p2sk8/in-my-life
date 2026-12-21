@@ -6,17 +6,23 @@ export const EVENT_COLORS = [
   'accent',
   'success',
   'info',
-  'red',
-  'orange',
-  'yellow',
-  'brown',
-  'slate',
 ] as const
 
-export type EventColor = (typeof EVENT_COLORS)[number]
+/** Colors still stored on older events and tags; shown but not offered. */
+const LEGACY_COLORS = ['red', 'orange', 'yellow', 'brown', 'slate'] as const
 
-export const EVENT_COLOR_STYLES: Record<
-  EventColor,
+/** A named color, or a custom one picked by the user as `#rrggbb`. */
+export type EventColor =
+  (typeof EVENT_COLORS)[number] | (typeof LEGACY_COLORS)[number] | `#${string}`
+
+const HEX_COLOR = /^#[0-9a-f]{6}$/i
+
+export function isCustomColor(color: string): color is `#${string}` {
+  return HEX_COLOR.test(color)
+}
+
+const EVENT_COLOR_STYLES: Record<
+  Exclude<EventColor, `#${string}`>,
   { solid: string; soft: string }
 > = {
   primary: { solid: 'bg-primary', soft: 'bg-primary/15' },
@@ -24,12 +30,27 @@ export const EVENT_COLOR_STYLES: Record<
   accent: { solid: 'bg-accent', soft: 'bg-accent/15' },
   success: { solid: 'bg-success', soft: 'bg-success/15' },
   info: { solid: 'bg-info', soft: 'bg-info/15' },
-  // Fixed hues, the same in every theme.
+  // Legacy fixed hues, the same in every theme.
   red: { solid: 'bg-red-500', soft: 'bg-red-500/15' },
   orange: { solid: 'bg-orange-500', soft: 'bg-orange-500/15' },
   yellow: { solid: 'bg-yellow-400', soft: 'bg-yellow-400/20' },
   brown: { solid: 'bg-amber-800', soft: 'bg-amber-800/15' },
   slate: { solid: 'bg-slate-500', soft: 'bg-slate-500/15' },
+}
+
+/** Class and inline style that paint a dot (`solid`) or a tint (`soft`). */
+export function colorPaint(color: EventColor, tone: 'solid' | 'soft') {
+  if (isCustomColor(color)) {
+    const value =
+      tone === 'solid' ? color : `color-mix(in srgb, ${color} 15%, transparent)`
+    return { className: '', style: { backgroundColor: value } }
+  }
+  const named = EVENT_COLOR_STYLES[color] as
+    (typeof EVENT_COLOR_STYLES)[keyof typeof EVENT_COLOR_STYLES] | undefined
+  return {
+    className: (named ?? EVENT_COLOR_STYLES.primary)[tone],
+    style: undefined,
+  }
 }
 
 export interface CalendarEvent {

@@ -1,5 +1,5 @@
 import { parseLocalDate } from '#/components/expenses/types'
-import { EVENT_COLOR_STYLES } from './events'
+import { colorPaint } from './events'
 import type { EventOccurrence } from './events'
 import type { Holiday } from './holidays'
 import { getMonthWeeks } from './month'
@@ -92,12 +92,16 @@ export function MonthGrid({
                     </time>
                     {dayEvents.length > 0 && (
                       <span aria-hidden="true" className="flex gap-0.5">
-                        {dayEvents.slice(0, 3).map((e) => (
-                          <span
-                            key={`${e.event.id}-${e.start}`}
-                            className={`size-1.5 rounded-full ${EVENT_COLOR_STYLES[e.event.color].solid}`}
-                          />
-                        ))}
+                        {dayEvents.slice(0, 3).map((e) => {
+                          const paint = colorPaint(e.event.color, 'solid')
+                          return (
+                            <span
+                              key={`${e.event.id}-${e.start}`}
+                              className={`size-1.5 rounded-full ${paint.className}`}
+                              style={paint.style}
+                            />
+                          )
+                        })}
                       </span>
                     )}
                     {names && <span className="sr-only">{names}</span>}

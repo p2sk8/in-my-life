@@ -1,7 +1,7 @@
 import { CalendarPlus, Pencil, Repeat, Trash2 } from 'lucide-react'
 
 import { parseLocalDate } from '#/components/expenses/types'
-import { EVENT_COLOR_STYLES, describeWhen } from './events'
+import { colorPaint, describeWhen } from './events'
 import type { CalendarEvent, EventOccurrence } from './events'
 import { TagChip } from './tag-chip'
 import type { CalendarTag } from './tags'
@@ -36,10 +36,12 @@ export function EventList({
         const { start, event } = occurrence
         const day = parseLocalDate(start)
         const when = describeWhen(occurrence)
+        const paint = colorPaint(event.color, 'soft')
         return (
           <li key={`${event.id}-${start}`} className="flex items-start gap-3">
             <div
-              className={`flex w-12 shrink-0 flex-col items-center rounded-lg py-1 ${EVENT_COLOR_STYLES[event.color].soft}`}
+              className={`flex w-12 shrink-0 flex-col items-center rounded-lg py-1 ${paint.className}`}
+              style={paint.style}
             >
               <span className="text-base font-bold tabular-nums">
                 {day.getDate()}

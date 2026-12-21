@@ -389,6 +389,25 @@ describe('CalendarView tags', () => {
   })
   afterEach(() => vi.useRealTimers())
 
+  it('saves a custom color picked with the color picker', async () => {
+    const user = userEvent.setup()
+    renderPage(CalendarView)
+    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    await user.type(screen.getByLabelText('Title'), 'Trip')
+    fireEvent.change(screen.getByLabelText('Custom color'), {
+      target: { value: '#ff8800' },
+    })
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await screen.findByRole('button', { name: 'Edit Trip' })
+    expect(db.tables.calendar_events[0]).toMatchObject({ color: '#ff8800' })
+
+    // The color now shows up as a past choice in a new form.
+    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    expect(
+      await screen.findByLabelText('Used color #ff8800'),
+    ).toBeInTheDocument()
+  })
+
   it('creates a tag with an icon and color while adding an event', async () => {
     const user = userEvent.setup()
     renderPage(CalendarView)
@@ -397,7 +416,7 @@ describe('CalendarView tags', () => {
     await user.click(screen.getByRole('button', { name: 'New tag' }))
     await user.type(screen.getByLabelText('Tag name'), 'Family')
     await user.click(screen.getByRole('button', { name: 'cake icon' }))
-    await user.click(screen.getAllByLabelText('red')[1])
+    await user.click(screen.getAllByLabelText('accent')[1])
     await user.click(screen.getByRole('button', { name: 'Save tag' }))
     expect(
       await screen.findByRole('button', { name: 'Family', pressed: true }),
@@ -408,7 +427,7 @@ describe('CalendarView tags', () => {
     expect(db.tables.calendar_tags[0]).toMatchObject({
       name: 'Family',
       icon: 'cake',
-      color: 'red',
+      color: 'accent',
     })
     expect(db.tables.calendar_event_tags).toHaveLength(1)
     expect(screen.getByText('Family')).toBeInTheDocument()
