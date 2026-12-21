@@ -104,6 +104,7 @@ src/
       category-picker-modal.tsx
     shared/                     # Date picker, category picker, confirm delete dialog, editable card
     unit-converter/             # units.ts (kinds, factors, convert), format.ts, converter-view.tsx, amount-row.tsx, unit-picker.tsx (modal)
+    vocabulary/                 # word-list.json (NGSL, generated), schedule.ts, review-queue.ts, hide-word.ts, words.ts, vocabulary-view.tsx, word-modal.tsx, review-session.tsx, review-card.tsx
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
   hooks/
@@ -117,6 +118,7 @@ src/
   lib/
     auth.ts                     # requireAuth(), redirectIfAuthenticated()
     head.ts                     # Root meta, scripts and links
+    unsplash.ts                 # Server functions for word pictures
     fonts.ts                    # Font pair definitions
   queries/
     calendar-events.ts          # calendarEventsQueryOptions + save/delete hooks
@@ -125,13 +127,18 @@ src/
     tags.ts                     # tagsQueryOptions + create/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
     exchange-rates.ts           # exchangeRatesQueryOptions (Frankfurter, not Supabase)
+    vocabulary.ts               # wordListQueryOptions, savedWordsQueryOptions, useSaveWord
+    dictionary.ts               # FreeDictionaryAPI lookups (called from the browser)
+    pictures.ts                 # Word pictures, through src/lib/unsplash.ts
     home-layout.ts              # homeLayoutQueryOptions + useSaveHomeLayout (the user's widget grid)
   routes/
     __root.tsx                  # Root layout: providers, Navbar, devtools, 404, head scripts
     index.tsx                   # Home page: 5 app cards
     settings.tsx                # Full-page settings
     todos.tsx                   # Todos CRUD (requireAuth)
-    vocabulary-builder.tsx      # ComingSoon
+    vocabulary-builder/
+      index.tsx                 # Word list and search (requireAuth)
+      review.tsx                # Flashcard review (requireAuth)
     unit-converter.tsx          # Unit and currency converter (public)
     calendar.tsx                # Calendar with Thai public holidays (public)
     auth/
@@ -170,7 +177,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['calendar-events']`, `['calendar-tags']` and `['home-layout']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']` and `['home-layout']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -227,6 +234,21 @@ src/
 - **Route**: `/unit-converter` (public). Typing in either box works out the other; only the typed side is kept as state, so rounding never feeds back
 - **Units**: add them to `UNIT_KINDS` in `units.ts` as a `factor` (and `offset`) to the kind's base unit
 - **Currency**: daily rates from Frankfurter v2 (free, no key), fetched in the browser only when Currency is opened and kept for 6 hours. Add currencies in `src/queries/exchange-rates.ts`. Tests must not call the live service
+
+## Vocabulary Builder
+
+- **Routes**: `/vocabulary-builder` (list, search) and `/vocabulary-builder/review` (flashcards), both requireAuth
+- **Word list**: New General Service List 1.2 (CC BY-SA 4.0, keep the credit), 2,809 words by frequency with a short meaning. `word-list.json` is built by `scripts/build-word-list.mjs`; do not edit it by hand. Always load it through `wordListQueryOptions`, never a static import
+- **Other lists**: nine more of the same project (`word-lists.ts`), chosen in Explore and kept in `localStorage` key `vocabulary-list`. `other-lists.json` is built by `scripts/build-other-lists.mjs`, loaded only when needed through `otherListsQueryOptions`. `scripts/extra-meanings.txt` has the meanings we wrote, where the files have none; the build stops if a word has no meaning. They have no picture scenes: the word itself is searched for
+- **Tabs**: Learning (opens first), Explore (unmarked words, in groups by rank that do not overlap) and Known
+- **Saved words**: only marked words have a row in `vocabulary_words`. Changing or taking off a mark needs a second tap within 3 seconds (`mark-buttons.tsx`). Taking a mark off sets `unmarked`, which keeps the review history. `useSaveWord` upserts the whole row and undoes the change on screen if that fails
+- **Schedule**: `schedule.ts`, in the style of SM-2. A new card waits 1 minute, 1, 3 or 7 days; waits in days are due from the start of that local day. `reviewQueue` gives due cards, then new ones by frequency, then "Again" cards up to 20 minutes early
+- **Card front**: picture and meaning, with the word blanked out of its own meaning (`hideWord`)
+- **Picture searches**: a word alone finds the wrong photo ("last" gives the Last Supper), so `scripts/picture-searches.txt` has a scene for each listed word, or marks it as having no fitting picture. Edit it there and run `build-word-list.mjs` again
+- **Pictures**: Unsplash, through server functions, as `UNSPLASH_ACCESS_KEY` is secret (a Cloudflare secret; `.env` locally; never with a `VITE_` prefix). Without it there are no pictures. 50 requests an hour, so the links found are saved in `word_pictures` the first time anyone searches for a scene, and read from there afterwards. That table is shared: signed-in users can read and add but not change rows, and a check accepts only Unsplash and Wikimedia addresses. After changing a scene, its new wording is searched for once. Unsplash requires its own image addresses, the photographer credit and `reportPicture` when a picture is saved
+- **Two pictures**: each word shows its main picture (saved, or the first from Unsplash) and one from Wikimedia Commons, to swipe between (`word-pictures.tsx`). Commons is searched from the browser (`queries/wikimedia.ts`): no key, 200 requests a minute for each person, credit the author and license. Its links go in `word_pictures` with `source` `wikimedia`. Search Commons files, not Wikipedia articles, whose pictures seldom fit
+- **Own pictures**: the picture box also takes a pasted `https` link, saved once the browser has loaded it as a picture. Only the link is saved, without an `unsplash` credit, and a link that stops working is hidden
+- **Dictionary**: freedictionaryapi.com, free, 1,000 requests an hour; credit Wiktionary. Tests must not call live services
 
 ## Testing
 

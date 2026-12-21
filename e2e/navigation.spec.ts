@@ -16,13 +16,6 @@ test.describe('Home navigation', () => {
     }
   })
 
-  test('opens the Vocabulary Builder placeholder', async ({ page }) => {
-    await gotoHydrated(page, '/')
-    await page.getByRole('link', { name: /Vocabulary Builder/ }).click()
-    await expect(page).toHaveURL('/vocabulary-builder')
-    await expect(page.getByText('Coming soon')).toBeVisible()
-  })
-
   test('opens the unit converter and converts', async ({ page }) => {
     await gotoHydrated(page, '/')
     await page.getByRole('link', { name: /Unit Converter/ }).click()

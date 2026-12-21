@@ -6,6 +6,8 @@ test.describe('Signed-out access', () => {
     '/expenses-tracker',
     '/expenses-tracker/summary',
     '/expenses-tracker/tags',
+    '/vocabulary-builder',
+    '/vocabulary-builder/review',
   ]) {
     test(`${path} redirects to login`, async ({ page }) => {
       await page.goto(path)

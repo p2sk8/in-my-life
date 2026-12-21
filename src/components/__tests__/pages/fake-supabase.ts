@@ -39,7 +39,17 @@ export function createFakeSupabase() {
                 }
               : row
           let page: [number, number] | null = null
+          let matches = (_row: Row) => true
           const query = {
+            eq: (column: string, value: unknown) => {
+              const before = matches
+              matches = (row) => before(row) && row[column] === value
+              return query
+            },
+            maybeSingle: () =>
+              result('select', () => rows().filter(matches)).then(
+                ({ data, error }) => ({ data: data?.at(0) ?? null, error }),
+              ),
             order: () => query,
             range: (from: number, to: number) => {
               page = [from, Math.min(to, from + db.maxRows - 1)]
@@ -53,7 +63,7 @@ export function createFakeSupabase() {
               }) => T,
             ) =>
               result('select', () => {
-                const all = rows().map(embed)
+                const all = rows().filter(matches).map(embed)
                 return page ? all.slice(page[0], page[1] + 1) : all
               })
                 .then((r) => ({ ...r, count: rows().length }))
@@ -96,9 +106,23 @@ export function createFakeSupabase() {
               return null
             }),
         }),
-        upsert(values: Record<string, unknown>[]) {
+        upsert(
+          values: Record<string, unknown> | Record<string, unknown>[],
+          options: { onConflict?: string } = {},
+        ) {
           return result('upsert', () => {
-            for (const value of values) {
+            // Everything belongs to one user here.
+            const keys = options.onConflict
+              ?.split(',')
+              .filter((key) => key !== 'user_id')
+            for (const value of [values].flat()) {
+              const match = keys
+                ? rows().find((r) => keys.every((k) => r[k] === value[k]))
+                : undefined
+              if (match) {
+                Object.assign(match, value)
+                continue
+              }
               const exists = rows().some((r) =>
                 Object.entries(value).every(([k, v]) => r[k] === v),
               )

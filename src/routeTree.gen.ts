@@ -14,12 +14,13 @@ import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TodosRouteImport } from './routes/todos'
 import { Route as UnitConverterRouteImport } from './routes/unit-converter'
-import { Route as VocabularyBuilderRouteImport } from './routes/vocabulary-builder'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as ExpensesTrackerIndexRouteImport } from './routes/expenses-tracker/index'
 import { Route as ExpensesTrackerSummaryRouteImport } from './routes/expenses-tracker/summary'
 import { Route as ExpensesTrackerTagsRouteImport } from './routes/expenses-tracker/tags'
+import { Route as VocabularyBuilderIndexRouteImport } from './routes/vocabulary-builder/index'
+import { Route as VocabularyBuilderReviewRouteImport } from './routes/vocabulary-builder/review'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -44,11 +45,6 @@ const TodosRoute = TodosRouteImport.update({
 const UnitConverterRoute = UnitConverterRouteImport.update({
   id: '/unit-converter',
   path: '/unit-converter',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VocabularyBuilderRoute = VocabularyBuilderRouteImport.update({
-  id: '/vocabulary-builder',
-  path: '/vocabulary-builder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -76,6 +72,16 @@ const ExpensesTrackerTagsRoute = ExpensesTrackerTagsRouteImport.update({
   path: '/expenses-tracker/tags',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VocabularyBuilderIndexRoute = VocabularyBuilderIndexRouteImport.update({
+  id: '/vocabulary-builder/',
+  path: '/vocabulary-builder/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VocabularyBuilderReviewRoute = VocabularyBuilderReviewRouteImport.update({
+  id: '/vocabulary-builder/review',
+  path: '/vocabulary-builder/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -83,12 +89,13 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/unit-converter': typeof UnitConverterRoute
-  '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
+  '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
+  '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -96,12 +103,13 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/unit-converter': typeof UnitConverterRoute
-  '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
+  '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker': typeof ExpensesTrackerIndexRoute
+  '/vocabulary-builder': typeof VocabularyBuilderIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -110,12 +118,13 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/unit-converter': typeof UnitConverterRoute
-  '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
+  '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
+  '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -125,12 +134,13 @@ export interface FileRouteTypes {
     | '/settings'
     | '/todos'
     | '/unit-converter'
-    | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
+    | '/vocabulary-builder/review'
     | '/expenses-tracker/'
+    | '/vocabulary-builder/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -138,12 +148,13 @@ export interface FileRouteTypes {
     | '/settings'
     | '/todos'
     | '/unit-converter'
-    | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
+    | '/vocabulary-builder/review'
     | '/expenses-tracker'
+    | '/vocabulary-builder'
   id:
     | '__root__'
     | '/'
@@ -151,12 +162,13 @@ export interface FileRouteTypes {
     | '/settings'
     | '/todos'
     | '/unit-converter'
-    | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
+    | '/vocabulary-builder/review'
     | '/expenses-tracker/'
+    | '/vocabulary-builder/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -165,12 +177,13 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   TodosRoute: typeof TodosRoute
   UnitConverterRoute: typeof UnitConverterRoute
-  VocabularyBuilderRoute: typeof VocabularyBuilderRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
   ExpensesTrackerSummaryRoute: typeof ExpensesTrackerSummaryRoute
   ExpensesTrackerTagsRoute: typeof ExpensesTrackerTagsRoute
+  VocabularyBuilderReviewRoute: typeof VocabularyBuilderReviewRoute
   ExpensesTrackerIndexRoute: typeof ExpensesTrackerIndexRoute
+  VocabularyBuilderIndexRoute: typeof VocabularyBuilderIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -210,13 +223,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnitConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vocabulary-builder': {
-      id: '/vocabulary-builder'
-      path: '/vocabulary-builder'
-      fullPath: '/vocabulary-builder'
-      preLoaderRoute: typeof VocabularyBuilderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth/callback': {
       id: '/auth/callback'
       path: '/auth/callback'
@@ -252,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpensesTrackerTagsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vocabulary-builder/': {
+      id: '/vocabulary-builder/'
+      path: '/vocabulary-builder'
+      fullPath: '/vocabulary-builder/'
+      preLoaderRoute: typeof VocabularyBuilderIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vocabulary-builder/review': {
+      id: '/vocabulary-builder/review'
+      path: '/vocabulary-builder/review'
+      fullPath: '/vocabulary-builder/review'
+      preLoaderRoute: typeof VocabularyBuilderReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -261,12 +281,13 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   TodosRoute: TodosRoute,
   UnitConverterRoute: UnitConverterRoute,
-  VocabularyBuilderRoute: VocabularyBuilderRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
   ExpensesTrackerSummaryRoute: ExpensesTrackerSummaryRoute,
   ExpensesTrackerTagsRoute: ExpensesTrackerTagsRoute,
+  VocabularyBuilderReviewRoute: VocabularyBuilderReviewRoute,
   ExpensesTrackerIndexRoute: ExpensesTrackerIndexRoute,
+  VocabularyBuilderIndexRoute: VocabularyBuilderIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

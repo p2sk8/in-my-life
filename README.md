@@ -37,7 +37,7 @@
 | ✅ **Todos** | `/todos` | Required | ✅ Live |
 | 📅 **Calendar** (Thai holidays, events) | `/calendar` | Public; events need sign-in | ✅ Live |
 | 📐 **Unit Converter** (units, currencies) | `/unit-converter` | Public | ✅ Live |
-| 📖 Vocabulary Builder | `/vocabulary-builder` | Public | 🚧 Coming soon |
+| 📖 **Vocabulary Builder** (word list, flashcards) | `/vocabulary-builder` | Required | ✅ Live |
 
 The home page is a phone-home-screen style grid of widgets (Quick add, Todos, This month, Today, Upcoming). Tap **Edit** to drag, resize, remove or add widgets, and to pick each app card's color (themed, fixed or custom). Layout and colors are saved per user.
 
@@ -101,6 +101,8 @@ Every table has a `user_id uuid default auth.uid()` column and row-level securit
 | `calendar_tags` | id, user_id, name, icon, color, created_at | Calendar event tags |
 | `calendar_event_tags` | event_id, tag_id | Tags on events |
 | `home_layouts` | user_id (primary key), widgets jsonb, columns (unused) | Home widget grid |
+| `vocabulary_words` | user_id and word (primary key), status (`known`/`learning`/`unmarked`), meaning, image jsonb, due_at, interval_days, ease, reviews, lapses, created_at | Vocabulary Builder |
+| `word_pictures` | scene and source (`unsplash`/`wikimedia`; primary key), pictures jsonb, created_at; shared by all users, add and read only | Vocabulary Builder pictures |
 | `app_colors` | user_id (primary key), colors jsonb | Home app card colors |
 
 Notes:
@@ -126,7 +128,7 @@ create policy "Users can delete their own todos" on todos
   for delete using (auth.uid() = user_id);
 ```
 
-Differences: `tags` also lets everyone select rows where `user_id is null`, and only the owner can change their own. `expense_tags`, `calendar_event_tags` are limited to links whose parent event or expense belongs to the user.
+Differences: `word_pictures` has no `user_id`; signed-in users can select and insert, never update or delete. `tags` also lets everyone select rows where `user_id is null`, and only the owner can change their own. `expense_tags`, `calendar_event_tags` are limited to links whose parent event or expense belongs to the user.
 
 ### 4. Enable Google Auth
 
