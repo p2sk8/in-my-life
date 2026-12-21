@@ -37,10 +37,15 @@ import {
  * The signed-in user's widgets, laid out like a phone home screen: press and
  * hold (or tap Edit) to drag them around, resize or remove them, or add more.
  */
-export function HomeWidgets() {
+export function HomeWidgets({
+  editing,
+  onEditingChange,
+}: {
+  editing: boolean
+  onEditingChange: (editing: boolean) => void
+}) {
   const { data: layout, error } = useQuery(homeLayoutQueryOptions)
   const save = useSaveHomeLayout()
-  const [editing, setEditing] = useState(false)
   const [adding, setAdding] = useState(false)
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
@@ -86,7 +91,7 @@ export function HomeWidgets() {
         )}
         <button
           type="button"
-          onClick={() => setEditing(!editing)}
+          onClick={() => onEditingChange(!editing)}
           className="btn btn-ghost btn-xs gap-1"
         >
           {editing ? (
@@ -127,7 +132,7 @@ export function HomeWidgets() {
                     index={index}
                     editing={editing}
                     Component={widget.Component}
-                    onEdit={() => setEditing(true)}
+                    onEdit={() => onEditingChange(true)}
                     onRemove={(removed) => change(hideWidget(layout, removed))}
                     onColumns={(resized, next) =>
                       change(setColumns(layout, resized, next))

@@ -12,6 +12,7 @@ interface ModalProps {
   dialogRef: RefObject<HTMLDialogElement | null>
   children: ReactNode
   boxClassName?: string
+  label?: string
   onClose?: () => void
 }
 
@@ -24,10 +25,10 @@ interface ModalComponent {
   Close: typeof Close
 }
 
-export const Modal: ModalComponent = ({ dialogRef, children, boxClassName = '', onClose }) => {
+export const Modal: ModalComponent = ({ dialogRef, children, boxClassName = '', label, onClose }) => {
   return (
     <ModalContext.Provider value={{ dialogRef }}>
-      <dialog ref={dialogRef} className="modal" onClose={onClose}>
+      <dialog ref={dialogRef} className="modal px-3" aria-label={label} onClose={onClose}>
         <div className={`modal-box ${boxClassName}`}>{children}</div>
         <form method="dialog" className="modal-backdrop">
           <button>close</button>

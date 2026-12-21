@@ -7,8 +7,9 @@ test.describe('Preferences', () => {
   }) => {
     await gotoHydrated(page, '/')
     await page.getByRole('button', { name: 'Settings' }).click()
+    await page.getByRole('button', { name: 'Change theme' }).click()
     await page
-      .getByRole('dialog')
+      .getByRole('dialog', { name: 'Theme' })
       .getByRole('button', { name: 'Dracula' })
       .click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dracula')

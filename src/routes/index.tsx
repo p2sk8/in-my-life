@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   Receipt,
@@ -11,6 +12,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '../components/auth-provider'
 import { APP_LABELS, cardStyle } from '../components/app-colors/palette'
 import type { AppId } from '../components/app-colors/palette'
+import { AppColorButton } from '../components/app-colors/app-color-button'
 import { appColorsQueryOptions } from '../queries/app-colors'
 import { HomeWidgets } from '../components/widgets/home-widgets'
 
@@ -47,6 +49,7 @@ const apps = [
 
 function Home() {
   const { isAuthenticated, isPending } = useAuth()
+  const [editing, setEditing] = useState(false)
   const { data } = useQuery({
     ...appColorsQueryOptions,
     enabled: isAuthenticated,
@@ -77,7 +80,9 @@ function Home() {
             </span>
           </Link>
         )}
-        {isAuthenticated && <HomeWidgets />}
+        {isAuthenticated && (
+          <HomeWidgets editing={editing} onEditingChange={setEditing} />
+        )}
         <h1 className="px-1 text-xs font-semibold uppercase tracking-wider text-base-content/50">
           Apps
         </h1>
@@ -85,30 +90,38 @@ function Home() {
           {apps.map(({ id, to, description, icon: Icon }) => {
             const style = cardStyle(colors, id)
             return (
-              <Link
-                key={to}
-                to={to}
-                className={`group flex items-center gap-4 rounded-xl border px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm ${style.border} ${style.bg}`}
-              >
-                <div
-                  className={`flex size-10 shrink-0 items-center justify-center rounded-lg md:size-12 ${style.iconBg} ${style.text}`}
+              <div key={to} className="flex items-center gap-1">
+                <Link
+                  to={to}
+                  className={`group flex min-w-0 flex-1 items-center gap-4 rounded-xl border px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm ${style.border} ${style.bg}`}
+                  style={style.style}
                 >
-                  <Icon className="size-5 md:size-6" aria-hidden="true" />
-                </div>
-                <div className="flex-1">
-                  <p
-                    className={`text-sm md:text-base font-semibold ${style.text}`}
+                  <div
+                    className={`flex size-10 shrink-0 items-center justify-center rounded-lg md:size-12 ${style.iconBg} ${style.text}`}
                   >
-                    {APP_LABELS[id]}
-                  </p>
-                  <p className="text-xs text-base-content/60">{description}</p>
-                </div>
-                <span
-                  className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${style.arrow}`}
-                >
-                  <ArrowRight className="size-4 md:size-5" aria-hidden="true" />
-                </span>
-              </Link>
+                    <Icon className="size-5 md:size-6" aria-hidden="true" />
+                  </div>
+                  <div className="flex-1">
+                    <p
+                      className={`text-sm md:text-base font-semibold ${style.title}`}
+                    >
+                      {APP_LABELS[id]}
+                    </p>
+                    <p className="text-xs text-base-content/60">
+                      {description}
+                    </p>
+                  </div>
+                  <span
+                    className={`text-base-content/20 transition-all duration-200 group-hover:translate-x-0.5 ${style.arrow}`}
+                  >
+                    <ArrowRight
+                      className="size-4 md:size-5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+                {isAuthenticated && editing && <AppColorButton id={id} />}
+              </div>
             )
           })}
         </div>
