@@ -176,6 +176,7 @@ src/
 - **Catppuccin themes**: 4 variants defined as daisyUI plugins in `src/themes/`. Used via `data-theme="latte"`, `frappe`, `macchiato`, `mocha` (no `catppuccin-` prefix; the script in `__root.tsx` strips it from older saved values).
 - **Theme persistence**: Theme name stored in `localStorage` key `'theme'`. An inline script in `__root.tsx` reads it before React hydrates to prevent flash.
 - **Settings**: The navbar gear opens a modal; `/settings` shows the same `SettingsContent` as a full page.
+- **App names**: English (default) or Thai, chosen in settings and kept in the `name-language` cookie. Both lists are in `src/components/app-names/names.ts`; show names with `useAppNames()`, never as fixed text
 - **Fonts**: Pair stored in `localStorage` key `'font-pair'` and applied as `data-font-pair`; loaded from Google Fonts.
 - **Reduced motion**: Stored in `localStorage` key `'reducedMotion'`, applied as `data-reduced-motion`.
 - **Category picker mode**: Dropdown or modal, stored in `localStorage` key `'categoryPickerMode'`.

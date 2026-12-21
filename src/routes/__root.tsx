@@ -4,6 +4,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { rootHead } from '../lib/head'
 import { NotFound } from '../components/not-found'
+import { AppNamesProvider } from '../components/app-names/app-names-provider'
 import { AuthProvider } from '../components/auth-provider'
 import { ErrorBoundary } from '../components/error-boundary'
 import { Navbar } from '../components/navbar'
@@ -29,18 +30,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         >
           Skip to content
         </a>
-        <AuthProvider>
-          <ReducedMotionProvider>
-            <CategoryPickerProvider>
-              <div className="flex min-h-dvh flex-col">
-                <Navbar />
-                <main id="main-content" className="flex-1">
-                  <ErrorBoundary>{children}</ErrorBoundary>
-                </main>
-              </div>
-            </CategoryPickerProvider>
-          </ReducedMotionProvider>
-        </AuthProvider>
+        <AppNamesProvider>
+          <AuthProvider>
+            <ReducedMotionProvider>
+              <CategoryPickerProvider>
+                <div className="flex min-h-dvh flex-col">
+                  <Navbar />
+                  <main id="main-content" className="flex-1">
+                    <ErrorBoundary>{children}</ErrorBoundary>
+                  </main>
+                </div>
+              </CategoryPickerProvider>
+            </ReducedMotionProvider>
+          </AuthProvider>
+        </AppNamesProvider>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

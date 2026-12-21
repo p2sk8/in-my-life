@@ -3,6 +3,7 @@ import { ListTodo } from 'lucide-react'
 
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
+import { useAppNames } from '#/components/app-names/app-names-provider'
 import { ErrorAlert } from '#/components/error-alert'
 import { TodoForm } from '#/components/todos/todo-form'
 import {
@@ -20,12 +21,13 @@ export function TodosWidget({ columns }: WidgetProps) {
     isLoadingError,
     refetch,
   } = useQuery(todosQueryOptions)
+  const { names } = useAppNames()
   const create = useCreateTodo()
   const toggle = useToggleTodo()
   const open = todos?.filter((todo) => !todo.is_done) ?? []
 
   return (
-    <WidgetCard title="Todos" icon={ListTodo} to="/todos">
+    <WidgetCard title={names.todos} icon={ListTodo} to="/todos">
       {isPending ? (
         <div className="skeleton h-full rounded-xl" />
       ) : isLoadingError ? (

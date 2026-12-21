@@ -10,13 +10,6 @@ export const APP_IDS = [
 
 export type AppId = (typeof APP_IDS)[number]
 
-export const APP_LABELS: Record<AppId, string> = {
-  'expenses-tracker': 'Expenses Tracker',
-  'vocabulary-builder': 'Vocabulary Builder',
-  calendar: 'Calendar',
-  todos: 'Todos',
-}
-
 /** What a card looks like. Whole class names, so Tailwind can find them. */
 export interface CardStyle {
   /** Card title color; the icon uses `text`. */

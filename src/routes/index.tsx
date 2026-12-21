@@ -10,15 +10,12 @@ import {
 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '../components/auth-provider'
-import {
-  APP_LABELS,
-  cardStyle,
-  cleanAppColors,
-} from '../components/app-colors/palette'
+import { cardStyle, cleanAppColors } from '../components/app-colors/palette'
 import type { AppId } from '../components/app-colors/palette'
 import { AppColorButton } from '../components/app-colors/app-color-button'
 import { appColorsQueryOptions } from '../queries/app-colors'
 import { readHomeCookie, writeHomeCookie } from '../lib/home-cookies'
+import { useAppNames } from '#/components/app-names/app-names-provider'
 import { HomeWidgets } from '../components/widgets/home-widgets'
 import { readSavedWidgets } from '../components/widgets/saved-layout'
 import { WidgetsPlaceholder } from '../components/widgets/widgets-placeholder'
@@ -56,6 +53,7 @@ const apps = [
 
 function Home() {
   const { isAuthenticated, isPending } = useAuth()
+  const { names } = useAppNames()
   const [editing, setEditing] = useState(false)
   const { data } = useQuery({
     ...appColorsQueryOptions,
@@ -131,7 +129,7 @@ function Home() {
                     <p
                       className={`text-sm md:text-base font-semibold ${style.title}`}
                     >
-                      {APP_LABELS[id]}
+                      {names[id]}
                     </p>
                     <p className="text-xs text-base-content/60">
                       {description}

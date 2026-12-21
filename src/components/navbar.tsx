@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { SettingsModal } from './settings-modal'
 import { LogoMark } from './logo-mark'
+import { useAppNames } from '#/components/app-names/app-names-provider'
 
 export function Navbar() {
+  const { names } = useAppNames()
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -32,7 +34,7 @@ export function Navbar() {
         <Link to="/" className="flex items-center gap-2" translate="no">
           <LogoMark className="size-7 md:size-8" />
           <span className="text-lg md:text-xl font-bold tracking-tight">
-            In My Life
+            {names.brand}
           </span>
         </Link>
       </div>

@@ -1,6 +1,7 @@
 import { useCategoryPickerMode } from '../expenses/category-picker-provider'
 import type { CategoryPickerMode } from '../expenses/category-picker-provider'
 import { Section } from './section'
+import { useAppNames } from '#/components/app-names/app-names-provider'
 
 const MODES: { value: CategoryPickerMode; label: string; hint: string }[] = [
   {
@@ -13,9 +14,10 @@ const MODES: { value: CategoryPickerMode; label: string; hint: string }[] = [
 
 export function CategoryPickerSection() {
   const { mode, setMode } = useCategoryPickerMode()
+  const { names } = useAppNames()
 
   return (
-    <Section title="Expenses Tracker">
+    <Section title={names['expenses-tracker']}>
       <div className="space-y-3">
         <p className="text-sm text-base-content/60">
           Choose how to pick categories when adding or filtering transactions.

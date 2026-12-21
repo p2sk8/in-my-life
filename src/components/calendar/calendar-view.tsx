@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Info } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useAuth } from '#/components/auth-provider'
+import { useAppNames } from '#/components/app-names/app-names-provider'
 import { Modal } from '#/components/modal'
 import { dateToString, getMonthYear } from '#/components/expenses/types'
 import { useSwipe } from '#/hooks/use-swipe'
@@ -18,6 +19,7 @@ import { MonthPicker } from './month-picker'
 import { COVERED_YEARS, getMonthHolidays } from './month'
 
 export function CalendarView() {
+  const { names } = useAppNames()
   // Read on the client only: the server's date can differ from the user's.
   const [today, setToday] = useState<Date | null>(null)
   const [offset, setOffset] = useState(0)
@@ -75,7 +77,7 @@ export function CalendarView() {
 
   return (
     <div className="mx-auto max-w-lg space-y-4 px-4 py-6 md:py-8 lg:max-w-5xl">
-      <h1 className="sr-only">Calendar</h1>
+      <h1 className="sr-only">{names.calendar}</h1>
 
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
         <section

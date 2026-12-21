@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { COLUMN_OPTIONS } from './layout'
 import type { WidgetColumns } from './layout'
 import type { WidgetDefinition } from './registry'
+import { useAppNames } from '#/components/app-names/app-names-provider'
 import { Modal } from '#/components/modal'
 
 /** Lists the widgets not on the home page, to add in one or two columns. */
@@ -15,6 +16,7 @@ export function AddWidgetDialog({
   onAdd: (id: string, columns: WidgetColumns) => void
   onClose: () => void
 }) {
+  const { names } = useAppNames()
   const dialogRef = useRef<HTMLDialogElement>(null)
   useEffect(() => dialogRef.current?.showModal(), [])
 
@@ -37,7 +39,9 @@ export function AddWidgetDialog({
                   <Icon className="size-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold">{title}</p>
+                  <p className="text-sm font-semibold">
+                    {id === 'todos' ? names.todos : title}
+                  </p>
                   <p className="text-xs text-base-content/60">{description}</p>
                 </div>
               </div>

@@ -4,13 +4,13 @@ import { Palette } from 'lucide-react'
 import {
   APP_COLORS,
   APP_COLOR_STYLES,
-  APP_LABELS,
   PLAIN_STYLE,
   THEMED_COLORS,
   THEMED_COLOR_STYLES,
   isCustomColor,
 } from './palette'
 import type { AppColor, AppColors, AppId } from './palette'
+import { useAppNames } from '#/components/app-names/app-names-provider'
 import { Modal } from '../modal'
 import { appColorsQueryOptions, useSaveAppColors } from '#/queries/app-colors'
 
@@ -19,6 +19,7 @@ const SWATCH =
 
 /** A small palette button beside an app; opens that app's color choices. */
 export function AppColorButton({ id }: { id: AppId }) {
+  const { names } = useAppNames()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const { data } = useQuery(appColorsQueryOptions)
   const save = useSaveAppColors()
@@ -35,7 +36,7 @@ export function AppColorButton({ id }: { id: AppId }) {
     <>
       <button
         type="button"
-        aria-label={`Change ${APP_LABELS[id]} color`}
+        aria-label={`Change ${names[id]} color`}
         onClick={() => dialogRef.current?.showModal()}
         className="btn btn-ghost btn-square btn-sm shrink-0 text-base-content/50"
       >
@@ -43,11 +44,11 @@ export function AppColorButton({ id }: { id: AppId }) {
       </button>
       <Modal
         dialogRef={dialogRef}
-        label={`${APP_LABELS[id]} color`}
+        label={`${names[id]} color`}
         boxClassName="max-w-sm w-full p-0 flex flex-col"
       >
         <Modal.Header>
-          <Modal.Title>{APP_LABELS[id]} color</Modal.Title>
+          <Modal.Title>{names[id]} color</Modal.Title>
           <Modal.Close />
         </Modal.Header>
         <Modal.Body>
@@ -58,7 +59,7 @@ export function AppColorButton({ id }: { id: AppId }) {
                 <input
                   type="radio"
                   name={`app-color-${id}`}
-                  aria-label={`${APP_LABELS[id]} plain`}
+                  aria-label={`${names[id]} plain`}
                   checked={!colors[id]}
                   onChange={() => choose(null)}
                   className={`${SWATCH} border border-base-content/30 ${PLAIN_STYLE.swatch}`}
@@ -68,7 +69,7 @@ export function AppColorButton({ id }: { id: AppId }) {
                     key={color}
                     type="radio"
                     name={`app-color-${id}`}
-                    aria-label={`${APP_LABELS[id]} ${color}`}
+                    aria-label={`${names[id]} ${color}`}
                     checked={colors[id] === color}
                     onChange={() => choose(color)}
                     className={`${SWATCH} ${THEMED_COLOR_STYLES[color].swatch}`}
@@ -84,7 +85,7 @@ export function AppColorButton({ id }: { id: AppId }) {
                     key={color}
                     type="radio"
                     name={`app-color-${id}`}
-                    aria-label={`${APP_LABELS[id]} ${color}`}
+                    aria-label={`${names[id]} ${color}`}
                     checked={colors[id] === color}
                     onChange={() => choose(color)}
                     className={`${SWATCH} ${APP_COLOR_STYLES[color].swatch}`}
@@ -95,7 +96,7 @@ export function AppColorButton({ id }: { id: AppId }) {
             <div className="space-y-1">
               <p className="text-xs text-base-content/60">Custom</p>
               <ColorInput
-                label={`${APP_LABELS[id]} custom color`}
+                label={`${names[id]} custom color`}
                 value={
                   isCustomColor(colors[id] ?? '') ? colors[id]! : '#8b5cf6'
                 }
