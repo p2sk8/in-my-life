@@ -5,6 +5,7 @@ import {
   BookOpen,
   Calendar,
   ListTodo,
+  ArrowLeftRight,
   ArrowRight,
   LogIn,
 } from 'lucide-react'
@@ -48,6 +49,12 @@ const apps = [
     to: '/todos' as const,
     description: 'Manage your tasks',
     icon: ListTodo,
+  },
+  {
+    id: 'unit-converter',
+    to: '/unit-converter' as const,
+    description: 'Convert units and currencies',
+    icon: ArrowLeftRight,
   },
 ] satisfies { id: AppId; to: string; description: string; icon: unknown }[]
 

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { gotoHydrated } from './helpers'
 
 test.describe('Home navigation', () => {
-  test('lists the four apps', async ({ page }) => {
+  test('lists the five apps', async ({ page }) => {
     await gotoHydrated(page, '/')
     const main = page.getByRole('main')
     for (const name of [
@@ -10,6 +10,7 @@ test.describe('Home navigation', () => {
       /Vocabulary Builder/,
       /Calendar/,
       /Todos/,
+      /Unit Converter/,
     ]) {
       await expect(main.getByRole('link', { name })).toBeVisible()
     }
@@ -20,6 +21,17 @@ test.describe('Home navigation', () => {
     await page.getByRole('link', { name: /Vocabulary Builder/ }).click()
     await expect(page).toHaveURL('/vocabulary-builder')
     await expect(page.getByText('Coming soon')).toBeVisible()
+  })
+
+  test('opens the unit converter and converts', async ({ page }) => {
+    await gotoHydrated(page, '/')
+    await page.getByRole('link', { name: /Unit Converter/ }).click()
+    await expect(page).toHaveURL('/unit-converter')
+    await page.getByRole('button', { name: 'Weight' }).click()
+    await page.getByRole('textbox', { name: 'From' }).fill('10')
+    await expect(page.getByRole('textbox', { name: 'To' })).toHaveValue(
+      '22.04623',
+    )
   })
 
   test('opens the calendar and changes month', async ({ page }) => {

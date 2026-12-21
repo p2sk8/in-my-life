@@ -11,6 +11,7 @@ const ENGLISH: AppNames = {
   'vocabulary-builder': 'Vocabulary Builder',
   calendar: 'Calendar',
   todos: 'Todos',
+  'unit-converter': 'Unit Converter',
 }
 
 /** Write the Thai names here. An empty one shows the English name. */
@@ -20,6 +21,7 @@ const THAI: AppNames = {
   'vocabulary-builder': 'ท่องศัพท์',
   calendar: 'วันเหงาๆ',
   todos: 'ดินพอกหางหมู',
+  'unit-converter': 'แปลงหน่วย',
 }
 
 export function getAppNames(language: NameLanguage): AppNames {

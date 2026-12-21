@@ -103,6 +103,7 @@ src/
       category-picker-provider.tsx # Dropdown or modal category picking
       category-picker-modal.tsx
     shared/                     # Date picker, category picker, confirm delete dialog, editable card
+    unit-converter/             # units.ts (kinds, factors, convert), format.ts, converter-view.tsx, amount-row.tsx, unit-picker.tsx (modal)
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
   hooks/
@@ -123,13 +124,15 @@ src/
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
     tags.ts                     # tagsQueryOptions + create/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
+    exchange-rates.ts           # exchangeRatesQueryOptions (Frankfurter, not Supabase)
     home-layout.ts              # homeLayoutQueryOptions + useSaveHomeLayout (the user's widget grid)
   routes/
     __root.tsx                  # Root layout: providers, Navbar, devtools, 404, head scripts
-    index.tsx                   # Home page: 4 app cards
+    index.tsx                   # Home page: 5 app cards
     settings.tsx                # Full-page settings
     todos.tsx                   # Todos CRUD (requireAuth)
     vocabulary-builder.tsx      # ComingSoon
+    unit-converter.tsx          # Unit and currency converter (public)
     calendar.tsx                # Calendar with Thai public holidays (public)
     auth/
       login.tsx                 # Google sign-in page
@@ -218,6 +221,12 @@ src/
 - **Navigation**: arrows, swipe on the grid, or tap the month title to pick a month and year
 - **Scope**: each holiday is `all` (government and banks), `government`, `banks` (banks and private, not government) or `bangkok`
 - **Updating**: verify dates against the Bank of Thailand notification and the Cabinet list, never from memory. The 2027 government list was not announced as of 2026-12-16: add its days and update `YEAR_NOTES` when it is
+
+## Unit converter
+
+- **Route**: `/unit-converter` (public). Typing in either box works out the other; only the typed side is kept as state, so rounding never feeds back
+- **Units**: add them to `UNIT_KINDS` in `units.ts` as a `factor` (and `offset`) to the kind's base unit
+- **Currency**: daily rates from Frankfurter v2 (free, no key), fetched in the browser only when Currency is opened and kept for 6 hours. Add currencies in `src/queries/exchange-rates.ts`. Tests must not call the live service
 
 ## Testing
 

@@ -36,6 +36,7 @@
 | 💰 **Expenses Tracker** (tags, summary) | `/expenses-tracker` | Required | ✅ Live |
 | ✅ **Todos** | `/todos` | Required | ✅ Live |
 | 📅 **Calendar** (Thai holidays, events) | `/calendar` | Public; events need sign-in | ✅ Live |
+| 📐 **Unit Converter** (units, currencies) | `/unit-converter` | Public | ✅ Live |
 | 📖 Vocabulary Builder | `/vocabulary-builder` | Public | 🚧 Coming soon |
 
 The home page is a phone-home-screen style grid of widgets (Quick add, Todos, This month, Today, Upcoming). Tap **Edit** to drag, resize, remove or add widgets, and to pick each app card's color (themed, fixed or custom). Layout and colors are saved per user.

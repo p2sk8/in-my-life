@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TodosRouteImport } from './routes/todos'
+import { Route as UnitConverterRouteImport } from './routes/unit-converter'
 import { Route as VocabularyBuilderRouteImport } from './routes/vocabulary-builder'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
@@ -38,6 +39,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const TodosRoute = TodosRouteImport.update({
   id: '/todos',
   path: '/todos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnitConverterRoute = UnitConverterRouteImport.update({
+  id: '/unit-converter',
+  path: '/unit-converter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VocabularyBuilderRoute = VocabularyBuilderRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof CalendarRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
+  '/unit-converter': typeof UnitConverterRoute
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
+  '/unit-converter': typeof UnitConverterRoute
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/calendar': typeof CalendarRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
+  '/unit-converter': typeof UnitConverterRoute
   '/vocabulary-builder': typeof VocabularyBuilderRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/settings'
     | '/todos'
+    | '/unit-converter'
     | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/settings'
     | '/todos'
+    | '/unit-converter'
     | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/settings'
     | '/todos'
+    | '/unit-converter'
     | '/vocabulary-builder'
     | '/auth/callback'
     | '/auth/login'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   CalendarRoute: typeof CalendarRoute
   SettingsRoute: typeof SettingsRoute
   TodosRoute: typeof TodosRoute
+  UnitConverterRoute: typeof UnitConverterRoute
   VocabularyBuilderRoute: typeof VocabularyBuilderRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/todos'
       fullPath: '/todos'
       preLoaderRoute: typeof TodosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unit-converter': {
+      id: '/unit-converter'
+      path: '/unit-converter'
+      fullPath: '/unit-converter'
+      preLoaderRoute: typeof UnitConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vocabulary-builder': {
@@ -240,6 +260,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarRoute: CalendarRoute,
   SettingsRoute: SettingsRoute,
   TodosRoute: TodosRoute,
+  UnitConverterRoute: UnitConverterRoute,
   VocabularyBuilderRoute: VocabularyBuilderRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
