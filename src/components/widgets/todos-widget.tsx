@@ -53,7 +53,7 @@ export function TodosWidget({ columns }: WidgetProps) {
             <ul className="min-h-0 space-y-1 overflow-y-auto">
               {open.slice(0, SHOWN[columns]).map((todo) => (
                 <li key={todo.id}>
-                  <label className="flex cursor-pointer items-center gap-3 rounded-lg px-1 py-1 hover:bg-base-200/50">
+                  <label className="flex cursor-pointer items-center gap-3 rounded-lg px-1 py-1 hover:tint-base-200/50">
                     <input
                       type="checkbox"
                       className="checkbox checkbox-sm checkbox-primary"

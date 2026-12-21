@@ -120,7 +120,7 @@ export function ThemeSelector() {
               }}
               className={`btn btn-ghost btn-sm justify-start text-left font-normal ${
                 theme === t.id
-                  ? 'bg-primary/10 text-primary ring-1 ring-primary/30'
+                  ? 'tint-primary/10 text-primary ring-1 ring-primary/30'
                   : ''
               }`}
             >

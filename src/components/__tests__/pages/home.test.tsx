@@ -309,7 +309,7 @@ describe('Home page', () => {
 
     db.failures.select = 'still loading'
     renderPage(HomePage)
-    expect(document.querySelectorAll('.bg-primary\\/15')).toHaveLength(1)
+    expect(document.querySelectorAll('.tint-primary\\/20')).toHaveLength(1)
   })
 
   it('shows the last grid during the sign-in check', () => {

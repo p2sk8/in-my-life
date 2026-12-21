@@ -33,7 +33,7 @@ export function AddWidgetDialog({
               className="space-y-3 rounded-2xl border border-base-200 p-3"
             >
               <div className="flex items-center gap-3">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl tint-primary/10 text-primary">
                   <Icon className="size-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">

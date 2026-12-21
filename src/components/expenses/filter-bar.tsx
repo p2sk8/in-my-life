@@ -59,7 +59,7 @@ export function FilterBar({
                   onClick={() => onCategoryChange(null)}
                   className={`text-sm ${
                     selectedCategory === null
-                      ? 'active bg-primary/10 text-primary'
+                      ? 'active tint-primary/10 text-primary'
                       : ''
                   }`}
                 >
@@ -75,7 +75,7 @@ export function FilterBar({
                       onClick={() => onCategoryChange(cat)}
                       className={`text-sm ${
                         selectedCategory === cat
-                          ? 'active bg-primary/10 text-primary'
+                          ? 'active tint-primary/10 text-primary'
                           : ''
                       }`}
                     >
@@ -96,7 +96,7 @@ export function FilterBar({
             placeholder="Search transactions..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="input input-sm w-full rounded-xl border border-base-300 bg-base-100 pl-9 pr-8 text-sm text-base-content placeholder:text-base-content/30 transition-all duration-200 focus:border-primary/50 focus:ring-2 focus:ring-primary/10"
+            className="input input-sm w-full rounded-xl border border-base-300 bg-base-100 pl-9 pr-8 text-sm text-base-content placeholder:text-base-content/30 transition-all duration-200 focus:tint-border-primary/50 focus:ring-2 focus:ring-primary/10"
           />
           {searchQuery && (
             <button

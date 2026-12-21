@@ -50,7 +50,7 @@ export function TagPicker({
             aria-pressed={isSelected}
             onClick={() => toggle(tag.id)}
             className={`btn btn-ghost btn-sm w-full shrink-0 justify-start gap-2 font-normal ${
-              isSelected ? 'bg-primary/10 text-primary' : ''
+              isSelected ? 'tint-primary/10 text-primary' : ''
             }`}
           >
             <TagIcon tag={tag} className="size-4 shrink-0" />

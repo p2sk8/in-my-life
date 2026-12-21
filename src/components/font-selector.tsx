@@ -67,7 +67,7 @@ export function FontSelector() {
               }}
               className={`btn btn-ghost h-auto justify-start border py-3 text-left ${
                 fontPair === fp.id
-                  ? 'border-primary bg-primary/10 text-primary'
+                  ? 'border-primary tint-primary/10 text-primary'
                   : 'border-base-300'
               }`}
             >

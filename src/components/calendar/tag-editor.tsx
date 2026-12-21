@@ -65,7 +65,7 @@ export function TagEditor({ tag, tags, onSaved, onCancel }: TagEditorProps) {
             aria-label={`${key} icon`}
             aria-pressed={values.icon === key}
             onClick={() => setValues({ ...values, icon: key })}
-            className={`btn btn-ghost btn-sm btn-square w-full ${values.icon === key ? 'bg-primary/15 text-primary' : ''}`}
+            className={`btn btn-ghost btn-sm btn-square w-full ${values.icon === key ? 'tint-primary/15 text-primary' : ''}`}
           >
             <Icon className="size-4" />
           </button>

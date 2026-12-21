@@ -21,7 +21,7 @@ export function CategoryPickerModal({
           onClick={() => onSelect(null)}
           className={`btn btn-sm justify-start gap-2 border text-left font-normal shadow-none ${
             selected === null
-              ? 'border-primary bg-primary/10 text-primary'
+              ? 'border-primary tint-primary/10 text-primary'
               : 'border-base-300 bg-base-100 text-base-content'
           }`}
         >
@@ -37,7 +37,7 @@ export function CategoryPickerModal({
               onClick={() => onSelect(cat)}
               className={`btn btn-sm justify-start gap-2 border text-left font-normal shadow-none ${
                 isSelected
-                  ? 'border-primary bg-primary/10 text-primary'
+                  ? 'border-primary tint-primary/10 text-primary'
                   : 'border-base-300 bg-base-100 text-base-content'
               }`}
             >

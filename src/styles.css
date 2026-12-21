@@ -8,6 +8,27 @@
 @plugin "./themes/catppuccin-mocha.ts";
 @plugin "@tailwindcss/typography";
 
+/*
+ * Tinted surfaces, as in `tint-primary/10`. Mixed into the page color instead of
+ * see-through like `bg-primary/10`: some Android browsers paint parts of the
+ * page more than once, which made see-through tints show in darker bands.
+ */
+@utility tint-* {
+  background-color: color-mix(
+    in srgb,
+    --value(--color-*) calc(--modifier(integer) * 1%),
+    var(--color-base-100)
+  );
+}
+
+@utility tint-border-* {
+  border-color: color-mix(
+    in srgb,
+    --value(--color-*) calc(--modifier(integer) * 1%),
+    var(--color-base-100)
+  );
+}
+
 @utility font-display {
   font-family: var(--font-display);
 }

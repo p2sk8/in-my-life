@@ -79,9 +79,9 @@ function Home() {
         {!isPending && !isAuthenticated && (
           <Link
             to="/auth/login"
-            className="group flex items-center gap-4 rounded-2xl border-2 border-dashed border-primary/25 bg-primary/[0.04] px-5 py-5 md:px-6 md:py-6 transition-all duration-200 hover:scale-[1.02] hover:border-primary/40 hover:bg-primary/[0.07] active:scale-[0.98] mb-8"
+            className="group flex items-center gap-4 rounded-2xl border-2 border-dashed tint-border-primary/25 tint-primary/4 px-5 py-5 md:px-6 md:py-6 transition-all duration-200 hover:scale-[1.02] hover:tint-border-primary/40 hover:tint-primary/7 active:scale-[0.98] mb-8"
           >
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary md:size-14">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-full tint-primary/10 text-primary md:size-14">
               <LogIn className="size-5 md:size-6" aria-hidden="true" />
             </div>
             <div className="flex-1">

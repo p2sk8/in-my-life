@@ -86,7 +86,7 @@ export function TagForm({ takenNames, onSubmit, isPending }: TagFormProps) {
               aria-label={key}
               aria-pressed={icon === key}
               onClick={() => setIcon(key)}
-              className={`btn btn-ghost btn-square w-full ${icon === key ? 'bg-primary/10 text-primary' : ''}`}
+              className={`btn btn-ghost btn-square w-full ${icon === key ? 'tint-primary/10 text-primary' : ''}`}
             >
               <Icon className="size-5" />
             </button>

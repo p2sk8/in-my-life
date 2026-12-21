@@ -175,7 +175,7 @@ export function CalendarView() {
           {note && (
             <div
               role="status"
-              className="flex gap-2 rounded-xl bg-warning/10 p-3 text-xs text-base-content/70"
+              className="flex gap-2 rounded-xl tint-warning/10 p-3 text-xs text-base-content/70"
             >
               <Info
                 className="size-4 shrink-0 text-warning"

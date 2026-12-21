@@ -81,7 +81,7 @@ export function QuickTransaction({
         <button
           onClick={() => submit('income')}
           disabled={isPending}
-          className="btn btn-circle bg-success/10 text-success border-0 hover:bg-success/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
+          className="btn btn-circle tint-success/10 text-success border-0 hover:tint-success/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
           aria-label="Add income"
         >
           <Plus className="size-5 md:size-6" />
@@ -104,7 +104,7 @@ export function QuickTransaction({
         <button
           onClick={() => submit('expense')}
           disabled={isPending}
-          className="btn btn-circle bg-error/10 text-error border-0 hover:bg-error/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
+          className="btn btn-circle tint-error/10 text-error border-0 hover:tint-error/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
           aria-label="Add expense"
         >
           <Minus className="size-5 md:size-6" />

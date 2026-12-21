@@ -46,7 +46,7 @@ export function SortMenu({ value, onChange }: SortMenuProps) {
                   setShowSort(false)
                 }}
                 className={`btn btn-ghost btn-xs w-full justify-start text-left ${
-                  value === opt.value ? 'bg-primary/10 text-primary' : ''
+                  value === opt.value ? 'tint-primary/10 text-primary' : ''
                 }`}
               >
                 {opt.label}

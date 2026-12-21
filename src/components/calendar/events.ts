@@ -25,24 +25,26 @@ const EVENT_COLOR_STYLES: Record<
   Exclude<EventColor, `#${string}`>,
   { solid: string; soft: string }
 > = {
-  primary: { solid: 'bg-primary', soft: 'bg-primary/15' },
-  secondary: { solid: 'bg-secondary', soft: 'bg-secondary/15' },
-  accent: { solid: 'bg-accent', soft: 'bg-accent/15' },
-  success: { solid: 'bg-success', soft: 'bg-success/15' },
-  info: { solid: 'bg-info', soft: 'bg-info/15' },
+  primary: { solid: 'bg-primary', soft: 'tint-primary/15' },
+  secondary: { solid: 'bg-secondary', soft: 'tint-secondary/15' },
+  accent: { solid: 'bg-accent', soft: 'tint-accent/15' },
+  success: { solid: 'bg-success', soft: 'tint-success/15' },
+  info: { solid: 'bg-info', soft: 'tint-info/15' },
   // Legacy fixed hues, the same in every theme.
-  red: { solid: 'bg-red-500', soft: 'bg-red-500/15' },
-  orange: { solid: 'bg-orange-500', soft: 'bg-orange-500/15' },
-  yellow: { solid: 'bg-yellow-400', soft: 'bg-yellow-400/20' },
-  brown: { solid: 'bg-amber-800', soft: 'bg-amber-800/15' },
-  slate: { solid: 'bg-slate-500', soft: 'bg-slate-500/15' },
+  red: { solid: 'bg-red-500', soft: 'tint-red-500/15' },
+  orange: { solid: 'bg-orange-500', soft: 'tint-orange-500/15' },
+  yellow: { solid: 'bg-yellow-400', soft: 'tint-yellow-400/20' },
+  brown: { solid: 'bg-amber-800', soft: 'tint-amber-800/15' },
+  slate: { solid: 'bg-slate-500', soft: 'tint-slate-500/15' },
 }
 
 /** Class and inline style that paint a dot (`solid`) or a tint (`soft`). */
 export function colorPaint(color: EventColor, tone: 'solid' | 'soft') {
   if (isCustomColor(color)) {
     const value =
-      tone === 'solid' ? color : `color-mix(in srgb, ${color} 15%, transparent)`
+      tone === 'solid'
+        ? color
+        : `color-mix(in srgb, ${color} 15%, var(--color-base-100))`
     return { className: '', style: { backgroundColor: value } }
   }
   const named = EVENT_COLOR_STYLES[color] as

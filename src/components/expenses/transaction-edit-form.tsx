@@ -54,14 +54,14 @@ export function TransactionEditForm({
             <button
               type="button"
               onClick={() => setType('income')}
-              className={`btn btn-xs rounded-lg border-0 ${type === 'income' ? 'bg-success/15 text-success' : 'bg-base-200 text-base-content/40'}`}
+              className={`btn btn-xs rounded-lg border-0 ${type === 'income' ? 'tint-success/15 text-success' : 'bg-base-200 text-base-content/40'}`}
             >
               +
             </button>
             <button
               type="button"
               onClick={() => setType('expense')}
-              className={`btn btn-xs rounded-lg border-0 ${type === 'expense' ? 'bg-error/15 text-error' : 'bg-base-200 text-base-content/40'}`}
+              className={`btn btn-xs rounded-lg border-0 ${type === 'expense' ? 'tint-error/15 text-error' : 'bg-base-200 text-base-content/40'}`}
             >
               &minus;
             </button>

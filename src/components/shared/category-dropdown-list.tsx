@@ -1,5 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { ALL_CATEGORIES, CATEGORY_ICONS, CATEGORY_COLORS } from '../expenses/types'
+import {
+  ALL_CATEGORIES,
+  CATEGORY_ICONS,
+  CATEGORY_COLORS,
+} from '../expenses/types'
 
 interface CategoryDropdownListProps {
   isOpen: boolean
@@ -33,7 +37,7 @@ export function CategoryDropdownList({
                 key={cat}
                 onClick={() => onSelect(cat)}
                 className={`btn btn-ghost btn-xs justify-start text-left ${
-                  selected === cat ? 'bg-primary/10 text-primary' : ''
+                  selected === cat ? 'tint-primary/10 text-primary' : ''
                 }`}
               >
                 <Icon className="size-4 shrink-0" style={{ color }} />

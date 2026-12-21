@@ -26,7 +26,7 @@ export function CategoryPickerSection() {
               key={value}
               className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 transition-all ${
                 mode === value
-                  ? 'border-primary bg-primary/5'
+                  ? 'border-primary tint-primary/5'
                   : 'border-base-300 bg-base-100'
               }`}
             >
