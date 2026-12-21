@@ -18,6 +18,8 @@ interface QuickTransactionProps {
   autoFocus?: boolean
   /** Keep the date, category and tags in one wrapping row, as on wide screens. */
   inlinePickers?: boolean
+  /** Put the buttons below the amount, where there is no room beside it. */
+  stacked?: boolean
 }
 
 export function QuickTransaction({
@@ -27,6 +29,7 @@ export function QuickTransaction({
   errorMessage,
   autoFocus = true,
   inlinePickers = false,
+  stacked = false,
 }: QuickTransactionProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
@@ -68,7 +71,13 @@ export function QuickTransaction({
 
   return (
     <div className="rounded-2xl bg-base-100 p-5 shadow-xs border border-base-200 space-y-3">
-      <div className="flex items-center gap-2">
+      <div
+        className={
+          stacked
+            ? 'grid grid-cols-2 justify-items-center gap-2'
+            : 'flex items-center gap-2'
+        }
+      >
         <button
           onClick={() => submit('income')}
           disabled={isPending}
@@ -85,7 +94,7 @@ export function QuickTransaction({
           placeholder="0"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className="min-w-0 flex-1 input h-12 md:h-14 rounded-2xl bg-base-200 focus:outline-2 focus:outline-offset-0 focus:outline-primary/40 text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className={`${stacked ? 'order-first col-span-2 w-full' : 'flex-1'} min-w-0 input h-12 md:h-14 rounded-2xl bg-base-200 focus:outline-2 focus:outline-offset-0 focus:outline-primary/40 text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
           aria-label="Amount"
           autoFocus={autoFocus}
           inputMode="decimal"

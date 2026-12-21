@@ -41,7 +41,7 @@ export function MonthSummaryWidget({ columns }: WidgetProps) {
             </p>
           </div>
           {
-            <div className="flex items-center justify-between gap-2 border-t border-base-200 pt-2 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 border-t border-base-200 pt-2 text-sm">
               <span className="flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-success" />
                 <span className="font-medium text-success">

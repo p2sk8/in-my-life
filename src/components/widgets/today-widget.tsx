@@ -23,7 +23,12 @@ export function TodayWidget({ columns }: WidgetProps) {
 
   return (
     <WidgetCard title="Today" icon={CalendarDays} to="/calendar">
-      <div className="flex items-start gap-4">
+      {/* Side by side, the date and the list do not fit in one column. */}
+      <div
+        className={
+          columns === 1 ? 'flex flex-col gap-2' : 'flex items-start gap-4'
+        }
+      >
         <div className="shrink-0">
           <p className="text-xs font-semibold uppercase tracking-wider text-error">
             {today.toLocaleDateString('en-US', { weekday: 'long' })}
@@ -38,7 +43,7 @@ export function TodayWidget({ columns }: WidgetProps) {
             })}
           </p>
         </div>
-        <div className="min-w-0 flex-1">
+        <div className={columns === 1 ? 'min-w-0' : 'min-w-0 flex-1'}>
           {isPending ? (
             <div className="skeleton h-12 rounded-xl" />
           ) : isLoadingError ? (
