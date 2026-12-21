@@ -5,6 +5,7 @@ import {
   APP_COLORS,
   APP_COLOR_STYLES,
   PLAIN_STYLE,
+  appColor,
   THEMED_COLORS,
   THEMED_COLOR_STYLES,
   isCustomColor,
@@ -25,12 +26,9 @@ export function AppColorButton({ id }: { id: AppId }) {
   const save = useSaveAppColors()
   const colors: AppColors = data?.colors ?? {}
 
-  const choose = (color: AppColor | null) => {
-    const next = { ...colors }
-    if (color) next[id] = color
-    else delete next[id]
-    save.mutate(next)
-  }
+  const current = appColor(colors, id)
+
+  const choose = (color: AppColor) => save.mutate({ ...colors, [id]: color })
 
   return (
     <>
@@ -60,8 +58,8 @@ export function AppColorButton({ id }: { id: AppId }) {
                   type="radio"
                   name={`app-color-${id}`}
                   aria-label={`${names[id]} plain`}
-                  checked={!colors[id]}
-                  onChange={() => choose(null)}
+                  checked={current === 'plain'}
+                  onChange={() => choose('plain')}
                   className={`${SWATCH} border border-base-content/30 ${PLAIN_STYLE.swatch}`}
                 />
                 {THEMED_COLORS.map((color) => (
@@ -70,7 +68,7 @@ export function AppColorButton({ id }: { id: AppId }) {
                     type="radio"
                     name={`app-color-${id}`}
                     aria-label={`${names[id]} ${color}`}
-                    checked={colors[id] === color}
+                    checked={current === color}
                     onChange={() => choose(color)}
                     className={`${SWATCH} ${THEMED_COLOR_STYLES[color].swatch}`}
                   />
@@ -86,7 +84,7 @@ export function AppColorButton({ id }: { id: AppId }) {
                     type="radio"
                     name={`app-color-${id}`}
                     aria-label={`${names[id]} ${color}`}
-                    checked={colors[id] === color}
+                    checked={current === color}
                     onChange={() => choose(color)}
                     className={`${SWATCH} ${APP_COLOR_STYLES[color].swatch}`}
                   />
@@ -97,12 +95,10 @@ export function AppColorButton({ id }: { id: AppId }) {
               <p className="text-xs text-base-content/60">Custom</p>
               <ColorInput
                 label={`${names[id]} custom color`}
-                value={
-                  isCustomColor(colors[id] ?? '') ? colors[id]! : '#8b5cf6'
-                }
+                value={isCustomColor(current) ? current : '#8b5cf6'}
                 onPick={(color) => choose(color as AppColor)}
                 className={`${SWATCH} border-0 bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 ${
-                  isCustomColor(colors[id] ?? '') ? 'outline-2' : 'opacity-60'
+                  isCustomColor(current) ? 'outline-2' : 'opacity-60'
                 }`}
               />
             </div>

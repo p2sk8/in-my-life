@@ -165,7 +165,7 @@ export type FixedColor = keyof typeof APP_COLOR_STYLES
 export type ThemedColor = keyof typeof THEMED_COLOR_STYLES
 
 /** A named color, or a custom `#rrggbb` from the color picker. */
-export type AppColor = FixedColor | ThemedColor | `#${string}`
+export type AppColor = 'plain' | FixedColor | ThemedColor | `#${string}`
 
 export const APP_COLORS = Object.keys(APP_COLOR_STYLES) as FixedColor[]
 export const THEMED_COLORS = Object.keys(THEMED_COLOR_STYLES) as ThemedColor[]
@@ -193,8 +193,18 @@ function customStyle(hex: string): CardStyle {
   }
 }
 
-/** One color per app; an app not listed is plain. */
+/** The colors the user chose; an app not listed has its default. */
 export type AppColors = Partial<Record<AppId, AppColor>>
+
+const DEFAULT_COLORS: Record<AppId, AppColor> = {
+  'expenses-tracker': 'emerald',
+  'vocabulary-builder': 'violet',
+  calendar: 'amber',
+  todos: 'sky',
+}
+
+export const appColor = (colors: AppColors, id: AppId): AppColor =>
+  colors[id] ?? DEFAULT_COLORS[id]
 
 export function cleanAppColors(value: unknown): AppColors {
   const result: AppColors = {}
@@ -204,7 +214,8 @@ export function cleanAppColors(value: unknown): AppColors {
     const color = record[id]
     if (
       typeof color === 'string' &&
-      (color in APP_COLOR_STYLES ||
+      (color === 'plain' ||
+        color in APP_COLOR_STYLES ||
         color in THEMED_COLOR_STYLES ||
         isCustomColor(color))
     ) {
@@ -215,8 +226,8 @@ export function cleanAppColors(value: unknown): AppColors {
 }
 
 export function cardStyle(colors: AppColors, id: AppId): CardStyle {
-  const color = colors[id]
-  if (!color) return PLAIN_STYLE
+  const color = appColor(colors, id)
+  if (color === 'plain') return PLAIN_STYLE
   if (isCustomColor(color)) return customStyle(color)
   if (color in THEMED_COLOR_STYLES) {
     return THEMED_COLOR_STYLES[color as ThemedColor]

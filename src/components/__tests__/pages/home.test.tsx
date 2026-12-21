@@ -345,4 +345,24 @@ describe('Home page', () => {
       ),
     )
   })
+
+  it('starts with a color per app, and keeps an app made plain', async () => {
+    const card = (description: string) =>
+      screen.getByText(description).parentElement?.parentElement?.innerHTML
+    const user = userEvent.setup()
+    renderPage(HomePage)
+    expect(card('Track your monthly spending')).toContain('emerald')
+    expect(card('Learn new words every day')).toContain('violet')
+    expect(card('Keep track of important dates')).toContain('amber')
+    expect(card('Manage your tasks')).toContain('sky')
+
+    await user.click(await screen.findByRole('button', { name: 'Edit' }))
+    await user.click(screen.getByLabelText('Todos plain'))
+    await waitFor(() =>
+      expect(db.tables.app_colors).toMatchObject([
+        { colors: { todos: 'plain' } },
+      ]),
+    )
+    expect(card('Manage your tasks')).not.toContain('sky')
+  })
 })

@@ -9,9 +9,9 @@ test.describe('Home page sent by the server', () => {
     const html = async (headers = {}) =>
       (await request.get('/', { headers })).text()
 
-    expect(await html()).not.toContain('tint-emerald-500/5')
-    expect(await html(cookie('app-colors', { todos: 'emerald' }))).toContain(
-      'tint-emerald-500/5',
+    expect(await html()).not.toContain('tint-rose-500/5')
+    expect(await html(cookie('app-colors', { todos: 'rose' }))).toContain(
+      'tint-rose-500/5',
     )
     // A damaged cookie must not break the page.
     expect(await html({ Cookie: 'app-colors=%7Bbroken' })).toContain('Todos')
