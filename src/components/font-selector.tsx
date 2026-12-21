@@ -6,8 +6,7 @@ import {
   getDefaultFontPair,
 } from '../lib/fonts'
 
-// Loads every pair so each button can preview itself; the saved pair is
-// already loaded by the script in the page head.
+// The saved pair is already loaded by the script in the page head.
 function loadFontStylesheet(id: string, url: string) {
   const linkId = `font-${id}`
   if (document.getElementById(linkId)) return
@@ -23,10 +22,13 @@ function loadFontStylesheet(id: string, url: string) {
 export function FontSelector() {
   const [fontPair, setFontPair] = useState('geist')
 
-  useEffect(() => {
-    setFontPair(getDefaultFontPair())
+  useEffect(() => setFontPair(getDefaultFontPair()), [])
+
+  // Every pair, so that each button can preview itself. Only once the list
+  // opens: this component is on every page, inside the closed settings modal.
+  const loadPreviews = () => {
     for (const fp of FONT_PAIRS) loadFontStylesheet(fp.id, fp.googleFontsUrl)
-  }, [])
+  }
 
   const handleChange = (id: string) => {
     document.documentElement.setAttribute('data-font-pair', id)
@@ -39,6 +41,7 @@ export function FontSelector() {
   return (
     <ChoiceModal
       title="Font"
+      onOpen={loadPreviews}
       current={
         <span className="flex flex-col items-start gap-0.5">
           <span

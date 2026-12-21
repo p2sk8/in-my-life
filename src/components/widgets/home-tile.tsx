@@ -6,12 +6,8 @@ import { Suspense } from 'react'
 import { COLUMN_OPTIONS } from './layout'
 import type { WidgetColumns } from './layout'
 import type { WidgetProps } from './registry'
+import { COLUMN_CLASSES, reservedHeight } from './tile-styles'
 import { useLongPress } from '#/hooks/use-long-press'
-
-export const COLUMN_CLASSES: Record<WidgetColumns, string> = {
-  1: '',
-  2: 'col-span-2',
-}
 
 /** Enter and Space press the button instead of picking the tile up. */
 const keepKeys = (e: React.KeyboardEvent) => e.stopPropagation()
@@ -21,6 +17,8 @@ interface HomeTileProps {
   title: string
   columns: WidgetColumns
   index: number
+  /** Its height when last shown, held while it loads. */
+  savedHeight?: number
   editing: boolean
   Component: React.ComponentType<WidgetProps>
   onEdit: () => void
@@ -34,6 +32,7 @@ export function HomeTile({
   title,
   columns,
   index,
+  savedHeight,
   editing,
   Component,
   onEdit,
@@ -49,17 +48,20 @@ export function HomeTile({
     isDragging,
   } = useSortable({ id, disabled: !editing })
   const press = useLongPress(onEdit)
+  const reserved = reservedHeight(savedHeight)
 
   return (
     <section
       ref={setNodeRef}
       aria-label={title}
+      data-widget={id}
       style={{
+        ...reserved.style,
         transform: CSS.Translate.toString(transform),
         transition,
         animationDelay: `${(index % 4) * -60}ms`,
       }}
-      className={`relative min-w-0 select-none [-webkit-touch-callout:none] ${COLUMN_CLASSES[columns]} ${
+      className={`relative min-w-0 select-none [-webkit-touch-callout:none] ${COLUMN_CLASSES[columns]} ${reserved.className} ${
         editing ? 'jiggle cursor-grab touch-manipulation' : ''
       } ${isDragging ? 'z-10 opacity-80' : ''}`}
       {...(editing ? { ...attributes, ...listeners } : press)}

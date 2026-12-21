@@ -9,9 +9,16 @@ interface ChoiceModalProps {
   current: ReactNode
   /** The list of choices; call `close` once one is picked. */
   children: (close: () => void) => ReactNode
+  /** Called when the list opens, to load what only it needs. */
+  onOpen?: () => void
 }
 
-export function ChoiceModal({ title, current, children }: ChoiceModalProps) {
+export function ChoiceModal({
+  title,
+  current,
+  children,
+  onOpen,
+}: ChoiceModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const close = () => dialogRef.current?.close()
 
@@ -20,7 +27,10 @@ export function ChoiceModal({ title, current, children }: ChoiceModalProps) {
       <button
         type="button"
         aria-label={`Change ${title.toLowerCase()}`}
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => {
+          onOpen?.()
+          dialogRef.current?.showModal()
+        }}
         className="btn btn-ghost h-auto w-full justify-between border border-base-300 py-3 text-left font-normal"
       >
         <span className="min-w-0">{current}</span>

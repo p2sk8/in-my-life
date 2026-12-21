@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import type { User } from '@supabase/supabase-js'
+import { clearHomeCookies } from '../lib/home-cookies'
 
 // Load the Supabase client lazily so it stays out of the initial JS bundle.
 const getSupabase = () => import('../utils/supabase').then((m) => m.supabase)
@@ -34,6 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } = supabase.auth.onAuthStateChange((event, session) => {
         setUser(session?.user ?? null)
         setIsPending(false)
+        if (!session) clearHomeCookies()
         if (event === 'SIGNED_OUT') {
           // Also covers an expired session and signing out in another tab.
           // Rerunning the route guards leaves private pages, whose data would

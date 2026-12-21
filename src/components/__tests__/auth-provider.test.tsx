@@ -52,9 +52,11 @@ describe('AuthProvider', () => {
   })
 
   it('drops private data and reruns the route guards on sign-out', async () => {
+    document.cookie = 'app-colors=x; path=/'
     act(() => mocks.listener?.('SIGNED_OUT', null))
 
     expect(screen.getByText('Signed out')).toBeInTheDocument()
+    expect(document.cookie).not.toContain('app-colors')
     await waitFor(() => expect(mocks.invalidate).toHaveBeenCalledOnce())
     expect(client.getQueryData(['expenses'])).toBeUndefined()
   })

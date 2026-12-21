@@ -5,24 +5,40 @@ import type { ComponentType, ReactNode } from 'react'
 import type * as Router from '@tanstack/react-router'
 
 import { Route } from '../../../routes/index'
+import { clearHomeCookies, writeHomeCookie } from '../../../lib/home-cookies'
 import { createFakeSupabase } from './fake-supabase'
 import { renderPage, stubBrowserApis } from './render-page'
 
-const fake = vi.hoisted((): { client: unknown; signedIn: boolean } => ({
-  client: null,
-  signedIn: true,
-}))
+const fake = vi.hoisted(
+  (): { client: unknown; signedIn: boolean; isPending: boolean } => ({
+    client: null,
+    signedIn: true,
+    isPending: false,
+  }),
+)
 vi.mock('#/utils/supabase', () => ({
   get supabase() {
     return fake.client
   },
 }))
 vi.mock('../../auth-provider', () => ({
-  useAuth: () => ({ isAuthenticated: fake.signedIn, isPending: false }),
+  useAuth: () => ({
+    isAuthenticated: fake.signedIn && !fake.isPending,
+    isPending: fake.isPending,
+  }),
 }))
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof Router>()),
   Link: ({ children }: { children: ReactNode }) => <a href="/">{children}</a>,
+}))
+
+// Outside the Start compiler the server branch runs, so give it the cookie.
+vi.mock('@tanstack/react-start/server', () => ({
+  getCookie: (name: string) =>
+    document.cookie
+      .split('; ')
+      .find((part) => part.startsWith(`${name}=`))
+      ?.slice(name.length + 1),
 }))
 
 const db = createFakeSupabase()
@@ -36,6 +52,20 @@ describe('Home page', () => {
     stubBrowserApis()
     db.reset()
     fake.signedIn = true
+    fake.isPending = false
+    clearHomeCookies()
+    // jsdom has no layout; report a size once, as browsers do on observing.
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(private callback: () => void) {}
+        observe() {
+          this.callback()
+        }
+        unobserve() {}
+        disconnect() {}
+      },
+    )
   })
 
   it('adds an expense from the widget', async () => {
@@ -266,6 +296,53 @@ describe('Home page', () => {
       expect(db.tables.app_colors).toMatchObject([
         { colors: { todos: '#222222' } },
       ]),
+    )
+  })
+
+  it('shows the last app colors before the saved ones load', async () => {
+    db.tables.app_colors = [
+      { id: 1, user_id: '1', colors: { todos: 'primary' } },
+    ]
+    const first = renderPage(HomePage)
+    await waitFor(() => expect(document.cookie).toContain('primary'))
+    first.unmount()
+
+    db.failures.select = 'still loading'
+    renderPage(HomePage)
+    expect(document.querySelectorAll('.bg-primary\\/15')).toHaveLength(1)
+  })
+
+  it('shows the last grid during the sign-in check', () => {
+    writeHomeCookie('home-layout', [
+      { id: 'todos', columns: 1, height: 210 },
+      { id: 'ghost', columns: 1, height: 99 },
+      { id: 'upcoming', columns: 2, height: 'tall' },
+    ])
+    fake.isPending = true
+    renderPage(HomePage)
+
+    const tiles = screen
+      .getByRole('status', { name: 'Loading widgets' })
+      .querySelectorAll<HTMLElement>('[style]')
+    expect(tiles).toHaveLength(2)
+    expect(tiles[0].style.getPropertyValue('--tile-height')).toBe('210px')
+    expect(tiles[1]).toHaveClass('col-span-2')
+  })
+
+  it('remembers the grid once its widgets have loaded', async () => {
+    db.tables.home_layouts = [
+      { id: 1, user_id: '1', widgets: [{ id: 'todos', columns: 2 }] },
+    ]
+    const first = renderPage(HomePage)
+    await screen.findByText('Nothing to do.')
+    first.unmount()
+    renderPage(HomePage)
+    await screen.findByText('Nothing to do.')
+
+    await waitFor(() =>
+      expect(decodeURIComponent(document.cookie)).toContain(
+        '"id":"todos","columns":2',
+      ),
     )
   })
 })

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
   DndContext,
@@ -28,6 +28,9 @@ import {
 } from './layout'
 import type { HomeLayout } from './layout'
 import { WIDGETS } from './registry'
+import { savedHeight, saveWidgets } from './saved-layout'
+import type { SavedWidget } from './saved-layout'
+import { WidgetsPlaceholder } from './widgets-placeholder'
 import {
   homeLayoutQueryOptions,
   useSaveHomeLayout,
@@ -40,13 +43,46 @@ import {
 export function HomeWidgets({
   editing,
   onEditingChange,
+  savedWidgets,
 }: {
   editing: boolean
   onEditingChange: (editing: boolean) => void
+  /** The grid as last shown on this device. */
+  savedWidgets: SavedWidget[] | null
 }) {
   const { data: layout, error } = useQuery(homeLayoutQueryOptions)
   const save = useSaveHomeLayout()
   const [adding, setAdding] = useState(false)
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  // Remember the grid, so that the next visit can show it at once.
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!layout || !grid) return
+    const remember = () => {
+      // Heights are not final while something is still loading.
+      const isLoading = grid.querySelector('.skeleton') !== null
+      saveWidgets(
+        layout.widgets.map((widget) => ({
+          ...widget,
+          height: isLoading
+            ? savedHeight(savedWidgets, widget)
+            : grid.querySelector<HTMLElement>(`[data-widget="${widget.id}"]`)
+                ?.offsetHeight,
+        })),
+      )
+    }
+    const resizes = new ResizeObserver(remember)
+    resizes.observe(grid)
+    // A widget can finish loading without changing the size of the grid.
+    const changes = new MutationObserver(remember)
+    changes.observe(grid, { childList: true, subtree: true })
+    return () => {
+      resizes.disconnect()
+      changes.disconnect()
+    }
+  }, [layout, savedWidgets])
+
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
     // A short hold, so that swiping to scroll the page still works.
@@ -65,7 +101,7 @@ export function HomeWidgets({
       </div>
     )
   }
-  if (!layout) return <div className="skeleton mb-6 h-48 rounded-3xl" />
+  if (!layout) return <WidgetsPlaceholder widgets={savedWidgets} />
 
   const change = (next: HomeLayout) => save.mutate({ widgets: next.widgets })
 
@@ -119,7 +155,7 @@ export function HomeWidgets({
             items={shownIds(layout)}
             strategy={rectSortingStrategy}
           >
-            <div className="grid grid-cols-2 items-stretch gap-3">
+            <div ref={gridRef} className="grid grid-cols-2 items-stretch gap-3">
               {layout.widgets.map(({ id, columns }, index) => {
                 const widget = WIDGETS.find((w) => w.id === id)
                 if (!widget) return null
@@ -130,6 +166,7 @@ export function HomeWidgets({
                     title={widget.title}
                     columns={columns}
                     index={index}
+                    savedHeight={savedHeight(savedWidgets, { id, columns })}
                     editing={editing}
                     Component={widget.Component}
                     onEdit={() => onEditingChange(true)}

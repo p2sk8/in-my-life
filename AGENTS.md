@@ -203,6 +203,8 @@ src/
 - **Columns**: the grid is always 2 columns (phone and desktop; the page is `md:max-w-2xl`). A widget takes 1 column (half width) or 2 (full width) and is as tall as its content, so there are no gaps; widgets side by side stretch to the taller one. A widget draws a compact version in 1 column and a fuller one in 2
 - **Layout**: a flat ordered list `[{id, columns}]` (`columns` 1 or 2) saved per user in Supabase `home_layouts` (`user_id` primary key; `widgets` jsonb; `columns` is unused; row security on `user_id`). Widgets not in the list are hidden. `cleanLayout` drops unknown ids and converts older saved shapes (`{id, size}`, rows of `{id, span}`, or `{id, wide}`). With no row, `DEFAULT_LAYOUT` shows, and the first change inserts the row. Layout changes are pure functions in `layout.ts`
 - **Editing**: long-press a widget (`useLongPress`) or tap Edit. Tiles jiggle (`.jiggle`), are dragged to reorder (`@dnd-kit`: mouse after 6px, touch after a 150ms hold so scrolling still works, keyboard), have a remove button and 1/2 column buttons; Add widget opens `AddWidgetDialog`. Widget content is not clickable while editing
+- **App colors**: saved in Supabase `app_colors`; `src/lib/home-cookies.ts` keeps a copy in a cookie so the server renders them at once. Cleared when signed out
+- **First load**: the layout is copied to a cookie too, with each widget's height on that device (`saved-layout.ts`), so the server sends an empty grid of the right shape (`WidgetsPlaceholder`)
 - **Saving**: `useSaveHomeLayout` updates the cache at once and runs one save at a time, refetching only after the last
 
 ## Calendar

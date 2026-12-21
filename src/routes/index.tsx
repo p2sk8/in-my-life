@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   Receipt,
@@ -10,11 +10,18 @@ import {
 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '../components/auth-provider'
-import { APP_LABELS, cardStyle } from '../components/app-colors/palette'
+import {
+  APP_LABELS,
+  cardStyle,
+  cleanAppColors,
+} from '../components/app-colors/palette'
 import type { AppId } from '../components/app-colors/palette'
 import { AppColorButton } from '../components/app-colors/app-color-button'
 import { appColorsQueryOptions } from '../queries/app-colors'
+import { readHomeCookie, writeHomeCookie } from '../lib/home-cookies'
 import { HomeWidgets } from '../components/widgets/home-widgets'
+import { readSavedWidgets } from '../components/widgets/saved-layout'
+import { WidgetsPlaceholder } from '../components/widgets/widgets-placeholder'
 
 export const Route = createFileRoute('/')({
   component: Home,
@@ -54,7 +61,17 @@ function Home() {
     ...appColorsQueryOptions,
     enabled: isAuthenticated,
   })
-  const colors = data?.colors ?? {}
+  // What the last visit showed, until the sign-in check and the query finish.
+  const [savedColors] = useState(() =>
+    cleanAppColors(readHomeCookie('app-colors')),
+  )
+  const [savedWidgets] = useState(readSavedWidgets)
+  const colors =
+    isPending || isAuthenticated ? (data?.colors ?? savedColors) : {}
+
+  useEffect(() => {
+    if (data) writeHomeCookie('app-colors', data.colors)
+  }, [data])
 
   return (
     <div className="mx-auto max-w-lg px-4 py-8 md:max-w-2xl md:py-16">
@@ -80,8 +97,15 @@ function Home() {
             </span>
           </Link>
         )}
+        {isPending && savedWidgets && (
+          <WidgetsPlaceholder widgets={savedWidgets} />
+        )}
         {isAuthenticated && (
-          <HomeWidgets editing={editing} onEditingChange={setEditing} />
+          <HomeWidgets
+            editing={editing}
+            onEditingChange={setEditing}
+            savedWidgets={savedWidgets}
+          />
         )}
         <h1 className="px-1 text-xs font-semibold uppercase tracking-wider text-base-content/50">
           Apps
