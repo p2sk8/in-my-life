@@ -2,10 +2,14 @@ import { useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 
 import { useClickOutside } from '#/hooks/use-click-outside'
+import { dropdownSide } from '#/lib/dropdown-side'
 import { CATEGORY_ICONS, CATEGORY_COLORS } from '../expenses/types'
 import { useCategoryPickerMode } from '../expenses/category-picker-provider'
 import { CategoryPickerModal } from '../expenses/category-picker-modal'
 import { CategoryDropdownList } from './category-dropdown-list'
+
+/** `w-40` in pixels. */
+const DROPDOWN_WIDTH = 160
 
 interface CategoryPickerProps {
   selected: string
@@ -19,6 +23,7 @@ export function CategoryPicker({
   showIcon = true,
 }: CategoryPickerProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [side, setSide] = useState<'left' | 'right'>('left')
   const dropdownRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
   const { mode } = useCategoryPickerMode()
   const modalRef = useRef<HTMLDialogElement>(null)
@@ -29,10 +34,11 @@ export function CategoryPicker({
   const trigger = (
     <button
       type="button"
-      onClick={() => {
+      onClick={(e) => {
         if (mode === 'modal') {
           modalRef.current?.showModal()
         } else {
+          setSide(dropdownSide(e.currentTarget, DROPDOWN_WIDTH))
           setIsOpen(!isOpen)
         }
       }}
@@ -67,6 +73,7 @@ export function CategoryPicker({
       {trigger}
       <CategoryDropdownList
         isOpen={isOpen}
+        align={side}
         selected={selected}
         onSelect={(cat) => {
           onSelect(cat)

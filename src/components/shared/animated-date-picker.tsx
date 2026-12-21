@@ -39,6 +39,11 @@ export function AnimatedDatePicker({
             style={
               {
                 '--rdp-accent-color': 'var(--color-primary)',
+                // A little smaller on narrow phones, to stay on the screen.
+                '--rdp-day-width': 'min(44px, 11vw)',
+                '--rdp-day-height': 'min(44px, 11vw)',
+                '--rdp-day_button-width': 'min(42px, 10.5vw)',
+                '--rdp-day_button-height': 'min(42px, 10.5vw)',
                 '--rdp-accent-background-color':
                   'color-mix(in oklab, var(--color-primary) 10%, transparent)',
               } as React.CSSProperties

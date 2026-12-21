@@ -44,6 +44,13 @@ test.describe('Preferences', () => {
     ).toBeVisible()
   })
 
+  test('settings link to the source code', async ({ page }) => {
+    await gotoHydrated(page, '/settings')
+    await expect(
+      page.getByRole('main').getByRole('link', { name: /Source code/ }),
+    ).toHaveAttribute('href', 'https://github.com/p2sk8/in-my-life')
+  })
+
   test('reduce motion survives a reload', async ({ page }) => {
     await gotoHydrated(page, '/settings')
     await page.getByRole('main').getByRole('checkbox').first().check()

@@ -20,7 +20,6 @@ export function QuickExpenseWidget({ columns }: WidgetProps) {
         isPending={isPending}
         errorMessage={errorMessage}
         autoFocus={false}
-        inlinePickers
         stacked={columns === 1}
       />
       {/* There is no transaction list here, so say that it was saved. */}

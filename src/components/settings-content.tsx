@@ -1,3 +1,4 @@
+import { AboutSection } from './settings/about-section'
 import { AccessibilitySection } from './settings/accessibility-section'
 import { AccountSection } from './settings/account-section'
 import { CategoryPickerSection } from './settings/category-picker-section'
@@ -17,6 +18,7 @@ export function SettingsContent({ onClose }: { onClose?: () => void }) {
       </Section>
       <CategoryPickerSection />
       <AccessibilitySection />
+      <AboutSection />
     </div>
   )
 }

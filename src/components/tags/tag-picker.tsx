@@ -8,26 +8,22 @@ import { Modal } from '#/components/modal'
 import { useCategoryPickerMode } from '#/components/expenses/category-picker-provider'
 import type { Tag } from '#/components/expenses/types'
 import { useClickOutside } from '#/hooks/use-click-outside'
+import { dropdownSide } from '#/lib/dropdown-side'
+
+/** `w-52` in pixels. */
+const DROPDOWN_WIDTH = 208
 
 interface TagPickerProps {
   tags: Tag[]
   selected: number[]
   onChange: (tagIds: number[]) => void
-  className?: string
-  /** Which edge of the button the dropdown lines up with. */
-  align?: 'left' | 'right'
 }
 
-export function TagPicker({
-  tags,
-  selected,
-  onChange,
-  className = '',
-  align = 'left',
-}: TagPickerProps) {
+export function TagPicker({ tags, selected, onChange }: TagPickerProps) {
   const navigate = useNavigate()
   const { mode } = useCategoryPickerMode()
   const [isOpen, setIsOpen] = useState(false)
+  const [side, setSide] = useState<'left' | 'right'>('left')
   const rootRef = useClickOutside<HTMLDivElement>(() => setIsOpen(false))
   const dialogRef = useRef<HTMLDialogElement>(null)
   const chosen = tags.filter((t) => selected.includes(t.id))
@@ -71,13 +67,18 @@ export function TagPicker({
   )
 
   return (
-    <div ref={rootRef} className={`relative sm:col-auto ${className}`}>
+    <div ref={rootRef} className="relative">
       <button
         type="button"
         aria-expanded={isOpen}
-        onClick={() =>
-          mode === 'modal' ? dialogRef.current?.showModal() : setIsOpen(!isOpen)
-        }
+        onClick={(e) => {
+          if (mode === 'modal') {
+            dialogRef.current?.showModal()
+            return
+          }
+          setSide(dropdownSide(e.currentTarget, DROPDOWN_WIDTH))
+          setIsOpen(!isOpen)
+        }}
         className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
       >
         {chosen.length > 0 ? (
@@ -113,7 +114,7 @@ export function TagPicker({
               exit={{ opacity: 0, scale: 0.95, y: -4 }}
               transition={{ duration: 0.15, ease: 'easeOut' }}
               className={`absolute z-10 mt-1 flex max-h-56 w-52 flex-col overflow-y-auto rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg ${
-                align === 'right'
+                side === 'right'
                   ? 'right-0 origin-top-right'
                   : 'left-0 origin-top-left'
               }`}

@@ -80,12 +80,7 @@ export function TransactionEditForm({
             onSelect={setCategory}
             showIcon={false}
           />
-          <TagPicker
-            tags={tags}
-            selected={tagIds}
-            onChange={setTagIds}
-            align="right"
-          />
+          <TagPicker tags={tags} selected={tagIds} onChange={setTagIds} />
         </div>
         <div className="flex gap-2">
           <input
