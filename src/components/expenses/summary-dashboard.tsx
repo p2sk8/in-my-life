@@ -3,8 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { formatCurrency, getMonthYear } from './types'
 import type { CategoryBreakdownItem, Expense } from './types'
 import { CategoryBreakdown } from './category-breakdown'
-import { DonutChart } from './donut-chart'
-import { ExpensesChart } from './expenses-chart'
+import { DonutChart, ExpensesChart } from './lazy-charts'
 
 interface SummaryDashboardProps {
   currentMonth: Date

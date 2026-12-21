@@ -195,6 +195,7 @@ src/
 - **Currency**: Thai Baht (฿) — `formatCurrency()` in `src/components/expenses/types.ts`
 - **Categories**: Income (Salary, Freelance, Investment, Gift, Refund) + Expense (Food, Transport, Utilities, Entertainment, Shopping, Health, Necessities, Education, Other) — each with a distinct color + Lucide icon
 - **DayPicker**: Used in add/edit forms; styled per daisyUI theme via CSS custom properties
+- **Charts**: import them from `lazy-charts.tsx`, never directly: `recharts` is about 125 KB compressed and would make opening the page wait for it
 - **Summary dashboard**: Full-page route at `/expenses-tracker/summary` with pie/donut charts + category breakdown
 
 ## Home widget grid

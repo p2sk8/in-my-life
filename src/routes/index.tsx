@@ -117,6 +117,8 @@ function Home() {
               <div key={to} className="flex items-center gap-1">
                 <Link
                   to={to}
+                  // Fetch the page ahead of the tap, which then opens at once.
+                  preload={isAuthenticated ? 'viewport' : 'intent'}
                   className={`group flex min-w-0 flex-1 items-center gap-4 rounded-xl border px-5 py-4 md:px-6 md:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-sm ${style.border} ${style.bg}`}
                   style={style.style}
                 >

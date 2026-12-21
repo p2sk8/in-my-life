@@ -26,7 +26,7 @@ import { filterExpenses, sortExpenses } from '#/components/expenses/sorting'
 import type { SortKey } from '#/components/expenses/sorting'
 import type { TransactionInput } from '#/components/expenses/types'
 import { ConfirmDeleteDialog } from '#/components/shared/confirm-delete-dialog'
-import { ExpensesChart } from '#/components/expenses/expenses-chart'
+import { ExpensesChart } from '#/components/expenses/lazy-charts'
 import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
 import { ErrorAlert } from '#/components/error-alert'
 
@@ -120,16 +120,19 @@ function ExpensesTracker() {
         <div className="mt-4 flex flex-col gap-6 md:flex-row">
           <aside className="hidden md:sticky md:top-6 md:block md:w-72 md:shrink-0 md:self-start">
             <div className="rounded-2xl border border-base-200 bg-base-100 p-5 shadow-xs">
-              <SummaryDashboard
-                currentMonth={currentMonth}
-                totalIncome={totalIncome}
-                totalExpense={totalExpense}
-                incomeBreakdown={incomeBreakdown}
-                expenseBreakdown={expenseBreakdown}
-                onPrevMonth={goPrevMonth}
-                onNextMonth={goNextMonth}
-                isSidebar
-              />
+              {/* Hidden on phones, so do not download or draw it there. */}
+              {isDesktop && (
+                <SummaryDashboard
+                  currentMonth={currentMonth}
+                  totalIncome={totalIncome}
+                  totalExpense={totalExpense}
+                  incomeBreakdown={incomeBreakdown}
+                  expenseBreakdown={expenseBreakdown}
+                  onPrevMonth={goPrevMonth}
+                  onNextMonth={goNextMonth}
+                  isSidebar
+                />
+              )}
             </div>
           </aside>
 
