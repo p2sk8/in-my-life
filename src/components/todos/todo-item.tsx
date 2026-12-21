@@ -84,13 +84,17 @@ function TodoEditForm({
 }) {
   const [name, setName] = useState(todo.name)
 
-  function handleSave() {
+  function handleSave(e: React.FormEvent) {
+    e.preventDefault()
     if (!name.trim()) return
     onSave(name.trim())
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-xl bg-base-100 p-3 md:p-4 shadow-sm">
+    <form
+      onSubmit={handleSave}
+      className="flex items-center gap-2 rounded-xl bg-base-100 p-3 md:p-4 shadow-sm"
+    >
       <input
         type="text"
         value={name}
@@ -99,7 +103,7 @@ function TodoEditForm({
         autoFocus
       />
       <button
-        onClick={handleSave}
+        type="submit"
         disabled={isSaving}
         className="btn btn-ghost btn-xs btn-square text-success transition-all duration-200 active:scale-90"
         aria-label="Save"
@@ -111,12 +115,13 @@ function TodoEditForm({
         )}
       </button>
       <button
+        type="button"
         onClick={onCancel}
         className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
         aria-label="Cancel"
       >
         <X className="size-3.5" />
       </button>
-    </div>
+    </form>
   )
 }

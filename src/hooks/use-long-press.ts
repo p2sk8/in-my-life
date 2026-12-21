@@ -17,8 +17,10 @@ export function useLongPress(onLongPress: () => void, ms = 500) {
   return {
     onPointerDown: (e: React.PointerEvent) => {
       fired.current = false
-      start.current = { x: e.clientX, y: e.clientY }
       cancel()
+      // Holding a text field selects or pastes text.
+      if ((e.target as Element).closest('input, textarea, select')) return
+      start.current = { x: e.clientX, y: e.clientY }
       timer.current = setTimeout(() => {
         fired.current = true
         onLongPress()

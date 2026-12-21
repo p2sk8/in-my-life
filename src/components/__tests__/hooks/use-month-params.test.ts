@@ -1,11 +1,12 @@
 import { act, renderHook } from '@testing-library/react'
-import { describe, it, expect, beforeEach } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   useMonthParams,
   useMonthlyExpenses,
   useMonthlyTotals,
 } from '../../../hooks/use-month-params'
+import { dateToString } from '../../expenses/types'
 import type { Expense } from '../../expenses/types'
 
 const expense = (
@@ -26,15 +27,39 @@ const expense = (
 })
 
 describe('useMonthParams', () => {
-  beforeEach(() => localStorage.clear())
+  beforeEach(() => {
+    localStorage.clear()
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 21))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  const shown = () => {
+    const { result, unmount } = renderHook(() => useMonthParams())
+    const month = dateToString(result.current.currentMonth)
+    unmount()
+    return month
+  }
 
   it('remembers the selected month across mounts', () => {
     const first = renderHook(() => useMonthParams())
     act(() => first.result.current.goPrevMonth())
     first.unmount()
 
-    const second = renderHook(() => useMonthParams())
-    expect(second.result.current.monthOffset).toBe(-1)
+    expect(shown()).toBe('2026-11-01')
+    // The same month, not "one month back", once the calendar moves on.
+    vi.setSystemTime(new Date(2027, 0, 5))
+    expect(shown()).toBe('2026-11-01')
+  })
+
+  it('follows the calendar when left on the current month', () => {
+    const { result, unmount } = renderHook(() => useMonthParams())
+    act(() => result.current.goPrevMonth())
+    act(() => result.current.goNextMonth())
+    unmount()
+
+    vi.setSystemTime(new Date(2027, 0, 5))
+    expect(shown()).toBe('2027-01-01')
   })
 })
 

@@ -13,6 +13,9 @@ export const COLUMN_CLASSES: Record<WidgetColumns, string> = {
   2: 'col-span-2',
 }
 
+/** Enter and Space press the button instead of picking the tile up. */
+const keepKeys = (e: React.KeyboardEvent) => e.stopPropagation()
+
 interface HomeTileProps {
   id: string
   title: string
@@ -73,6 +76,7 @@ export function HomeTile({
             type="button"
             aria-label={`Remove ${title}`}
             onClick={() => onRemove(id)}
+            onKeyDown={keepKeys}
             className="btn btn-circle btn-xs absolute -left-1.5 -top-1.5 z-10 border-0 bg-base-300 text-base-content shadow"
           >
             <Minus className="size-3.5" />
@@ -80,6 +84,7 @@ export function HomeTile({
           <div
             role="group"
             aria-label={`${title} columns`}
+            onKeyDown={keepKeys}
             className="join absolute inset-x-0 bottom-2 z-10 mx-auto w-fit shadow"
           >
             {COLUMN_OPTIONS.map((option) => (

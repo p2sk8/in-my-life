@@ -14,6 +14,7 @@ interface TransactionListProps {
   groupByDate: boolean
   editingId: number | null
   isSaving: boolean
+  saveError: string | null
   onStartEdit: (id: number) => void
   onSave: (id: number, data: TransactionInput) => void
   onCancelEdit: () => void
@@ -28,6 +29,7 @@ export function TransactionList({
   groupByDate,
   editingId,
   isSaving,
+  saveError,
   onStartEdit,
   onSave,
   onCancelEdit,
@@ -46,6 +48,7 @@ export function TransactionList({
             tags={tags}
             isEditing={editingId === expense.id}
             isSaving={isSaving}
+            saveError={saveError}
             showDate={!groupByDate}
             onStartEdit={() => onStartEdit(expense.id)}
             onSave={(data) => onSave(expense.id, data)}

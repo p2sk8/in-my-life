@@ -10,16 +10,30 @@ type ExpenseRow = Omit<Expense, 'tag_ids'> & {
   expense_tags?: { tag_id: number }[] | null
 }
 
+const PAGE_SIZE = 1000
+
+/** Supabase caps the rows of one response, so read page by page. */
+async function fetchAllExpenses() {
+  const rows: ExpenseRow[] = []
+  for (;;) {
+    const { data, error, count } = await supabase
+      .from('expenses')
+      .select('*, expense_tags(tag_id)', { count: 'exact' })
+      .order('date', { ascending: false })
+      // Unique, so that no row moves between pages.
+      .order('id', { ascending: false })
+      .range(rows.length, rows.length + PAGE_SIZE - 1)
+    if (error) throw error
+    rows.push(...(data as ExpenseRow[]))
+    if (data.length === 0 || rows.length >= (count ?? 0)) return rows
+  }
+}
+
 export const expensesQueryOptions = queryOptions({
   queryKey: ['expenses'],
   queryFn: async (): Promise<Expense[]> => {
-    const { data, error } = await supabase
-      .from('expenses')
-      .select('*, expense_tags(tag_id)')
-      .order('date', { ascending: false })
-      .order('created_at', { ascending: false })
-    if (error) throw error
-    return (data as ExpenseRow[]).map(({ expense_tags, ...expense }) => ({
+    const rows = await fetchAllExpenses()
+    return rows.map(({ expense_tags, ...expense }) => ({
       ...expense,
       tag_ids: (expense_tags ?? []).map((link) => link.tag_id),
     }))

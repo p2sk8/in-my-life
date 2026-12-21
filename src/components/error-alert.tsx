@@ -3,9 +3,10 @@ import { AlertCircle, X } from 'lucide-react'
 interface ErrorAlertProps {
   message: string
   onDismiss?: () => void
+  onRetry?: () => void
 }
 
-export function ErrorAlert({ message, onDismiss }: ErrorAlertProps) {
+export function ErrorAlert({ message, onDismiss, onRetry }: ErrorAlertProps) {
   return (
     <div
       role="alert"
@@ -13,6 +14,15 @@ export function ErrorAlert({ message, onDismiss }: ErrorAlertProps) {
     >
       <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span className="flex-1">{message}</span>
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="btn btn-ghost btn-xs -my-1 -mr-1 text-error"
+        >
+          Try again
+        </button>
+      )}
       {onDismiss && (
         <button
           type="button"

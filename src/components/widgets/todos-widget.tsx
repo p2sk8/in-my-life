@@ -3,6 +3,7 @@ import { ListTodo } from 'lucide-react'
 
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
+import { ErrorAlert } from '#/components/error-alert'
 import { TodoForm } from '#/components/todos/todo-form'
 import {
   todosQueryOptions,
@@ -13,7 +14,12 @@ import {
 const SHOWN = { 1: 3, 2: 5 }
 
 export function TodosWidget({ columns }: WidgetProps) {
-  const { data: todos, isPending } = useQuery(todosQueryOptions)
+  const {
+    data: todos,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useQuery(todosQueryOptions)
   const create = useCreateTodo()
   const toggle = useToggleTodo()
   const open = todos?.filter((todo) => !todo.is_done) ?? []
@@ -22,15 +28,23 @@ export function TodosWidget({ columns }: WidgetProps) {
     <WidgetCard title="Todos" icon={ListTodo} to="/todos">
       {isPending ? (
         <div className="skeleton h-full rounded-xl" />
+      ) : isLoadingError ? (
+        <ErrorAlert
+          message="Couldn't load your todos."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <div className="flex h-full flex-col gap-2">
           {columns === 2 && (
             <TodoForm
-              onAdd={create.mutate}
+              onAdd={(name, onSaved) =>
+                create.mutate(name, { onSuccess: onSaved })
+              }
               isPending={create.isPending}
               isError={create.isError}
             />
           )}
+          {toggle.isError && <ErrorAlert message="Couldn't update todo." />}
           {open.length === 0 ? (
             <p className="py-2 text-center text-sm text-base-content/50">
               Nothing to do.

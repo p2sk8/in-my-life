@@ -3,6 +3,7 @@ import { Calendar } from 'lucide-react'
 
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
+import { ErrorAlert } from '#/components/error-alert'
 import { getUpcoming } from './upcoming'
 import { parseLocalDate } from '#/components/expenses/types'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
@@ -10,7 +11,12 @@ import { calendarEventsQueryOptions } from '#/queries/calendar-events'
 const SHOWN = { 1: 3, 2: 5 }
 
 export function UpcomingWidget({ columns }: WidgetProps) {
-  const { data: events, isPending } = useQuery(calendarEventsQueryOptions)
+  const {
+    data: events,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useQuery(calendarEventsQueryOptions)
   const items = isPending
     ? []
     : getUpcoming(events ?? [], new Date(), SHOWN[columns])
@@ -19,6 +25,11 @@ export function UpcomingWidget({ columns }: WidgetProps) {
     <WidgetCard title="Upcoming" icon={Calendar} to="/calendar">
       {isPending ? (
         <div className="skeleton h-full rounded-xl" />
+      ) : isLoadingError ? (
+        <ErrorAlert
+          message="Couldn't load your events."
+          onRetry={() => void refetch()}
+        />
       ) : items.length === 0 ? (
         <p className="py-2 text-center text-sm text-base-content/50">
           Nothing coming up.

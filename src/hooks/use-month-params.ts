@@ -1,48 +1,62 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import type { Expense } from '#/components/expenses/types'
 import {
   computeCategoryBreakdown,
+  dateToString,
   parseLocalDate,
 } from '#/components/expenses/types'
 
-const today = new Date()
-const STORAGE_KEY = 'expenses-month-offset'
+const STORAGE_KEY = 'expenses-month'
 
-function getStoredOffset(): number {
+const startOfMonth = (date: Date, offset = 0) =>
+  new Date(date.getFullYear(), date.getMonth() + offset, 1)
+
+/** The month left open last time, or null for the current month. */
+function readStoredMonth(): Date | null {
   try {
-    return Number(localStorage.getItem(STORAGE_KEY)) || 0
+    const stored = localStorage.getItem(STORAGE_KEY)
+    return stored && /^\d{4}-\d{2}$/.test(stored)
+      ? parseLocalDate(`${stored}-01`)
+      : null
   } catch {
-    return 0
+    return null
   }
 }
 
-function storeOffset(offset: number) {
+/** The current month is not stored, so that it moves on with the calendar. */
+function storeMonth(month: Date) {
   try {
-    localStorage.setItem(STORAGE_KEY, String(offset))
+    if (month.getTime() === startOfMonth(new Date()).getTime()) {
+      localStorage.removeItem(STORAGE_KEY)
+    } else {
+      localStorage.setItem(STORAGE_KEY, dateToString(month).slice(0, 7))
+    }
   } catch {}
 }
 
 export function useMonthParams() {
-  const [monthOffset, setMonthOffset] = useState(getStoredOffset)
-
-  useEffect(() => {
-    storeOffset(monthOffset)
-  }, [monthOffset])
-
-  const currentMonth = useMemo(
-    () => new Date(today.getFullYear(), today.getMonth() + monthOffset, 1),
-    [monthOffset],
+  const [currentMonth, setCurrentMonth] = useState(() =>
+    startOfMonth(new Date()),
   )
 
-  const goPrevMonth = useCallback(() => {
-    setMonthOffset((m) => m - 1)
+  // Read after hydration, as the server knows neither the stored month nor the
+  // user's date; before paint, so that no other month flashes by.
+  useLayoutEffect(() => {
+    setCurrentMonth(readStoredMonth() ?? startOfMonth(new Date()))
   }, [])
 
-  const goNextMonth = useCallback(() => {
-    setMonthOffset((m) => m + 1)
-  }, [])
+  const go = useCallback(
+    (offset: number) => {
+      const next = startOfMonth(currentMonth, offset)
+      storeMonth(next)
+      setCurrentMonth(next)
+    },
+    [currentMonth],
+  )
+  const goPrevMonth = useCallback(() => go(-1), [go])
+  const goNextMonth = useCallback(() => go(1), [go])
 
-  return { monthOffset, currentMonth, goPrevMonth, goNextMonth }
+  return { currentMonth, goPrevMonth, goNextMonth }
 }
 
 export function useMonthlyExpenses(

@@ -23,11 +23,11 @@ describe('TodoForm', () => {
     )
     await user.click(screen.getByRole('button', { name: 'Add' }))
 
-    expect(onAdd).toHaveBeenCalledWith('Buy groceries')
+    expect(onAdd).toHaveBeenCalledWith('Buy groceries', expect.any(Function))
   })
 
   it('clears input after successful submit', async () => {
-    const onAdd = vi.fn()
+    const onAdd = vi.fn((_: string, onSaved: () => void) => onSaved())
     const user = userEvent.setup()
     render(<TodoForm onAdd={onAdd} isPending={false} isError={false} />)
 

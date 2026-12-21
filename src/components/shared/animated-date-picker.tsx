@@ -25,11 +25,12 @@ export function AnimatedDatePicker({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -4 }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
-          className={`absolute z-20 mt-1 origin-top-${align} ${align === 'right' ? 'right-0' : 'left-0'}`}
+          className={`absolute z-20 mt-1 ${align === 'right' ? 'right-0 origin-top-right' : 'left-0 origin-top-left'}`}
         >
           <DayPicker
             mode="single"
             selected={date}
+            defaultMonth={date}
             onSelect={(d) => {
               if (d) onSelect(d)
               onClose()
@@ -37,8 +38,9 @@ export function AnimatedDatePicker({
             className="react-day-picker rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg!"
             style={
               {
-                '--rdp-accent-color': 'oklch(var(--p))',
-                '--rdp-background-color': 'oklch(var(--pc) / 0.1)',
+                '--rdp-accent-color': 'var(--color-primary)',
+                '--rdp-accent-background-color':
+                  'color-mix(in oklab, var(--color-primary) 10%, transparent)',
               } as React.CSSProperties
             }
           />

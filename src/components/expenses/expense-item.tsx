@@ -8,6 +8,7 @@ interface TransactionCardProps {
   tags: Tag[]
   isEditing: boolean
   isSaving: boolean
+  saveError?: string | null
   onStartEdit: () => void
   onSave: (data: TransactionInput) => void
   onCancelEdit: () => void
@@ -20,6 +21,7 @@ export function TransactionCard({
   tags,
   isEditing,
   isSaving,
+  saveError,
   onStartEdit,
   onSave,
   onCancelEdit,
@@ -45,6 +47,7 @@ export function TransactionCard({
           onSave={onSave}
           onCancel={onCancelEdit}
           isSaving={isSaving}
+          error={saveError}
         />
       }
     />

@@ -3,6 +3,7 @@ import { CalendarDays } from 'lucide-react'
 
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
+import { ErrorAlert } from '#/components/error-alert'
 import { getToday } from './upcoming'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
 
@@ -10,7 +11,12 @@ const SHOWN = { 1: 3, 2: 5 }
 
 /** Today's date, and what is on the calendar for it. */
 export function TodayWidget({ columns }: WidgetProps) {
-  const { data: events, isPending } = useQuery(calendarEventsQueryOptions)
+  const {
+    data: events,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useQuery(calendarEventsQueryOptions)
   const today = new Date()
   const items = getToday(events ?? [], today)
   const shown = items.slice(0, SHOWN[columns])
@@ -35,6 +41,11 @@ export function TodayWidget({ columns }: WidgetProps) {
         <div className="min-w-0 flex-1">
           {isPending ? (
             <div className="skeleton h-12 rounded-xl" />
+          ) : isLoadingError ? (
+            <ErrorAlert
+              message="Couldn't load your events."
+              onRetry={() => void refetch()}
+            />
           ) : items.length === 0 ? (
             <p className="text-sm text-base-content/50">Nothing today.</p>
           ) : (

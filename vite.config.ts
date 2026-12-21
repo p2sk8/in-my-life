@@ -12,7 +12,9 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    ...(process.env.VITEST ? [] : [cloudflare({ viteEnvironment: { name: 'ssr' } })]),
+    ...(process.env.VITEST
+      ? []
+      : [cloudflare({ viteEnvironment: { name: 'ssr' } })]),
     tailwindcss(),
     ...(process.env.VITEST ? [] : [tanstackStart()]),
     viteReact(),
@@ -21,6 +23,7 @@ const config = defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     css: true,
+    testTimeout: 20_000,
     include: ['src/**/*.test.{ts,tsx}'],
   },
 })

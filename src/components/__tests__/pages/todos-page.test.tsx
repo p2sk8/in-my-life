@@ -117,4 +117,41 @@ describe('Todos page', () => {
       "Couldn't update todo",
     )
   })
+
+  it('closes the edit form once saved with Enter', async () => {
+    const user = userEvent.setup()
+    renderPage(Todos)
+    await user.click((await screen.findAllByLabelText('Edit'))[0])
+    await user.type(
+      await screen.findByDisplayValue('Water plants'),
+      ' today{Enter}',
+    )
+
+    expect(await screen.findByText('Water plants today')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Save')).not.toBeInTheDocument()
+  })
+
+  it('keeps the text when adding fails', async () => {
+    db.failures.insert = 'nope'
+    const user = userEvent.setup()
+    renderPage(Todos)
+    const input = screen.getByPlaceholderText('What needs to be done?')
+    await user.type(input, 'Call mum{Enter}')
+
+    expect(await screen.findByText(/Failed to add todo/)).toBeInTheDocument()
+    expect(input).toHaveValue('Call mum')
+  })
+
+  it('reports a failed load and retries', async () => {
+    db.failures.select = 'down'
+    const user = userEvent.setup()
+    renderPage(Todos)
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "Couldn't load your todos",
+    )
+
+    delete db.failures.select
+    await user.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(await screen.findByText('Water plants')).toBeInTheDocument()
+  })
 })

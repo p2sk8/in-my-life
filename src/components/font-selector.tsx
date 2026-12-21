@@ -14,6 +14,8 @@ function loadFontStylesheet(id: string, url: string) {
   const link = document.createElement('link')
   link.id = linkId
   link.rel = 'stylesheet'
+  // Without this the service worker cannot tell that it loaded, or cache it.
+  link.crossOrigin = 'anonymous'
   link.href = url
   document.head.appendChild(link)
 }

@@ -31,6 +31,7 @@ export const appColorsQueryOptions = queryOptions({
 export function useSaveAppColors() {
   const queryClient = useQueryClient()
   return useMutation({
+    mutationKey: queryKey,
     scope: { id: 'app-colors' },
     mutationFn: async (colors: AppColors) => {
       const current = queryClient.getQueryData<SavedAppColors>(queryKey)
@@ -41,17 +42,33 @@ export function useSaveAppColors() {
           .eq('user_id', current.userId)
         if (error) throw error
       } else {
-        const { error } = await table.insert({ colors })
+        const { data, error } = await table
+          .insert({ colors })
+          .select('user_id')
+          .single()
         if (error) throw error
+        // The next save in line must update this row, not insert another.
+        const userId: string = data.user_id
+        queryClient.setQueryData<SavedAppColors>(
+          queryKey,
+          (saved) => saved && { ...saved, userId },
+        )
       }
     },
-    onMutate: (colors) => {
+    onMutate: async (colors) => {
+      // A refetch still running would overwrite the change.
+      await queryClient.cancelQueries({ queryKey })
       const previous = queryClient.getQueryData<SavedAppColors>(queryKey)
       queryClient.setQueryData<SavedAppColors>(queryKey, {
         colors,
         userId: previous?.userId ?? null,
       })
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey }),
+    // Only after the last save in line: an earlier refetch would bring back
+    // what the later ones changed.
+    onSettled: () =>
+      queryClient.isMutating({ mutationKey: queryKey }) === 1
+        ? queryClient.invalidateQueries({ queryKey })
+        : undefined,
   })
 }

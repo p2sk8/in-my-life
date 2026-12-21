@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import type { ComponentType, ReactNode } from 'react'
@@ -200,5 +200,72 @@ describe('Home page', () => {
     fake.signedIn = false
     renderPage(HomePage)
     expect(screen.queryByText('Quick add')).not.toBeInTheDocument()
+  })
+
+  it('removes a widget with the keyboard', async () => {
+    const user = userEvent.setup()
+    renderPage(HomePage)
+    await user.click(await screen.findByRole('button', { name: 'Edit' }))
+    screen.getByRole('button', { name: 'Remove Todos' }).focus()
+    await user.keyboard('{Enter}')
+
+    await waitFor(() =>
+      expect(screen.queryByRole('region', { name: 'Todos' })).toBeNull(),
+    )
+  })
+
+  it('keeps every change made in quick succession, in one row', async () => {
+    const user = userEvent.setup()
+    renderPage(HomePage)
+    await user.click(await screen.findByRole('button', { name: 'Edit' }))
+    for (const title of ['Todos', 'This month', 'Upcoming']) {
+      fireEvent.click(screen.getByRole('button', { name: `Remove ${title}` }))
+      await waitFor(() =>
+        expect(
+          screen.queryByRole('button', { name: `Remove ${title}` }),
+        ).toBeNull(),
+      )
+    }
+
+    await waitFor(() =>
+      expect(db.tables.home_layouts).toMatchObject([
+        { widgets: [{ id: 'quick-expense', columns: 2 }] },
+      ]),
+    )
+    expect(db.tables.home_layouts).toHaveLength(1)
+  })
+
+  it('starts editing on a long press, but not in a text field', async () => {
+    renderPage(HomePage)
+    const hold = async (element: Element) => {
+      fireEvent.pointerDown(element)
+      await act(() => new Promise((resolve) => setTimeout(resolve, 600)))
+      fireEvent.pointerUp(element)
+    }
+
+    await hold(await screen.findByLabelText('Amount', {}, { timeout: 15_000 }))
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument()
+
+    await hold(screen.getByRole('region', { name: 'Todos' }))
+    expect(screen.getByRole('button', { name: 'Done' })).toBeInTheDocument()
+  })
+
+  it('saves a custom app color once, when the picker closes', async () => {
+    const user = userEvent.setup()
+    renderPage(HomePage)
+    await user.click(await screen.findByRole('button', { name: 'Edit' }))
+    const input = screen.getByLabelText('Todos custom color')
+
+    fireEvent.input(input, { target: { value: '#111111' } })
+    fireEvent.input(input, { target: { value: '#222222' } })
+    await act(() => new Promise((resolve) => setTimeout(resolve, 100)))
+    expect(db.tables.app_colors).toHaveLength(0)
+
+    fireEvent(input, new Event('change', { bubbles: true }))
+    await waitFor(() =>
+      expect(db.tables.app_colors).toMatchObject([
+        { colors: { todos: '#222222' } },
+      ]),
+    )
   })
 })

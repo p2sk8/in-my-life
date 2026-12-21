@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 
 interface TodoFormProps {
-  onAdd: (name: string) => void
+  /** Call `onSaved` once stored, so a failed save keeps the text. */
+  onAdd: (name: string, onSaved: () => void) => void
   isPending: boolean
   isError: boolean
 }
@@ -13,8 +14,10 @@ export function TodoForm({ onAdd, isPending, isError }: TodoFormProps) {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!name.trim()) return
-    onAdd(name.trim())
-    setName('')
+    // Keep anything typed while the save was running.
+    onAdd(name.trim(), () =>
+      setName((current) => (current === name ? '' : current)),
+    )
   }
 
   return (
@@ -43,7 +46,9 @@ export function TodoForm({ onAdd, isPending, isError }: TodoFormProps) {
         </button>
       </div>
       {isError && (
-        <p className="text-xs text-error">Failed to add todo. Please try again.</p>
+        <p className="text-xs text-error">
+          Failed to add todo. Please try again.
+        </p>
       )}
     </form>
   )

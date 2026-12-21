@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useRouter } from '@tanstack/react-router'
 import type { User } from '@supabase/supabase-js'
 
 // Load the Supabase client lazily so it stays out of the initial JS bundle.
@@ -18,6 +19,7 @@ const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
+  const router = useRouter()
   const [user, setUser] = useState<User | null>(null)
   const [isPending, setIsPending] = useState(true)
 
@@ -29,9 +31,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (cancelled) return
       const {
         data: { subscription },
-      } = supabase.auth.onAuthStateChange((_event, session) => {
+      } = supabase.auth.onAuthStateChange((event, session) => {
         setUser(session?.user ?? null)
         setIsPending(false)
+        if (event === 'SIGNED_OUT') {
+          // Also covers an expired session and signing out in another tab.
+          // Rerunning the route guards leaves private pages, whose data would
+          // otherwise stay on screen. Deferred, as Supabase must not be called
+          // from inside this callback.
+          setTimeout(() => {
+            queryClient.clear()
+            void router.invalidate()
+          })
+        }
       })
       unsubscribe = () => subscription.unsubscribe()
     })
@@ -40,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       cancelled = true
       unsubscribe?.()
     }
-  }, [])
+  }, [queryClient, router])
 
   async function signInWithGoogle() {
     const supabase = await getSupabase()
@@ -54,9 +66,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function signOut() {
     const supabase = await getSupabase()
-    await supabase.auth.signOut()
-    setUser(null)
-    queryClient.clear()
+    const { error } = await supabase.auth.signOut()
+    // Signing out everywhere needs the network; this device never does.
+    if (error) await supabase.auth.signOut({ scope: 'local' })
   }
 
   return (

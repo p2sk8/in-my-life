@@ -46,7 +46,12 @@ function ExpensesTracker() {
   const [sortBy, setSortBy] = useState<SortKey>('newest')
 
   const { currentMonth, goPrevMonth, goNextMonth } = useMonthParams()
-  const { data: expenses, isLoading } = useQuery(expensesQueryOptions)
+  const {
+    data: expenses,
+    isLoading,
+    isLoadingError,
+    refetch,
+  } = useQuery(expensesQueryOptions)
   const { data: tags } = useQuery(tagsQueryOptions)
   const monthlyExpenses = useMonthlyExpenses(expenses, currentMonth)
   const {
@@ -69,8 +74,16 @@ function ExpensesTracker() {
   function handleUpdate(id: number, data: TransactionInput) {
     updateExpense.mutate(
       { id, ...data },
-      { onSuccess: () => setEditingId(null) },
+      {
+        onSuccess: () =>
+          setEditingId((current) => (current === id ? null : current)),
+      },
     )
+  }
+
+  function startEdit(id: number) {
+    updateExpense.reset()
+    setEditingId(id)
   }
 
   return (
@@ -152,19 +165,27 @@ function ExpensesTracker() {
                 </p>
                 <SortMenu value={sortBy} onChange={setSortBy} />
               </div>
-              <TransactionList
-                expenses={visibleExpenses}
-                tags={tags ?? []}
-                isLoading={isLoading}
-                isMonthEmpty={monthlyExpenses.length === 0}
-                groupByDate={sortBy === 'newest' || sortBy === 'oldest'}
-                editingId={editingId}
-                isSaving={updateExpense.isPending}
-                onStartEdit={setEditingId}
-                onSave={handleUpdate}
-                onCancelEdit={() => setEditingId(null)}
-                onDelete={deletion.prompt}
-              />
+              {isLoadingError ? (
+                <ErrorAlert
+                  message="Couldn't load your transactions."
+                  onRetry={() => void refetch()}
+                />
+              ) : (
+                <TransactionList
+                  expenses={visibleExpenses}
+                  tags={tags ?? []}
+                  isLoading={isLoading}
+                  isMonthEmpty={monthlyExpenses.length === 0}
+                  groupByDate={sortBy === 'newest' || sortBy === 'oldest'}
+                  editingId={editingId}
+                  isSaving={updateExpense.isPending}
+                  saveError={updateExpense.error?.message ?? null}
+                  onStartEdit={startEdit}
+                  onSave={handleUpdate}
+                  onCancelEdit={() => setEditingId(null)}
+                  onDelete={deletion.prompt}
+                />
+              )}
             </div>
           </div>
         </div>

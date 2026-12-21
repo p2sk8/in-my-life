@@ -13,10 +13,13 @@ export function createFakeSupabase() {
         : { data: run(), error: null },
     )
 
-  return {
+  const db = {
+    /** The most rows one ranged response holds, like Supabase's own cap. */
+    maxRows: 1000,
     tables,
     failures,
     reset() {
+      db.maxRows = 1000
       for (const key of Object.keys(tables)) delete tables[key]
       for (const key of Object.keys(failures)) delete failures[key]
     },
@@ -35,14 +38,26 @@ export function createFakeSupabase() {
                   ),
                 }
               : row
+          let page: [number, number] | null = null
           const query = {
             order: () => query,
+            range: (from: number, to: number) => {
+              page = [from, Math.min(to, from + db.maxRows - 1)]
+              return query
+            },
             then: <T>(
               resolve: (value: {
                 data: Row[] | null
                 error: Error | null
+                count: number
               }) => T,
-            ) => result('select', () => rows().map(embed)).then(resolve),
+            ) =>
+              result('select', () => {
+                const all = rows().map(embed)
+                return page ? all.slice(page[0], page[1] + 1) : all
+              })
+                .then((r) => ({ ...r, count: rows().length }))
+                .then(resolve),
           }
           return query
         },
@@ -55,6 +70,7 @@ export function createFakeSupabase() {
                   id: nextId++,
                   is_done: false,
                   created_at: '',
+                  user_id: '1',
                   ...value,
                 }
                 rows().push(inserted)
@@ -113,4 +129,5 @@ export function createFakeSupabase() {
       }
     },
   }
+  return db
 }

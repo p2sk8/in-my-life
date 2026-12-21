@@ -28,7 +28,12 @@ export const Route = createFileRoute('/todos')({
 function Todos() {
   const [editingId, setEditingId] = useState<number | null>(null)
 
-  const { data: todos, isLoading } = useQuery(todosQueryOptions)
+  const {
+    data: todos,
+    isLoading,
+    isLoadingError,
+    refetch,
+  } = useQuery(todosQueryOptions)
 
   const createTodo = useCreateTodo()
   const updateTodo = useUpdateTodo()
@@ -40,7 +45,14 @@ function Todos() {
     editingId,
     isSaving: updateTodo.isPending,
     onStartEdit: setEditingId,
-    onSave: (id, name) => updateTodo.mutate({ id, name }),
+    onSave: (id, name) =>
+      updateTodo.mutate(
+        { id, name },
+        {
+          onSuccess: () =>
+            setEditingId((current) => (current === id ? null : current)),
+        },
+      ),
     onCancelEdit: () => setEditingId(null),
     onToggle: (id, isDone) => toggleTodo.mutate({ id, is_done: isDone }),
     onDelete: deletion.prompt,
@@ -48,6 +60,14 @@ function Todos() {
 
   function renderList() {
     if (isLoading) return <TodoSkeleton />
+    if (isLoadingError) {
+      return (
+        <ErrorAlert
+          message="Couldn't load your todos."
+          onRetry={() => void refetch()}
+        />
+      )
+    }
     if (todos && todos.length === 0) return <TodoEmpty />
     return (
       <div className="space-y-6">
@@ -78,7 +98,9 @@ function Todos() {
       />
 
       <TodoForm
-        onAdd={(name) => createTodo.mutate(name)}
+        onAdd={(name, onSaved) =>
+          createTodo.mutate(name, { onSuccess: onSaved })
+        }
         isPending={createTodo.isPending}
         isError={createTodo.isError}
       />

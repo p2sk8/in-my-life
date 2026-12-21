@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Palette } from 'lucide-react'
 import {
@@ -94,11 +94,12 @@ export function AppColorButton({ id }: { id: AppId }) {
             </div>
             <div className="space-y-1">
               <p className="text-xs text-base-content/60">Custom</p>
-              <input
-                type="color"
-                aria-label={`${APP_LABELS[id]} custom color`}
-                value={isCustomColor(colors[id] ?? '') ? colors[id] : '#8b5cf6'}
-                onChange={(e) => choose(e.target.value as AppColor)}
+              <ColorInput
+                label={`${APP_LABELS[id]} custom color`}
+                value={
+                  isCustomColor(colors[id] ?? '') ? colors[id]! : '#8b5cf6'
+                }
+                onPick={(color) => choose(color as AppColor)}
                 className={`${SWATCH} border-0 bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0 ${
                   isCustomColor(colors[id] ?? '') ? 'outline-2' : 'opacity-60'
                 }`}
@@ -108,5 +109,44 @@ export function AppColorButton({ id }: { id: AppId }) {
         </Modal.Body>
       </Modal>
     </>
+  )
+}
+
+/**
+ * React's `onChange` fires on every move inside the browser's color picker.
+ * This reports only the final color, so that dragging saves once.
+ */
+function ColorInput({
+  label,
+  value,
+  onPick,
+  className,
+}: {
+  label: string
+  value: string
+  onPick: (color: string) => void
+  className: string
+}) {
+  const ref = useRef<HTMLInputElement>(null)
+  const [draft, setDraft] = useState(value)
+  useEffect(() => setDraft(value), [value])
+
+  useEffect(() => {
+    const input = ref.current
+    if (!input) return
+    const commit = () => onPick(input.value)
+    input.addEventListener('change', commit)
+    return () => input.removeEventListener('change', commit)
+  }, [onPick])
+
+  return (
+    <input
+      ref={ref}
+      type="color"
+      aria-label={label}
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+      className={className}
+    />
   )
 }

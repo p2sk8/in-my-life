@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { QuickTransaction } from '../../expenses/expense-form'
 import { dateToString } from '../../expenses/types'
+import type { TransactionInput } from '../../expenses/types'
 
 vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => vi.fn(),
@@ -43,6 +44,7 @@ describe('QuickTransaction', () => {
 
     expect(onAdd).toHaveBeenCalledWith(
       expect.objectContaining({ amount: 50, type: 'expense' }),
+      expect.any(Function),
     )
   })
 
@@ -56,6 +58,7 @@ describe('QuickTransaction', () => {
 
     expect(onAdd).toHaveBeenCalledWith(
       expect.objectContaining({ amount: 1000, type: 'income' }),
+      expect.any(Function),
     )
   })
 
@@ -73,22 +76,25 @@ describe('QuickTransaction', () => {
     expect(screen.getByText('Something went wrong')).toBeInTheDocument()
   })
 
-  it('fills in defaults and resets after adding', async () => {
-    const onAdd = vi.fn()
+  it('fills in defaults and resets once saved', async () => {
+    const onAdd = vi.fn((_: TransactionInput, onSaved: () => void) => onSaved())
     const user = userEvent.setup()
     renderForm({ onAdd })
 
     await user.type(screen.getByPlaceholderText('0'), '12.5')
     await user.click(screen.getByLabelText('Add expense'))
 
-    expect(onAdd).toHaveBeenCalledWith({
-      amount: 12.5,
-      type: 'expense',
-      description: 'Expense',
-      category: 'Other',
-      tag_ids: [],
-      date: dateToString(new Date()),
-    })
+    expect(onAdd).toHaveBeenCalledWith(
+      {
+        amount: 12.5,
+        type: 'expense',
+        description: 'Expense',
+        category: 'Other',
+        tag_ids: [],
+        date: dateToString(new Date()),
+      },
+      expect.any(Function),
+    )
     expect(screen.getByPlaceholderText('0')).toHaveValue(null)
   })
 
@@ -96,5 +102,23 @@ describe('QuickTransaction', () => {
     renderForm({ isPending: true })
     expect(screen.getByLabelText('Add income')).toBeDisabled()
     expect(screen.getByLabelText('Add expense')).toBeDisabled()
+  })
+
+  it('uses the date of saving when left open overnight', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    try {
+      vi.setSystemTime(new Date(2026, 11, 20, 23))
+      const onAdd = vi.fn()
+      const user = userEvent.setup()
+      renderForm({ onAdd })
+      vi.setSystemTime(new Date(2026, 11, 21, 8))
+
+      await user.type(screen.getByPlaceholderText('0'), '5')
+      await user.click(screen.getByLabelText('Add expense'))
+
+      expect(onAdd.mock.calls[0][0]).toMatchObject({ date: '2026-12-21' })
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

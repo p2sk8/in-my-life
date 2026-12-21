@@ -9,7 +9,8 @@ import { TagPicker } from '#/components/tags/tag-picker'
 import { useClickOutside } from '#/hooks/use-click-outside'
 
 interface QuickTransactionProps {
-  onAdd: (data: TransactionInput) => void
+  /** Call `onSaved` once stored, so a failed save keeps the form. */
+  onAdd: (data: TransactionInput, onSaved: () => void) => void
   tags: Tag[]
   isPending: boolean
   errorMessage: string | null
@@ -31,7 +32,8 @@ export function QuickTransaction({
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('Other')
   const [tagIds, setTagIds] = useState<number[]>([])
-  const [date, setDate] = useState(new Date())
+  // Null means today, worked out when saving, as the page can stay open overnight.
+  const [date, setDate] = useState<Date | null>(null)
   const [dateOpen, setDateOpen] = useState(false)
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
 
@@ -40,19 +42,28 @@ export function QuickTransaction({
     if (isNaN(amt) || amt <= 0) return
     const desc =
       description.trim() || (type === 'expense' ? 'Expense' : 'Income')
-    onAdd({
-      amount: amt,
-      type,
-      description: desc,
-      category,
-      tag_ids: tagIds,
-      date: dateToString(date),
-    })
-    setAmount('')
-    setDescription('')
-    setCategory('Other')
-    setTagIds([])
-    setDate(new Date())
+    onAdd(
+      {
+        amount: amt,
+        type,
+        description: desc,
+        category,
+        tag_ids: tagIds,
+        date: dateToString(date ?? new Date()),
+      },
+      () => {
+        // Keep anything changed while the save was running.
+        const reset =
+          <T,>(saved: T, empty: T) =>
+          (current: T) =>
+            current === saved ? empty : current
+        setAmount(reset(amount, ''))
+        setDescription(reset(description, ''))
+        setCategory(reset(category, 'Other'))
+        setTagIds(reset<number[]>(tagIds, []))
+        setDate(reset<Date | null>(date, null))
+      },
+    )
   }
 
   return (
@@ -113,15 +124,19 @@ export function QuickTransaction({
             className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/50 gap-1 transition-all duration-200 active:scale-95"
           >
             <Calendar className="size-4" aria-hidden="true" />
-            {date.toLocaleDateString('en-US', {
-              month: 'short',
-              day: 'numeric',
-            })}
+            {date
+              ? date.toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                })
+              : 'Today'}
           </button>
           <AnimatedDatePicker
-            date={date}
+            date={date ?? new Date()}
             isOpen={dateOpen}
-            onSelect={(d) => setDate(d)}
+            onSelect={(d) =>
+              setDate(dateToString(d) === dateToString(new Date()) ? null : d)
+            }
             onClose={() => setDateOpen(false)}
           />
         </div>

@@ -19,7 +19,7 @@ export const Route = createFileRoute('/expenses-tracker/tags')({
 
 function TagsPage() {
   const navigate = useNavigate()
-  const { data: tags } = useQuery(tagsQueryOptions)
+  const { data: tags, isLoadingError, refetch } = useQuery(tagsQueryOptions)
   const createTag = useCreateTag()
   const deleteTag = useDeleteTag()
   const deletion = useDeleteConfirmation(deleteTag.mutate)
@@ -74,17 +74,26 @@ function TagsPage() {
           </div>
         )}
 
+        {isLoadingError && (
+          <div className="mt-4">
+            <ErrorAlert
+              message="Couldn't load your tags."
+              onRetry={() => void refetch()}
+            />
+          </div>
+        )}
+
         <section className="mt-6">
           <h3 className="text-sm font-semibold text-base-content/60 mb-3 px-1">
             Your tags
           </h3>
           {ownTags.length > 0 ? (
             <TagList tags={ownTags} onDelete={deletion.prompt} />
-          ) : (
+          ) : tags ? (
             <p className="text-sm text-base-content/40 text-center py-4">
               No tags of your own yet. Add one above.
             </p>
-          )}
+          ) : null}
         </section>
 
         <section className="mt-6">

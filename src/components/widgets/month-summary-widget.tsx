@@ -4,12 +4,18 @@ import { useMemo } from 'react'
 
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
+import { ErrorAlert } from '#/components/error-alert'
 import { formatCurrency, getMonthYear } from '#/components/expenses/types'
 import { useMonthlyExpenses, useMonthlyTotals } from '#/hooks/use-month-params'
 import { expensesQueryOptions } from '#/queries/expenses'
 
 export function MonthSummaryWidget({ columns }: WidgetProps) {
-  const { data: expenses, isPending } = useQuery(expensesQueryOptions)
+  const {
+    data: expenses,
+    isPending,
+    isLoadingError,
+    refetch,
+  } = useQuery(expensesQueryOptions)
   const month = useMemo(() => new Date(), [])
   const monthly = useMonthlyExpenses(expenses, month)
   const { total, totalIncome, totalExpense, expenseBreakdown } =
@@ -19,6 +25,11 @@ export function MonthSummaryWidget({ columns }: WidgetProps) {
     <WidgetCard title="This month" icon={Receipt} to="/expenses-tracker">
       {isPending ? (
         <div className="skeleton h-full rounded-xl" />
+      ) : isLoadingError ? (
+        <ErrorAlert
+          message="Couldn't load your transactions."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <div className="flex h-full flex-col gap-2">
           <div className="min-w-0">

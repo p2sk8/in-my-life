@@ -159,7 +159,7 @@ src/
 - **Signed-in redirect**: `redirectIfAuthenticated()` sends signed-in users from `/auth/login` to `/`
 - **Opt-in protection**: Import `requireAuth` and call it in a route's `beforeLoad`; public by default
 - **Auth state**: `useAuth()` hook exposes `user`, `isAuthenticated`, `isPending`, `signInWithGoogle()`, `signOut()`
-- **Sign out**: Clears query cache via `queryClient.clear()`
+- **Sign out**: On Supabase's `SIGNED_OUT` event (also expiry or another tab), clears the query cache and reruns the route guards, so private pages redirect to login. Offline, it signs out of this device only
 - **Flow**: `/auth/login` → Google OAuth → `/auth/callback` exchanges code → sets cookies → redirects to `/`
 
 ## TanStack Query
@@ -189,6 +189,8 @@ src/
 - **Features**: Month navigation (prev/next), add/edit/delete transactions, filter by category, search by description, sort (newest/oldest/highest/lowest), summary sidebar with donut charts
 - **Data**: Each expense has: id, description, amount, category, date, type (income/expense), any number of tags (`expense_tags`)
 - **Dates**: `date` is `YYYY-MM-DD`; parse it with `parseLocalDate()`, not `new Date()`, which shifts days across timezones
+- **Loading**: `expensesQueryOptions` reads page by page, as Supabase caps the rows of one response
+- **Server dates**: never call `new Date()` at module level; Cloudflare Workers return 1970 there
 - **Tags**: Managed at `/expenses-tracker/tags`. Universal tags (`user_id` null) are read-only in the app and edited in Supabase; a tag has a provided icon or an image link
 - **Currency**: Thai Baht (฿) — `formatCurrency()` in `src/components/expenses/types.ts`
 - **Categories**: Income (Salary, Freelance, Investment, Gift, Refund) + Expense (Food, Transport, Utilities, Entertainment, Shopping, Health, Necessities, Education, Other) — each with a distinct color + Lucide icon
@@ -201,7 +203,7 @@ src/
 - **Columns**: the grid is always 2 columns (phone and desktop; the page is `md:max-w-2xl`). A widget takes 1 column (half width) or 2 (full width) and is as tall as its content, so there are no gaps; widgets side by side stretch to the taller one. A widget draws a compact version in 1 column and a fuller one in 2
 - **Layout**: a flat ordered list `[{id, columns}]` (`columns` 1 or 2) saved per user in Supabase `home_layouts` (`user_id` primary key; `widgets` jsonb; `columns` is unused; row security on `user_id`). Widgets not in the list are hidden. `cleanLayout` drops unknown ids and converts older saved shapes (`{id, size}`, rows of `{id, span}`, or `{id, wide}`). With no row, `DEFAULT_LAYOUT` shows, and the first change inserts the row. Layout changes are pure functions in `layout.ts`
 - **Editing**: long-press a widget (`useLongPress`) or tap Edit. Tiles jiggle (`.jiggle`), are dragged to reorder (`@dnd-kit`: mouse after 6px, touch after a 150ms hold so scrolling still works, keyboard), have a remove button and 1/2 column buttons; Add widget opens `AddWidgetDialog`. Widget content is not clickable while editing
-- **Saving**: `useSaveHomeLayout` updates the cache at once and runs one save at a time
+- **Saving**: `useSaveHomeLayout` updates the cache at once and runs one save at a time, refetching only after the last
 
 ## Calendar
 

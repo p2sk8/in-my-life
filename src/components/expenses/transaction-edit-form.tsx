@@ -14,12 +14,14 @@ export function TransactionEditForm({
   onSave,
   onCancel,
   isSaving,
+  error,
 }: {
   expense: Expense
   tags: Tag[]
   onSave: (data: TransactionInput) => void
   onCancel: () => void
   isSaving: boolean
+  error?: string | null
 }) {
   const [amount, setAmount] = useState(String(expense.amount))
   const [description, setDescription] = useState(expense.description)
@@ -113,6 +115,11 @@ export function TransactionEditForm({
             />
           </div>
         </div>
+        {error && (
+          <p role="alert" className="text-sm text-error">
+            Couldn&rsquo;t save transaction: {error}
+          </p>
+        )}
         <div className="flex justify-end gap-1">
           <button
             onClick={handleSave}

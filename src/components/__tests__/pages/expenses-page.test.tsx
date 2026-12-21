@@ -166,4 +166,66 @@ describe('Expenses page', () => {
 
     expect(await screen.findByText('2 transactions')).toBeInTheDocument()
   })
+
+  it('loads every page when the server caps the rows', async () => {
+    db.maxRows = 2
+    renderPage(ExpensesPage)
+    expect(await screen.findByText('3 transactions')).toBeInTheDocument()
+  })
+
+  it('reports a failed load instead of an empty month', async () => {
+    db.failures.select = 'down'
+    renderPage(ExpensesPage)
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "Couldn't load your transactions",
+    )
+    expect(screen.queryByText('No transactions this month')).toBeNull()
+  })
+
+  it('reports a failed edit and keeps the form open', async () => {
+    db.failures.update = 'nope'
+    const user = userEvent.setup()
+    renderPage(ExpensesPage)
+    await user.click((await screen.findAllByLabelText('Edit'))[0])
+    await user.click(await screen.findByLabelText('Save'))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('nope')
+    expect(screen.getByLabelText('Save')).toBeInTheDocument()
+  })
+
+  it('keeps the form when adding fails', async () => {
+    db.failures.insert = 'nope'
+    const user = userEvent.setup()
+    renderPage(ExpensesPage)
+    await user.type(screen.getByPlaceholderText('0'), '45')
+    await user.click(screen.getByLabelText('Add expense'))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('nope')
+    expect(screen.getByPlaceholderText('0')).toHaveValue(45)
+  })
+
+  it('opens the date picker on the month of the transaction', async () => {
+    const user = userEvent.setup()
+    renderPage(ExpensesPage)
+    await screen.findByText('3 transactions')
+    await user.click(screen.getByLabelText('Previous month'))
+    await screen.findByText('Old rent')
+    await waitFor(() =>
+      expect(screen.getAllByLabelText('Edit')).toHaveLength(1),
+    )
+    await user.click(screen.getByLabelText('Edit'))
+    const date = new Date(today.getFullYear(), today.getMonth() - 1, 1)
+    await user.click(
+      await screen.findByRole('button', {
+        name: date.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+        }),
+      }),
+    )
+
+    expect(await screen.findByRole('grid')).toHaveAccessibleName(
+      date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+    )
+  })
 })

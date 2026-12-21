@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+import type { TransactionInput } from '#/components/expenses/types'
 import { useCreateExpense } from '#/queries/expenses'
 
 /** Saving a new transaction, with an error message that clears itself. */
@@ -16,7 +17,8 @@ export function useAddExpense() {
   }, [create.isError, create.error])
 
   return {
-    add: create.mutate,
+    add: (expense: TransactionInput, onSaved: () => void) =>
+      create.mutate(expense, { onSuccess: onSaved }),
     added: create.isSuccess ? create.variables : null,
     isPending: create.isPending,
     errorMessage,
