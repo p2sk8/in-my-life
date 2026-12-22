@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 const WIDTHS = {
   narrow: 'max-w-lg',
   normal: 'max-w-2xl',
-  wide: 'max-w-lg lg:max-w-5xl',
+  wide: 'max-w-lg md:max-w-5xl',
 }
 
 /** The column every page sits in. */

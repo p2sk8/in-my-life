@@ -85,7 +85,7 @@ export function CalendarView() {
     <Page width="wide">
       <h1 className="sr-only">{names.calendar}</h1>
 
-      <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
+      <div className="grid gap-4 md:grid-cols-[3fr_2fr] md:items-start">
         <section
           {...swipe}
           className={`touch-pan-y p-3 md:p-5 lg:sticky lg:top-20 ${CARD}`}
