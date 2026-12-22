@@ -462,6 +462,34 @@ describe('Vocabulary list', () => {
     expect(screen.getByText('เป็น')).toBeInTheDocument()
   })
 
+  it('keeps the user’s note, even on a word not on a list yet', async () => {
+    const user = userEvent.setup()
+    renderPage(ListPage)
+    await openExplore()
+    await user.click(await screen.findByRole('button', { name: /^the\s?#/ }))
+    await user.click(screen.getByRole('button', { name: 'Add a note' }))
+    await user.type(
+      screen.getByRole('textbox', { name: 'Your note' }),
+      '  Said "thee" before a vowel.{Enter}Like "the apple".  ',
+    )
+    await user.click(screen.getByRole('button', { name: 'Save note' }))
+    await waitFor(() =>
+      expect(savedRow('the')).toMatchObject({
+        status: 'unmarked',
+        note: 'Said "thee" before a vowel.\nLike "the apple".',
+      }),
+    )
+    // Still unsorted.
+    expect(
+      screen.getByRole('button', { name: /^Explore 2,809$/ }),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Edit your note' }))
+    await user.clear(screen.getByRole('textbox', { name: 'Your note' }))
+    await user.click(screen.getByRole('button', { name: 'Save note' }))
+    await waitFor(() => expect(savedRow('the')?.note).toBeNull())
+  })
+
   it('has no speak button where the browser cannot speak', async () => {
     vi.stubGlobal('speechSynthesis', undefined)
     Reflect.deleteProperty(window, 'speechSynthesis')
@@ -523,7 +551,7 @@ describe('Review', () => {
     unsplash.searchPictures.mockResolvedValue([picture(1)])
     db.tables.vocabulary_words = [
       learning('run', 'to run fast', { due_at: '2026-01-01T00:00:00Z' }),
-      learning('be', 'to exist'),
+      learning('be', 'to exist', { note: 'Think of “to be”.' }),
     ]
     renderPage(ReviewPage)
 
@@ -540,6 +568,7 @@ describe('Review', () => {
 
     expect(await screen.findByText('to exist')).toBeInTheDocument()
     await show()
+    expect(screen.getByText('Think of “to be”.')).toBeInTheDocument()
     await rate(/^Good 3 days/)
 
     expect(await screen.findByText('to ____ fast')).toBeInTheDocument()

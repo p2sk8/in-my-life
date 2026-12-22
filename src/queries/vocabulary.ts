@@ -68,7 +68,7 @@ export const savedWordsQueryOptions = queryOptions({
       const { data, error, count } = await supabase
         .from('vocabulary_words')
         .select(
-          'word, status, meaning, image, due_at, interval_days, ease, reviews, lapses, thai',
+          'word, status, meaning, image, due_at, interval_days, ease, reviews, lapses, thai, note',
           { count: 'exact' },
         )
         .order('word')

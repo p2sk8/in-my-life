@@ -123,7 +123,7 @@ Every table has a `user_id uuid default auth.uid()` column and row-level securit
 | `calendar_tags` | id, user_id, name, icon, color, created_at | Calendar event tags |
 | `calendar_event_tags` | event_id, tag_id | Tags on events |
 | `home_layouts` | user_id (primary key), widgets jsonb, columns (unused) | Home widget grid |
-| `vocabulary_words` | user_id and word (primary key), status (`known`/`learning`/`unmarked`), meaning, image jsonb, due_at, interval_days, ease, reviews, lapses, thai (the user's own, may be null), created_at | Vocabulary Builder |
+| `vocabulary_words` | user_id and word (primary key), status (`known`/`learning`/`unmarked`), meaning, image jsonb, due_at, interval_days, ease, reviews, lapses, thai (the user's own, may be null), note (may be null), created_at | Vocabulary Builder |
 | `word_pictures` | scene and source (`unsplash`/`wikimedia`; primary key), pictures jsonb, created_at; shared by all users, add and read only | Vocabulary Builder pictures |
 | `app_colors` | user_id (primary key), colors jsonb | Home app card colors |
 

@@ -16,6 +16,7 @@ import {
 import type { Rating } from './schedule'
 import { SpeakButton } from './speak-button'
 import { ThaiMeaning } from './thai-meaning'
+import { NoteText } from './word-note'
 import type { SavedWord, WordPicture } from './types'
 import { useWordPictures } from './use-word-pictures'
 import { WordPictures } from './word-pictures'
@@ -106,6 +107,11 @@ export function ReviewCard({
             {isFlipped ? card.meaning : hideWord(card.meaning, card.word)}
           </p>
           {isFlipped && <ThaiMeaning word={card.word} saved={card} />}
+          {isFlipped && card.note && (
+            <div className="mt-1 w-full rounded-xl tint-warning/10 px-3 py-2 text-left">
+              <NoteText note={card.note} />
+            </div>
+          )}
           {isFlipped && card.status === 'learning' && (
             <ProgressBar value={progressOf(card)} className="mt-2 w-40" />
           )}

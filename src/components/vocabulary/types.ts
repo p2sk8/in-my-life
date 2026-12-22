@@ -29,6 +29,8 @@ export interface SavedWord {
   lapses: number
   /** The user's own Thai meaning, which wins over the app's. */
   thai: string | null
+  /** The user's own note on the word. */
+  note: string | null
 }
 
 export type SavedWords = Partial<Record<string, SavedWord>>
@@ -57,4 +59,5 @@ export const newSavedWord = (
   reviews: 0,
   lapses: 0,
   thai: null,
+  note: null,
 })

@@ -19,6 +19,7 @@ import type {
 import { useWordPictures } from './use-word-pictures'
 import { SpeakButton } from './speak-button'
 import { ThaiMeaning } from './thai-meaning'
+import { WordNote } from './word-note'
 import { WordPictures } from './word-pictures'
 import { showWord } from './words'
 
@@ -111,6 +112,7 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
             </div>
             {entry?.meaning && <p className="text-base">{entry.meaning}</p>}
             <ThaiMeaning word={word} saved={saved} editable />
+            <WordNote word={word} saved={saved} meaning={meaning} />
             <MarkButtons
               word={word}
               status={status}
