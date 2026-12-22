@@ -104,6 +104,8 @@ beforeEach(() => {
   db.reset()
   db.tables.vocabulary_words = []
   localStorage.clear()
+  // Most tests use the whole list; one tests the batches.
+  localStorage.setItem('vocabulary-explore-view', 'list')
   vi.unstubAllGlobals()
   unsplash.searchPictures.mockReset().mockResolvedValue([])
   unsplash.reportPictureUse.mockReset().mockResolvedValue(undefined)
@@ -505,6 +507,69 @@ describe('Vocabulary list', () => {
         ),
       )
     expect(screen.queryByRole('button', { name: /^Say/ })).toBeNull()
+  })
+
+  it('sorts five words at a time, and can undo a batch', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem('vocabulary-explore-view', 'batches')
+    db.tables.vocabulary_words = [
+      learning('of', 'belonging to', { status: 'unmarked', note: 'mine' }),
+    ]
+    renderPage(ListPage)
+    await openExplore()
+    const first = wordList.slice(0, 5).map(([word]) => word)
+    const batch = await screen.findAllByRole('button', { pressed: false })
+    for (const word of first) {
+      expect(
+        screen.getByRole('button', { name: new RegExp(`^${word}\\s?#`) }),
+      ).toBeInTheDocument()
+    }
+    expect(batch.length).toBeGreaterThan(0)
+
+    // "be" is not known: tap it.
+    await user.click(screen.getByRole('button', { name: /^be\s?#/ }))
+    await user.click(
+      screen.getByRole('button', { name: '4 known, 1 to learn' }),
+    )
+    await waitFor(() => {
+      for (const word of first) {
+        expect(savedRow(word)?.status).toBe(
+          word === 'be' ? 'learning' : 'known',
+        )
+      }
+    })
+    expect(savedRow('of')?.note).toBe('mine')
+
+    // The next five come up, starting with word 6.
+    expect(
+      await screen.findByRole('button', {
+        name: new RegExp(`^${wordList[5][0]}\\s?#6`),
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'I know all 5' })).toBeVisible()
+
+    await user.click(screen.getByRole('button', { name: 'Undo' }))
+    await waitFor(() => {
+      expect(first.map((w) => [w, savedRow(w)?.status])).toEqual(
+        first.map((w) => [w, 'unmarked']),
+      )
+    })
+    expect(savedRow('of')).toMatchObject({ status: 'unmarked', note: 'mine' })
+    expect(
+      await screen.findByRole('button', { name: /^the\s?#1/ }),
+    ).toBeInTheDocument()
+    expect(localStorage.getItem('vocabulary-explore-view')).toBe('batches')
+
+    // Any size from 1 to 25, kept for next time.
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Words per batch' }),
+      '12',
+    )
+    expect(localStorage.getItem('vocabulary-batch-size')).toBe('12')
+    expect(screen.getByRole('button', { name: 'I know all 12' })).toBeVisible()
+    expect(
+      screen.getAllByRole('option').map((option) => option.textContent),
+    ).toHaveLength(25)
   })
 
   it('says when no dictionary has the word', async () => {

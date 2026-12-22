@@ -14,7 +14,8 @@ import {
 } from '#/queries/vocabulary'
 import { ReviewBanner } from './review-banner'
 import { newSavedWord } from './types'
-import type { WordEntry, WordStatus } from './types'
+import type { SavedWord, WordEntry, WordStatus } from './types'
+import { ExploreBatch, savedBatchSize } from './explore-batch'
 import { WordListPicker } from './word-list-picker'
 import { WORD_LISTS, saveListId, savedListId } from './word-lists'
 import type { WordListId } from './word-lists'
@@ -24,6 +25,8 @@ import { WordRow } from './word-row'
 import { TABS, allWords, cleanQuery, groupsOf, searchWords } from './words'
 
 const PAGE = 50
+const VIEW_KEY = 'vocabulary-explore-view'
+const copyOf = (row: SavedWord | undefined) => row && { ...row }
 const NONE: WordEntry[] = []
 
 const EMPTY: Record<WordStatus, string> = {
@@ -43,10 +46,23 @@ export function VocabularyView() {
   const [text, setText] = useState('')
   const [limit, setLimit] = useState(PAGE)
   const [openWord, setOpenWord] = useState<string | null>(null)
+  /** Explore shows five words to sort at a time, or the whole list. */
+  const [inBatches, setInBatches] = useState(true)
+  const [batchSize, setBatchSize] = useState(5)
+  /** The words of the last batch as they were, to undo it. */
+  const [undo, setUndo] = useState<{
+    rows: { word: string; before: SavedWord | undefined; entry: WordEntry }[]
+    known: number
+    learn: number
+  } | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   // After the first render, as the server does not know it.
-  useEffect(() => setListId(savedListId()), [])
+  useEffect(() => {
+    setListId(savedListId())
+    setInBatches(localStorage.getItem(VIEW_KEY) !== 'list')
+    setBatchSize(savedBatchSize())
+  }, [])
 
   const query = cleanQuery(text)
   // Large, so only loaded for a search or when one of them is chosen.
@@ -125,6 +141,32 @@ export function VocabularyView() {
     dialogRef.current?.showModal()
   }
 
+  function sortBatch(known: WordEntry[], learn: WordEntry[]) {
+    const all = [...known, ...learn]
+    setUndo({
+      rows: all.map((entry) => ({
+        word: entry.word,
+        // A copy, as it is, whatever happens to the cached row.
+        before: copyOf(savedWords?.[entry.word]),
+        entry,
+      })),
+      known: known.length,
+      learn: learn.length,
+    })
+    for (const entry of known) mark(entry, 'known')
+    for (const entry of learn) mark(entry, 'learning')
+  }
+
+  function undoBatch() {
+    if (!undo) return
+    for (const { word, before, entry } of undo.rows) {
+      const row = savedWords?.[word] ?? newSavedWord(entry, 'unmarked')
+      // A row that was there keeps everything it had; a new one goes back to unsorted.
+      save.mutate(before ?? { ...row, status: 'unmarked' })
+    }
+    setUndo(null)
+  }
+
   function mark(entry: WordEntry, status: WordStatus) {
     save.mutate({
       ...(savedWords?.[entry.word] ?? newSavedWord(entry, status)),
@@ -194,31 +236,72 @@ export function VocabularyView() {
             known
           </p>
         )}
-        <ul className="divide-y divide-base-200">
-          {matches.slice(0, limit).map((entry) => (
-            <WordRow
-              key={entry.word}
-              entry={entry}
-              status={statusOf(entry.word)}
-              progress={
-                tab === 'learning' && !query
-                  ? progressOf(savedWords[entry.word] ?? { interval_days: 0 })
-                  : undefined
-              }
-              onOpen={() => open(entry.word)}
-              onMark={(status) => mark(entry, status)}
-            />
-          ))}
-        </ul>
-        {matches.length > limit && (
-          <button
-            type="button"
-            onClick={() => setLimit(limit + PAGE)}
-            className="btn btn-ghost btn-sm btn-block mt-2"
+        {!query && tab === 'unmarked' && (
+          <div
+            role="group"
+            aria-label="How to explore"
+            className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-base-200 p-1 text-sm"
           >
-            Show more
-          </button>
+            {[
+              { batches: true, label: 'In batches' },
+              { batches: false, label: 'Whole list' },
+            ].map(({ batches, label }) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={inBatches === batches}
+                onClick={() => {
+                  setInBatches(batches)
+                  localStorage.setItem(VIEW_KEY, batches ? 'batches' : 'list')
+                }}
+                className={`cursor-pointer rounded-lg py-1.5 font-medium transition-all duration-200 ${
+                  inBatches === batches
+                    ? 'bg-base-100 text-base-content shadow-xs'
+                    : 'text-base-content/70'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         )}
+        {!query && tab === 'unmarked' && inBatches ? (
+          <ExploreBatch
+            entries={matches}
+            size={batchSize}
+            onResize={setBatchSize}
+            onDone={sortBatch}
+            lastBatch={undo}
+            onUndo={undoBatch}
+          />
+        ) : (
+          <ul className="divide-y divide-base-200">
+            {matches.slice(0, limit).map((entry) => (
+              <WordRow
+                key={entry.word}
+                entry={entry}
+                status={statusOf(entry.word)}
+                progress={
+                  tab === 'learning' && !query
+                    ? progressOf(savedWords[entry.word] ?? { interval_days: 0 })
+                    : undefined
+                }
+                onOpen={() => open(entry.word)}
+                onMark={(status) => mark(entry, status)}
+              />
+            ))}
+          </ul>
+        )}
+        {!(tab === 'unmarked' && inBatches && !query) &&
+          matches.length > limit && (
+            <button
+              type="button"
+              onClick={() => setLimit(limit + PAGE)}
+              className="btn btn-ghost btn-sm btn-block mt-2"
+            >
+              Show more
+            </button>
+          )}
       </>
     )
   }
