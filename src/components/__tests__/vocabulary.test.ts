@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest'
 
+import { checkAnswer } from '../vocabulary/check-answer'
 import { hideWord } from '../vocabulary/hide-word'
 import { nextDue, reviewQueue } from '../vocabulary/review-queue'
-import { formatWait, nextInterval, review } from '../vocabulary/schedule'
+import {
+  KNOWN_DAYS,
+  formatWait,
+  nextInterval,
+  progressOf,
+  review,
+} from '../vocabulary/schedule'
 import { newSavedWord } from '../vocabulary/types'
 import type { SavedWord } from '../vocabulary/types'
 import otherLists from '../vocabulary/other-lists.json'
+import thaiMeanings from '../vocabulary/thai-meanings.json'
 import wordList from '../vocabulary/word-list.json'
 import { WORD_LISTS } from '../vocabulary/word-lists'
 import {
@@ -79,6 +87,18 @@ describe('schedule', () => {
   it('does not hold a wrong first answer against a card', () => {
     const next = review(card('a'), 'again', now)
     expect(next).toMatchObject({ interval_days: 0, ease: 2.5, lapses: 0 })
+  })
+
+  it('reaches Known on the fourth good answer', () => {
+    let progress: SavedWord = card('a')
+    const known: boolean[] = []
+    for (let i = 0; i < 4; i++) {
+      progress = { ...progress, ...review(progress, 'good', now) }
+      known.push(progress.interval_days >= KNOWN_DAYS)
+    }
+    expect(known).toEqual([false, false, false, true])
+    expect(progressOf({ interval_days: 8 })).toBeCloseTo(8 / 21)
+    expect(progressOf({ interval_days: 400 })).toBe(1)
   })
 
   it('never lets the ease fall below its floor', () => {
@@ -176,6 +196,22 @@ describe('word list', () => {
         .flat()
         .filter((word) => !main.has(word) && !meanings[word]),
     ).toEqual([])
+  })
+
+  it('has a Thai meaning, in Thai, for every word and no other', () => {
+    const words = new Set([
+      ...wordList.map(([word]) => word),
+      ...Object.values(otherLists.lists).flat(),
+    ])
+    const thai: Partial<Record<string, string>> = thaiMeanings
+    expect(
+      [...words].filter((word) => !thai[word]?.match(/[\u0E00-\u0E7F]/)),
+    ).toEqual([])
+    expect(Object.keys(thai).filter((word) => !words.has(word))).toEqual([])
+    // A user's own wording may be 500; these are kept short.
+    expect(Object.values(thai).filter((t) => (t?.length ?? 0) > 120)).toEqual(
+      [],
+    )
   })
 
   it('shows each word once, with the user’s own before the other lists', () => {
@@ -290,5 +326,20 @@ describe('toWikimediaPictures', () => {
       '6.jpg',
     ])
     expect(pictures[0].wikimedia?.author).toBe('unknown author')
+  })
+})
+
+describe('checkAnswer', () => {
+  it.each([
+    ['harvest', 'harvest', 'right'],
+    ['  Harvest ', 'harvest', 'right'],
+    ['harvst', 'harvest', 'close'],
+    ['harvesst', 'harvest', 'close'],
+    ['hravest', 'harvest', 'wrong'],
+    ['cat', 'car', 'wrong'],
+    ['', 'harvest', 'wrong'],
+    ['blood  pressure', 'blood pressure', 'right'],
+  ] as const)('%j for %j is %s', (typed, word, expected) => {
+    expect(checkAnswer(typed, word)).toBe(expected)
   })
 })

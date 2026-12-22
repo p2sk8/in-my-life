@@ -40,10 +40,13 @@ const meanings = new Map(
     .map(([word, meaning]) => [word.toLowerCase(), meaning]),
 )
 
-// The one word the list gives no meaning for.
-if (!meanings.get('email')) {
-  meanings.set('email', 'a message sent from one computer or phone to another')
+// Where the list has no meaning, or a wrong one.
+const FIXES = {
+  email: 'a message sent from one computer or phone to another',
+  software: 'the programs that a computer or phone runs',
+  trial: 'a hearing of a case in court; a test of how well something works',
 }
+for (const [word, meaning] of Object.entries(FIXES)) meanings.set(word, meaning)
 
 const pictures = new Map()
 for (const line of readFileSync(

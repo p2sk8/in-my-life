@@ -2,3 +2,4 @@ package-lock.json
 pnpm-lock.yaml
 yarn.lock
 src/components/vocabulary/other-lists.json
+src/components/vocabulary/thai-meanings.json

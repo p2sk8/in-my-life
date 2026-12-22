@@ -1,6 +1,9 @@
 # Meanings, written for this app, for words of the other lists that their files
 # do not explain. Each fits the list the word is on. Read by
-# build-other-lists.mjs.
+# build-other-lists.mjs. Also fixes a few that the files get wrong.
+distribution=the way something is shared out or spread over an area; getting goods to shops
+sponsorship=money given by a company to support an event, team or person
+quarterly=happening every three months
 monday=the day after Sunday and before Tuesday
 tuesday=the day after Monday and before Wednesday
 wednesday=the day after Tuesday and before Thursday

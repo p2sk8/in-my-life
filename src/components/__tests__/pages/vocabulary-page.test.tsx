@@ -5,7 +5,7 @@ import type { ComponentType, ReactNode } from 'react'
 import type * as Router from '@tanstack/react-router'
 
 import { Route as ListRoute } from '../../../routes/vocabulary-builder/index'
-import { Route as ReviewRoute } from '../../../routes/vocabulary-builder/review'
+import { ReviewPage as Review } from '../../vocabulary/review-session'
 import { newSavedWord } from '../../vocabulary/types'
 import type { SavedWord, WordPicture } from '../../vocabulary/types'
 import wordList from '../../vocabulary/word-list.json'
@@ -33,7 +33,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
 const db = createFakeSupabase()
 fake.client = db
 const ListPage = ListRoute.options.component as ComponentType
-const ReviewPage = ReviewRoute.options.component as ComponentType
+const ReviewPage = () => <Review />
+const PracticePage = () => <Review mode="practice" />
 
 const picture = (n: number): WordPicture => ({
   url: `https://images.unsplash.com/${n}`,
@@ -103,6 +104,7 @@ beforeEach(() => {
   db.reset()
   db.tables.vocabulary_words = []
   localStorage.clear()
+  vi.unstubAllGlobals()
   unsplash.searchPictures.mockReset().mockResolvedValue([])
   unsplash.reportPictureUse.mockReset().mockResolvedValue(undefined)
   vi.stubGlobal('fetch', (url: string) =>
@@ -169,7 +171,7 @@ describe('Vocabulary list', () => {
 
     await openExplore()
     expect(screen.getByText(/You have sorted all of these/)).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: '101–300' }))
+    await user.click(screen.getByRole('button', { name: /^101–300/ }))
     expect(await markGroup(wordList[100][0])).toBeInTheDocument()
     // By label and text, as finding 200 rows by role takes many seconds.
     const marks = () => screen.queryAllByLabelText(/^Mark /)
@@ -225,6 +227,8 @@ describe('Vocabulary list', () => {
       await within(dialog).findByText('Cut stalks left in a field.'),
     ).toBeInTheDocument()
     expect(within(dialog).getByText('/ˈstʌbəl/')).toBeInTheDocument()
+    // Not on the lists, so no Thai until the user writes some.
+    expect(within(dialog).queryByText(/[\u0E00-\u0E7F]/)).toBeNull()
     expect(await within(dialog).findByAltText('Picture 1')).toBeInTheDocument()
 
     await user.click(within(dialog).getByRole('button', { name: 'Learn' }))
@@ -336,13 +340,16 @@ describe('Vocabulary list', () => {
     await openExplore()
     await user.click(screen.getByRole('button', { name: 'Word list: General' }))
     await user.click(
-      screen.getByRole('button', { name: /^Bible.*1,000 words$/ }),
+      screen.getByRole('button', { name: /^Bible.*\/1,000 sorted$/ }),
     )
     const marks = within(await markGroup('priest'))
     expect(
       screen.getByRole('button', { name: /^Explore 1,000$/ }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '501–1000' })).toBeVisible()
+    expect(screen.getByRole('button', { name: /^501–1000/ })).toBeVisible()
+    expect(
+      screen.getByRole('button', { name: 'First 100 0/100' }),
+    ).toBeInTheDocument()
 
     await user.click(marks.getByRole('button', { name: 'Learn' }))
     await waitFor(() =>
@@ -355,6 +362,14 @@ describe('Vocabulary list', () => {
       screen.getByRole('button', { name: /^Explore 999$/ }),
     ).toBeInTheDocument()
     expect(localStorage.getItem('vocabulary-list')).toBe('bible')
+    expect(
+      await screen.findByRole('button', { name: 'First 100 1/100' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/^1 of 1,000 sorted/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Word list: Bible' }))
+    expect(
+      screen.getByRole('button', { name: /^Bible.*1\/1,000 sorted$/ }),
+    ).toBeInTheDocument()
   })
 
   it('takes a pasted link once it proves to be a picture', async () => {
@@ -400,6 +415,68 @@ describe('Vocabulary list', () => {
     expect(unsplash.searchPictures).not.toHaveBeenCalledWith({
       data: expect.stringContaining('example'),
     })
+  })
+
+  it('reads the word aloud, and keeps the user’s Thai meaning', async () => {
+    const user = userEvent.setup()
+    const speak = vi.fn()
+    vi.stubGlobal('speechSynthesis', {
+      speak,
+      cancel: vi.fn(),
+      getVoices: () => [{ lang: 'en-GB' }, { lang: 'en-US', name: 'US' }],
+    })
+    vi.stubGlobal(
+      'SpeechSynthesisUtterance',
+      class {
+        lang = ''
+        rate = 1
+        voice: unknown = null
+        constructor(public text: string) {}
+      },
+    )
+    db.tables.vocabulary_words = [learning('be', 'to exist')]
+    renderPage(ListPage)
+    await user.click(
+      await screen.findByRole(
+        'button',
+        { name: /^be\s?#/ },
+        { timeout: 15_000 },
+      ),
+    )
+    await user.click(screen.getByRole('button', { name: 'Say “be”' }))
+    expect(speak).toHaveBeenCalledWith(
+      expect.objectContaining({
+        text: 'be',
+        lang: 'en-US',
+        voice: { lang: 'en-US', name: 'US' },
+      }),
+    )
+
+    // The app's own Thai, until the user writes theirs.
+    expect(await screen.findByText('เป็น; อยู่; คือ')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Edit Thai meaning' }))
+    const box = screen.getByRole('textbox', { name: 'Thai meaning' })
+    await user.clear(box)
+    await user.type(box, ' เป็น {Enter}')
+    await waitFor(() => expect(savedRow('be')?.thai).toBe('เป็น'))
+    expect(screen.getByText('เป็น')).toBeInTheDocument()
+  })
+
+  it('has no speak button where the browser cannot speak', async () => {
+    vi.stubGlobal('speechSynthesis', undefined)
+    Reflect.deleteProperty(window, 'speechSynthesis')
+    db.tables.vocabulary_words = [learning('be', 'to exist')]
+    renderPage(ListPage)
+    await userEvent
+      .setup()
+      .click(
+        await screen.findByRole(
+          'button',
+          { name: /^be\s?#/ },
+          { timeout: 15_000 },
+        ),
+      )
+    expect(screen.queryByRole('button', { name: /^Say/ })).toBeNull()
   })
 
   it('says when no dictionary has the word', async () => {
@@ -494,6 +571,134 @@ describe('Review', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       "Couldn't save that answer.",
     )
+  })
+
+  it('suggests a rating from the typed word, and remembers typing', async () => {
+    const user = userEvent.setup()
+    db.tables.vocabulary_words = [
+      learning('harvest', 'to harvest crops'),
+      learning('river', 'a river is a large stream'),
+      learning('be', 'to be alive'),
+    ]
+    renderPage(ReviewPage)
+    await user.click(
+      await screen.findByRole(
+        'checkbox',
+        { name: 'Type the word' },
+        { timeout: 15_000 },
+      ),
+    )
+    expect(localStorage.getItem('vocabulary-typing')).toBe('on')
+
+    // Typed answer, and the rating it should suggest, by the card's meaning.
+    const cases = [
+      { front: 'to ____ crops', typed: 'Harvst', suggested: /^Hard/ },
+      { front: 'a ____ is a large stream', typed: 'lake', suggested: /^Again/ },
+      { front: 'to ____ alive', typed: ' be ', suggested: /^Good/ },
+    ]
+    for (const _ of cases) {
+      const box = await screen.findByRole('textbox', { name: 'Type the word' })
+      const front = screen.getByText(/____/).textContent
+      const card = cases.find((c) => c.front === front)
+      expect(card).toBeDefined()
+      await user.type(box, `${card?.typed}{Enter}`)
+      expect(
+        screen.getByRole('button', { name: /\(suggested\)/ }),
+      ).toHaveAccessibleName(expect.stringMatching(card?.suggested ?? ''))
+      await rate(/^Good/)
+    }
+    expect(await screen.findByText('All done')).toBeInTheDocument()
+  })
+
+  it('practices every learning word without saving', async () => {
+    const user = userEvent.setup()
+    const words = [
+      learning('run', 'to run fast', { due_at: '2099-01-01T00:00:00Z' }),
+      learning('be', 'to exist', { due_at: '2099-01-01T00:00:00Z' }),
+      learning('the', 'used to refer', { status: 'known' }),
+    ]
+    db.tables.vocabulary_words = words.map((row) => ({ ...row }))
+    renderPage(PracticePage)
+    const seen: string[] = []
+    for (let i = 0; i < 3; i++) {
+      await show()
+      const word = String(screen.getByRole('heading', { level: 2 }).textContent)
+      seen.push(word)
+      expect(screen.queryByText(/days?$/)).toBeNull()
+      // The first card is asked again at the end.
+      await user.click(
+        screen.getByRole('button', { name: i === 0 ? /^Again/ : /^Got it/ }),
+      )
+    }
+    expect(seen[2]).toBe(seen[0])
+    expect([...seen].sort()).toEqual([seen[0], 'be', 'run'].sort())
+    expect(await screen.findByText('All done')).toBeInTheDocument()
+    expect(screen.getByText('3 answers, 1 to try again.')).toBeInTheDocument()
+    expect(db.tables.vocabulary_words).toEqual(words)
+  })
+
+  it('moves a word to Known once its wait reaches three weeks', async () => {
+    const user = userEvent.setup()
+    const due = { due_at: '2026-01-01T00:00:00Z', reviews: 3 }
+    db.tables.vocabulary_words = [
+      learning('run', 'to run fast', { ...due, interval_days: 10 }),
+      learning('be', 'to be alive', { ...due, interval_days: 5 }),
+    ]
+    renderPage(ReviewPage)
+    for (let i = 0; i < 2; i++) {
+      await show()
+      const word = String(screen.getByRole('heading', { level: 2 }).textContent)
+      expect(screen.getByRole('progressbar')).toHaveAttribute(
+        'aria-valuenow',
+        word === 'run' ? '48' : '24',
+      )
+      // Good waits 25 days for "run", but 13 for "be".
+      await user.click(
+        screen.getByRole('button', {
+          name: word === 'run' ? /^Good Known/ : /^Good 13 days/,
+        }),
+      )
+      if (word === 'run') {
+        expect(await screen.findByRole('status')).toHaveTextContent(
+          'run moved to Known.',
+        )
+      }
+    }
+    expect(
+      await screen.findByText('2 answers, 0 to try again, 1 moved to Known.'),
+    ).toBeInTheDocument()
+    await waitFor(() =>
+      expect(savedRow('run')).toMatchObject({
+        status: 'known',
+        interval_days: 25,
+        reviews: 4,
+      }),
+    )
+    expect(savedRow('be')).toMatchObject({
+      status: 'learning',
+      interval_days: 13,
+    })
+  })
+
+  it('shows how far each learning word is toward Known', async () => {
+    db.tables.vocabulary_words = [
+      learning('run', 'to run fast', { interval_days: 21 }),
+      learning('be', 'to be alive', { interval_days: 0 }),
+    ]
+    renderPage(ListPage)
+    expect(await markGroup('run')).toBeInTheDocument()
+    expect(
+      screen
+        .getAllByRole('progressbar', { name: 'Toward Known' })
+        .map((bar) => bar.getAttribute('aria-valuenow')),
+    ).toEqual(['0', '100'])
+  })
+
+  it('says when there is nothing to practice', async () => {
+    renderPage(PracticePage)
+    expect(
+      await screen.findByText('Nothing to practice', {}, { timeout: 15_000 }),
+    ).toBeInTheDocument()
   })
 
   it('says when there is nothing to review', async () => {

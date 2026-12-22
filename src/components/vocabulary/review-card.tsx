@@ -2,9 +2,20 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
 import { dictionaryQueryOptions } from '#/queries/dictionary'
+import { checkAnswer } from './check-answer'
+import type { AnswerCheck } from './check-answer'
 import { hideWord } from './hide-word'
-import { RATINGS, formatWait, nextInterval } from './schedule'
+import { ProgressBar } from './progress-bar'
+import {
+  KNOWN_DAYS,
+  RATINGS,
+  formatWait,
+  nextInterval,
+  progressOf,
+} from './schedule'
 import type { Rating } from './schedule'
+import { SpeakButton } from './speak-button'
+import { ThaiMeaning } from './thai-meaning'
 import type { SavedWord, WordPicture } from './types'
 import { useWordPictures } from './use-word-pictures'
 import { WordPictures } from './word-pictures'
@@ -20,19 +31,45 @@ const RATING_STYLES: Record<Rating, { label: string; className: string }> = {
   easy: { label: 'Easy', className: 'tint-info/15 tint-border-info/30' },
 }
 
+/** Practice does not touch the schedule, so it has two simpler answers. */
+const PRACTICE: { rating: Rating; label: string }[] = [
+  { rating: 'again', label: 'Again' },
+  { rating: 'good', label: 'Got it' },
+]
+
+const SUGGESTED: Record<AnswerCheck, Rating> = {
+  right: 'good',
+  close: 'hard',
+  wrong: 'again',
+}
+
 interface ReviewCardProps {
   card: SavedWord
   /** What to search for when the card has no picture yet. */
   scene: string | null
+  mode: 'review' | 'practice'
+  /** The front asks for the word to be typed. */
+  typing: boolean
   /** With the first picture, so that a new one can be saved. */
   onAnswer: (rating: Rating, picture: WordPicture | null) => void
 }
 
-export function ReviewCard({ card, scene, onAnswer }: ReviewCardProps) {
+export function ReviewCard({
+  card,
+  scene,
+  mode,
+  typing,
+  onAnswer,
+}: ReviewCardProps) {
   const [isFlipped, setIsFlipped] = useState(false)
+  const [typed, setTyped] = useState('')
+  const [result, setResult] = useState<AnswerCheck | null>(null)
   const { main, pictures, isLoading } = useWordPictures(scene, card.image)
   // Asked for early, to be there when the card is turned.
   const { data: details } = useQuery(dictionaryQueryOptions(card.word))
+  const suggested =
+    result &&
+    (mode === 'practice' && result !== 'wrong' ? 'good' : SUGGESTED[result])
 
   return (
     <div className="space-y-4">
@@ -51,9 +88,13 @@ export function ReviewCard({ card, scene, onAnswer }: ReviewCardProps) {
         >
           {isFlipped && (
             <>
-              <h2 className="font-display text-3xl break-words">
-                {showWord(card.word)}
-              </h2>
+              {result && <ResultLine result={result} typed={typed} />}
+              <div className="flex items-center gap-1">
+                <h2 className="font-display text-3xl break-words">
+                  {showWord(card.word)}
+                </h2>
+                <SpeakButton word={card.word} />
+              </div>
               {details?.phonetic && (
                 <p className="text-sm text-base-content/60">
                   {details.phonetic}
@@ -64,6 +105,10 @@ export function ReviewCard({ card, scene, onAnswer }: ReviewCardProps) {
           <p className="text-lg text-base-content">
             {isFlipped ? card.meaning : hideWord(card.meaning, card.word)}
           </p>
+          {isFlipped && <ThaiMeaning word={card.word} saved={card} />}
+          {isFlipped && card.status === 'learning' && (
+            <ProgressBar value={progressOf(card)} className="mt-2 w-40" />
+          )}
         </div>
       </section>
 
@@ -71,25 +116,64 @@ export function ReviewCard({ card, scene, onAnswer }: ReviewCardProps) {
         <div
           role="group"
           aria-label="How well did you remember it?"
-          className="grid grid-cols-4 gap-2"
+          className={`grid gap-2 ${mode === 'practice' ? 'grid-cols-2' : 'grid-cols-4'}`}
         >
-          {RATINGS.map((rating) => {
-            const { label, className } = RATING_STYLES[rating]
-            return (
-              <button
-                key={rating}
-                type="button"
-                onClick={() => onAnswer(rating, main)}
-                className={`cursor-pointer rounded-xl border py-2.5 text-sm font-semibold text-base-content transition-all duration-200 active:scale-95 ${className}`}
-              >
-                {label}{' '}
+          {(mode === 'practice'
+            ? PRACTICE
+            : RATINGS.map((rating) => ({
+                rating,
+                label: RATING_STYLES[rating].label,
+              }))
+          ).map(({ rating, label }) => (
+            <button
+              key={rating}
+              type="button"
+              onClick={() => onAnswer(rating, main)}
+              className={`cursor-pointer rounded-xl border py-2.5 text-sm font-semibold text-base-content transition-all duration-200 active:scale-95 ${RATING_STYLES[rating].className} ${
+                rating === suggested
+                  ? 'ring-2 ring-primary ring-offset-2 ring-offset-base-100'
+                  : ''
+              }`}
+            >
+              {label}{' '}
+              {mode === 'review' && (
                 <span className="block text-xs font-normal text-base-content/80">
-                  {formatWait(nextInterval(card, rating))}
+                  {nextInterval(card, rating) >= KNOWN_DAYS
+                    ? 'Known'
+                    : formatWait(nextInterval(card, rating))}
                 </span>
-              </button>
-            )
-          })}
+              )}
+              {rating === suggested && (
+                <span className="sr-only"> (suggested)</span>
+              )}
+            </button>
+          ))}
         </div>
+      ) : typing ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            setResult(checkAnswer(typed, card.word))
+            setIsFlipped(true)
+          }}
+          className="flex gap-2"
+        >
+          <input
+            aria-label="Type the word"
+            placeholder="Type the word"
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            autoFocus
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            className="input h-14 min-w-0 flex-1 rounded-xl text-lg"
+          />
+          <button type="submit" className="btn btn-primary h-14 px-6">
+            Check
+          </button>
+        </form>
       ) : (
         <button
           type="button"
@@ -100,5 +184,32 @@ export function ReviewCard({ card, scene, onAnswer }: ReviewCardProps) {
         </button>
       )}
     </div>
+  )
+}
+
+function ResultLine({ result, typed }: { result: AnswerCheck; typed: string }) {
+  if (result === 'right') {
+    return (
+      <p className="text-sm font-semibold text-[light-dark(var(--color-green-600),var(--color-green-400))]">
+        Right
+      </p>
+    )
+  }
+  return (
+    <p
+      className={`text-sm font-semibold ${
+        result === 'close'
+          ? 'text-[light-dark(var(--color-amber-600),var(--color-amber-400))]'
+          : 'text-[light-dark(var(--color-red-600),var(--color-red-400))]'
+      }`}
+    >
+      {result === 'close' ? 'Almost' : 'Not quite'}
+      {typed.trim() && (
+        <span className="font-normal text-base-content/70">
+          {' '}
+          · you typed “{typed.trim()}”
+        </span>
+      )}
+    </p>
   )
 }

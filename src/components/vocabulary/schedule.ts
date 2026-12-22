@@ -56,6 +56,17 @@ export function review(card: Progress, rating: Rating, now: Date): Progress {
   }
 }
 
+/**
+ * A word is known once it was recalled over three weeks: its next wait is this
+ * long. Anki calls such cards mature.
+ */
+export const KNOWN_DAYS = 21
+
+/** How far a learning word is toward known, from 0 to 1. */
+export const progressOf = ({
+  interval_days,
+}: Pick<Progress, 'interval_days'>) => Math.min(1, interval_days / KNOWN_DAYS)
+
 export function formatWait(days: number): string {
   if (days === 0) return '1 min'
   if (days >= MAX_DAYS) return '1 year'

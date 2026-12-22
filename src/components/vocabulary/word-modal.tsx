@@ -17,6 +17,8 @@ import type {
   WordStatus,
 } from './types'
 import { useWordPictures } from './use-word-pictures'
+import { SpeakButton } from './speak-button'
+import { ThaiMeaning } from './thai-meaning'
 import { WordPictures } from './word-pictures'
 import { showWord } from './words'
 
@@ -78,7 +80,10 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
               .join(' · ')}
           </p>
         </div>
-        <Modal.Close />
+        <div className="flex items-center gap-1">
+          {!isMissing && <SpeakButton word={word} />}
+          <Modal.Close />
+        </div>
       </Modal.Header>
       <Modal.Body className="space-y-4">
         {isMissing ? (
@@ -105,6 +110,7 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
               )}
             </div>
             {entry?.meaning && <p className="text-base">{entry.meaning}</p>}
+            <ThaiMeaning word={word} saved={saved} editable />
             <MarkButtons
               word={word}
               status={status}

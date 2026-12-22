@@ -19,6 +19,7 @@ import { WordListPicker } from './word-list-picker'
 import { WORD_LISTS, saveListId, savedListId } from './word-lists'
 import type { WordListId } from './word-lists'
 import { WordDetails } from './word-modal'
+import { progressOf } from './schedule'
 import { WordRow } from './word-row'
 import { TABS, allWords, cleanQuery, groupsOf, searchWords } from './words'
 
@@ -51,7 +52,8 @@ export function VocabularyView() {
   // Large, so only loaded for a search or when one of them is chosen.
   const others = useQuery({
     ...otherListsQueryOptions,
-    enabled: listId !== 'general' || query !== '',
+    // In Explore too, to count what was sorted in each list.
+    enabled: listId !== 'general' || query !== '' || tab === 'unmarked',
   })
 
   const savedWords = saved.data
@@ -83,6 +85,23 @@ export function VocabularyView() {
       return entry ? [{ ...entry, rank: isRanked ? i + 1 : null }] : []
     })
   }, [listId, list.data, others.data, words, isRanked])
+  const isSorted = (word: string) => statusOf(word) !== 'unmarked'
+  /** Words already marked Known or Learn, in each list. */
+  const sortedByList = useMemo(() => {
+    if (!list.data || !savedWords || !others.data) return undefined
+    const marked = (word: string) =>
+      savedWords[word]?.status !== undefined &&
+      savedWords[word].status !== 'unmarked'
+    return Object.fromEntries(
+      WORD_LISTS.map(({ id }) => [
+        id,
+        (id === 'general'
+          ? list.data.map(({ word }) => word)
+          : others.data.lists[id]
+        ).filter(marked).length,
+      ]),
+    ) as Record<WordListId, number>
+  }, [list.data, savedWords, others.data])
   counts.unmarked = explored.filter(
     ({ word }) => statusOf(word) === 'unmarked',
   ).length
@@ -165,12 +184,27 @@ export function VocabularyView() {
             )}
           </div>
         )}
+        {!query && tab === 'unmarked' && (
+          <p className="mt-2 text-xs tabular-nums text-base-content/70">
+            {(current.size - counts.unmarked).toLocaleString('en-US')} of{' '}
+            {current.size.toLocaleString('en-US')} sorted ·{' '}
+            {explored
+              .filter(({ word }) => statusOf(word) === 'known')
+              .length.toLocaleString('en-US')}{' '}
+            known
+          </p>
+        )}
         <ul className="divide-y divide-base-200">
           {matches.slice(0, limit).map((entry) => (
             <WordRow
               key={entry.word}
               entry={entry}
               status={statusOf(entry.word)}
+              progress={
+                tab === 'learning' && !query
+                  ? progressOf(savedWords[entry.word] ?? { interval_days: 0 })
+                  : undefined
+              }
               onOpen={() => open(entry.word)}
               onMark={(status) => mark(entry, status)}
             />
@@ -259,6 +293,7 @@ export function VocabularyView() {
         {!query && tab === 'unmarked' && (
           <WordListPicker
             listId={listId}
+            sorted={sortedByList}
             onSelect={(id) => {
               setListId(id)
               saveListId(id)
@@ -283,7 +318,7 @@ export function VocabularyView() {
                   setGroupIndex(i)
                   setLimit(PAGE)
                 }}
-                className={`btn btn-sm rounded-xl px-1 font-medium tabular-nums shadow-none ${
+                className={`btn btn-sm h-auto flex-col gap-0 rounded-xl px-1 py-1 font-medium tabular-nums shadow-none ${
                   i === groupIndex
                     ? 'tint-border-primary/40 tint-primary/15 text-base-content'
                     : 'border-base-300 bg-base-100 text-base-content/70'
@@ -291,7 +326,15 @@ export function VocabularyView() {
               >
                 {value.from === 1
                   ? `First ${value.to}`
-                  : `${value.from}–${value.to}`}
+                  : `${value.from}–${value.to}`}{' '}
+                <span className="text-xs font-normal text-base-content/70">
+                  {
+                    explored
+                      .slice(value.from - 1, value.to)
+                      .filter(({ word }) => isSorted(word)).length
+                  }
+                  /{value.to - value.from + 1}
+                </span>
               </button>
             ))}
           </div>

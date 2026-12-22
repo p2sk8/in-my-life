@@ -3117,7 +3117,11 @@
     "hard transparent material used for making windows",
     "glass window pane"
   ],
-  ["trial", "concerning or used in a trial", "courtroom trial"],
+  [
+    "trial",
+    "a hearing of a case in court; a test of how well something works",
+    "courtroom trial"
+  ],
   [
     "stress",
     "to be in a state of mental tension due to problems",
@@ -3291,7 +3295,7 @@
   ["alternative", "other choices", "fork in the road"],
   [
     "software",
-    "market for software is expected to expand",
+    "the programs that a computer or phone runs",
     "software code screen"
   ],
   ["pair", "two of the same thing (e.g., socks)", "pair of socks"],

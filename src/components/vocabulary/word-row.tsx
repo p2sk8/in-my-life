@@ -1,15 +1,24 @@
 import { MarkButtons } from './mark-buttons'
+import { ProgressBar } from './progress-bar'
 import type { WordEntry, WordStatus } from './types'
 import { showWord } from './words'
 
 interface WordRowProps {
   entry: WordEntry
   status: WordStatus
+  /** Toward known, for learning words. */
+  progress?: number
   onOpen: () => void
   onMark: (status: WordStatus) => void
 }
 
-export function WordRow({ entry, status, onOpen, onMark }: WordRowProps) {
+export function WordRow({
+  entry,
+  status,
+  progress,
+  onOpen,
+  onMark,
+}: WordRowProps) {
   return (
     <li className="flex items-center gap-3 py-2.5">
       <button
@@ -31,6 +40,9 @@ export function WordRow({ entry, status, onOpen, onMark }: WordRowProps) {
         <span className="line-clamp-2 text-xs text-base-content/70 md:text-sm">
           {entry.meaning}
         </span>
+        {progress !== undefined && (
+          <ProgressBar value={progress} className="mt-1.5 w-32" />
+        )}
       </button>
       <MarkButtons word={entry.word} status={status} onMark={onMark} />
     </li>

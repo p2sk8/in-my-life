@@ -48,6 +48,14 @@ export const otherListsQueryOptions = queryOptions({
   staleTime: Infinity,
 })
 
+/** Written for this app, for every word of the lists. Loaded when needed. */
+export const thaiMeaningsQueryOptions = queryOptions({
+  queryKey: ['thai-meanings'],
+  queryFn: async (): Promise<Partial<Record<string, string>>> =>
+    (await import('#/components/vocabulary/thai-meanings.json')).default,
+  staleTime: Infinity,
+})
+
 const queryKey = ['vocabulary-words']
 const PAGE_SIZE = 1000
 
@@ -60,7 +68,7 @@ export const savedWordsQueryOptions = queryOptions({
       const { data, error, count } = await supabase
         .from('vocabulary_words')
         .select(
-          'word, status, meaning, image, due_at, interval_days, ease, reviews, lapses',
+          'word, status, meaning, image, due_at, interval_days, ease, reviews, lapses, thai',
           { count: 'exact' },
         )
         .order('word')

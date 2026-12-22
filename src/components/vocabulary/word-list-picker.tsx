@@ -7,11 +7,17 @@ import type { WordListId } from './word-lists'
 
 interface WordListPickerProps {
   listId: WordListId
+  /** Words already marked in each list, once known. */
+  sorted?: Record<WordListId, number>
   onSelect: (id: WordListId) => void
 }
 
 /** Opens the lists in a modal, like the unit picker. */
-export function WordListPicker({ listId, onSelect }: WordListPickerProps) {
+export function WordListPicker({
+  listId,
+  sorted,
+  onSelect,
+}: WordListPickerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const current = WORD_LISTS.find(({ id }) => id === listId) ?? WORD_LISTS[0]
 
@@ -68,7 +74,9 @@ export function WordListPicker({ listId, onSelect }: WordListPickerProps) {
                 </span>
                 <span className="text-xs text-base-content/70">{about}</span>
                 <span className="text-xs tabular-nums text-base-content/70">
-                  {size.toLocaleString('en-US')} words
+                  {sorted
+                    ? `${sorted[id].toLocaleString('en-US')}/${size.toLocaleString('en-US')} sorted`
+                    : `${size.toLocaleString('en-US')} words`}
                 </span>
               </button>
             )

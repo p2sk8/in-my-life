@@ -16,6 +16,9 @@ export function ReviewBanner({ saved }: { saved: SavedWords }) {
 
   const count = reviewQueue(saved, now, () => 0).length
   const next = nextDue(saved)
+  const learning = Object.values(saved).filter(
+    (word) => word?.status === 'learning',
+  ).length
 
   return (
     <section className="flex items-center gap-4 rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5">
@@ -36,14 +39,26 @@ export function ReviewBanner({ saved }: { saved: SavedWords }) {
               : 'Tap Learn on a word to make a card.'}
         </p>
       </div>
-      {count > 0 && (
-        <Link
-          to="/vocabulary-builder/review"
-          className="btn btn-primary btn-sm md:btn-md"
-        >
-          Start
-        </Link>
-      )}
+      <div className="flex shrink-0 flex-col gap-1.5 md:flex-row">
+        {count > 0 && (
+          <Link
+            to="/vocabulary-builder/review"
+            className="btn btn-primary btn-sm md:btn-md"
+          >
+            Start
+          </Link>
+        )}
+        {learning > 0 && (
+          <Link
+            to="/vocabulary-builder/review"
+            search={{ mode: 'practice' }}
+            aria-label={`Practice all ${learning} learning words`}
+            className="btn btn-soft btn-primary btn-sm md:btn-md"
+          >
+            Practice
+          </Link>
+        )}
+      </div>
     </section>
   )
 }
