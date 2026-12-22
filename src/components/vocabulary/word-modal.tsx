@@ -43,7 +43,7 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
     main: shown,
     pictures,
     isLoading,
-  } = useWordPictures(scene, chosen ?? savedPicture)
+  } = useWordPictures(word, scene, chosen ?? savedPicture, !!chosen)
   const meaning = entry?.meaning || firstMeaning(dictionary.data)
   const status = saved?.status ?? 'unmarked'
   const isMissing = dictionary.data === null && !entry?.meaning
@@ -94,7 +94,12 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
         ) : (
           <>
             <div className="space-y-1">
-              <WordPictures pictures={pictures} isLoading={isLoading} />
+              <WordPictures
+                // Back to the first picture once another is chosen.
+                key={chosen?.url}
+                pictures={pictures}
+                isLoading={isLoading}
+              />
               {isChoosing ? (
                 <PictureChooser scene={scene ?? word} onChoose={choose} />
               ) : (

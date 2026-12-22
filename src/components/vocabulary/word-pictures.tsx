@@ -57,7 +57,8 @@ export function WordPictures({ pictures, isLoading, alt }: WordPicturesProps) {
               // Other sites need not know where their picture is shown.
               referrerPolicy={picture.unsplash ? undefined : 'no-referrer'}
               onError={() => setBroken((urls) => [...urls, picture.url])}
-              className="h-44 w-full rounded-xl bg-base-200 object-cover md:h-56"
+              // A cartoon is drawn whole, and its background fills the sides.
+              className={`h-44 w-full rounded-xl bg-base-200 md:h-56 ${picture.isCartoon ? 'object-fill' : 'object-cover'}`}
             />
             <Credit picture={picture} />
           </li>
@@ -109,7 +110,7 @@ export function WordPictures({ pictures, isLoading, alt }: WordPicturesProps) {
 }
 
 function Credit({
-  picture: { unsplash, wikimedia },
+  picture: { unsplash, wikimedia, isCartoon },
 }: {
   picture: WordPicture
 }) {
@@ -120,6 +121,7 @@ function Credit({
   )
   return (
     <p className="mt-1 h-4 truncate text-xs text-base-content/60">
+      {isCartoon && 'Drawn by Claude'}
       {unsplash && (
         <>
           Photo by {link(unsplash.photographer_url, unsplash.photographer)} on{' '}

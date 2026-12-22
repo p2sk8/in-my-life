@@ -66,7 +66,11 @@ export function ReviewCard({
   const [isFlipped, setIsFlipped] = useState(false)
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<AnswerCheck | null>(null)
-  const { main, pictures, isLoading } = useWordPictures(scene, card.image)
+  const { main, pictures, isLoading } = useWordPictures(
+    card.word,
+    scene,
+    card.image,
+  )
   // Asked for early, to be there when the card is turned.
   const { data: details } = useQuery(dictionaryQueryOptions(card.word))
   const suggested =

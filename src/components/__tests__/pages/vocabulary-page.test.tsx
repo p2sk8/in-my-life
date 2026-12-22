@@ -307,6 +307,19 @@ describe('Vocabulary list', () => {
     expect(screen.queryByRole('button', { name: /^Picture/ })).toBeNull()
   })
 
+  it('shows the cartoon of a word first, and saves the photo', async () => {
+    unsplash.searchPictures.mockResolvedValue([picture(1)])
+    db.tables.vocabulary_words = [learning('spite', 'a wish to hurt someone')]
+    renderPage(ReviewPage)
+
+    // The photos stay a swipe away, and the front does not say what it shows.
+    await screen.findByRole('button', { name: 'Picture 2 of 2' })
+    const [first, second] = screen.getAllByAltText('Hint for this word')
+    expect(first).toHaveAttribute('src', expect.stringContaining('spite'))
+    expect(second).toHaveAttribute('src', picture(1).url)
+    expect(screen.getByText('Drawn by Claude')).toBeInTheDocument()
+  })
+
   it('finds a second picture on Wikimedia and saves its link', async () => {
     const user = userEvent.setup()
     const answer = vi.fn((url: string) =>

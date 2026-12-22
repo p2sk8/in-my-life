@@ -13,6 +13,8 @@ export interface WordPicture {
     download_url: string
   }
   wikimedia?: { author: string; license: string; page_url: string }
+  /** Drawn for the app; never saved with a word. */
+  isCartoon?: true
 }
 
 /** A row of `vocabulary_words`: only words the user has marked have one. */
