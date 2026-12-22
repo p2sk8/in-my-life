@@ -1,3 +1,4 @@
+import { CartoonMark } from './cartoon-mark'
 import { MarkButtons } from './mark-buttons'
 import { ProgressBar } from './progress-bar'
 import type { WordEntry, WordStatus } from './types'
@@ -30,7 +31,8 @@ export function WordRow({
         <span className="flex items-baseline gap-2">
           <span className="truncate text-base font-semibold text-base-content">
             {showWord(entry.word)}
-          </span>
+          </span>{' '}
+          <CartoonMark word={entry.word} />
           {entry.rank !== null && (
             <span className="text-xs tabular-nums text-base-content/60">
               #{entry.rank}

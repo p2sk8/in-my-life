@@ -1,6 +1,7 @@
 import { Check, GraduationCap, Undo2 } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 
+import { CartoonMark } from './cartoon-mark'
 import type { WordEntry } from './types'
 import { showWord } from './words'
 
@@ -163,7 +164,8 @@ function Batch({
                   <span className="flex items-baseline gap-2">
                     <span className="truncate font-semibold text-base-content">
                       {showWord(entry.word)}
-                    </span>
+                    </span>{' '}
+                    <CartoonMark word={entry.word} />
                     {entry.rank !== null && (
                       <span className="text-xs tabular-nums text-base-content/60">
                         #{entry.rank}

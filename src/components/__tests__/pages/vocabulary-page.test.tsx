@@ -190,6 +190,18 @@ describe('Vocabulary list', () => {
     expect(screen.queryByText('Show more')).toBeNull()
   })
 
+  it('marks the words that have a cartoon', async () => {
+    db.tables.vocabulary_words = [
+      learning('spite', 'a wish to hurt someone'),
+      learning('be', 'to exist'),
+    ]
+    renderPage(ListPage)
+    const rowOf = async (word: string) =>
+      within((await markGroup(word)).closest('li') as HTMLElement)
+    expect((await rowOf('spite')).getByText('Has a cartoon')).toBeVisible()
+    expect((await rowOf('be')).queryByText('Has a cartoon')).toBeNull()
+  })
+
   it('leads a new user to explore', async () => {
     renderPage(ListPage)
     await userEvent
