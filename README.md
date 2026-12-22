@@ -70,16 +70,38 @@ cd in-my-life
 npm install
 ```
 
-Create `.env` (see prerequisites below):
+Create `.env` (git ignores it; see [Keys and services](#keys-and-services)):
 
 ```
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_KEY=your_publishable_key
+# Optional: pictures in the Vocabulary Builder
+UNSPLASH_ACCESS_KEY=your_unsplash_access_key
 ```
 
 ```bash
 npm run dev
 ```
+
+## Keys and services
+
+| Name | Needed for | Where it goes | Get it from |
+|------|------------|---------------|-------------|
+| `VITE_SUPABASE_URL` | Everything signed in | `.env`, and a GitHub repository secret | Supabase → Project Settings → API |
+| `VITE_SUPABASE_KEY` | Everything signed in (the publishable key, safe in the browser) | `.env`, and a GitHub repository secret | Supabase → Project Settings → API |
+| `UNSPLASH_ACCESS_KEY` | Vocabulary Builder photos (optional; without it, words show only Wikimedia photos or none) | `.env`, and a Cloudflare secret. Never with a `VITE_` prefix, which would publish it | [unsplash.com/developers](https://unsplash.com/developers): create an app and copy its Access Key. The demo key allows 50 requests an hour |
+| `CLOUDFLARE_API_TOKEN` | Deploying from GitHub | GitHub repository secret | Cloudflare → My Profile → API Tokens, with the "Edit Cloudflare Workers" template |
+| `CLOUDFLARE_ACCOUNT_ID` | Deploying from GitHub | GitHub repository secret | Cloudflare dashboard → Workers & Pages (right side) |
+
+`VITE_` values are built into the page, so they are set at build time (`.env` locally, GitHub secrets in the workflow), not as Cloudflare secrets. `UNSPLASH_ACCESS_KEY` is read by the server when it runs, so the deployed Worker needs it as a Cloudflare secret:
+
+```bash
+npx wrangler secret put UNSPLASH_ACCESS_KEY
+```
+
+Google sign-in needs a Google OAuth client ID and secret too; they go in Supabase, not in this app (see [Enable Google Auth](#4-enable-google-auth)).
+
+These services need no key: [freedictionaryapi.com](https://freedictionaryapi.com) (word meanings, 1,000 requests an hour), [Wikimedia Commons](https://commons.wikimedia.org) (second word photos, 200 requests a minute for each person) and [Frankfurter](https://frankfurter.dev) (exchange rates). The word lists and their English and Thai meanings ship with the app.
 
 ## Prerequisites — Supabase Setup
 
@@ -268,7 +290,7 @@ npm run build
 npx wrangler deploy
 ```
 
-For environment variables, use `npx wrangler secret put VITE_SUPABASE_URL` etc. (public vars can go in `wrangler.jsonc` under `vars`).
+For keys, see [Keys and services](#keys-and-services): `VITE_` values must be in `.env` when you build, and server secrets such as `UNSPLASH_ACCESS_KEY` are set with `npx wrangler secret put`.
 
 ## Scripts
 
