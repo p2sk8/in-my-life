@@ -6,6 +6,7 @@ import type { WidgetProps } from './registry'
 import { ErrorAlert } from '#/components/error-alert'
 import { getUpcoming, itemPaint } from './upcoming'
 import { parseLocalDate } from '#/components/expenses/types'
+import { useToday } from '#/hooks/use-today'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
 
 const SHOWN = { 1: 3, 2: 5 }
@@ -17,9 +18,10 @@ export function UpcomingWidget({ columns }: WidgetProps) {
     isLoadingError,
     refetch,
   } = useQuery(calendarEventsQueryOptions)
+  const today = useToday()
   const items = isPending
     ? []
-    : getUpcoming(events ?? [], new Date(), SHOWN[columns])
+    : getUpcoming(events ?? [], today, SHOWN[columns])
 
   return (
     <WidgetCard title="Upcoming" icon={Calendar} to="/calendar">

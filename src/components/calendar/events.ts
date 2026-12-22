@@ -95,7 +95,9 @@ export interface EventOccurrence {
   event: CalendarEvent
 }
 
-const daysBetween = (from: Date, to: Date) =>
+export const MAX_EVENT_DAYS = 365
+
+export const daysBetween = (from: Date, to: Date) =>
   Math.round((to.getTime() - from.getTime()) / 86_400_000)
 
 /**

@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { Receipt } from 'lucide-react'
-import { useMemo } from 'react'
 
 import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
 import { ErrorAlert } from '#/components/error-alert'
 import { formatCurrency, getMonthYear } from '#/components/expenses/types'
 import { useMonthlyExpenses, useMonthlyTotals } from '#/hooks/use-month-params'
+import { useToday } from '#/hooks/use-today'
 import { expensesQueryOptions } from '#/queries/expenses'
 
 export function MonthSummaryWidget({ columns }: WidgetProps) {
@@ -16,7 +16,7 @@ export function MonthSummaryWidget({ columns }: WidgetProps) {
     isLoadingError,
     refetch,
   } = useQuery(expensesQueryOptions)
-  const month = useMemo(() => new Date(), [])
+  const month = useToday()
   const monthly = useMonthlyExpenses(expenses, month)
   const { total, totalIncome, totalExpense, expenseBreakdown } =
     useMonthlyTotals(monthly)

@@ -114,6 +114,7 @@ src/
     use-add-expense.ts          # Save a transaction (tracker page + widget)
     use-delete-confirmation.ts  # Confirm-before-delete state
     use-media-query.ts
+    use-today.ts                # Today's date, moving on while the app stays open
     use-month-params.ts         # Month navigation + monthly filtering and totals
   lib/
     auth.ts                     # requireAuth(), redirectIfAuthenticated()
@@ -203,7 +204,7 @@ src/
 - **Loading**: `expensesQueryOptions` reads page by page, as Supabase caps the rows of one response
 - **Server dates**: never call `new Date()` at module level; Cloudflare Workers return 1970 there
 - **Tags**: Managed at `/expenses-tracker/tags`. Universal tags (`user_id` null) are read-only in the app and edited in Supabase; a tag has a provided icon or an image link
-- **Currency**: Thai Baht (฿) — `formatCurrency()` in `src/components/expenses/types.ts`
+- **Currency**: Thai Baht (฿) — `formatCurrency()` in `src/components/expenses/types.ts` rounds to whole baht, for totals; `formatAmount()` shows the satang of one transaction
 - **Categories**: Income (Salary, Freelance, Investment, Gift, Refund) + Expense (Food, Transport, Utilities, Entertainment, Shopping, Health, Necessities, Education, Other) — each with a distinct color + Lucide icon
 - **DayPicker**: Used in add/edit forms; styled per daisyUI theme via CSS custom properties
 - **Charts**: import them from `lazy-charts.tsx`, never directly: `recharts` is about 125 KB compressed and would make opening the page wait for it
@@ -248,7 +249,7 @@ src/
 - **Thai**: `scripts/thai-meanings.txt` has a Thai meaning, written for this app, for every list word; `scripts/build-thai.mjs` builds `thai-meanings.json`, loaded through `thaiMeaningsQueryOptions`. A user's own wording is saved in `vocabulary_words.thai` and wins
 - **Known by review**: an answer that sets the next wait to `KNOWN_DAYS` (21) or more moves the word to Known, keeping its history. `progressOf` (wait / 21) draws the progress bars on learning words and cards. Practice never moves a word
 - **Notes**: `vocabulary_words.note`, up to 1,000 characters, edited in the word view (`word-note.tsx`) and shown on the card back. A note on an unmarked word saves a row with status `unmarked`
-- **Explore in batches**: by default Explore shows a batch of unsorted words, 5 or any size from 1 to 25 (`localStorage` key `vocabulary-batch-size`; `explore-batch.tsx`); tapped ones go to Learning, the rest to Known, with one Undo. "Whole list" shows the old rows; the choice is in `localStorage` key `vocabulary-explore-view`
+- **Explore in batches**: by default Explore shows a batch of unsorted words, 5 or any size from 1 to 25 (`localStorage` key `vocabulary-batch-size`; `explore-batch.tsx`); tapped ones go to Learning, the rest to Known, with one Undo. A batch is saved in one request (`useSaveWord` takes one word or several). "Whole list" shows the old rows; the choice is in `localStorage` key `vocabulary-explore-view`
 - **Card front**: picture and meaning, with the word blanked out of its own meaning (`hideWord`)
 - **Picture searches**: a word alone finds the wrong photo ("last" gives the Last Supper), so `scripts/picture-searches.txt` has a scene for each listed word, or marks it as having no fitting picture. Edit it there and run `build-word-list.mjs` again
 - **Pictures**: Unsplash, through server functions, as `UNSPLASH_ACCESS_KEY` is secret (a Cloudflare secret; `.env` locally; never with a `VITE_` prefix). Without it there are no pictures. 50 requests an hour, so the links found are saved in `word_pictures` the first time anyone searches for a scene, and read from there afterwards. That table is shared: signed-in users can read and add but not change rows, and a check accepts only Unsplash and Wikimedia addresses. After changing a scene, its new wording is searched for once. Unsplash requires its own image addresses, the photographer credit and `reportPicture` when a picture is saved

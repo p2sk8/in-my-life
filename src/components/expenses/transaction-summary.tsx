@@ -3,7 +3,7 @@ import { Pencil, Trash2 } from 'lucide-react'
 import {
   CATEGORY_COLORS,
   CATEGORY_ICONS,
-  formatCurrency,
+  formatAmount,
   formatDate,
 } from './types'
 import type { Expense, Tag } from './types'
@@ -75,7 +75,7 @@ export function TransactionSummary({
           }`}
         >
           {isIncome ? '+' : '-'}
-          {formatCurrency(Number(expense.amount))}
+          {formatAmount(Number(expense.amount))}
         </span>
         <button
           onClick={onStartEdit}

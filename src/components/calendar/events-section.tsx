@@ -22,6 +22,7 @@ interface EventsSectionProps {
   occurrences: EventOccurrence[]
   isLoading: boolean
   isError: boolean
+  onRetry: () => void
   /** The tapped day; the list then shows only what is on it. */
   selectedDay: string | null
   dayHolidays: Holiday[]
@@ -34,6 +35,7 @@ export function EventsSection({
   occurrences,
   isLoading,
   isError,
+  onRetry,
   defaultDate,
   selectedDay,
   dayHolidays,
@@ -95,7 +97,9 @@ export function EventsSection({
       )
     }
     if (isError) {
-      return <ErrorAlert message="Couldn't load your events." />
+      return (
+        <ErrorAlert message="Couldn't load your events." onRetry={onRetry} />
+      )
     }
     return (
       <EventList

@@ -139,8 +139,19 @@ export function computeCategoryBreakdown(
     .sort((a, b) => b.amount - a.amount)
 }
 
+/** Whole baht, for totals and charts. */
 export function formatCurrency(amount: number) {
-  return '\u0e3f' + amount.toLocaleString('en-US', { maximumFractionDigits: 0 })
+  const baht = Math.round(Math.abs(amount))
+  return `${amount < 0 && baht > 0 ? '-' : ''}\u0e3f${baht.toLocaleString('en-US')}`
+}
+
+/** What was entered, with its satang if it has any. */
+export function formatAmount(amount: number) {
+  const digits = Number.isInteger(amount) ? 0 : 2
+  return `\u0e3f${amount.toLocaleString('en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  })}`
 }
 
 /** Parse a `YYYY-MM-DD` string as a local date (avoids UTC day shifts). */

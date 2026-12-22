@@ -7,6 +7,7 @@ import { useAppNames } from '#/components/app-names/app-names-provider'
 import { Modal } from '#/components/modal'
 import { dateToString, getMonthYear } from '#/components/expenses/types'
 import { useSwipe } from '#/hooks/use-swipe'
+import { useNewDay } from '#/hooks/use-today'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
 import { CalendarSkeleton } from './calendar-skeleton'
 import { getMonthEvents } from './events'
@@ -39,6 +40,7 @@ export function CalendarView() {
   )
 
   useEffect(() => setToday(new Date()), [])
+  useNewDay(setToday)
 
   if (!today) return <CalendarSkeleton />
 
@@ -152,7 +154,8 @@ export function CalendarView() {
                 : occurrences
             }
             isLoading={events.isLoading}
-            isError={events.isError}
+            isError={events.isLoadingError}
+            onRetry={() => void events.refetch()}
             defaultDate={defaultDate}
           />
 

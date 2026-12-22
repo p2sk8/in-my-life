@@ -5,6 +5,7 @@ import { WidgetCard } from './widget-card'
 import type { WidgetProps } from './registry'
 import { ErrorAlert } from '#/components/error-alert'
 import { getToday, itemPaint } from './upcoming'
+import { useToday } from '#/hooks/use-today'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
 
 const SHOWN = { 1: 3, 2: 5 }
@@ -17,7 +18,7 @@ export function TodayWidget({ columns }: WidgetProps) {
     isLoadingError,
     refetch,
   } = useQuery(calendarEventsQueryOptions)
-  const today = new Date()
+  const today = useToday()
   const items = getToday(events ?? [], today)
   const shown = items.slice(0, SHOWN[columns])
 
@@ -55,9 +56,10 @@ export function TodayWidget({ columns }: WidgetProps) {
             <p className="text-sm text-base-content/50">Nothing today.</p>
           ) : (
             <ul className="space-y-1.5">
-              {shown.map((item) => (
+              {shown.map((item, i) => (
                 <li
-                  key={`${item.kind}-${item.title}`}
+                  // Two events can have the same title.
+                  key={`${item.kind}-${item.title}-${i}`}
                   className="flex items-start gap-2 text-sm"
                 >
                   <span

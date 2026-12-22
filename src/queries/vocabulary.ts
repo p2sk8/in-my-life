@@ -81,20 +81,23 @@ export const savedWordsQueryOptions = queryOptions({
   },
 })
 
-/** Saves a word whole, showing it at once and undoing it if that fails. */
+/**
+ * Saves a word, or several in one request, whole: shown at once, and undone if
+ * that fails.
+ */
 export function useSaveWord() {
   const queryClient = useQueryClient()
-  const setWord = (word: string, value: SavedWord | undefined) =>
+  const setWords = (changes: SavedWords) =>
     queryClient.setQueryData<SavedWords>(
       queryKey,
-      (words) => words && { ...words, [word]: value },
+      (words) => words && { ...words, ...changes },
     )
 
   return useMutation({
     mutationKey: queryKey,
     // One at a time, so that quick changes to a word are saved in order.
     scope: { id: 'vocabulary-words' },
-    mutationFn: async (value: SavedWord) => {
+    mutationFn: async (value: SavedWord | SavedWord[]) => {
       const { error } = await supabase
         .from('vocabulary_words')
         .upsert(value, { onConflict: 'user_id,word' })
@@ -103,16 +106,22 @@ export function useSaveWord() {
     onMutate: async (value) => {
       // A refetch still running would overwrite the change.
       await queryClient.cancelQueries({ queryKey })
-      const previous =
-        queryClient.getQueryData<SavedWords>(queryKey)?.[value.word]
-      setWord(value.word, value)
+      const previous = queryClient.getQueryData<SavedWords>(queryKey) ?? {}
+      setWords(Object.fromEntries([value].flat().map((row) => [row.word, row])))
       return { previous }
     },
     onError: (_error, value, context) => {
-      // Leave it if it was changed again since.
-      const current =
-        queryClient.getQueryData<SavedWords>(queryKey)?.[value.word]
-      if (context && current === value) setWord(value.word, context.previous)
+      if (!context) return
+      const current = queryClient.getQueryData<SavedWords>(queryKey)
+      setWords(
+        Object.fromEntries(
+          [value]
+            .flat()
+            // Leave a word that was changed again since.
+            .filter((row) => current?.[row.word] === row)
+            .map(({ word }) => [word, context.previous[word]]),
+        ),
+      )
     },
   })
 }

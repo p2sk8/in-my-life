@@ -94,7 +94,8 @@ export function HomeWidgets({
     }),
   )
 
-  if (error) {
+  // A failed refresh keeps the widgets already shown.
+  if (error && !layout) {
     return (
       <div role="alert" className="alert alert-error mb-6 text-sm">
         <span>Could not load your home page: {error.message}</span>

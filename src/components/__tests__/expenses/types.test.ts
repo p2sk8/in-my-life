@@ -3,6 +3,7 @@ import {
   computeCategoryBreakdown,
   dateToString,
   parseLocalDate,
+  formatAmount,
   formatCurrency,
   formatDate,
   getMonthYear,
@@ -67,6 +68,18 @@ describe('formatCurrency', () => {
 
   it('handles large numbers', () => {
     expect(formatCurrency(123456)).toBe('\u0e3f123,456')
+  })
+
+  it('puts the minus before the symbol', () => {
+    expect(formatCurrency(-1500)).toBe('-\u0e3f1,500')
+    expect(formatCurrency(-0.2)).toBe('\u0e3f0')
+  })
+})
+
+describe('formatAmount', () => {
+  it('shows satang only when there are some', () => {
+    expect(formatAmount(45.5)).toBe('\u0e3f45.50')
+    expect(formatAmount(1200)).toBe('\u0e3f1,200')
   })
 })
 

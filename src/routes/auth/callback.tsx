@@ -12,17 +12,25 @@ function Callback() {
 
   useEffect(() => {
     const handleCallback = async () => {
-      const code = new URL(window.location.href).searchParams.get('code')
+      const params = new URL(window.location.href).searchParams
+      const code = params.get('code')
       if (!code) {
-        setError('No authorization code found.')
+        setError(
+          params.get('error') === 'access_denied'
+            ? 'Sign-in was cancelled.'
+            : 'No authorization code found.',
+        )
         return
       }
-      const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code)
+      const { error: exchangeError } =
+        await supabase.auth.exchangeCodeForSession(code)
       if (exchangeError) {
         setError(exchangeError.message)
         return
       }
-      navigate({ to: '/' })
+      // Not in the history: going back to it would show an error, as a code
+      // works only once.
+      navigate({ to: '/', replace: true })
     }
     handleCallback()
   }, [navigate])
@@ -41,5 +49,9 @@ function Callback() {
     )
   }
 
-  return <div className="flex min-h-[calc(100dvh-3.25rem)] items-center justify-center">Authenticating...</div>
+  return (
+    <div className="flex min-h-[calc(100dvh-3.25rem)] items-center justify-center">
+      Authenticating...
+    </div>
+  )
 }

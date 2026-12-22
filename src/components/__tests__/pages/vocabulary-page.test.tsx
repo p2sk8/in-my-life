@@ -210,9 +210,7 @@ describe('Vocabulary list', () => {
     await user.click(
       within(await markGroup('the')).getByRole('button', { name: 'Known' }),
     )
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      "Couldn't save that word.",
-    )
+    expect(await screen.findByRole('alert')).toHaveTextContent("Couldn't save.")
     expect(await markGroup('the')).toBeInTheDocument()
   })
 
@@ -570,6 +568,28 @@ describe('Vocabulary list', () => {
     expect(
       screen.getAllByRole('option').map((option) => option.textContent),
     ).toHaveLength(25)
+  })
+
+  it('saves a batch in one request, and brings it all back if that fails', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem('vocabulary-explore-view', 'batches')
+    const from = vi.spyOn(db, 'from')
+    renderPage(ListPage)
+    await openExplore()
+    await screen.findByRole('button', { name: 'I know all 5' })
+    from.mockClear()
+    await user.click(screen.getByRole('button', { name: 'I know all 5' }))
+    await waitFor(() => expect(db.tables.vocabulary_words).toHaveLength(5))
+    expect(from).toHaveBeenCalledTimes(1)
+    from.mockRestore()
+
+    const next = new RegExp(`^${wordList[5][0]}\\s?#6`)
+    await screen.findByRole('button', { name: next })
+    db.failures.upsert = 'offline'
+    await user.click(screen.getByRole('button', { name: 'I know all 5' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent("Couldn't save.")
+    expect(screen.getByRole('button', { name: next })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull()
   })
 
   it('says when no dictionary has the word', async () => {

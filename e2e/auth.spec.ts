@@ -42,6 +42,11 @@ test.describe('Signed-out access', () => {
     )
   })
 
+  test('cancelling at Google says so', async ({ page }) => {
+    await page.goto('/auth/callback?error=access_denied')
+    await expect(page.getByText('Sign-in was cancelled.')).toBeVisible()
+  })
+
   test('callback without a code shows an error and a way back', async ({
     page,
   }) => {

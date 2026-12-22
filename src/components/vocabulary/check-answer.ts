@@ -19,9 +19,14 @@ function editDistance(a: string, b: string): number {
   return previous[b.length]
 }
 
+/** Without accents, which are hard to type. */
+const plain = (text: string) =>
+  cleanQuery(text).normalize('NFD').replace(/\p{M}/gu, '')
+
 /** One letter off counts as close, except in short words, where it is another word. */
-export function checkAnswer(typed: string, word: string): AnswerCheck {
-  const answer = cleanQuery(typed)
+export function checkAnswer(typed: string, target: string): AnswerCheck {
+  const answer = plain(typed)
+  const word = plain(target)
   if (answer === word) return 'right'
   if (answer && word.length >= 4 && editDistance(answer, word) === 1) {
     return 'close'

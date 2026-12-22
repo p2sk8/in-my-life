@@ -26,7 +26,6 @@ import { TABS, allWords, cleanQuery, groupsOf, searchWords } from './words'
 
 const PAGE = 50
 const VIEW_KEY = 'vocabulary-explore-view'
-const copyOf = (row: SavedWord | undefined) => row && { ...row }
 const NONE: WordEntry[] = []
 
 const EMPTY: Record<WordStatus, string> = {
@@ -49,11 +48,10 @@ export function VocabularyView() {
   /** Explore shows five words to sort at a time, or the whole list. */
   const [inBatches, setInBatches] = useState(true)
   const [batchSize, setBatchSize] = useState(5)
-  /** The words of the last batch as they were, to undo it. */
+  /** The last batch, to undo it. */
   const [undo, setUndo] = useState<{
-    rows: { word: string; before: SavedWord | undefined; entry: WordEntry }[]
-    known: number
-    learn: number
+    known: WordEntry[]
+    learn: WordEntry[]
   } | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
 
@@ -141,37 +139,35 @@ export function VocabularyView() {
     dialogRef.current?.showModal()
   }
 
+  const marked = (entry: WordEntry, status: WordStatus): SavedWord => ({
+    ...(savedWords?.[entry.word] ?? newSavedWord(entry, status)),
+    status,
+  })
+
   function sortBatch(known: WordEntry[], learn: WordEntry[]) {
-    const all = [...known, ...learn]
-    setUndo({
-      rows: all.map((entry) => ({
-        word: entry.word,
-        // A copy, as it is, whatever happens to the cached row.
-        before: copyOf(savedWords?.[entry.word]),
-        entry,
-      })),
-      known: known.length,
-      learn: learn.length,
-    })
-    for (const entry of known) mark(entry, 'known')
-    for (const entry of learn) mark(entry, 'learning')
+    // In one request, so that a batch is saved whole or not at all.
+    save.mutate(
+      [
+        ...known.map((entry) => marked(entry, 'known')),
+        ...learn.map((entry) => marked(entry, 'learning')),
+      ],
+      // The words come back by themselves then, so there is nothing to undo.
+      { onError: () => setUndo(null) },
+    )
+    setUndo({ known, learn })
   }
 
   function undoBatch() {
     if (!undo) return
-    for (const { word, before, entry } of undo.rows) {
-      const row = savedWords?.[word] ?? newSavedWord(entry, 'unmarked')
-      // A row that was there keeps everything it had; a new one goes back to unsorted.
-      save.mutate(before ?? { ...row, status: 'unmarked' })
-    }
+    // Only the mark goes back; a note added since stays.
+    save.mutate(
+      [...undo.known, ...undo.learn].map((entry) => marked(entry, 'unmarked')),
+    )
     setUndo(null)
   }
 
   function mark(entry: WordEntry, status: WordStatus) {
-    save.mutate({
-      ...(savedWords?.[entry.word] ?? newSavedWord(entry, status)),
-      status,
-    })
+    save.mutate(marked(entry, status))
   }
 
   function renderList() {
@@ -271,7 +267,9 @@ export function VocabularyView() {
             size={batchSize}
             onResize={setBatchSize}
             onDone={sortBatch}
-            lastBatch={undo}
+            lastBatch={
+              undo && { known: undo.known.length, learn: undo.learn.length }
+            }
             onUndo={undoBatch}
           />
         ) : (
@@ -426,7 +424,7 @@ export function VocabularyView() {
         {save.isError && (
           <div className="mt-3">
             <ErrorAlert
-              message="Couldn't save that word. Please try again."
+              message="Couldn't save. Please try again."
               onDismiss={save.reset}
             />
           </div>

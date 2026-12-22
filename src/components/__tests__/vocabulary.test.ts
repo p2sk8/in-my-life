@@ -339,6 +339,8 @@ describe('checkAnswer', () => {
     ['cat', 'car', 'wrong'],
     ['', 'harvest', 'wrong'],
     ['blood  pressure', 'blood pressure', 'right'],
+    ['o’clock', "o'clock", 'right'],
+    ['resume', 'résumé', 'right'],
   ] as const)('%j for %j is %s', (typed, word, expected) => {
     expect(checkAnswer(typed, word)).toBe(expected)
   })

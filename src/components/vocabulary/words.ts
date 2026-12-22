@@ -17,9 +17,14 @@ export function groupsOf(size: number): { from: number; to: number }[] {
   return ends.map((to, i) => ({ from: i === 0 ? 1 : ends[i - 1] + 1, to }))
 }
 
-/** Dictionary words have no capitals or extra spaces here. */
+/** Dictionary words have no capitals, curly apostrophes or extra spaces here. */
 export const cleanQuery = (text: string) =>
-  text.trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 60)
+  text
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/[‘’]/g, "'")
+    .toLowerCase()
+    .slice(0, 60)
 
 const MAX_LINK = 2000
 

@@ -34,7 +34,7 @@ function CategoryList({
   return (
     <div className="space-y-3">
       {items.map((item) => {
-        const Icon = CATEGORY_ICONS[item.category]
+        const Icon = CATEGORY_ICONS[item.category] ?? CATEGORY_ICONS.Other
         const pct = total > 0 ? (item.amount / total) * 100 : 0
         return (
           <div key={item.category} className="space-y-1">

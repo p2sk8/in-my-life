@@ -1,7 +1,9 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { ColorSwatches } from './color-swatches'
+import { MAX_EVENT_DAYS, daysBetween } from './events'
 import type { EventInput } from './events'
+import { parseLocalDate } from '#/components/expenses/types'
 import { TagChip } from './tag-chip'
 import { TagEditor } from './tag-editor'
 import type { CalendarTag } from './tags'
@@ -35,9 +37,14 @@ export function EventForm({
   const problem =
     endDate && endDate < values.date
       ? 'The end date is before the start date.'
-      : !endDate && startTime && endTime && endTime < startTime
-        ? 'The end time is before the start time.'
-        : null
+      : endDate &&
+          values.date &&
+          daysBetween(parseLocalDate(values.date), parseLocalDate(endDate)) >
+            MAX_EVENT_DAYS
+        ? 'An event can last a year at most.'
+        : !endDate && startTime && endTime && endTime < startTime
+          ? 'The end time is before the start time.'
+          : null
 
   function set<TKey extends keyof EventInput>(
     key: TKey,
