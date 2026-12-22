@@ -135,19 +135,19 @@ Notes:
 
 ### 3. Enable Row-Level Security
 
-For each table, enable RLS and add select, insert, update and delete policies on `user_id`. The pattern, shown for `todos`:
+For each table, enable RLS and add select, insert, update and delete policies on `user_id`. Write `(select auth.uid())`, which is looked up once per query rather than once per row, and index `user_id` unless it leads the primary key. The pattern, shown for `todos`:
 
 ```sql
 alter table todos enable row level security;
 
 create policy "Users can view their own todos" on todos
-  for select using (auth.uid() = user_id);
+  for select using ((select auth.uid()) = user_id);
 create policy "Users can insert their own todos" on todos
-  for insert with check (auth.uid() = user_id);
+  for insert with check ((select auth.uid()) = user_id);
 create policy "Users can update their own todos" on todos
-  for update using (auth.uid() = user_id);
+  for update using ((select auth.uid()) = user_id);
 create policy "Users can delete their own todos" on todos
-  for delete using (auth.uid() = user_id);
+  for delete using ((select auth.uid()) = user_id);
 ```
 
 Differences: `word_pictures` has no `user_id`; signed-in users can select and insert, never update or delete. `tags` also lets everyone select rows where `user_id is null`, and only the owner can change their own. `expense_tags`, `calendar_event_tags` are limited to links whose parent event or expense belongs to the user.
