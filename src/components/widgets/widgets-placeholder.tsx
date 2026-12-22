@@ -7,12 +7,12 @@ export function WidgetsPlaceholder({
 }: {
   widgets: SavedWidget[] | null
 }) {
-  if (!widgets) return <div className="skeleton mb-6 h-48 rounded-3xl" />
+  if (!widgets) return <div className="skeleton h-48 rounded-2xl" />
 
   return (
-    <div className="mb-6 space-y-3" role="status" aria-label="Loading widgets">
+    <div className="space-y-3" role="status" aria-label="Loading widgets">
       {/* The height of the row with the Edit button. */}
-      <div className="h-6" />
+      <div className="h-8" />
       <div className="grid grid-cols-2 items-stretch gap-3">
         {widgets.map(({ id, columns, height }) => {
           const reserved = reservedHeight(height ?? 128)
@@ -22,7 +22,7 @@ export function WidgetsPlaceholder({
               className={`${COLUMN_CLASSES[columns]} ${reserved.className}`}
               style={reserved.style}
             >
-              <div className="skeleton h-full rounded-3xl" />
+              <div className="skeleton h-full rounded-2xl" />
             </div>
           )
         })}

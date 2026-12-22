@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useAuth } from '../../components/auth-provider'
 import { redirectIfAuthenticated } from '../../lib/auth'
 import { LogoMark } from '../../components/logo-mark'
+import { CARD } from '#/components/shared/card'
 import { useAppNames } from '#/components/app-names/app-names-provider'
 
 export const Route = createFileRoute('/auth/login')({
@@ -16,17 +17,17 @@ function Login() {
   const { names } = useAppNames()
 
   return (
-    <div className="flex min-h-[calc(100dvh-3.25rem)] items-center justify-center px-4">
+    <div className="flex flex-1 items-center justify-center p-4">
       <div className="w-full max-w-sm">
-        <div className="rounded-xl border border-base-200 bg-base-100 px-6 py-8 md:px-8 md:py-10 text-center shadow-sm">
+        <div className={`px-6 py-8 text-center md:px-8 md:py-10 ${CARD}`}>
           <LogoMark className="mx-auto mb-4 size-28 md:size-32" />
           <h1 className="font-display text-3xl md:text-4xl">{names.brand}</h1>
-          <p className="mt-2 text-sm text-base-content/50">
+          <p className="mt-2 text-sm text-base-content/70">
             Sign in to continue
           </p>
           <button
             onClick={signInWithGoogle}
-            className="btn btn-primary mt-6 w-full transition-all duration-200 active:scale-[0.98]"
+            className="btn btn-primary mt-6 h-12 w-full rounded-xl transition-all duration-200 active:scale-[0.98]"
           >
             <svg className="size-5" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -49,7 +50,7 @@ function Login() {
             Sign in with Google
           </button>
         </div>
-        <p className="mt-4 text-center text-xs text-base-content/30">
+        <p className="mt-4 text-center text-xs text-base-content/70">
           <Link to="/" className="link link-hover">
             Back to home
           </Link>

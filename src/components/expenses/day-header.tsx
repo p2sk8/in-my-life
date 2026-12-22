@@ -16,7 +16,7 @@ export function DayHeader({
     .reduce((s, e) => s + Number(e.amount), 0)
   const dayNet = dayIncome - dayExpense
   return (
-    <div className="mb-1.5 flex items-center justify-between border-b border-base-300 pb-1.5">
+    <div className="mb-2 flex items-center justify-between gap-2 px-1">
       <span className="text-xs font-semibold text-base-content/70">
         {parseLocalDate(date).toLocaleDateString('en-US', {
           weekday: 'short',
@@ -24,15 +24,15 @@ export function DayHeader({
           day: 'numeric',
         })}
       </span>
-      <div className="flex items-center gap-2 text-xs">
+      <div className="flex items-center gap-2 text-xs tabular-nums">
         {dayIncome > 0 && (
-          <span className="text-success">+{formatCurrency(dayIncome)}</span>
+          <span className="text-income">+{formatCurrency(dayIncome)}</span>
         )}
         {dayExpense > 0 && (
-          <span className="text-error">-{formatCurrency(dayExpense)}</span>
+          <span className="text-spend">-{formatCurrency(dayExpense)}</span>
         )}
         {dayIncome > 0 && dayExpense > 0 && (
-          <span className={dayNet >= 0 ? 'text-base-content/50' : 'text-error'}>
+          <span className={dayNet >= 0 ? 'text-base-content/70' : 'text-spend'}>
             {dayNet >= 0 ? '+' : ''}
             {formatCurrency(dayNet)}
           </span>

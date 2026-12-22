@@ -33,7 +33,7 @@ export function UpcomingWidget({ columns }: WidgetProps) {
           onRetry={() => void refetch()}
         />
       ) : items.length === 0 ? (
-        <p className="py-2 text-center text-sm text-base-content/50">
+        <p className="py-2 text-center text-sm text-base-content/70">
           Nothing coming up.
         </p>
       ) : (
@@ -47,20 +47,20 @@ export function UpcomingWidget({ columns }: WidgetProps) {
                 className="flex items-center gap-3"
               >
                 <div
-                  className={`flex w-11 shrink-0 flex-col items-center rounded-lg py-0.5 ${paint.className}`}
+                  className={`flex w-11 shrink-0 flex-col items-center rounded-xl py-0.5 ${paint.className}`}
                   style={paint.style}
                 >
                   <span className="text-base font-bold tabular-nums">
                     {day.getDate()}
                   </span>
-                  <span className="text-xs text-base-content/60">
+                  <span className="text-xs text-base-content/70">
                     {day.toLocaleDateString('en-US', { month: 'short' })}
                   </span>
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{item.title}</p>
                   {item.kind === 'holiday' && (
-                    <p className="text-xs text-base-content/50">Holiday</p>
+                    <p className="text-xs text-base-content/70">Holiday</p>
                   )}
                 </div>
               </li>

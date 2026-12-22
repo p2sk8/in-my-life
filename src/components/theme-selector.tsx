@@ -6,6 +6,12 @@ interface ThemeEntry {
   label: string
 }
 
+/** Our own, defined in `styles.css`. */
+const OWN_THEMES: ThemeEntry[] = [
+  { id: 'punpun', label: 'Punpun' },
+  { id: 'punpun-dark', label: 'Punpun Dark' },
+]
+
 const DAISY_THEMES: ThemeEntry[] = [
   { id: 'light', label: 'Light' },
   { id: 'dark', label: 'Dark' },
@@ -51,7 +57,12 @@ const CATTUCCIN_THEMES: ThemeEntry[] = [
   { id: 'mocha', label: 'Catppuccin Mocha' },
 ]
 
-const THEMES = [...DAISY_THEMES, ...CATTUCCIN_THEMES]
+const GROUPS = [
+  { title: 'Mine', themes: OWN_THEMES },
+  { title: 'daisyUI', themes: DAISY_THEMES },
+  { title: 'Catppuccin', themes: CATTUCCIN_THEMES },
+]
+const THEMES = GROUPS.flatMap(({ themes }) => themes)
 
 /** Dots in a theme's own colors; `data-theme` makes the tokens resolve to it. */
 function Palette({ id }: { id: string }) {
@@ -95,7 +106,7 @@ export function ThemeSelector() {
     setTheme(themeId)
   }
 
-  const active = THEMES.find((t) => t.id === theme) ?? THEMES[0]
+  const active = THEMES.find((t) => t.id === theme) ?? DAISY_THEMES[0]
 
   return (
     <ChoiceModal
@@ -108,27 +119,36 @@ export function ThemeSelector() {
       }
     >
       {(close) => (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {THEMES.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              aria-pressed={theme === t.id}
-              onClick={() => {
-                handleThemeChange(t.id)
-                close()
-              }}
-              className={`btn btn-ghost btn-sm justify-start text-left font-normal ${
-                theme === t.id
-                  ? 'tint-primary/10 text-primary ring-1 ring-primary/30'
-                  : ''
-              }`}
-            >
-              <span className="flex items-center gap-2">
-                <Palette id={t.id} />
-                {t.label}
-              </span>
-            </button>
+        <div className="space-y-5">
+          {GROUPS.map(({ title, themes }) => (
+            <section key={title} className="space-y-2">
+              <h3 className="text-xs font-semibold text-base-content/60">
+                {title}
+              </h3>
+              <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:grid-cols-3">
+                {themes.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-pressed={theme === t.id}
+                    onClick={() => {
+                      handleThemeChange(t.id)
+                      close()
+                    }}
+                    className={`btn btn-ghost h-10 justify-start rounded-xl px-2 text-left text-xs font-normal ${
+                      theme === t.id
+                        ? 'tint-primary/10 text-primary ring-1 ring-primary/30'
+                        : ''
+                    }`}
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <Palette id={t.id} />
+                      <span className="truncate">{t.label}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}

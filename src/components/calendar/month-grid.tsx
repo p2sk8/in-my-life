@@ -33,7 +33,7 @@ export function MonthGrid({
   onSelect,
 }: MonthGridProps) {
   return (
-    <table className="w-full table-fixed border-separate border-spacing-1">
+    <table className="w-full table-fixed border-separate border-spacing-0.5 md:border-spacing-1">
       <thead>
         <tr>
           {WEEKDAYS.map((day) => (
@@ -41,7 +41,7 @@ export function MonthGrid({
               key={day}
               scope="col"
               abbr={day}
-              className="pb-1 text-xs font-medium text-base-content/50"
+              className="pb-1 text-xs font-medium text-base-content/65"
             >
               {day.slice(0, 2)}
             </th>
@@ -68,13 +68,13 @@ export function MonthGrid({
                   key={date}
                   aria-current={isToday ? 'date' : undefined}
                   title={names || undefined}
-                  className={`h-11 rounded-lg text-center md:h-16 ${main ? SCOPE_STYLES[main.scope] : ''} ${date === selected ? 'outline-2 -outline-offset-2 outline-primary' : ''}`}
+                  className={`h-11 rounded-xl text-center md:h-16 ${main ? SCOPE_STYLES[main.scope] : ''} ${date === selected ? 'outline-2 -outline-offset-2 outline-primary' : ''}`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelect(date)}
                     aria-pressed={date === selected}
-                    className="flex size-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg"
+                    className="flex size-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl"
                   >
                     <time
                       dateTime={date}
@@ -84,7 +84,7 @@ export function MonthGrid({
                           : main
                             ? 'font-semibold'
                             : isWeekend
-                              ? 'text-base-content/45'
+                              ? 'text-base-content/60'
                               : ''
                       }`}
                     >
@@ -97,7 +97,7 @@ export function MonthGrid({
                           return (
                             <span
                               key={`${e.event.id}-${e.start}`}
-                              className={`size-1.5 rounded-full ${paint.className}`}
+                              className={`size-2 rounded-full ${paint.className}`}
                               style={paint.style}
                             />
                           )

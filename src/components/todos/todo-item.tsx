@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Pencil, Trash2, Check, X } from 'lucide-react'
+
 import type { Todo } from './types'
+import { EditActions } from '#/components/shared/edit-actions'
 import { EditableCard } from '#/components/shared/editable-card'
 
 interface TodoItemProps {
@@ -25,37 +26,30 @@ export function TodoItem({
   onDelete,
 }: TodoItemProps) {
   const view = (
-    <div className="flex items-center gap-3 rounded-xl bg-base-100 p-3 md:p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0">
-      <input
-        type="checkbox"
-        checked={todo.is_done}
-        onChange={onToggle}
-        className={`checkbox checkbox-sm md:checkbox-md transition-all duration-200 active:scale-90 ${todo.is_done ? 'checkbox-primary' : ''}`}
-        aria-label={todo.is_done ? 'Mark as incomplete' : 'Mark as complete'}
-      />
-      <span
-        className={`min-w-0 flex-1 break-words text-sm md:text-base transition-all duration-200 ${
-          todo.is_done ? 'text-base-content/30 line-through' : ''
-        }`}
+    <div className="flex items-start">
+      <label className="flex cursor-pointer py-3 pr-3 pl-4">
+        <input
+          type="checkbox"
+          checked={todo.is_done}
+          onChange={onToggle}
+          className="checkbox checkbox-sm checkbox-primary rounded-full transition-all duration-200 active:scale-90 md:checkbox-md"
+          aria-label={todo.is_done ? 'Mark as incomplete' : 'Mark as complete'}
+        />
+      </label>
+      <button
+        type="button"
+        onClick={onStartEdit}
+        className="min-w-0 flex-1 cursor-pointer py-3 pr-4 text-left text-sm break-words md:text-base"
       >
-        {todo.name}
-      </span>
-      <div className="flex shrink-0 items-center gap-1">
-        <button
-          onClick={onStartEdit}
-          className="btn btn-ghost btn-sm btn-square text-base-content/40 transition-all duration-200 active:scale-90"
-          aria-label="Edit"
+        <span className="sr-only">Edit</span>{' '}
+        <span
+          className={
+            todo.is_done ? 'text-base-content/60 line-through' : undefined
+          }
         >
-          <Pencil className="size-3.5" />
-        </button>
-        <button
-          onClick={onDelete}
-          className="btn btn-ghost btn-sm btn-square text-base-content/40 hover:text-error transition-all duration-200 active:scale-90"
-          aria-label="Delete"
-        >
-          <Trash2 className="size-3.5" />
-        </button>
-      </div>
+          {todo.name}
+        </span>
+      </button>
     </div>
   )
 
@@ -64,6 +58,7 @@ export function TodoItem({
       todo={todo}
       onSave={onSave}
       onCancel={onCancelEdit}
+      onDelete={onDelete}
       isSaving={isSaving}
     />
   )
@@ -75,11 +70,13 @@ function TodoEditForm({
   todo,
   onSave,
   onCancel,
+  onDelete,
   isSaving,
 }: {
   todo: Todo
   onSave: (name: string) => void
   onCancel: () => void
+  onDelete: () => void
   isSaving: boolean
 }) {
   const [name, setName] = useState(todo.name)
@@ -91,37 +88,20 @@ function TodoEditForm({
   }
 
   return (
-    <form
-      onSubmit={handleSave}
-      className="flex items-center gap-2 rounded-xl bg-base-100 p-3 md:p-4 shadow-sm"
-    >
+    <form onSubmit={handleSave} className="space-y-2 p-3">
       <input
         type="text"
+        aria-label="Todo"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        className="input input-bordered input-xs md:input-sm flex-1"
+        className="input w-full rounded-xl"
         autoFocus
       />
-      <button
-        type="submit"
-        disabled={isSaving}
-        className="btn btn-ghost btn-xs btn-square text-success transition-all duration-200 active:scale-90"
-        aria-label="Save"
-      >
-        {isSaving ? (
-          <span className="loading loading-spinner loading-xs" />
-        ) : (
-          <Check className="size-3.5" />
-        )}
-      </button>
-      <button
-        type="button"
-        onClick={onCancel}
-        className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
-        aria-label="Cancel"
-      >
-        <X className="size-3.5" />
-      </button>
+      <EditActions
+        onCancel={onCancel}
+        onDelete={onDelete}
+        isSaving={isSaving}
+      />
     </form>
   )
 }

@@ -87,7 +87,7 @@ export function ColorSwatches({
           ))}
         </div>
         {history.length > 0 && (
-          <p className="text-xs text-base-content/40">
+          <p className="text-xs text-base-content/70">
             Colors you used before are next to the picker.
           </p>
         )}

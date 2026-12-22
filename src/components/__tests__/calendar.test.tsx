@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -205,7 +205,7 @@ describe('CalendarView events', () => {
   it('adds an event on the tapped day', async () => {
     const user = userEvent.setup()
     renderPage(CalendarView)
-    await screen.findByRole('button', { name: 'Edit Trip' })
+    await screen.findByRole('button', { name: /Edit Trip/ })
 
     await user.click(screen.getByRole('button', { name: '24' }))
     await user.click(screen.getByRole('button', { name: 'Add event' }))
@@ -214,7 +214,7 @@ describe('CalendarView events', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(
-      await screen.findByRole('button', { name: 'Edit Dinner' }),
+      await screen.findByRole('button', { name: /Edit Dinner/ }),
     ).toBeInTheDocument()
   })
 
@@ -222,14 +222,16 @@ describe('CalendarView events', () => {
     const user = userEvent.setup()
     renderPage(CalendarView)
 
-    await user.click(await screen.findByRole('button', { name: 'Edit Trip' }))
+    await user.click(await screen.findByRole('button', { name: /Edit Trip/ }))
     await user.clear(screen.getByLabelText('Title'))
     await user.type(screen.getByLabelText('Title'), 'Holiday trip')
     await user.click(screen.getByRole('button', { name: 'Save' }))
 
     await user.click(
-      await screen.findByRole('button', { name: 'Delete Holiday trip' }),
+      await screen.findByRole('button', { name: /Edit Holiday trip/ }),
     )
+    // Once in the edit form, then once to confirm.
+    await user.click(screen.getByRole('button', { name: 'Delete' }))
     await user.click(screen.getByRole('button', { name: 'Delete' }))
 
     expect(await screen.findByText('No events this month.')).toBeInTheDocument()
@@ -358,23 +360,25 @@ describe('CalendarView day details', () => {
   it('shows only what is on the tapped day until it is tapped again', async () => {
     const user = userEvent.setup()
     renderPage(CalendarView)
-    await screen.findByRole('button', { name: 'Edit Trip' })
+    await screen.findByRole('button', { name: /Edit Trip/ })
 
-    const day = screen.getByRole('button', { name: /^10/ })
+    const day = within(screen.getByRole('table')).getByRole('button', {
+      name: /^10/,
+    })
     await user.click(day)
     expect(
       screen.getByRole('heading', { name: 'Thu 10 Dec' }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: 'Edit Dentist' }),
+      screen.getByRole('button', { name: /Edit Dentist/ }),
     ).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Edit Trip' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Edit Trip/ })).toBeNull()
     // Listed once: the month's holiday list gives way to the day's.
     expect(screen.getAllByText('วันรัฐธรรมนูญ')).toHaveLength(1)
 
     await user.click(day)
     expect(
-      screen.getByRole('button', { name: 'Edit Trip' }),
+      screen.getByRole('button', { name: /Edit Trip/ }),
     ).toBeInTheDocument()
   })
 })
@@ -398,7 +402,7 @@ describe('CalendarView tags', () => {
       target: { value: '#ff8800' },
     })
     await user.click(screen.getByRole('button', { name: 'Save' }))
-    await screen.findByRole('button', { name: 'Edit Trip' })
+    await screen.findByRole('button', { name: /Edit Trip/ })
     expect(db.tables.calendar_events[0]).toMatchObject({ color: '#ff8800' })
 
     // The color now shows up as a past choice in a new form.
@@ -423,7 +427,7 @@ describe('CalendarView tags', () => {
     ).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Save' }))
 
-    await screen.findByRole('button', { name: 'Edit Party' })
+    await screen.findByRole('button', { name: /Edit Party/ })
     expect(db.tables.calendar_tags[0]).toMatchObject({
       name: 'Family',
       icon: 'cake',
@@ -433,7 +437,7 @@ describe('CalendarView tags', () => {
     expect(screen.getByText('Family')).toBeInTheDocument()
 
     // Untag it again.
-    await user.click(screen.getByRole('button', { name: 'Edit Party' }))
+    await user.click(screen.getByRole('button', { name: /Edit Party/ }))
     await user.click(screen.getByRole('button', { name: 'Family' }))
     await user.click(screen.getByRole('button', { name: 'Save' }))
     await vi.waitFor(() =>

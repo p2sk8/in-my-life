@@ -25,6 +25,9 @@ import { TransactionList } from '#/components/expenses/transaction-list'
 import { filterExpenses, sortExpenses } from '#/components/expenses/sorting'
 import type { SortKey } from '#/components/expenses/sorting'
 import type { TransactionInput } from '#/components/expenses/types'
+import { useAppNames } from '#/components/app-names/app-names-provider'
+import { Card } from '#/components/shared/card'
+import { Page } from '#/components/shared/page'
 import { ConfirmDeleteDialog } from '#/components/shared/confirm-delete-dialog'
 import { ExpensesChart } from '#/components/expenses/lazy-charts'
 import { SummaryDashboard } from '#/components/expenses/summary-dashboard'
@@ -39,6 +42,7 @@ export const Route = createFileRoute('/expenses-tracker/')({
 
 function ExpensesTracker() {
   const navigate = useNavigate()
+  const { names } = useAppNames()
   const isDesktop = useMediaQuery('(min-width: 768px)')
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
@@ -87,112 +91,107 @@ function ExpensesTracker() {
   }
 
   return (
-    <div className="min-h-dvh bg-base-200">
-      <div className="mx-auto max-w-5xl px-4 py-6">
-        <ConfirmDeleteDialog
-          dialogRef={deletion.dialogRef}
-          itemName={deletion.pendingName}
-          itemLabel="transaction"
-          isPending={deleteExpense.isPending}
-          onConfirm={deletion.confirm}
-          onCancel={deletion.cancel}
-        />
+    <Page width="wide">
+      <h1 className="sr-only">{names['expenses-tracker']}</h1>
+      <ConfirmDeleteDialog
+        dialogRef={deletion.dialogRef}
+        itemName={deletion.pendingName}
+        itemLabel="transaction"
+        isPending={deleteExpense.isPending}
+        onConfirm={deletion.confirm}
+        onCancel={deletion.cancel}
+      />
 
-        <Header
-          currentMonth={currentMonth}
-          monthlyTotal={monthlyTotal}
-          totalIncome={totalIncome}
-          totalExpense={totalExpense}
-          onPrevMonth={goPrevMonth}
-          onNextMonth={goNextMonth}
-          onOpenSummary={() => navigate({ to: '/expenses-tracker/summary' })}
-        />
+      <Header
+        currentMonth={currentMonth}
+        monthlyTotal={monthlyTotal}
+        totalIncome={totalIncome}
+        totalExpense={totalExpense}
+        onPrevMonth={goPrevMonth}
+        onNextMonth={goNextMonth}
+        onOpenSummary={() => navigate({ to: '/expenses-tracker/summary' })}
+      />
 
-        {deletion.error && (
-          <div className="mt-4">
-            <ErrorAlert
-              message={`Couldn't delete transaction: ${deletion.error}`}
-              onDismiss={deletion.dismissError}
+      {deletion.error && (
+        <ErrorAlert
+          message={`Couldn't delete transaction: ${deletion.error}`}
+          onDismiss={deletion.dismissError}
+        />
+      )}
+
+      <div className="flex flex-col gap-4 md:flex-row md:gap-6">
+        <aside className="hidden md:sticky md:top-20 md:block md:w-72 md:shrink-0 md:self-start">
+          {/* Hidden on phones, so do not download or draw it there. */}
+          {isDesktop && (
+            <SummaryDashboard
+              currentMonth={currentMonth}
+              totalIncome={totalIncome}
+              totalExpense={totalExpense}
+              incomeBreakdown={incomeBreakdown}
+              expenseBreakdown={expenseBreakdown}
+              onPrevMonth={goPrevMonth}
+              onNextMonth={goNextMonth}
+              isSidebar
             />
-          </div>
-        )}
+          )}
+        </aside>
 
-        <div className="mt-4 flex flex-col gap-6 md:flex-row">
-          <aside className="hidden md:sticky md:top-6 md:block md:w-72 md:shrink-0 md:self-start">
-            <div className="rounded-2xl border border-base-200 bg-base-100 p-5 shadow-xs">
-              {/* Hidden on phones, so do not download or draw it there. */}
-              {isDesktop && (
-                <SummaryDashboard
-                  currentMonth={currentMonth}
-                  totalIncome={totalIncome}
-                  totalExpense={totalExpense}
-                  incomeBreakdown={incomeBreakdown}
-                  expenseBreakdown={expenseBreakdown}
-                  onPrevMonth={goPrevMonth}
-                  onNextMonth={goNextMonth}
-                  isSidebar
-                />
-              )}
+        <div className="min-w-0 flex-1 space-y-4">
+          <QuickTransaction
+            onAdd={newExpense.add}
+            tags={tags ?? []}
+            isPending={newExpense.isPending}
+            errorMessage={newExpense.errorMessage}
+          />
+
+          {isDesktop && (
+            <Card>
+              <ExpensesChart
+                expenses={expenses ?? []}
+                currentMonth={currentMonth}
+              />
+            </Card>
+          )}
+
+          <FilterBar
+            selectedCategory={selectedCategory}
+            searchQuery={searchQuery}
+            onCategoryChange={setSelectedCategory}
+            onSearchChange={setSearchQuery}
+          />
+
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <p className="px-1 text-sm text-base-content/70">
+                {visibleExpenses.length} transaction
+                {visibleExpenses.length !== 1 ? 's' : ''}
+              </p>
+              <SortMenu value={sortBy} onChange={setSortBy} />
             </div>
-          </aside>
-
-          <div className="flex-1 space-y-4">
-            <QuickTransaction
-              onAdd={newExpense.add}
-              tags={tags ?? []}
-              isPending={newExpense.isPending}
-              errorMessage={newExpense.errorMessage}
-            />
-
-            {isDesktop && (
-              <div className="rounded-2xl border border-base-200 bg-base-100 p-5 shadow-xs">
-                <ExpensesChart
-                  expenses={expenses ?? []}
-                  currentMonth={currentMonth}
-                />
-              </div>
+            {isLoadingError ? (
+              <ErrorAlert
+                message="Couldn't load your transactions."
+                onRetry={() => void refetch()}
+              />
+            ) : (
+              <TransactionList
+                expenses={visibleExpenses}
+                tags={tags ?? []}
+                isLoading={isLoading}
+                isMonthEmpty={monthlyExpenses.length === 0}
+                groupByDate={sortBy === 'newest' || sortBy === 'oldest'}
+                editingId={editingId}
+                isSaving={updateExpense.isPending}
+                saveError={updateExpense.error?.message ?? null}
+                onStartEdit={startEdit}
+                onSave={handleUpdate}
+                onCancelEdit={() => setEditingId(null)}
+                onDelete={deletion.prompt}
+              />
             )}
-
-            <FilterBar
-              selectedCategory={selectedCategory}
-              searchQuery={searchQuery}
-              onCategoryChange={setSelectedCategory}
-              onSearchChange={setSearchQuery}
-            />
-
-            <div>
-              <div className="mb-2 flex items-center justify-between">
-                <p className="text-xs font-medium text-base-content/60">
-                  {visibleExpenses.length} transaction
-                  {visibleExpenses.length !== 1 ? 's' : ''}
-                </p>
-                <SortMenu value={sortBy} onChange={setSortBy} />
-              </div>
-              {isLoadingError ? (
-                <ErrorAlert
-                  message="Couldn't load your transactions."
-                  onRetry={() => void refetch()}
-                />
-              ) : (
-                <TransactionList
-                  expenses={visibleExpenses}
-                  tags={tags ?? []}
-                  isLoading={isLoading}
-                  isMonthEmpty={monthlyExpenses.length === 0}
-                  groupByDate={sortBy === 'newest' || sortBy === 'oldest'}
-                  editingId={editingId}
-                  isSaving={updateExpense.isPending}
-                  saveError={updateExpense.error?.message ?? null}
-                  onStartEdit={startEdit}
-                  onSave={handleUpdate}
-                  onCancelEdit={() => setEditingId(null)}
-                  onDelete={deletion.prompt}
-                />
-              )}
-            </div>
           </div>
         </div>
       </div>
-    </div>
+    </Page>
   )
 }

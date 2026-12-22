@@ -156,7 +156,8 @@ describe('Expenses page', () => {
     renderPage(ExpensesPage)
     await screen.findByText('3 transactions')
 
-    await user.click(screen.getAllByLabelText('Delete')[0])
+    await user.click(screen.getAllByRole('button', { name: /^Edit/ })[0])
+    await user.click(await screen.findByRole('button', { name: 'Delete' }))
     expect(db.tables.expenses).toHaveLength(4)
     await user.click(
       within(screen.getByRole('dialog')).getByRole('button', {
@@ -186,11 +187,13 @@ describe('Expenses page', () => {
     db.failures.update = 'nope'
     const user = userEvent.setup()
     renderPage(ExpensesPage)
-    await user.click((await screen.findAllByLabelText('Edit'))[0])
-    await user.click(await screen.findByLabelText('Save'))
+    await user.click(
+      (await screen.findAllByRole('button', { name: /^Edit/ }))[0],
+    )
+    await user.click(await screen.findByRole('button', { name: 'Save' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('nope')
-    expect(screen.getByLabelText('Save')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
   })
 
   it('keeps the form when adding fails', async () => {
@@ -211,9 +214,9 @@ describe('Expenses page', () => {
     await user.click(screen.getByLabelText('Previous month'))
     await screen.findByText('Old rent')
     await waitFor(() =>
-      expect(screen.getAllByLabelText('Edit')).toHaveLength(1),
+      expect(screen.getAllByRole('button', { name: /^Edit/ })).toHaveLength(1),
     )
-    await user.click(screen.getByLabelText('Edit'))
+    await user.click(screen.getByRole('button', { name: /^Edit/ }))
     const date = new Date(today.getFullYear(), today.getMonth() - 1, 1)
     await user.click(
       await screen.findByRole('button', {

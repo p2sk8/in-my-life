@@ -16,6 +16,8 @@ import { TodoEmpty, TodoSkeleton } from '../components/todos/todo-placeholders'
 import { TodoSection } from '../components/todos/todo-section'
 import type { TodoActions } from '../components/todos/todo-section'
 import { ConfirmDeleteDialog } from '../components/shared/confirm-delete-dialog'
+import { useAppNames } from '../components/app-names/app-names-provider'
+import { Page } from '../components/shared/page'
 import { ErrorAlert } from '../components/error-alert'
 
 export const Route = createFileRoute('/todos')({
@@ -26,6 +28,7 @@ export const Route = createFileRoute('/todos')({
 })
 
 function Todos() {
+  const { names } = useAppNames()
   const [editingId, setEditingId] = useState<number | null>(null)
 
   const {
@@ -80,14 +83,15 @@ function Todos() {
           title="Done"
           todos={todos?.filter((t) => t.is_done) ?? []}
           actions={actions}
-          muted
+          collapsible
         />
       </div>
     )
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 md:py-8 space-y-6">
+    <Page>
+      <h1 className="sr-only">{names.todos}</h1>
       <ConfirmDeleteDialog
         dialogRef={deletion.dialogRef}
         itemName={deletion.pendingName}
@@ -98,6 +102,7 @@ function Todos() {
       />
 
       <TodoForm
+        large
         onAdd={(name, onSaved) =>
           createTodo.mutate(name, { onSuccess: onSaved })
         }
@@ -116,6 +121,6 @@ function Todos() {
       )}
 
       {renderList()}
-    </div>
+    </Page>
   )
 }

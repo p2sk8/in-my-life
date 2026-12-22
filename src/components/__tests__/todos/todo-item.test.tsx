@@ -37,10 +37,9 @@ describe('TodoItem', () => {
     expect(screen.getByText('Write tests')).toBeInTheDocument()
   })
 
-  it('shows edit and delete buttons for active todo', () => {
+  it('offers Delete only while editing', () => {
     renderItem()
-    expect(screen.getByLabelText('Edit')).toBeInTheDocument()
-    expect(screen.getByLabelText('Delete')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull()
   })
 
   it('shows checkbox as unchecked for active todo', () => {
@@ -69,29 +68,29 @@ describe('TodoItem', () => {
     expect(onToggle).toHaveBeenCalledTimes(1)
   })
 
-  it('calls onStartEdit when edit button is clicked', async () => {
+  it('calls onStartEdit when the text is tapped', async () => {
     const onStartEdit = vi.fn()
     const user = userEvent.setup()
     renderItem(activeTodo, { onStartEdit })
 
-    await user.click(screen.getByLabelText('Edit'))
+    await user.click(screen.getByRole('button', { name: 'Edit Write tests' }))
     expect(onStartEdit).toHaveBeenCalledTimes(1)
   })
 
   it('calls onDelete when delete button is clicked', async () => {
     const onDelete = vi.fn()
     const user = userEvent.setup()
-    renderItem(activeTodo, { onDelete })
+    renderItem(activeTodo, { isEditing: true, onDelete })
 
-    await user.click(screen.getByLabelText('Delete'))
+    await user.click(screen.getByRole('button', { name: 'Delete' }))
     expect(onDelete).toHaveBeenCalledTimes(1)
   })
 
   it('renders edit form when isEditing is true', () => {
     renderItem(activeTodo, { isEditing: true })
     expect(screen.getByDisplayValue('Write tests')).toBeInTheDocument()
-    expect(screen.getByLabelText('Save')).toBeInTheDocument()
-    expect(screen.getByLabelText('Cancel')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument()
   })
 
   it('calls onSave with new name in edit mode', async () => {
@@ -102,7 +101,7 @@ describe('TodoItem', () => {
     const input = screen.getByDisplayValue('Write tests')
     await user.clear(input)
     await user.type(input, 'Updated task')
-    await user.click(screen.getByLabelText('Save'))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(onSave).toHaveBeenCalledWith('Updated task')
   })
@@ -112,7 +111,7 @@ describe('TodoItem', () => {
     const user = userEvent.setup()
     renderItem(activeTodo, { isEditing: true, onCancelEdit })
 
-    await user.click(screen.getByLabelText('Cancel'))
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(onCancelEdit).toHaveBeenCalledTimes(1)
   })
 })

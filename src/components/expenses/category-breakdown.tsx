@@ -16,9 +16,7 @@ export function CategoryBreakdown({
 
   return (
     <div>
-      <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-base-content/40">
-        {title}
-      </p>
+      <p className="mb-3 font-display text-lg">{title}</p>
       <CategoryList items={items} total={total} />
     </div>
   )
@@ -47,12 +45,12 @@ function CategoryList({
                 <span className="font-medium text-base-content">
                   {formatCurrency(item.amount)}
                 </span>
-                <span className="w-10 text-right text-base-content/40 tabular-nums">
+                <span className="w-10 text-right text-base-content/65 tabular-nums">
                   {pct.toFixed(0)}%
                 </span>
               </div>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-base-200">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-base-300">
               <motion.div
                 className="h-full rounded-full"
                 initial={{ width: 0 }}

@@ -23,7 +23,7 @@ export function ChartLegend({
         <LegendButton
           key={key}
           label={key}
-          color={CATEGORY_COLORS[key] || '#6B7280'}
+          color={CATEGORY_COLORS[key] ?? CATEGORY_COLORS.Other}
           isHidden={hiddenKeys.has(key)}
           onClick={() => onToggle(key)}
         />
@@ -56,7 +56,7 @@ function LegendButton({
       <span
         className={
           isHidden
-            ? 'line-through text-base-content/40'
+            ? 'line-through text-base-content/60'
             : 'text-base-content/70'
         }
       >

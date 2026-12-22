@@ -73,21 +73,22 @@ export const ALL_CATEGORIES = [
   ...INCOME_CATEGORIES,
 ] as const
 
+/** A theme can set its own, as Punpun does in `styles.css`. */
 export const CATEGORY_COLORS: Record<string, string> = {
-  Food: '#EF4444',
-  Transport: '#F59E0B',
-  Utilities: '#6366F1',
-  Entertainment: '#EC4899',
-  Shopping: '#8B5CF6',
-  Health: '#10B981',
-  Necessities: '#84CC16',
-  Education: '#F97316',
-  Salary: '#10B981',
-  Freelance: '#3B82F6',
-  Investment: '#8B5CF6',
-  Gift: '#F59E0B',
-  Refund: '#6366F1',
-  Other: '#6B7280',
+  Food: 'var(--category-food, #EF4444)',
+  Transport: 'var(--category-transport, #F59E0B)',
+  Utilities: 'var(--category-utilities, #6366F1)',
+  Entertainment: 'var(--category-entertainment, #EC4899)',
+  Shopping: 'var(--category-shopping, #8B5CF6)',
+  Health: 'var(--category-health, #10B981)',
+  Necessities: 'var(--category-necessities, #84CC16)',
+  Education: 'var(--category-education, #F97316)',
+  Salary: 'var(--category-salary, #10B981)',
+  Freelance: 'var(--category-freelance, #3B82F6)',
+  Investment: 'var(--category-investment, #8B5CF6)',
+  Gift: 'var(--category-gift, #F59E0B)',
+  Refund: 'var(--category-refund, #6366F1)',
+  Other: 'var(--category-other, #6B7280)',
 }
 
 export const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -134,7 +135,7 @@ export function computeCategoryBreakdown(
       type,
       amount,
       percentage: (amount / total) * 100,
-      color: CATEGORY_COLORS[category] || '#6B7280',
+      color: CATEGORY_COLORS[category] ?? CATEGORY_COLORS.Other,
     }))
     .sort((a, b) => b.amount - a.amount)
 }

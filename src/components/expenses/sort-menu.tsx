@@ -22,7 +22,7 @@ export function SortMenu({ value, onChange }: SortMenuProps) {
     <div ref={sortRef} className="relative">
       <button
         onClick={() => setShowSort(!showSort)}
-        className="btn btn-ghost btn-xs gap-1 text-base-content/60"
+        className="btn btn-ghost btn-sm gap-1 rounded-xl text-base-content/70"
         aria-haspopup="menu"
         aria-expanded={showSort}
       >
@@ -36,7 +36,7 @@ export function SortMenu({ value, onChange }: SortMenuProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute right-0 z-10 mt-1 w-32 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg origin-top-right"
+            className="absolute right-0 z-10 mt-1 w-36 rounded-xl border border-base-300 bg-base-100 p-1 shadow-lg origin-top-right"
           >
             {SORT_OPTIONS.map((opt) => (
               <button
@@ -45,7 +45,7 @@ export function SortMenu({ value, onChange }: SortMenuProps) {
                   onChange(opt.value)
                   setShowSort(false)
                 }}
-                className={`btn btn-ghost btn-xs w-full justify-start text-left ${
+                className={`btn btn-ghost btn-sm w-full rounded-lg font-normal justify-start text-left ${
                   value === opt.value ? 'tint-primary/10 text-primary' : ''
                 }`}
               >

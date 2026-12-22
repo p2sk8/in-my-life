@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '#/components/auth-provider'
 import { ErrorAlert } from '#/components/error-alert'
 import { Modal } from '#/components/modal'
+import { CARD } from '#/components/shared/card'
+import { SectionTitle } from '#/components/shared/section-title'
 import { ConfirmDeleteDialog } from '#/components/shared/confirm-delete-dialog'
 import { parseLocalDate } from '#/components/expenses/types'
 import { useDeleteConfirmation } from '#/hooks/use-delete-confirmation'
@@ -88,7 +90,7 @@ export function EventsSection({
     }
     if (!isAuthenticated) {
       return (
-        <p className="text-sm text-base-content/60">
+        <p className="text-sm text-base-content/70">
           <Link to="/auth/login" className="link link-primary">
             Sign in
           </Link>{' '}
@@ -109,7 +111,6 @@ export function EventsSection({
         }
         occurrences={occurrences}
         onEdit={edit}
-        onDelete={deletion.prompt}
       />
     )
   }
@@ -117,10 +118,10 @@ export function EventsSection({
   return (
     <section
       ref={sectionRef}
-      className="space-y-3 rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5"
+      className={`scroll-mt-16 space-y-3 p-4 md:p-5 ${CARD}`}
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 aria-live="polite" className="font-display text-xl">
+        <SectionTitle aria-live="polite">
           {selectedDay
             ? parseLocalDate(selectedDay).toLocaleDateString('en-GB', {
                 weekday: 'short',
@@ -128,7 +129,7 @@ export function EventsSection({
                 month: 'short',
               })
             : 'Your events'}
-        </h2>
+        </SectionTitle>
         {isAuthenticated && (
           <div className="flex shrink-0 items-center gap-1">
             <button
@@ -136,7 +137,7 @@ export function EventsSection({
                 setIsManagingTags(true)
                 tagsRef.current?.showModal()
               }}
-              className="btn btn-ghost btn-sm btn-square text-base-content/60"
+              className="btn btn-ghost btn-square size-10 rounded-xl text-base-content/70"
               aria-label="Manage tags"
               title="Manage tags"
             >
@@ -156,7 +157,7 @@ export function EventsSection({
                   tag_ids: [],
                 })
               }
-              className="btn btn-primary btn-sm"
+              className="btn btn-primary h-10 rounded-xl px-3 text-sm"
             >
               <Plus className="size-4" aria-hidden="true" />
               Add event
@@ -168,7 +169,7 @@ export function EventsSection({
       {selectedDay && (
         <button
           onClick={onShowMonth}
-          className="btn btn-soft btn-primary btn-xs rounded-full"
+          className="btn btn-soft btn-primary btn-sm rounded-full"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           Whole month
@@ -189,7 +190,7 @@ export function EventsSection({
       <Modal dialogRef={dialogRef} onClose={() => setDraft(null)}>
         {draft && (
           <>
-            <h3 className="mb-3 text-lg font-semibold">
+            <h3 className="mb-3 font-display text-xl">
               {draft.id === undefined ? 'Add event' : 'Edit event'}
             </h3>
             <EventForm
@@ -201,6 +202,15 @@ export function EventsSection({
                 save.mutate({ ...values, id: draft.id }, { onSuccess: close })
               }
               onCancel={close}
+              onDelete={
+                draft.id === undefined
+                  ? undefined
+                  : () => {
+                      const { id, title } = draft
+                      close()
+                      if (id !== undefined) deletion.prompt(id, title)
+                    }
+              }
             />
           </>
         )}

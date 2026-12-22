@@ -50,7 +50,7 @@ export function FontSelector() {
           >
             In My Life · สวัสดี
           </span>
-          <span className="text-xs text-base-content/50">{active.label}</span>
+          <span className="text-xs text-base-content/70">{active.label}</span>
         </span>
       }
     >
@@ -84,7 +84,7 @@ export function FontSelector() {
                 >
                   {fp.label}: ฿1,250.00 Coffee 0123
                 </span>
-                <span className="text-xs font-normal text-base-content/40">
+                <span className="text-xs font-normal text-base-content/70">
                   {fp.displayLabel === fp.bodyLabel
                     ? fp.bodyLabel
                     : `${fp.displayLabel} + ${fp.bodyLabel}`}

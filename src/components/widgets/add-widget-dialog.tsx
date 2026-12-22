@@ -22,7 +22,7 @@ export function AddWidgetDialog({
 
   return (
     <Modal dialogRef={dialogRef} onClose={onClose}>
-      <h3 className="text-lg font-semibold">Add a widget</h3>
+      <h3 className="font-display text-xl">Add a widget</h3>
       {available.length === 0 ? (
         <p className="py-4 text-sm text-base-content/60">
           Every widget is already on your home page.
@@ -32,7 +32,7 @@ export function AddWidgetDialog({
           {available.map(({ id, title, description, icon: Icon }) => (
             <li
               key={id}
-              className="space-y-3 rounded-2xl border border-base-200 p-3"
+              className="space-y-3 rounded-2xl border border-base-300 p-3"
             >
               <div className="flex items-center gap-3">
                 <div className="flex size-11 shrink-0 items-center justify-center rounded-xl tint-primary/10 text-primary">

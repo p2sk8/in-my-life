@@ -24,7 +24,7 @@ export function Legend() {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-label="Color legend"
-        className="btn btn-ghost btn-sm btn-circle text-base-content/60"
+        className="btn btn-ghost btn-circle size-10 text-base-content/70"
       >
         <Info className="size-4" aria-hidden="true" />
       </button>

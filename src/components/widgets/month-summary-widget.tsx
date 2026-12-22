@@ -40,22 +40,16 @@ export function MonthSummaryWidget({ columns }: WidgetProps) {
               {getMonthYear(month)}
             </p>
           </div>
-          {
-            <div className="flex flex-wrap items-center justify-between gap-x-2 border-t border-base-200 pt-2 text-sm">
-              <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-success" />
-                <span className="font-medium text-success">
-                  {formatCurrency(totalIncome)}
-                </span>
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-error" />
-                <span className="font-medium text-error">
-                  {formatCurrency(totalExpense)}
-                </span>
-              </span>
-            </div>
-          }
+          <div className="flex flex-wrap items-center justify-between gap-x-2 border-t border-base-300 pt-2 text-sm tabular-nums">
+            <span className="font-medium text-income">
+              <span className="sr-only">Income </span>+
+              {formatCurrency(totalIncome)}
+            </span>
+            <span className="font-medium text-spend">
+              <span className="sr-only">Spending </span>-
+              {formatCurrency(totalExpense)}
+            </span>
+          </div>
           {columns === 2 && (
             <ul className="min-h-0 space-y-2 overflow-y-auto">
               {expenseBreakdown.slice(0, 5).map((item) => (

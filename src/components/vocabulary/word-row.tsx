@@ -20,7 +20,7 @@ export function WordRow({
   onMark,
 }: WordRowProps) {
   return (
-    <li className="flex items-center gap-3 py-2.5">
+    <li className="flex items-center gap-3 py-3">
       <button
         type="button"
         onClick={onOpen}
@@ -28,7 +28,7 @@ export function WordRow({
         className="min-w-0 flex-1 cursor-pointer text-left"
       >
         <span className="flex items-baseline gap-2">
-          <span className="truncate font-semibold text-base-content">
+          <span className="truncate text-base font-semibold text-base-content">
             {showWord(entry.word)}
           </span>
           {entry.rank !== null && (

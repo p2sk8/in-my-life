@@ -139,7 +139,9 @@ describe('Vocabulary list', () => {
     )
 
     expect(screen.queryByRole('group', { name: 'Mark the' })).toBeNull()
-    expect(await screen.findByText('1 card to review')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: '1 card to review' }),
+    ).toBeInTheDocument()
     await waitFor(() => expect(savedRow('and')?.status).toBe('learning'))
     expect(savedRow('the')?.status).toBe('known')
 

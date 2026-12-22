@@ -12,35 +12,38 @@ export function AccountSection({ onClose }: { onClose?: () => void }) {
       {isPending ? (
         <span className="loading loading-spinner loading-sm" />
       ) : isAuthenticated && user ? (
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium">
-            {(user.user_metadata.full_name as string | undefined) ?? user.email}
-          </span>
-          <span className="text-xs text-base-content/50">{user.email}</span>
-          <div className="mt-2">
-            <button
-              onClick={() => {
-                signOut()
-                onClose?.()
-              }}
-              className="btn btn-error btn-sm gap-2"
-            >
-              <LogOut className="size-4" />
-              Sign out
-            </button>
+        <div className="flex items-center justify-between gap-3 pt-2">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium">
+              {(user.user_metadata.full_name as string | undefined) ??
+                user.email}
+            </p>
+            <p className="truncate text-xs text-base-content/70">
+              {user.email}
+            </p>
           </div>
+          <button
+            onClick={() => {
+              signOut()
+              onClose?.()
+            }}
+            className="btn btn-ghost h-10 shrink-0 gap-2 rounded-xl border-base-300 px-3 text-sm text-danger"
+          >
+            <LogOut className="size-4" aria-hidden="true" />
+            Sign out
+          </button>
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
-          <p className="text-sm text-base-content/60">
+        <div className="flex items-center justify-between gap-3 pt-2">
+          <p className="text-sm text-base-content/70">
             Sign in to access all features.
           </p>
           <Link
             to="/auth/login"
             onClick={onClose}
-            className="btn btn-primary btn-sm gap-2 w-fit"
+            className="btn btn-primary h-10 shrink-0 gap-2 rounded-xl px-3 text-sm"
           >
-            <LogIn className="size-4" />
+            <LogIn className="size-4" aria-hidden="true" />
             Sign in
           </Link>
         </div>

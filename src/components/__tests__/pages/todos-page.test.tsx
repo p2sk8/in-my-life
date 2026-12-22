@@ -73,7 +73,8 @@ describe('Todos page', () => {
     renderPage(Todos)
     await screen.findByText('Water plants')
 
-    await user.click(screen.getAllByLabelText('Delete')[0])
+    await user.click(screen.getByRole('button', { name: 'Edit Water plants' }))
+    await user.click(await screen.findByRole('button', { name: 'Delete' }))
     expect(db.tables.todos).toHaveLength(2)
 
     await user.click(
@@ -92,7 +93,8 @@ describe('Todos page', () => {
     renderPage(Todos)
     await screen.findByText('Water plants')
 
-    await user.click(screen.getAllByLabelText('Delete')[0])
+    await user.click(screen.getByRole('button', { name: 'Edit Water plants' }))
+    await user.click(await screen.findByRole('button', { name: 'Delete' }))
     await user.click(
       within(screen.getByRole('dialog')).getByRole('button', {
         name: 'Delete',
@@ -121,14 +123,18 @@ describe('Todos page', () => {
   it('closes the edit form once saved with Enter', async () => {
     const user = userEvent.setup()
     renderPage(Todos)
-    await user.click((await screen.findAllByLabelText('Edit'))[0])
+    await user.click(
+      (await screen.findAllByRole('button', { name: /^Edit/ }))[0],
+    )
     await user.type(
       await screen.findByDisplayValue('Water plants'),
       ' today{Enter}',
     )
 
     expect(await screen.findByText('Water plants today')).toBeInTheDocument()
-    expect(screen.queryByLabelText('Save')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Save' }),
+    ).not.toBeInTheDocument()
   })
 
   it('keeps the text when adding fails', async () => {

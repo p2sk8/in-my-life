@@ -29,14 +29,14 @@ export function AmountRow({
   const disabled = !unit
 
   return (
-    <div className="space-y-1.5">
+    <div className="rounded-xl bg-base-200 pt-2 pb-1 has-[input:focus]:outline-2 has-[input:focus]:outline-primary/40">
       <label
         htmlFor={inputId}
-        className="px-1 text-xs font-medium text-base-content/60"
+        className="block px-4 text-xs font-medium text-base-content/70"
       >
         {label}
       </label>
-      <div className="flex h-14 items-center rounded-2xl bg-base-200 has-[input:focus]:outline-2 has-[input:focus]:outline-primary/40 md:h-16">
+      <div className="flex h-12 items-center md:h-14">
         {signed && (
           <button
             type="button"

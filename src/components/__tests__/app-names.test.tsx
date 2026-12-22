@@ -4,7 +4,7 @@ import { expect, it, vi } from 'vitest'
 
 import { AppNamesProvider, useAppNames } from '../app-names/app-names-provider'
 import { getAppNames } from '../app-names/names'
-import { AppNamesSection } from '../settings/app-names-section'
+import { AppNamesSetting } from '../settings/app-names-setting'
 
 // Outside the Start compiler the server branch runs, so give it the cookie.
 vi.mock('@tanstack/react-start/server', () => ({
@@ -23,7 +23,7 @@ const show = () =>
   render(
     <AppNamesProvider>
       <Name />
-      <AppNamesSection />
+      <AppNamesSetting />
     </AppNamesProvider>,
   )
 

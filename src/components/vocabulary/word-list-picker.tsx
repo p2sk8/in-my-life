@@ -28,7 +28,7 @@ export function WordListPicker({
         aria-label={`Word list: ${current.name}`}
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
-        className="btn mt-3 h-auto w-full justify-between gap-3 rounded-xl border border-base-300 bg-base-100 px-3 py-2 text-left font-normal shadow-none"
+        className="btn h-auto w-full justify-between gap-3 rounded-xl border border-base-300 bg-base-100 px-3 py-2 text-left font-normal shadow-none"
       >
         <span className="min-w-0">
           <span className="block text-sm font-semibold text-base-content">
@@ -39,7 +39,7 @@ export function WordListPicker({
           </span>
         </span>
         <ChevronDown
-          className="size-4 shrink-0 text-base-content/50"
+          className="size-4 shrink-0 text-base-content/60"
           aria-hidden="true"
         />
       </button>
@@ -48,7 +48,7 @@ export function WordListPicker({
         label="Choose a word list"
         boxClassName="shadow-none"
       >
-        <h3 className="text-lg font-semibold">Choose a word list</h3>
+        <h3 className="font-display text-xl">Choose a word list</h3>
         <div className="mt-4 grid grid-cols-2 gap-2">
           {WORD_LISTS.map(({ id, name, about, size }) => {
             const isSelected = id === listId
@@ -61,7 +61,7 @@ export function WordListPicker({
                   onSelect(id)
                   dialogRef.current?.close()
                 }}
-                className={`btn h-auto flex-col items-start justify-start gap-0.5 border px-3 py-2 text-left font-normal shadow-none ${
+                className={`btn h-auto flex-col rounded-xl items-start justify-start gap-0.5 border px-3 py-2 text-left font-normal shadow-none ${
                   isSelected
                     ? 'border-primary tint-primary/10'
                     : 'border-base-300 bg-base-100'

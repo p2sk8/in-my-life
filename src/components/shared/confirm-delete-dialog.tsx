@@ -20,18 +20,18 @@ export function ConfirmDeleteDialog({
 }: ConfirmDeleteDialogProps) {
   return (
     <Modal dialogRef={dialogRef} onClose={onCancel}>
-      <h3 className="text-lg font-semibold">Delete {itemLabel}?</h3>
-      <p className="py-3 text-sm text-base-content/60">
+      <h3 className="font-display text-xl">Delete {itemLabel}?</h3>
+      <p className="py-3 text-sm text-base-content/70">
         This will permanently delete &ldquo;{itemName}&rdquo;.
       </p>
       <Modal.Actions>
-        <button onClick={onCancel} className="btn btn-ghost btn-sm">
+        <button onClick={onCancel} className="btn btn-ghost h-10 rounded-xl">
           Cancel
         </button>
         <button
           onClick={onConfirm}
           disabled={isPending}
-          className="btn btn-error btn-sm"
+          className="btn btn-error h-10 rounded-xl"
         >
           {isPending ? (
             <span className="loading loading-spinner loading-sm" />

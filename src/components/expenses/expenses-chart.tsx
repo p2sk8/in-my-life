@@ -44,7 +44,7 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
 
   if (data.length === 0 || categories.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center text-sm text-base-content/40">
+      <div className="flex h-64 items-center justify-center text-sm text-base-content/60">
         No data for this month
       </div>
     )
@@ -52,9 +52,7 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
 
   return (
     <div className="w-full">
-      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-base-content/40">
-        Daily Expenses
-      </h3>
+      <h3 className="mb-3 font-display text-xl">Daily spending</h3>
       <ChartLegend
         categories={categories}
         hiddenKeys={hiddenKeys}
@@ -114,7 +112,7 @@ export function ExpensesChart({ expenses, currentMonth }: ExpensesChartProps) {
                 <Bar
                   key={key}
                   dataKey={key}
-                  fill={CATEGORY_COLORS[key] || '#6B7280'}
+                  fill={CATEGORY_COLORS[key] ?? CATEGORY_COLORS.Other}
                   radius={[0, 0, 0, 0]}
                   stackId="a"
                   animationBegin={0}

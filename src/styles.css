@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "daisyui" {
   themes: all;
 }
@@ -7,6 +7,222 @@
 @plugin "./themes/catppuccin-macchiato.ts";
 @plugin "./themes/catppuccin-mocha.ts";
 @plugin "@tailwindcss/typography";
+
+/* The navy and periwinkle of p2sk8.github.io, in light and dark. */
+@plugin "daisyui/theme" {
+  name: 'punpun';
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #eef2f9;
+  --color-base-300: #d5deee;
+  --color-base-content: #16181d;
+  --color-primary: #163673;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5b88e6;
+  --color-secondary-content: #0b1019;
+  --color-accent: #c8324f;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f2752;
+  --color-neutral-content: #ffffff;
+  --color-info: #1f74ab;
+  --color-info-content: #ffffff;
+  --color-success: #2f62b5;
+  --color-success-content: #ffffff;
+  --color-warning: #5f6f88;
+  --color-warning-content: #ffffff;
+  --color-error: #c8324f;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@plugin "daisyui/theme" {
+  name: 'punpun-dark';
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #0b1019;
+  --color-base-200: #131c2c;
+  --color-base-300: #2a3b5e;
+  --color-base-content: #e6eaf2;
+  --color-primary: #93b6ff;
+  --color-primary-content: #0b1019;
+  --color-secondary: #5b88e6;
+  --color-secondary-content: #0b1019;
+  --color-accent: #ff8a9c;
+  --color-accent-content: #0b1019;
+  --color-neutral: #163673;
+  --color-neutral-content: #e6eaf2;
+  --color-info: #6cc0ee;
+  --color-info-content: #0b1019;
+  --color-success: #6f9bf5;
+  --color-success-content: #0b1019;
+  --color-warning: #94a3b8;
+  --color-warning-content: #0b1019;
+  --color-error: #ff8a9c;
+  --color-error-content: #0b1019;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  /* Money in and out. Many themes' own success and error are too pale to read. */
+  --color-income: light-dark(
+    var(--color-emerald-700),
+    var(--color-emerald-400)
+  );
+  --color-spend: light-dark(var(--color-red-700), var(--color-red-400));
+  /* Errors and Delete. */
+  --color-danger: light-dark(var(--color-red-700), var(--color-red-400));
+  --color-holiday: var(--color-error);
+  /* Solid buttons and badges, where a theme needs another shade for text. */
+  --color-fill: var(--color-primary);
+}
+
+/*
+ * Punpun is navy and plain throughout, so it also replaces the colors that are
+ * the same in every other theme. Coral is kept for errors and Delete.
+ */
+@custom-variant punpun (&:where([data-theme^='punpun'] *));
+
+[data-theme^='punpun'] {
+  --color-income: var(--color-primary);
+  --color-spend: var(--color-base-content);
+  --color-danger: var(--color-error);
+  --color-holiday: #3767c4;
+}
+[data-theme='punpun'] {
+  --punpun-soft: #e8eef9;
+  --color-green-600: #163673;
+  --color-amber-600: #55657f;
+  --color-amber-700: #163673;
+  --color-red-600: #c8324f;
+  --category-food: #163673;
+  --category-transport: #4a7ae0;
+  --category-utilities: #6b7a94;
+  --category-entertainment: #7f9fe0;
+  --category-shopping: #2a56b0;
+  --category-health: #3f8fc4;
+  --category-necessities: #8a97ad;
+  --category-education: #0b1f47;
+  --category-salary: #163673;
+  --category-freelance: #4a7ae0;
+  --category-investment: #3f8fc4;
+  --category-gift: #7f9fe0;
+  --category-refund: #6b7a94;
+  --category-other: #9aa3b2;
+}
+[data-theme='punpun-dark'] {
+  --color-fill: #2a58b3;
+  --punpun-soft: #15213a;
+  --color-green-400: #93b6ff;
+  --color-amber-300: #93b6ff;
+  --color-amber-400: #94a3b8;
+  --color-red-400: #ff8a9c;
+  --category-food: #93b6ff;
+  --category-transport: #5b88e6;
+  --category-utilities: #94a3b8;
+  --category-entertainment: #c3d5ff;
+  --category-shopping: #6f9bf5;
+  --category-health: #6cc0ee;
+  --category-necessities: #b4bfd2;
+  --category-education: #dbe6ff;
+  --category-salary: #93b6ff;
+  --category-freelance: #5b88e6;
+  --category-investment: #6cc0ee;
+  --category-gift: #c3d5ff;
+  --category-refund: #94a3b8;
+  --category-other: #7d8aa3;
+}
+[data-theme^='punpun'] .font-display {
+  color: var(--color-primary);
+}
+/* The site's own pale navy; mixing navy into white turns grey. */
+[data-theme^='punpun']
+  :is(
+    [class^='tint-primary/'],
+    [class*=' tint-primary/'],
+    [class^='tint-income/'],
+    [class*=' tint-income/'],
+    [class^='tint-spend/'],
+    [class*=' tint-spend/']
+  ):not(.navy-panel, .navy-panel *) {
+  background-color: var(--punpun-soft);
+}
+[data-theme^='punpun'] .bg-primary:not(.navy-panel, .navy-panel *) {
+  background-color: var(--color-fill);
+  color: #fff;
+}
+[data-theme^='punpun'] .btn-primary:not(.btn-soft, .navy-panel, .navy-panel *) {
+  --btn-color: var(--color-fill);
+  --btn-fg: #fff;
+}
+[data-theme^='punpun']
+  :is(.checkbox-primary, .toggle-primary, .radio-primary):checked {
+  --input-color: var(--color-fill);
+}
+[data-theme^='punpun'] .checkbox-primary:checked {
+  color: #fff;
+}
+/*
+ * Solid navy with white on it, as on the owner's site; does nothing in other
+ * themes. Inside, white takes the place of every color, an app's own included.
+ */
+[data-theme^='punpun'] .navy-panel {
+  --app-color: #fff !important;
+  --color-base-100: #163673;
+  --color-base-200: #2a4a87;
+  --color-base-300: #5f7db8;
+  --color-base-content: #fff;
+  --color-primary: #fff;
+  --color-primary-content: #163673;
+  --color-emerald-400: #fff;
+  --color-emerald-500: #fff;
+  --color-emerald-600: #fff;
+  --color-violet-400: #fff;
+  --color-violet-500: #fff;
+  --color-violet-600: #fff;
+  --color-amber-400: #fff;
+  --color-amber-500: #fff;
+  --color-amber-600: #fff;
+  --color-sky-400: #fff;
+  --color-sky-500: #fff;
+  --color-sky-600: #fff;
+  --color-rose-400: #fff;
+  --color-rose-500: #fff;
+  --color-rose-600: #fff;
+  --color-teal-400: #fff;
+  --color-teal-500: #fff;
+  --color-teal-600: #fff;
+  --color-orange-400: #fff;
+  --color-orange-500: #fff;
+  --color-orange-600: #fff;
+  --color-slate-400: #fff;
+  --color-slate-500: #fff;
+  --color-slate-600: #fff;
+  --color-secondary: #fff;
+  --color-accent: #fff;
+  --color-success: #fff;
+  --color-info: #fff;
+  --color-income: #fff;
+  --color-spend: #fff;
+  border-color: #163673;
+  background-color: #163673;
+  color: #fff;
+}
 
 /*
  * Tinted surfaces, as in `tint-primary/10`. Mixed into the page color instead of
@@ -38,77 +254,77 @@
   --font-display: 'DM Serif Display', serif;
 }
 
-[data-font-pair="inter"] {
+[data-font-pair='inter'] {
   --font-body: 'Inter', system-ui, sans-serif;
   --font-display: 'Playfair Display', serif;
 }
 
-[data-font-pair="outfit"] {
+[data-font-pair='outfit'] {
   --font-body: 'Outfit', system-ui, sans-serif;
   --font-display: 'Outfit', system-ui, sans-serif;
 }
 
-[data-font-pair="jakarta"] {
+[data-font-pair='jakarta'] {
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-[data-font-pair="dmsans"] {
+[data-font-pair='dmsans'] {
   --font-body: 'DM Sans', system-ui, sans-serif;
   --font-display: 'DM Sans', system-ui, sans-serif;
 }
 
-[data-font-pair="manrope"] {
+[data-font-pair='manrope'] {
   --font-body: 'Manrope', system-ui, sans-serif;
   --font-display: 'Manrope', system-ui, sans-serif;
 }
 
-[data-font-pair="nunito"] {
+[data-font-pair='nunito'] {
   --font-body: 'Nunito', system-ui, sans-serif;
   --font-display: 'Nunito', system-ui, sans-serif;
 }
 
-[data-font-pair="poppins"] {
+[data-font-pair='poppins'] {
   --font-body: 'Poppins', system-ui, sans-serif;
   --font-display: 'Poppins', system-ui, sans-serif;
 }
 
-[data-font-pair="space"] {
+[data-font-pair='space'] {
   --font-body: 'Space Grotesk', system-ui, sans-serif;
   --font-display: 'Space Grotesk', system-ui, sans-serif;
 }
 
-[data-font-pair="fraunces"] {
+[data-font-pair='fraunces'] {
   --font-body: 'DM Sans', system-ui, sans-serif;
   --font-display: 'Fraunces', serif;
 }
 
-[data-font-pair="lora"] {
+[data-font-pair='lora'] {
   --font-body: 'Inter', system-ui, sans-serif;
   --font-display: 'Lora', serif;
 }
 
-[data-font-pair="mono"] {
+[data-font-pair='mono'] {
   --font-body: 'JetBrains Mono', system-ui, sans-serif;
   --font-display: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-[data-font-pair="sarabun"] {
+[data-font-pair='sarabun'] {
   --font-body: 'Sarabun', system-ui, sans-serif;
   --font-display: 'Sarabun', system-ui, sans-serif;
 }
 
-[data-font-pair="prompt"] {
+[data-font-pair='prompt'] {
   --font-body: 'Prompt', system-ui, sans-serif;
   --font-display: 'Prompt', system-ui, sans-serif;
 }
 
-[data-font-pair="kanit"] {
+[data-font-pair='kanit'] {
   --font-body: 'Sarabun', system-ui, sans-serif;
   --font-display: 'Kanit', system-ui, sans-serif;
 }
 
-[data-font-pair="plexthai"] {
+[data-font-pair='plexthai'] {
   --font-body: 'IBM Plex Sans Thai', system-ui, sans-serif;
   --font-display: 'IBM Plex Sans Thai', system-ui, sans-serif;
 }
@@ -184,8 +400,12 @@ body::after {
 /* ====== Animation Utilities ====== */
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Home screen widgets wobble while they can be rearranged. */
@@ -202,11 +422,22 @@ body::after {
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-4px); }
-  40% { transform: translateX(4px); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(3px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
 }
 
 @utility animate-shake {

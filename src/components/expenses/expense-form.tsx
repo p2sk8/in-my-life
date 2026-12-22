@@ -4,6 +4,7 @@ import { Minus, Plus, Calendar } from 'lucide-react'
 import { dateToString } from './types'
 import type { Tag, TransactionInput } from './types'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
+import { Card } from '#/components/shared/card'
 import { CategoryPicker } from '#/components/shared/category-picker'
 import { TagPicker } from '#/components/tags/tag-picker'
 import { useClickOutside } from '#/hooks/use-click-outside'
@@ -16,9 +17,12 @@ interface QuickTransactionProps {
   errorMessage: string | null
   /** Off where the form is not the point of the page, so no keyboard pops up. */
   autoFocus?: boolean
-  /** Put the buttons below the amount, where there is no room beside it. */
-  stacked?: boolean
+  /** For half the width of a phone. */
+  compact?: boolean
 }
+
+const SUBMIT =
+  'btn h-12 min-w-0 gap-1 rounded-xl border-0 px-1 text-sm font-semibold shadow-none active:scale-95 disabled:opacity-50'
 
 export function QuickTransaction({
   onAdd,
@@ -26,7 +30,7 @@ export function QuickTransaction({
   isPending,
   errorMessage,
   autoFocus = true,
-  stacked = false,
+  compact = false,
 }: QuickTransactionProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
@@ -67,23 +71,11 @@ export function QuickTransaction({
   }
 
   return (
-    <div className="rounded-2xl bg-base-100 p-5 shadow-xs border border-base-200 space-y-3">
-      <div
-        className={
-          stacked
-            ? 'grid grid-cols-2 justify-items-center gap-2'
-            : 'flex items-center gap-2'
-        }
-      >
-        <button
-          onClick={() => submit('income')}
-          disabled={isPending}
-          className="btn btn-circle tint-success/10 text-success border-0 hover:tint-success/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
-          aria-label="Add income"
-        >
-          <Plus className="size-5 md:size-6" />
-        </button>
-
+    <Card className="space-y-3">
+      <div className="flex h-14 items-center rounded-xl bg-base-200 px-4 focus-within:outline-2 focus-within:outline-primary/40 md:h-16">
+        <span className="text-2xl font-bold text-base-content/60 md:text-3xl">
+          ฿
+        </span>
         <input
           type="number"
           step="0.01"
@@ -91,21 +83,12 @@ export function QuickTransaction({
           placeholder="0"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className={`${stacked ? 'order-first col-span-2 w-full' : 'flex-1'} min-w-0 input h-12 md:h-14 rounded-2xl bg-base-200 focus:outline-2 focus:outline-offset-0 focus:outline-primary/40 text-center text-2xl md:text-3xl font-bold text-base-content placeholder:text-base-content/20 p-0 border-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+          className="h-full min-w-0 flex-1 [appearance:textfield] bg-transparent pr-6 text-center text-2xl font-bold tabular-nums outline-none placeholder:text-base-content/30 md:text-3xl [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           aria-label="Amount"
           autoFocus={autoFocus}
           inputMode="decimal"
           autoComplete="off"
         />
-
-        <button
-          onClick={() => submit('expense')}
-          disabled={isPending}
-          className="btn btn-circle tint-error/10 text-error border-0 hover:tint-error/20 size-12 md:size-14 transition-all duration-200 active:scale-90 disabled:opacity-50"
-          aria-label="Add expense"
-        >
-          <Minus className="size-5 md:size-6" />
-        </button>
       </div>
 
       <input
@@ -113,7 +96,8 @@ export function QuickTransaction({
         placeholder="Description (optional)"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        className="input input-bordered input-sm w-full"
+        aria-label="Description"
+        className="input h-10 w-full rounded-xl"
       />
 
       <div className="flex flex-wrap gap-2">
@@ -121,7 +105,7 @@ export function QuickTransaction({
           <button
             type="button"
             onClick={() => setDateOpen(!dateOpen)}
-            className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/50 gap-1 transition-all duration-200 active:scale-95"
+            className="btn btn-sm rounded-xl border border-base-300 bg-base-100 text-base-content/70 gap-1 transition-all duration-200 active:scale-95"
           >
             <Calendar className="size-4" aria-hidden="true" />
             {date
@@ -146,6 +130,27 @@ export function QuickTransaction({
         <TagPicker tags={tags} selected={tagIds} onChange={setTagIds} />
       </div>
 
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          onClick={() => submit('income')}
+          disabled={isPending}
+          className={`${SUBMIT} tint-income/12 text-income hover:tint-income/20 punpun:bg-fill! punpun:text-white!`}
+          aria-label="Add income"
+        >
+          {!compact && <Plus className="size-4" aria-hidden="true" />}
+          Income
+        </button>
+        <button
+          onClick={() => submit('expense')}
+          disabled={isPending}
+          className={`${SUBMIT} tint-spend/12 text-spend hover:tint-spend/20 punpun:border-2 punpun:border-primary punpun:bg-base-100! punpun:text-primary!`}
+          aria-label="Add expense"
+        >
+          {!compact && <Minus className="size-4" aria-hidden="true" />}
+          Expense
+        </button>
+      </div>
+
       {errorMessage && (
         <div
           role="alert"
@@ -155,6 +160,6 @@ export function QuickTransaction({
           <span>{errorMessage}</span>
         </div>
       )}
-    </div>
+    </Card>
   )
 }

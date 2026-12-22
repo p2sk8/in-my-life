@@ -67,7 +67,7 @@ export function HomeTile({
       {...(editing ? { ...attributes, ...listeners } : press)}
     >
       <div className={`h-full ${editing ? 'pointer-events-none' : ''}`}>
-        <Suspense fallback={<div className="skeleton h-full rounded-3xl" />}>
+        <Suspense fallback={<div className="skeleton h-full rounded-2xl" />}>
           <Component columns={columns} />
         </Suspense>
       </div>

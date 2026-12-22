@@ -36,7 +36,7 @@ export function AppColorButton({ id }: { id: AppId }) {
         type="button"
         aria-label={`Change ${names[id]} color`}
         onClick={() => dialogRef.current?.showModal()}
-        className="btn btn-ghost btn-square btn-sm shrink-0 text-base-content/50"
+        className="btn btn-square btn-sm shrink-0 rounded-xl border-base-300 bg-base-100 text-base-content/70"
       >
         <Palette className="size-4" aria-hidden="true" />
       </button>
@@ -51,6 +51,10 @@ export function AppColorButton({ id }: { id: AppId }) {
         </Modal.Header>
         <Modal.Body>
           <div className="space-y-3">
+            <p className="hidden rounded-xl bg-base-200 px-3 py-2 text-sm text-base-content/70 punpun:block">
+              Punpun shows every app in navy. The color you pick here shows in
+              the other themes.
+            </p>
             <div className="space-y-1">
               <p className="text-xs text-base-content/60">Themed</p>
               <div className="flex flex-wrap gap-3">

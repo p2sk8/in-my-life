@@ -88,6 +88,6 @@ describe('itemPaint', () => {
       backgroundColor: '#ff8800',
     })
     expect(holiday.kind).toBe('holiday')
-    expect(itemPaint(holiday.color, 'soft').className).toBe('tint-error/20')
+    expect(itemPaint(holiday.color, 'soft').className).toBe('tint-holiday/20')
   })
 })

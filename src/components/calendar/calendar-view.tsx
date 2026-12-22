@@ -1,11 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight, Info } from 'lucide-react'
+import { Info } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useAuth } from '#/components/auth-provider'
 import { useAppNames } from '#/components/app-names/app-names-provider'
 import { Modal } from '#/components/modal'
 import { dateToString, getMonthYear } from '#/components/expenses/types'
+import { CARD, Card } from '#/components/shared/card'
+import { MonthNav } from '#/components/shared/month-nav'
+import { Page } from '#/components/shared/page'
+import { SectionTitle } from '#/components/shared/section-title'
 import { useSwipe } from '#/hooks/use-swipe'
 import { useNewDay } from '#/hooks/use-today'
 import { calendarEventsQueryOptions } from '#/queries/calendar-events'
@@ -78,52 +82,38 @@ export function CalendarView() {
     : `No holiday data for ${year}. Only ${COVERED_YEARS.join(' and ')} are covered.`
 
   return (
-    <div className="mx-auto max-w-lg space-y-4 px-4 py-6 md:py-8 lg:max-w-5xl">
+    <Page width="wide">
       <h1 className="sr-only">{names.calendar}</h1>
 
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
         <section
           {...swipe}
-          className="touch-pan-y rounded-2xl lg:sticky lg:top-4 border border-base-200 bg-base-100 p-2 shadow-xs md:p-5"
+          className={`touch-pan-y p-3 md:p-5 lg:sticky lg:top-20 ${CARD}`}
         >
           <div className="mb-2 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setOffset(offset - 1)}
-                className="btn btn-ghost btn-sm btn-square"
-                aria-label="Previous month"
-              >
-                <ChevronLeft className="size-5" />
-              </button>
-              <h2
-                aria-live="polite"
-                className="min-w-36 text-center text-base font-bold md:text-lg"
-              >
+            <MonthNav
+              onPrev={() => setOffset(offset - 1)}
+              onNext={() => setOffset(offset + 1)}
+            >
+              <h2 aria-live="polite">
                 <button
                   type="button"
                   onClick={() => {
                     setIsPicking(true)
                     pickerRef.current?.showModal()
                   }}
-                  className="btn btn-ghost btn-sm text-base font-bold md:text-lg"
+                  className="btn btn-ghost h-10 rounded-xl px-1 text-base font-semibold whitespace-nowrap md:px-2 md:text-lg"
                   aria-haspopup="dialog"
                 >
                   {getMonthYear(month)}
                 </button>
               </h2>
-              <button
-                onClick={() => setOffset(offset + 1)}
-                className="btn btn-ghost btn-sm btn-square"
-                aria-label="Next month"
-              >
-                <ChevronRight className="size-5" />
-              </button>
-            </div>
+            </MonthNav>
             <div className="flex items-center gap-1">
               {offset !== 0 && (
                 <button
                   onClick={() => setOffset(0)}
-                  className="btn btn-soft btn-primary btn-xs md:btn-sm rounded-full"
+                  className="btn btn-soft btn-primary btn-sm rounded-full"
                 >
                   Today
                 </button>
@@ -161,20 +151,20 @@ export function CalendarView() {
 
           {/* A tapped day lists its own holidays, so the month's are hidden. */}
           {!selectedDay && (
-            <section className="space-y-3 rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5">
-              <h2 className="font-display text-xl">Public holidays</h2>
+            <Card as="section" className="space-y-1">
+              <SectionTitle>Public holidays</SectionTitle>
               {hasData ? (
                 <HolidayList holidays={holidays} />
               ) : (
-                <p className="text-sm text-base-content/60">
+                <p className="text-sm text-base-content/70">
                   Holidays for {year} are not available.
                 </p>
               )}
-              <p className="border-t border-base-200 pt-3 text-xs text-base-content/50">
+              <p className="border-t border-base-300 pt-3 text-xs text-base-content/65">
                 Private employers set their own list of at least 13 days,
                 including Labour Day.
               </p>
-            </section>
+            </Card>
           )}
 
           {note && (
@@ -199,6 +189,6 @@ export function CalendarView() {
       >
         {isPicking && <MonthPicker month={month} onPick={pickMonth} />}
       </Modal>
-    </div>
+    </Page>
   )
 }

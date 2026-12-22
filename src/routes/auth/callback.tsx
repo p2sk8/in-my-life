@@ -37,11 +37,11 @@ function Callback() {
 
   if (error) {
     return (
-      <div className="flex min-h-[calc(100dvh-3.25rem)] flex-col items-center justify-center gap-3 px-4 text-center">
-        <p className="text-sm text-error">{error}</p>
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
+        <p className="text-sm text-danger">{error}</p>
         <button
           onClick={() => navigate({ to: '/auth/login' })}
-          className="btn btn-primary btn-sm"
+          className="btn btn-primary h-10 rounded-xl"
         >
           Back to login
         </button>
@@ -50,7 +50,8 @@ function Callback() {
   }
 
   return (
-    <div className="flex min-h-[calc(100dvh-3.25rem)] items-center justify-center">
+    <div className="flex flex-1 items-center justify-center gap-3 p-4 text-sm text-base-content/70">
+      <span className="loading loading-spinner loading-sm" />
       Authenticating...
     </div>
   )

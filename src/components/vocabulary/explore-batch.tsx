@@ -14,11 +14,39 @@ export function savedBatchSize(): number {
   return SIZES.includes(size) ? size : DEFAULT_SIZE
 }
 
+export function BatchSizeSelect({
+  size,
+  onResize,
+}: {
+  size: number
+  onResize: (size: number) => void
+}) {
+  return (
+    <label className="flex items-center justify-between gap-2 text-sm text-base-content/70">
+      Words per batch
+      <select
+        value={size}
+        onChange={(e) => {
+          const next = Number(e.target.value)
+          localStorage.setItem(SIZE_KEY, String(next))
+          onResize(next)
+        }}
+        className="select select-sm w-20 rounded-xl text-base md:text-sm"
+      >
+        {SIZES.map((value) => (
+          <option key={value} value={value}>
+            {value}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
 interface ExploreBatchProps {
   /** The next words to sort; the first `size` are shown. */
   entries: WordEntry[]
   size: number
-  onResize: (size: number) => void
   /** Words not tapped become Known; tapped ones go to Learning. */
   onDone: (known: WordEntry[], learn: WordEntry[]) => void
   /** Set after a batch, to take it back. */
@@ -30,7 +58,6 @@ interface ExploreBatchProps {
 export function ExploreBatch({
   entries,
   size,
-  onResize,
   onDone,
   lastBatch,
   onUndo,
@@ -56,24 +83,6 @@ export function ExploreBatch({
   }
   return (
     <div className="mt-3 space-y-3">
-      <label className="flex items-center justify-between gap-2 text-sm text-base-content/70">
-        Words per batch
-        <select
-          value={size}
-          onChange={(e) => {
-            const next = Number(e.target.value)
-            localStorage.setItem(SIZE_KEY, String(next))
-            onResize(next)
-          }}
-          className="select select-sm w-20 rounded-lg text-base md:text-sm"
-        >
-          {SIZES.map((value) => (
-            <option key={value} value={value}>
-              {value}
-            </option>
-          ))}
-        </select>
-      </label>
       {lastBatch && (
         <div
           role="status"
@@ -86,7 +95,7 @@ export function ExploreBatch({
           <button
             type="button"
             onClick={onUndo}
-            className="btn btn-ghost btn-xs text-base-content/70"
+            className="btn btn-ghost btn-sm rounded-xl text-base-content/70"
           >
             <Undo2 className="size-3.5" aria-hidden="true" />
             Undo
@@ -192,7 +201,7 @@ function Batch({
       <button
         type="button"
         onClick={() => onDone(known, learn)}
-        className="btn btn-primary btn-block h-12"
+        className="btn btn-primary btn-block h-12 rounded-xl"
       >
         {learn.length === 0
           ? batch.length === 1

@@ -35,12 +35,12 @@ export function UnitPicker({
       >
         <span className="truncate">{unit?.symbol ?? '…'}</span>
         <ChevronDown
-          className="size-4 shrink-0 text-base-content/50"
+          className="size-4 shrink-0 text-base-content/60"
           aria-hidden="true"
         />
       </button>
       <Modal dialogRef={dialogRef} label={title} boxClassName="shadow-none">
-        <h3 className="text-lg font-semibold">{title}</h3>
+        <h3 className="font-display text-xl">{title}</h3>
         <div className="mt-4 grid grid-cols-2 gap-2">
           {units.map(({ id, name, symbol }) => {
             const isSelected = id === unit?.id
@@ -53,7 +53,7 @@ export function UnitPicker({
                   onSelect(id)
                   dialogRef.current?.close()
                 }}
-                className={`btn h-auto flex-col items-start gap-0.5 border px-3 py-2 text-left font-normal shadow-none ${
+                className={`btn h-auto flex-col rounded-xl items-start gap-0.5 border px-3 py-2 text-left font-normal shadow-none ${
                   isSelected
                     ? 'border-primary tint-primary/10'
                     : 'border-base-300 bg-base-100'

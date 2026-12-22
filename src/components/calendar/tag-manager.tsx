@@ -16,19 +16,19 @@ export function TagManager({ tags }: { tags: CalendarTag[] }) {
 
   return (
     <div className="space-y-3">
-      <h3 className="text-lg font-semibold">Tags</h3>
+      <h3 className="font-display text-xl">Tags</h3>
 
       {remove.isError && (
         <ErrorAlert message={`Couldn't delete tag: ${remove.error.message}`} />
       )}
 
       {tags.length === 0 && editing !== 'new' && (
-        <p className="text-sm text-base-content/60">No tags yet.</p>
+        <p className="text-sm text-base-content/70">No tags yet.</p>
       )}
 
-      <ul className="space-y-2">
+      <ul className="divide-y divide-base-300">
         {tags.map((tag) => (
-          <li key={tag.id}>
+          <li key={tag.id} className="py-1.5">
             {editing === tag.id ? (
               <TagEditor
                 tag={tag}
@@ -46,7 +46,7 @@ export function TagManager({ tags }: { tags: CalendarTag[] }) {
                     <button
                       type="button"
                       onClick={() => setConfirming(null)}
-                      className="btn btn-ghost btn-xs"
+                      className="btn btn-ghost btn-sm rounded-xl"
                     >
                       Keep
                     </button>
@@ -54,7 +54,7 @@ export function TagManager({ tags }: { tags: CalendarTag[] }) {
                       type="button"
                       onClick={() => remove.mutate(tag.id)}
                       disabled={remove.isPending}
-                      className="btn btn-error btn-xs"
+                      className="btn btn-error btn-sm rounded-xl"
                     >
                       Delete {tag.name}?
                     </button>
@@ -64,7 +64,7 @@ export function TagManager({ tags }: { tags: CalendarTag[] }) {
                     <button
                       type="button"
                       onClick={() => setEditing(tag.id)}
-                      className="btn btn-ghost btn-xs btn-square"
+                      className="btn btn-ghost btn-sm btn-square rounded-xl"
                       aria-label={`Edit tag ${tag.name}`}
                     >
                       <Pencil className="size-3.5" />
@@ -72,7 +72,7 @@ export function TagManager({ tags }: { tags: CalendarTag[] }) {
                     <button
                       type="button"
                       onClick={() => setConfirming(tag.id)}
-                      className="btn btn-ghost btn-xs btn-square text-error"
+                      className="btn btn-ghost btn-sm btn-square rounded-xl text-danger"
                       aria-label={`Delete tag ${tag.name}`}
                     >
                       <Trash2 className="size-3.5" />
@@ -91,7 +91,7 @@ export function TagManager({ tags }: { tags: CalendarTag[] }) {
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="btn btn-soft btn-sm w-full"
+          className="btn btn-soft h-10 w-full rounded-xl"
         >
           <Plus className="size-4" aria-hidden="true" />
           New tag

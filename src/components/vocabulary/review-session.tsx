@@ -4,6 +4,8 @@ import { ArrowLeft, PartyPopper } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { ErrorAlert } from '#/components/error-alert'
+import { Card } from '#/components/shared/card'
+import { Page } from '#/components/shared/page'
 import { reportPicture } from '#/queries/pictures'
 import {
   savedWordsQueryOptions,
@@ -38,7 +40,7 @@ export function ReviewPage({ mode = 'review' }: { mode?: Mode }) {
   const saved = useQuery(savedWordsQueryOptions)
 
   return (
-    <div className="mx-auto max-w-lg space-y-4 px-4 py-6 md:py-8">
+    <Page width="narrow">
       {list.data && saved.data ? (
         <ReviewSession list={list.data} saved={saved.data} mode={mode} />
       ) : list.isError || saved.isError ? (
@@ -59,7 +61,7 @@ export function ReviewPage({ mode = 'review' }: { mode?: Mode }) {
           className="skeleton h-96 rounded-2xl"
         />
       )}
-    </div>
+    </Page>
   )
 }
 
@@ -186,7 +188,10 @@ function ReviewSession({
           onAnswer={answer}
         />
       ) : (
-        <section className="flex flex-col items-center gap-3 rounded-2xl border border-base-200 bg-base-100 px-4 py-10 text-center shadow-xs">
+        <Card
+          as="section"
+          className="flex flex-col items-center gap-3 py-10 text-center"
+        >
           <PartyPopper className="size-8 text-primary" aria-hidden="true" />
           <h2 className="font-display text-2xl">
             {answers.total > 0
@@ -202,10 +207,13 @@ function ReviewSession({
                 ? 'Add words to your learning list first.'
                 : 'Add words to your learning list, or come back when cards are due.'}
           </p>
-          <Link to="/vocabulary-builder" className="btn btn-primary btn-sm">
+          <Link
+            to="/vocabulary-builder"
+            className="btn btn-primary h-11 rounded-xl"
+          >
             Back to words
           </Link>
-        </section>
+        </Card>
       )}
     </>
   )
@@ -214,7 +222,7 @@ function ReviewSession({
 const BackLink = () => (
   <Link
     to="/vocabulary-builder"
-    className="btn btn-ghost btn-sm -ml-2 text-base-content/70"
+    className="btn btn-ghost btn-sm -ml-2 h-10 rounded-xl text-base-content/70"
   >
     <ArrowLeft className="size-4" aria-hidden="true" />
     Words

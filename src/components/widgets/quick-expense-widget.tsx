@@ -13,14 +13,14 @@ export function QuickExpenseWidget({ columns }: WidgetProps) {
   const { add, added, isPending, errorMessage } = useAddExpense()
 
   return (
-    <div className="rounded-3xl">
+    <div>
       <QuickTransaction
         onAdd={add}
         tags={tags ?? []}
         isPending={isPending}
         errorMessage={errorMessage}
         autoFocus={false}
-        stacked={columns === 1}
+        compact={columns === 1}
       />
       {/* There is no transaction list here, so say that it was saved. */}
       {added && (

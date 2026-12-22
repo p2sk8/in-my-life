@@ -1,4 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react'
 
 export type CategoryPickerMode = 'dropdown' | 'modal'
 
@@ -9,8 +15,9 @@ interface CategoryPickerContextValue {
   setMode: (value: CategoryPickerMode) => void
 }
 
-const CategoryPickerContext =
-  createContext<CategoryPickerContextValue | null>(null)
+const CategoryPickerContext = createContext<CategoryPickerContextValue | null>(
+  null,
+)
 
 export function useCategoryPickerMode() {
   const ctx = useContext(CategoryPickerContext)
@@ -49,9 +56,7 @@ export function CategoryPickerProvider({
   }, [])
 
   return (
-    <CategoryPickerContext.Provider
-      value={{ mode, setMode: setAndPersist }}
-    >
+    <CategoryPickerContext.Provider value={{ mode, setMode: setAndPersist }}>
       {children}
     </CategoryPickerContext.Provider>
   )

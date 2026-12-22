@@ -1,11 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
-import { Search } from 'lucide-react'
+import { BookOpen, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 import { useAppNames } from '#/components/app-names/app-names-provider'
 import { ErrorAlert } from '#/components/error-alert'
 import { Modal } from '#/components/modal'
+import { Card } from '#/components/shared/card'
+import { EmptyState } from '#/components/shared/empty-state'
+import { Page } from '#/components/shared/page'
+import { Segmented } from '#/components/shared/segmented'
 import {
   otherListsQueryOptions,
   savedWordsQueryOptions,
@@ -15,7 +19,7 @@ import {
 import { ReviewBanner } from './review-banner'
 import { newSavedWord } from './types'
 import type { SavedWord, WordEntry, WordStatus } from './types'
-import { ExploreBatch, savedBatchSize } from './explore-batch'
+import { BatchSizeSelect, ExploreBatch, savedBatchSize } from './explore-batch'
 import { WordListPicker } from './word-list-picker'
 import { WORD_LISTS, saveListId, savedListId } from './word-lists'
 import type { WordListId } from './word-lists'
@@ -27,6 +31,10 @@ import { TABS, allWords, cleanQuery, groupsOf, searchWords } from './words'
 const PAGE = 50
 const VIEW_KEY = 'vocabulary-explore-view'
 const NONE: WordEntry[] = []
+const VIEWS = [
+  { batches: true, label: 'In batches' },
+  { batches: false, label: 'Whole list' },
+]
 
 const EMPTY: Record<WordStatus, string> = {
   unmarked: 'You have sorted all of these. Pick another group or list.',
@@ -170,8 +178,10 @@ export function VocabularyView() {
     save.mutate(marked(entry, status))
   }
 
+  const needsOthers = listId !== 'general' && tab === 'unmarked' && !query
+  const isLoaded = list.data && savedWords && (!needsOthers || others.data)
+
   function renderList() {
-    const needsOthers = listId !== 'general' && tab === 'unmarked' && !query
     if (
       list.isLoadingError ||
       saved.isLoadingError ||
@@ -209,63 +219,22 @@ export function VocabularyView() {
           </button>
         )}
         {matches.length === 0 && !query && (
-          <div className="space-y-3 py-6 text-center">
-            <p className="text-sm text-base-content/70">{EMPTY[tab]}</p>
+          <EmptyState icon={BookOpen} text={EMPTY[tab]}>
             {tab === 'learning' && (
               <button
                 type="button"
                 onClick={() => pickTab('unmarked')}
-                className="btn btn-soft btn-primary btn-sm"
+                className="btn btn-soft btn-primary h-10 rounded-xl"
               >
                 Explore words
               </button>
             )}
-          </div>
-        )}
-        {!query && tab === 'unmarked' && (
-          <p className="mt-2 text-xs tabular-nums text-base-content/70">
-            {(current.size - counts.unmarked).toLocaleString('en-US')} of{' '}
-            {current.size.toLocaleString('en-US')} sorted ·{' '}
-            {explored
-              .filter(({ word }) => statusOf(word) === 'known')
-              .length.toLocaleString('en-US')}{' '}
-            known
-          </p>
-        )}
-        {!query && tab === 'unmarked' && (
-          <div
-            role="group"
-            aria-label="How to explore"
-            className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-base-200 p-1 text-sm"
-          >
-            {[
-              { batches: true, label: 'In batches' },
-              { batches: false, label: 'Whole list' },
-            ].map(({ batches, label }) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={inBatches === batches}
-                onClick={() => {
-                  setInBatches(batches)
-                  localStorage.setItem(VIEW_KEY, batches ? 'batches' : 'list')
-                }}
-                className={`cursor-pointer rounded-lg py-1.5 font-medium transition-all duration-200 ${
-                  inBatches === batches
-                    ? 'bg-base-100 text-base-content shadow-xs'
-                    : 'text-base-content/70'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          </EmptyState>
         )}
         {!query && tab === 'unmarked' && inBatches ? (
           <ExploreBatch
             entries={matches}
             size={batchSize}
-            onResize={setBatchSize}
             onDone={sortBatch}
             lastBatch={
               undo && { known: undo.known.length, learn: undo.learn.length }
@@ -273,7 +242,7 @@ export function VocabularyView() {
             onUndo={undoBatch}
           />
         ) : (
-          <ul className="divide-y divide-base-200">
+          <ul className="divide-y divide-base-300">
             {matches.slice(0, limit).map((entry) => (
               <WordRow
                 key={entry.word}
@@ -305,16 +274,16 @@ export function VocabularyView() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 px-4 py-6 md:py-8">
+    <Page>
       <h1 className="sr-only">{names['vocabulary-builder']}</h1>
 
       {savedWords ? (
         <ReviewBanner saved={savedWords} />
       ) : (
-        !saved.isLoadingError && <div className="skeleton h-20 rounded-2xl" />
+        !saved.isLoadingError && <div className="skeleton h-32 rounded-2xl" />
       )}
 
-      <section className="rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5">
+      <Card as="section">
         <form
           role="search"
           onSubmit={(e) => {
@@ -324,7 +293,7 @@ export function VocabularyView() {
           className="relative"
         >
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 z-1 size-4 -translate-y-1/2 text-base-content/50"
+            className="pointer-events-none absolute top-1/2 left-3 z-1 size-4 -translate-y-1/2 text-base-content/60"
             aria-hidden="true"
           />
           <input
@@ -338,86 +307,118 @@ export function VocabularyView() {
               setText(e.target.value)
               setLimit(PAGE)
             }}
-            className="input w-full rounded-xl border-0 bg-base-200 pl-9 text-base focus:outline-2 focus:outline-offset-0 focus:outline-primary/40"
+            className="input w-full rounded-xl h-11 border-0 bg-base-200 pl-9 text-base focus:outline-2 focus:outline-offset-0 focus:outline-primary/40"
           />
         </form>
 
         {!query && (
-          <div
-            role="group"
-            aria-label="Word lists"
-            className="mt-3 grid grid-cols-3 gap-1"
-          >
-            {TABS.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={id === tab}
-                onClick={() => pickTab(id)}
-                className={`cursor-pointer rounded-xl py-2 text-sm font-medium transition-all duration-200 active:scale-95 ${
-                  id === tab
-                    ? 'tint-primary/15 text-base-content'
-                    : 'text-base-content/70 hover:bg-base-200'
-                }`}
-              >
-                {label}{' '}
-                {savedWords && list.data && (
-                  <span className="block text-xs tabular-nums text-base-content/70">
-                    {counts[id].toLocaleString('en-US')}
-                  </span>
-                )}
-              </button>
-            ))}
+          <div className="mt-3">
+            <Segmented
+              label="Word lists"
+              value={tab}
+              onChange={pickTab}
+              options={TABS.map(({ id, label }) => ({
+                value: id,
+                label: (
+                  <>
+                    {label}{' '}
+                    {savedWords && list.data && (
+                      <span className="block text-xs font-normal tabular-nums text-base-content/70">
+                        {counts[id].toLocaleString('en-US')}
+                      </span>
+                    )}
+                  </>
+                ),
+              }))}
+            />
           </div>
         )}
 
         {!query && tab === 'unmarked' && (
-          <WordListPicker
-            listId={listId}
-            sorted={sortedByList}
-            onSelect={(id) => {
-              setListId(id)
-              saveListId(id)
-              setGroupIndex(0)
-              setLimit(PAGE)
-            }}
-          />
-        )}
-
-        {!query && tab === 'unmarked' && groups.length > 0 && (
-          <div
-            role="group"
-            aria-label="Words by how often they are used"
-            className="mt-3 grid grid-cols-3 gap-2"
-          >
-            {groups.map((value, i) => (
-              <button
-                key={value.from}
-                type="button"
-                aria-pressed={i === groupIndex}
-                onClick={() => {
-                  setGroupIndex(i)
-                  setLimit(PAGE)
-                }}
-                className={`btn btn-sm h-auto flex-col gap-0 rounded-xl px-1 py-1 font-medium tabular-nums shadow-none ${
-                  i === groupIndex
-                    ? 'tint-border-primary/40 tint-primary/15 text-base-content'
-                    : 'border-base-300 bg-base-100 text-base-content/70'
-                }`}
+          <div className="mt-3 space-y-3 rounded-xl bg-base-200 p-3">
+            <WordListPicker
+              listId={listId}
+              sorted={sortedByList}
+              onSelect={(id) => {
+                setListId(id)
+                saveListId(id)
+                setGroupIndex(0)
+                setLimit(PAGE)
+              }}
+            />
+            {groups.length > 0 && (
+              <div
+                role="group"
+                aria-label="Words by how often they are used"
+                className="grid grid-cols-3 gap-2"
               >
-                {value.from === 1
-                  ? `First ${value.to}`
-                  : `${value.from}–${value.to}`}{' '}
-                <span className="text-xs font-normal text-base-content/70">
-                  {
-                    explored
-                      .slice(value.from - 1, value.to)
-                      .filter(({ word }) => isSorted(word)).length
-                  }
-                  /{value.to - value.from + 1}
-                </span>
-              </button>
-            ))}
+                {groups.map((value, i) => (
+                  <button
+                    key={value.from}
+                    type="button"
+                    aria-pressed={i === groupIndex}
+                    onClick={() => {
+                      setGroupIndex(i)
+                      setLimit(PAGE)
+                    }}
+                    className={`btn h-auto min-h-10 flex-col gap-0 rounded-xl px-1 py-1 text-xs font-medium tabular-nums shadow-none ${
+                      i === groupIndex
+                        ? 'border-primary tint-primary/15 text-base-content'
+                        : 'border-base-300 bg-base-100 text-base-content/70'
+                    }`}
+                  >
+                    {value.from === 1
+                      ? `First ${value.to}`
+                      : `${value.from}–${value.to}`}{' '}
+                    <span className="font-normal text-base-content/70">
+                      {
+                        explored
+                          .slice(value.from - 1, value.to)
+                          .filter(({ word }) => isSorted(word)).length
+                      }
+                      /{value.to - value.from + 1}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div
+              className="grid grid-cols-2 gap-1 text-sm"
+              role="group"
+              aria-label="How to explore"
+            >
+              {VIEWS.map(({ batches, label }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={inBatches === batches}
+                  onClick={() => {
+                    setInBatches(batches)
+                    localStorage.setItem(VIEW_KEY, batches ? 'batches' : 'list')
+                  }}
+                  className={`min-h-9 cursor-pointer rounded-xl transition-all duration-200 ${
+                    inBatches === batches
+                      ? 'bg-base-100 font-semibold text-primary shadow-xs'
+                      : 'font-medium text-base-content/70'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {inBatches && (
+              <BatchSizeSelect size={batchSize} onResize={setBatchSize} />
+            )}
+            {isLoaded && (
+              <p className="text-xs tabular-nums text-base-content/70">
+                {(current.size - counts.unmarked).toLocaleString('en-US')} of{' '}
+                {current.size.toLocaleString('en-US')} sorted ·{' '}
+                {explored
+                  .filter(({ word }) => statusOf(word) === 'known')
+                  .length.toLocaleString('en-US')}{' '}
+                known
+              </p>
+            )}
           </div>
         )}
 
@@ -432,7 +433,7 @@ export function VocabularyView() {
 
         <div className="mt-2">{renderList()}</div>
 
-        <p className="mt-3 border-t border-base-200 pt-3 text-xs text-base-content/60">
+        <p className="mt-3 border-t border-base-300 pt-3 text-xs text-base-content/60">
           Word lists from the{' '}
           <a
             href="https://www.newgeneralservicelist.com"
@@ -445,7 +446,7 @@ export function VocabularyView() {
           by Browne, Culligan and Phillips; Medical by Chartrand and
           Dilenschneider (CC BY-SA 4.0). Some meanings are our own.
         </p>
-      </section>
+      </Card>
 
       <Modal
         dialogRef={dialogRef}
@@ -462,6 +463,6 @@ export function VocabularyView() {
           />
         )}
       </Modal>
-    </div>
+    </Page>
   )
 }

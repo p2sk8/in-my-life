@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
+import { CARD } from '#/components/shared/card'
 import { dictionaryQueryOptions } from '#/queries/dictionary'
 import { checkAnswer } from './check-answer'
 import type { AnswerCheck } from './check-answer'
@@ -76,7 +77,7 @@ export function ReviewCard({
     <div className="space-y-4">
       <section
         aria-label="Flashcard"
-        className="space-y-4 rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5"
+        className={`space-y-4 p-4 md:p-5 ${CARD}`}
       >
         <WordPictures
           pictures={pictures}
@@ -91,19 +92,19 @@ export function ReviewCard({
             <>
               {result && <ResultLine result={result} typed={typed} />}
               <div className="flex items-center gap-1">
-                <h2 className="font-display text-3xl break-words">
+                <h2 className="font-display text-4xl break-words">
                   {showWord(card.word)}
                 </h2>
                 <SpeakButton word={card.word} />
               </div>
               {details?.phonetic && (
-                <p className="text-sm text-base-content/60">
+                <p className="text-sm text-base-content/70">
                   {details.phonetic}
                 </p>
               )}
             </>
           )}
-          <p className="text-lg text-base-content">
+          <p className="text-lg text-balance text-base-content md:text-xl">
             {isFlipped ? card.meaning : hideWord(card.meaning, card.word)}
           </p>
           {isFlipped && <ThaiMeaning word={card.word} saved={card} />}
@@ -135,7 +136,7 @@ export function ReviewCard({
               key={rating}
               type="button"
               onClick={() => onAnswer(rating, main)}
-              className={`cursor-pointer rounded-xl border py-2.5 text-sm font-semibold text-base-content transition-all duration-200 active:scale-95 ${RATING_STYLES[rating].className} ${
+              className={`cursor-pointer min-h-14 rounded-xl border py-2.5 text-sm font-semibold text-base-content transition-all duration-200 active:scale-95 ${RATING_STYLES[rating].className} ${
                 rating === suggested
                   ? 'ring-2 ring-primary ring-offset-2 ring-offset-base-100'
                   : ''
@@ -176,7 +177,10 @@ export function ReviewCard({
             spellCheck={false}
             className="input h-14 min-w-0 flex-1 rounded-xl text-lg"
           />
-          <button type="submit" className="btn btn-primary h-14 px-6">
+          <button
+            type="submit"
+            className="btn btn-primary h-14 rounded-xl px-6"
+          >
             Check
           </button>
         </form>
@@ -184,7 +188,7 @@ export function ReviewCard({
         <button
           type="button"
           onClick={() => setIsFlipped(true)}
-          className="btn btn-primary btn-block h-14"
+          className="btn btn-primary btn-block h-14 rounded-xl"
         >
           Show answer
         </button>

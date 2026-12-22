@@ -15,12 +15,15 @@ export function SettingsModal() {
     <>
       <button
         onClick={() => dialogRef.current?.showModal()}
-        className="btn btn-ghost btn-xs md:btn-sm btn-square"
+        className="btn btn-ghost btn-square size-10 rounded-xl text-base-content/70"
         aria-label="Settings"
       >
-        <Settings className="size-4 md:size-5" aria-hidden="true" />
+        <Settings className="size-5" aria-hidden="true" />
       </button>
-      <Modal dialogRef={dialogRef} boxClassName="max-w-5xl w-full max-h-[85vh] overflow-y-hidden p-0 flex flex-col">
+      <Modal
+        dialogRef={dialogRef}
+        boxClassName="max-w-5xl w-full max-h-[85vh] overflow-y-hidden p-0 flex flex-col"
+      >
         <Modal.Header>
           <Modal.Title>Settings</Modal.Title>
           <div className="flex items-center gap-2">

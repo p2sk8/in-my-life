@@ -17,6 +17,8 @@ import { useState } from 'react'
 import { useAppNames } from '#/components/app-names/app-names-provider'
 import { ErrorAlert } from '#/components/error-alert'
 import { parseLocalDate } from '#/components/expenses/types'
+import { Card } from '#/components/shared/card'
+import { Page } from '#/components/shared/page'
 import { exchangeRatesQueryOptions } from '#/queries/exchange-rates'
 import { AmountRow } from './amount-row'
 import { formatMoney, formatResult, parseAmount } from './format'
@@ -90,13 +92,13 @@ export function ConverterView() {
   })
 
   return (
-    <div className="mx-auto max-w-lg space-y-4 px-4 py-6 md:py-8">
+    <Page width="narrow">
       <h1 className="sr-only">{names['unit-converter']}</h1>
 
       <div
         role="group"
         aria-label="Kind of unit"
-        className="grid grid-cols-3 gap-1 rounded-2xl border border-base-200 bg-base-100 p-2 shadow-xs md:p-3"
+        className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-3 md:px-0"
       >
         {UNIT_KINDS.map(({ id, label }) => {
           const Icon = KIND_ICONS[id]
@@ -105,15 +107,23 @@ export function ConverterView() {
               key={id}
               type="button"
               aria-pressed={id === kind.id}
-              onClick={() => setKindId(id)}
-              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl py-2 text-xs font-medium transition-all duration-200 active:scale-95 md:py-3 md:text-sm ${
+              onClick={(e) => {
+                setKindId(id)
+                // Shows more of the row when a chip at its edge is tapped.
+                e.currentTarget.scrollIntoView({
+                  inline: 'center',
+                  block: 'nearest',
+                  behavior: 'smooth',
+                })
+              }}
+              className={`flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200 md:h-12 md:justify-center md:rounded-xl ${
                 id === kind.id
-                  ? 'tint-primary/15 text-base-content'
-                  : 'text-base-content/70 hover:bg-base-200'
+                  ? 'border-primary bg-primary text-primary-content'
+                  : 'border-base-300 bg-base-100 text-base-content/80 hover:border-primary'
               }`}
             >
               <Icon
-                className={`size-5 ${id === kind.id ? 'text-primary' : ''}`}
+                className={`size-4 ${id === kind.id ? '' : 'text-primary'}`}
                 aria-hidden="true"
               />
               {label}
@@ -122,25 +132,23 @@ export function ConverterView() {
         })}
       </div>
 
-      <section className="space-y-3 rounded-2xl border border-base-200 bg-base-100 p-4 shadow-xs md:p-5">
-        <AmountRow label="From" {...row('from')} />
-        <div className="flex items-center gap-3">
-          <span className="h-px flex-1 bg-base-200" />
+      <Card as="section" className="space-y-3">
+        <div>
+          <AmountRow label="From" {...row('from')} />
           <button
             type="button"
             onClick={() => setPair({ from: pair.to, to: pair.from })}
             disabled={units.length === 0}
-            className="btn btn-circle btn-sm border-0 tint-primary/10 text-primary transition-all duration-200 hover:tint-primary/20 active:scale-90"
+            className="btn btn-circle btn-primary relative z-1 mx-auto -my-3 flex size-10 border-4 border-base-100 shadow-none transition-all duration-200 active:scale-90"
             aria-label="Swap units"
           >
             <ArrowUpDown className="size-4" aria-hidden="true" />
           </button>
-          <span className="h-px flex-1 bg-base-200" />
+          <AmountRow label="To" {...row('to')} />
         </div>
-        <AmountRow label="To" {...row('to')} />
 
         {selected.from && selected.to && (
-          <p className="pt-1 text-center text-sm font-medium text-base-content/70">
+          <p className="rounded-xl tint-primary/10 px-3 py-2.5 text-center text-sm font-medium tabular-nums">
             1 {selected.from.symbol} ={' '}
             {formatResult(convert(1, selected.from, selected.to))}{' '}
             {selected.to.symbol}
@@ -164,8 +172,8 @@ export function ConverterView() {
             )}
           />
         )}
-      </section>
-    </div>
+      </Card>
+    </Page>
   )
 }
 
@@ -176,7 +184,7 @@ function RatesNote({ dates }: { dates: (string | undefined)[] }) {
     .sort()
     .at(0)
   return (
-    <p className="border-t border-base-200 pt-3 text-xs text-base-content/60">
+    <p className="text-xs text-base-content/65">
       {date &&
         `Rates from ${parseLocalDate(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · `}
       <a

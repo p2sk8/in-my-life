@@ -21,7 +21,7 @@ export function DonutChart({
           className="relative rounded-full bg-base-200"
           style={{ width: size, height: size }}
         />
-        <p className="text-sm text-base-content/40">{label}</p>
+        <p className="text-sm text-base-content/60">{label}</p>
       </div>
     )
   }

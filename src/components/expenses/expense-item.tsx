@@ -36,7 +36,6 @@ export function TransactionCard({
           expense={expense}
           tags={tags}
           onStartEdit={onStartEdit}
-          onDelete={onDelete}
           showDate={showDate}
         />
       }
@@ -46,6 +45,7 @@ export function TransactionCard({
           tags={tags}
           onSave={onSave}
           onCancel={onCancelEdit}
+          onDelete={onDelete}
           isSaving={isSaving}
           error={saveError}
         />

@@ -25,15 +25,13 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-          <h2 className="font-display text-2xl text-base-content/60">
-            Something went wrong
-          </h2>
-          <p className="mt-2 text-sm text-base-content/40">
+          <h2 className="font-display text-2xl ">Something went wrong</h2>
+          <p className="mt-2 text-sm text-base-content/70">
             {this.state.error?.message}
           </p>
           <button
             onClick={() => this.setState({ hasError: false, error: null })}
-            className="btn btn-primary btn-sm mt-4"
+            className="btn btn-primary mt-4 rounded-xl"
           >
             Try again
           </button>

@@ -19,7 +19,7 @@ export function MonthPicker({ month, onPick }: MonthPickerProps) {
         <button
           type="button"
           onClick={() => setYear(year - 1)}
-          className="btn btn-ghost btn-sm btn-square"
+          className="btn btn-ghost btn-square size-10 rounded-xl"
           aria-label="Previous year"
         >
           <ChevronLeft className="size-5" />
@@ -30,7 +30,7 @@ export function MonthPicker({ month, onPick }: MonthPickerProps) {
         <button
           type="button"
           onClick={() => setYear(year + 1)}
-          className="btn btn-ghost btn-sm btn-square"
+          className="btn btn-ghost btn-square size-10 rounded-xl"
           aria-label="Next year"
         >
           <ChevronRight className="size-5" />
@@ -45,7 +45,7 @@ export function MonthPicker({ month, onPick }: MonthPickerProps) {
               type="button"
               aria-pressed={isShown}
               onClick={() => onPick(new Date(year, i, 1))}
-              className={`btn ${isShown ? 'btn-primary' : 'btn-ghost'}`}
+              className={`btn rounded-xl ${isShown ? 'btn-primary' : 'btn-ghost'}`}
             >
               {name}
             </button>

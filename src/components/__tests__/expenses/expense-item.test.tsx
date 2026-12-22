@@ -77,27 +77,26 @@ describe('TransactionCard', () => {
     expect(screen.getByText('+฿5,000')).toBeInTheDocument()
   })
 
-  it('renders edit and delete buttons', () => {
+  it('offers Delete only while editing', () => {
     renderCard()
-    expect(screen.getByLabelText('Edit')).toBeInTheDocument()
-    expect(screen.getByLabelText('Delete')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull()
   })
 
-  it('calls onStartEdit when edit is clicked', async () => {
+  it('calls onStartEdit when the row is tapped', async () => {
     const onStartEdit = vi.fn()
     const user = userEvent.setup()
     renderCard({ onStartEdit })
 
-    await user.click(screen.getByLabelText('Edit'))
+    await user.click(screen.getByRole('button', { name: /Edit.*Dinner/ }))
     expect(onStartEdit).toHaveBeenCalledTimes(1)
   })
 
   it('calls onDelete when delete is clicked', async () => {
     const onDelete = vi.fn()
     const user = userEvent.setup()
-    renderCard({ onDelete })
+    renderCard({ isEditing: true, onDelete })
 
-    await user.click(screen.getByLabelText('Delete'))
+    await user.click(screen.getByRole('button', { name: 'Delete' }))
     expect(onDelete).toHaveBeenCalledTimes(1)
   })
 
@@ -114,7 +113,7 @@ describe('TransactionCard', () => {
 
     await user.clear(screen.getByDisplayValue('750'))
     await user.type(screen.getByRole('spinbutton'), '800')
-    await user.click(screen.getByLabelText('Save'))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(onSave).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -131,7 +130,7 @@ describe('TransactionCard', () => {
     renderCard({ isEditing: true, onSave })
 
     await user.clear(screen.getByDisplayValue('Dinner'))
-    await user.click(screen.getByLabelText('Save'))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(onSave).not.toHaveBeenCalled()
   })

@@ -72,7 +72,7 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
       <Modal.Header>
         <div className="min-w-0">
           <Modal.Title className="truncate">{showWord(word)}</Modal.Title>
-          <p className="text-xs text-base-content/60">
+          <p className="text-xs text-base-content/65">
             {[
               dictionary.data?.phonetic,
               entry?.rank && `#${entry.rank} most used`,
@@ -137,10 +137,10 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
               />
             )}
             {dictionary.data && (
-              <div className="space-y-3 border-t border-base-200 pt-3">
+              <div className="space-y-3 border-t border-base-300 pt-3">
                 {dictionary.data.parts.map(({ partOfSpeech, senses }) => (
                   <section key={partOfSpeech}>
-                    <h3 className="text-xs font-medium text-base-content/60">
+                    <h3 className="text-xs font-medium text-base-content/65">
                       {partOfSpeech}
                     </h3>
                     <ol className="mt-1 list-decimal space-y-1.5 pl-5 text-sm">
@@ -148,7 +148,7 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
                         <li key={i}>
                           {sense.meaning}
                           {sense.example && (
-                            <span className="block text-base-content/60 italic">
+                            <span className="block text-base-content/65 italic">
                               {sense.example}
                             </span>
                           )}
@@ -157,7 +157,7 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
                     </ol>
                   </section>
                 ))}
-                <p className="text-xs text-base-content/60">
+                <p className="text-xs text-base-content/65">
                   From{' '}
                   <a
                     href={dictionary.data.sourceUrl}

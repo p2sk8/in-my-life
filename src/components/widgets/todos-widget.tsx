@@ -48,17 +48,17 @@ export function TodosWidget({ columns }: WidgetProps) {
           )}
           {toggle.isError && <ErrorAlert message="Couldn't update todo." />}
           {open.length === 0 ? (
-            <p className="py-2 text-center text-sm text-base-content/50">
+            <p className="py-2 text-center text-sm text-base-content/60">
               Nothing to do.
             </p>
           ) : (
             <ul className="min-h-0 space-y-1 overflow-y-auto">
               {open.slice(0, SHOWN[columns]).map((todo) => (
                 <li key={todo.id}>
-                  <label className="flex cursor-pointer items-center gap-3 rounded-lg px-1 py-1 hover:tint-base-200/50">
+                  <label className="flex cursor-pointer items-center gap-3 rounded-xl px-1 py-1.5 hover:bg-base-200">
                     <input
                       type="checkbox"
-                      className="checkbox checkbox-sm checkbox-primary"
+                      className="checkbox checkbox-sm checkbox-primary rounded-full"
                       checked={false}
                       onChange={() =>
                         toggle.mutate({ id: todo.id, is_done: true })

@@ -1,18 +1,34 @@
 import { useState } from 'react'
-import { Check, X } from 'lucide-react'
 
 import { useClickOutside } from '#/hooks/use-click-outside'
 import { dateToString, parseLocalDate } from './types'
 import type { Expense, Tag, TransactionInput } from './types'
 import { CategoryPicker } from '#/components/shared/category-picker'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
+import { EditActions } from '#/components/shared/edit-actions'
 import { TagPicker } from '#/components/tags/tag-picker'
+
+const TYPES = [
+  {
+    value: 'income',
+    label: 'Income',
+    sign: '+',
+    active: 'tint-income/15 text-income',
+  },
+  {
+    value: 'expense',
+    label: 'Expense',
+    sign: '\u2212',
+    active: 'tint-spend/15 text-spend',
+  },
+] as const
 
 export function TransactionEditForm({
   expense,
   tags,
   onSave,
   onCancel,
+  onDelete,
   isSaving,
   error,
 }: {
@@ -20,6 +36,7 @@ export function TransactionEditForm({
   tags: Tag[]
   onSave: (data: TransactionInput) => void
   onCancel: () => void
+  onDelete: () => void
   isSaving: boolean
   error?: string | null
 }) {
@@ -47,31 +64,34 @@ export function TransactionEditForm({
   }
 
   return (
-    <div className="rounded-box bg-base-100 p-3 shadow-xs border border-base-200">
+    <div className="p-3">
       <div className="space-y-2">
         <div className="flex flex-wrap gap-2">
-          <div className="flex shrink-0 items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setType('income')}
-              className={`btn btn-xs rounded-lg border-0 ${type === 'income' ? 'tint-success/15 text-success' : 'bg-base-200 text-base-content/40'}`}
-            >
-              +
-            </button>
-            <button
-              type="button"
-              onClick={() => setType('expense')}
-              className={`btn btn-xs rounded-lg border-0 ${type === 'expense' ? 'tint-error/15 text-error' : 'bg-base-200 text-base-content/40'}`}
-            >
-              &minus;
-            </button>
+          <div
+            role="group"
+            aria-label="Type"
+            className="flex shrink-0 items-center gap-1"
+          >
+            {TYPES.map(({ value, label, sign, active }) => (
+              <button
+                key={value}
+                type="button"
+                aria-label={label}
+                aria-pressed={type === value}
+                onClick={() => setType(value)}
+                className={`btn btn-sm btn-square rounded-xl border-0 text-base shadow-none ${type === value ? active : 'bg-base-200 text-base-content/60'}`}
+              >
+                {sign}
+              </button>
+            ))}
           </div>
           <input
             type="number"
+            aria-label="Amount"
             step="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="input input-bordered input-sm flex-1 min-w-20"
+            className="input input-sm min-w-20 flex-1 rounded-xl"
             inputMode="decimal"
             autoComplete="off"
           />
@@ -85,9 +105,10 @@ export function TransactionEditForm({
         <div className="flex gap-2">
           <input
             type="text"
+            aria-label="Description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="input input-bordered input-sm flex-1"
+            className="input input-sm min-w-0 flex-1 rounded-xl"
             autoComplete="off"
           />
           <div ref={dateRef} className="relative">
@@ -111,31 +132,16 @@ export function TransactionEditForm({
           </div>
         </div>
         {error && (
-          <p role="alert" className="text-sm text-error">
+          <p role="alert" className="text-sm text-danger">
             Couldn&rsquo;t save transaction: {error}
           </p>
         )}
-        <div className="flex justify-end gap-1">
-          <button
-            onClick={handleSave}
-            disabled={isSaving}
-            className="btn btn-ghost btn-xs btn-square text-success transition-all duration-200 active:scale-90"
-            aria-label="Save"
-          >
-            {isSaving ? (
-              <span className="loading loading-spinner loading-xs" />
-            ) : (
-              <Check className="size-3.5" aria-hidden="true" />
-            )}
-          </button>
-          <button
-            onClick={onCancel}
-            className="btn btn-ghost btn-xs btn-square transition-all duration-200 active:scale-90"
-            aria-label="Cancel"
-          >
-            <X className="size-3.5" aria-hidden="true" />
-          </button>
-        </div>
+        <EditActions
+          onSave={handleSave}
+          onCancel={onCancel}
+          onDelete={onDelete}
+          isSaving={isSaving}
+        />
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
+import { EditActions } from '#/components/shared/edit-actions'
 import { ColorSwatches } from './color-swatches'
 import { MAX_EVENT_DAYS, daysBetween } from './events'
 import type { EventInput } from './events'
@@ -15,6 +16,8 @@ interface EventFormProps {
   error: string | null
   onSubmit: (values: EventInput) => void
   onCancel: () => void
+  /** Only for an event that is already saved. */
+  onDelete?: () => void
 }
 
 export function EventForm({
@@ -24,6 +27,7 @@ export function EventForm({
   error,
   onSubmit,
   onCancel,
+  onDelete,
 }: EventFormProps) {
   const [values, setValues] = useState(initial)
   const [allDay, setAllDay] = useState(!initial.start_time)
@@ -81,7 +85,7 @@ export function EventForm({
       <label className="block space-y-1">
         <span className="text-sm">Title</span>
         <input
-          className="input w-full"
+          className="input w-full rounded-xl"
           value={values.title}
           onChange={(e) => set('title', e.target.value)}
           maxLength={100}
@@ -94,7 +98,7 @@ export function EventForm({
           <span className="text-sm">Date</span>
           <input
             type="date"
-            className="input w-full"
+            className="input w-full rounded-xl"
             value={values.date}
             onChange={(e) => set('date', e.target.value)}
             required
@@ -104,7 +108,7 @@ export function EventForm({
           <span className="text-sm">End date (optional)</span>
           <input
             type="date"
-            className="input w-full"
+            className="input w-full rounded-xl"
             value={values.end_date ?? ''}
             min={values.date}
             onChange={(e) => set('end_date', e.target.value || null)}
@@ -128,7 +132,7 @@ export function EventForm({
             <span className="text-sm">Start time</span>
             <input
               type="time"
-              className="input w-full"
+              className="input w-full rounded-xl"
               value={values.start_time?.slice(0, 5) ?? ''}
               onChange={(e) => set('start_time', e.target.value || null)}
               required
@@ -138,7 +142,7 @@ export function EventForm({
             <span className="text-sm">End time</span>
             <input
               type="time"
-              className="input w-full"
+              className="input w-full rounded-xl"
               value={values.end_time?.slice(0, 5) ?? ''}
               onChange={(e) => set('end_time', e.target.value || null)}
             />
@@ -196,7 +200,7 @@ export function EventForm({
       <label className="block space-y-1">
         <span className="text-sm">Note (optional)</span>
         <textarea
-          className="textarea w-full"
+          className="textarea w-full rounded-xl"
           value={values.note}
           onChange={(e) => set('note', e.target.value)}
           maxLength={500}
@@ -214,31 +218,17 @@ export function EventForm({
       </label>
 
       {(problem || error) && (
-        <p role="alert" className="text-sm text-error">
+        <p role="alert" className="text-sm text-danger">
           {problem ?? `Couldn’t save event: ${error}`}
         </p>
       )}
 
-      <div className="modal-action">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="btn btn-ghost btn-sm"
-        >
-          Cancel
-        </button>
-        <button
-          type="submit"
-          disabled={!title || !!problem || isPending}
-          className="btn btn-primary btn-sm"
-        >
-          {isPending ? (
-            <span className="loading loading-spinner loading-sm" />
-          ) : (
-            'Save'
-          )}
-        </button>
-      </div>
+      <EditActions
+        onCancel={onCancel}
+        onDelete={onDelete}
+        isSaving={isPending}
+        canSave={!!title && !problem}
+      />
     </form>
   )
 }

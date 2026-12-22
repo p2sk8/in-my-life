@@ -31,7 +31,7 @@ export function TodayWidget({ columns }: WidgetProps) {
         }
       >
         <div className="shrink-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-error">
+          <p className="text-xs font-semibold text-spend">
             {today.toLocaleDateString('en-US', { weekday: 'long' })}
           </p>
           <p className="text-5xl font-bold leading-none tabular-nums">
@@ -53,7 +53,7 @@ export function TodayWidget({ columns }: WidgetProps) {
               onRetry={() => void refetch()}
             />
           ) : items.length === 0 ? (
-            <p className="text-sm text-base-content/50">Nothing today.</p>
+            <p className="text-sm text-base-content/60">Nothing today.</p>
           ) : (
             <ul className="space-y-1.5">
               {shown.map((item, i) => (
@@ -69,7 +69,7 @@ export function TodayWidget({ columns }: WidgetProps) {
                   <span className="min-w-0 flex-1 break-words">
                     {item.title}
                     {item.time && (
-                      <span className="ml-1 text-xs text-base-content/50">
+                      <span className="ml-1 text-xs text-base-content/60">
                         {item.time}
                       </span>
                     )}
@@ -77,7 +77,7 @@ export function TodayWidget({ columns }: WidgetProps) {
                 </li>
               ))}
               {items.length > shown.length && (
-                <li className="text-xs text-base-content/50">
+                <li className="text-xs text-base-content/60">
                   +{items.length - shown.length} more
                 </li>
               )}

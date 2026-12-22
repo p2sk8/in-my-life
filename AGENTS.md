@@ -63,7 +63,7 @@ src/
   components/
     auth-provider.tsx           # AuthContext with useAuth() hook
     not-found.tsx               # 404 page
-    navbar.tsx                  # Top bar; opens the settings modal
+    navbar.tsx                  # Sticky top bar: logo, app switcher, settings modal
     settings-modal.tsx          # Settings in a dialog
     settings-content.tsx        # Account, theme, font, picker mode, reduced motion
     settings/                   # One component per settings section
@@ -98,16 +98,20 @@ src/
       donut-chart.tsx, category-breakdown.tsx
       sorting.ts, sort-menu.tsx  # Sort, filter and group helpers
       transaction-list.tsx, day-header.tsx
-      transaction-summary.tsx, transaction-edit-form.tsx
+      transaction-summary.tsx, transaction-edit-form.tsx, total-tiles.tsx
       summary-dashboard.tsx     # Donut charts + category breakdown
       category-picker-provider.tsx # Dropdown or modal category picking
       category-picker-modal.tsx
-    shared/                     # Date picker, category picker, confirm delete dialog, editable card
+    shared/                     # Page, Card, SectionTitle, Segmented, EmptyState, MonthNav, DateRow, EditActions, date picker, category picker, confirm delete dialog, editable card
+    app-colors/                 # apps.ts (the app list), palette.ts (cardStyle), app-color-button.tsx
+    app-switcher.tsx            # Name of the current app in the top bar, with a menu of all apps
     unit-converter/             # units.ts (kinds, factors, convert), format.ts, converter-view.tsx, amount-row.tsx, unit-picker.tsx (modal)
     vocabulary/                 # word-list.json (NGSL, generated), schedule.ts, review-queue.ts, hide-word.ts, words.ts, vocabulary-view.tsx, word-modal.tsx, review-session.tsx, review-card.tsx
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
   hooks/
+    use-app-colors.ts           # The user's app colors, from the cookie until loaded
+    use-current-app.ts          # The app of the current page
     use-long-press.ts           # Press-and-hold handlers
     use-swipe.ts                # Horizontal swipe handlers
     use-click-outside.ts
@@ -185,6 +189,11 @@ src/
 
 - **daisyUI 5**: All built-in themes can be used. Theme switching via `data-theme` attribute on `<html>`.
 - **Catppuccin themes**: 4 variants defined as daisyUI plugins in `src/themes/`. Used via `data-theme="latte"`, `frappe`, `macchiato`, `mocha` (no `catppuccin-` prefix; the script in `__root.tsx` strips it from older saved values).
+- **Own themes**: `punpun` and `punpun-dark`, in `src/styles.css`, follow the owner's site (p2sk8.github.io): solid navy `#163673` blocks with white text, pale navy surfaces, and `#2a58b3` buttons on dark. `navy-panel` makes a block solid navy in these themes only (app cards, app icons, the month's total, the review card). They also replace category (`--category-*`), holiday and money colors; coral is only for errors and Delete. Check them whenever a fixed color is added. `punpun:` is a Tailwind variant
+- **App color**: the color a user picks for an app is only for its home card and its icon in the top bar. Everything inside an app uses the theme's own `primary`
+- **Surfaces**: build pages from `Page`, `Card` (or the `CARD` and `LIST_CARD` classes) and `SectionTitle` in `src/components/shared/`. Cards are flat: `bg-base-100` on a `base-100` page, a soft `base-200` border and a light shadow. No glass look, bright borders or grey page behind them. Cards are `rounded-2xl`, controls `rounded-xl`
+- **Lists**: one card with divided rows. Tapping a row edits it, and Delete is in the edit form (`EditActions`), not on the row
+- **Meaning colors**: `text-income` and `text-spend` for money, `text-danger` for errors and Delete, `holiday` for public holidays (and `tint-*` of each), not `success` and `error`
 - **Theme persistence**: Theme name stored in `localStorage` key `'theme'`. An inline script in `__root.tsx` reads it before React hydrates to prevent flash.
 - **Settings**: The navbar gear opens a modal; `/settings` shows the same `SettingsContent` as a full page.
 - **App names**: English (default) or Thai, chosen in settings and kept in the `name-language` cookie. Both lists are in `src/components/app-names/names.ts`; show names with `useAppNames()`, never as fixed text

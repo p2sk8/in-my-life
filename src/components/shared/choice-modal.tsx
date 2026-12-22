@@ -31,11 +31,11 @@ export function ChoiceModal({
           onOpen?.()
           dialogRef.current?.showModal()
         }}
-        className="btn btn-ghost h-auto w-full justify-between border border-base-300 py-3 text-left font-normal"
+        className="btn btn-ghost h-auto w-full justify-between rounded-xl border border-base-300 py-3 text-left font-normal"
       >
         <span className="min-w-0">{current}</span>
         <ChevronRight
-          className="size-4 shrink-0 text-base-content/40"
+          className="size-4 shrink-0 text-base-content/60"
           aria-hidden="true"
         />
       </button>

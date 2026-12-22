@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { Segmented } from '#/components/shared/segmented'
 import { TAG_ICONS } from './icons'
 import { TagIcon } from './tag-icon'
 
@@ -56,26 +57,22 @@ export function TagForm({ takenNames, onSubmit, isPending }: TagFormProps) {
         value={name}
         onChange={(e) => setName(e.target.value)}
         maxLength={40}
-        className="input input-bordered w-full"
+        className="input rounded-xl w-full"
         autoComplete="off"
       />
       {isTaken && (
-        <p className="text-xs text-error">A tag with this name exists.</p>
+        <p className="text-xs text-danger">A tag with this name exists.</p>
       )}
 
-      <div role="group" aria-label="Icon type" className="join w-full">
-        {(['icon', 'image'] as const).map((option) => (
-          <button
-            type="button"
-            key={option}
-            aria-pressed={kind === option}
-            onClick={() => setKind(option)}
-            className={`btn btn-sm join-item flex-1 ${kind === option ? 'btn-primary' : ''}`}
-          >
-            {option === 'icon' ? 'Choose an icon' : 'Image link'}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        label="Icon type"
+        value={kind}
+        onChange={setKind}
+        options={[
+          { value: 'icon', label: 'Choose an icon' },
+          { value: 'image', label: 'Image link' },
+        ]}
+      />
 
       {kind === 'icon' ? (
         <div className="grid grid-cols-6 gap-1">
@@ -86,7 +83,7 @@ export function TagForm({ takenNames, onSubmit, isPending }: TagFormProps) {
               aria-label={key}
               aria-pressed={icon === key}
               onClick={() => setIcon(key)}
-              className={`btn btn-ghost btn-square w-full ${icon === key ? 'tint-primary/10 text-primary' : ''}`}
+              className={`btn btn-ghost btn-square w-full rounded-xl ${icon === key ? 'tint-primary/10 text-primary' : ''}`}
             >
               <Icon className="size-5" />
             </button>
@@ -100,7 +97,7 @@ export function TagForm({ takenNames, onSubmit, isPending }: TagFormProps) {
             aria-label="Image link"
             value={logoUrl}
             onChange={(e) => setLogoUrl(e.target.value)}
-            className="input input-bordered min-w-0 flex-1"
+            className="input rounded-xl min-w-0 flex-1"
             autoComplete="off"
           />
           {url !== '' && !isBadUrl && (
@@ -115,7 +112,7 @@ export function TagForm({ takenNames, onSubmit, isPending }: TagFormProps) {
       <button
         type="submit"
         disabled={isPending || !canSave}
-        className="btn btn-primary w-full"
+        className="btn btn-primary w-full rounded-xl"
       >
         {isPending ? (
           <span className="loading loading-spinner loading-xs" />

@@ -1,8 +1,10 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 import { Receipt } from 'lucide-react'
 
 import { DayHeader } from './day-header'
 import { TransactionCard } from './expense-item'
+import { LIST_CARD } from '#/components/shared/card'
+import { EmptyState } from '#/components/shared/empty-state'
 import { groupByDay } from './sorting'
 import type { Expense, Tag, TransactionInput } from './types'
 
@@ -39,7 +41,7 @@ export function TransactionList({
   if (expenses.length === 0) return <EmptyList isMonthEmpty={isMonthEmpty} />
 
   const renderCards = (items: Expense[]) => (
-    <div className="space-y-2">
+    <div className={LIST_CARD}>
       <AnimatePresence mode="popLayout">
         {items.map((expense) => (
           <TransactionCard
@@ -75,36 +77,16 @@ export function TransactionList({
 }
 
 function ListSkeleton() {
-  return (
-    <div className="space-y-2">
-      {[1, 2, 3].map((i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: i * 0.08 }}
-        >
-          <div className="skeleton h-16 w-full rounded-box animate-pulse" />
-        </motion.div>
-      ))}
-    </div>
-  )
+  return <div className="skeleton h-48 w-full rounded-2xl" />
 }
 
 function EmptyList({ isMonthEmpty }: { isMonthEmpty: boolean }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-      className="flex flex-col items-center gap-2 py-12 text-center"
-    >
-      <Receipt className="size-8 text-base-content/20" />
-      <p className="text-sm text-base-content/40">
-        {isMonthEmpty
-          ? 'No transactions this month'
-          : 'No matching transactions'}
-      </p>
-    </motion.div>
+    <EmptyState
+      icon={Receipt}
+      text={
+        isMonthEmpty ? 'No transactions this month' : 'No matching transactions'
+      }
+    />
   )
 }

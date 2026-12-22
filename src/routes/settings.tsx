@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Page } from '../components/shared/page'
 import { SettingsContent } from '../components/settings-content'
 
 export const Route = createFileRoute('/settings')({
@@ -7,15 +8,15 @@ export const Route = createFileRoute('/settings')({
 
 function Settings() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 md:py-10 space-y-6">
+    <Page>
       <div>
         <h1 className="font-display text-2xl md:text-3xl">Settings</h1>
-        <p className="text-sm text-base-content/50 mt-1">
+        <p className="text-sm text-base-content/70 mt-1">
           Manage your account and preferences.
         </p>
       </div>
 
       <SettingsContent />
-    </div>
+    </Page>
   )
 }

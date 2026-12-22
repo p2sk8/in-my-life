@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-
+import { Card } from '#/components/shared/card'
+import { MonthNav } from '#/components/shared/month-nav'
 import { formatCurrency, getMonthYear } from './types'
 import type { CategoryBreakdownItem, Expense } from './types'
 import { CategoryBreakdown } from './category-breakdown'
@@ -28,52 +28,27 @@ export function SummaryDashboard({
   isSidebar = false,
   expenses,
 }: SummaryDashboardProps) {
-  return (
-    <div className="space-y-5">
-      {!isSidebar && (
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={onPrevMonth}
-              className="btn btn-ghost btn-xs btn-square text-base-content/40"
-              aria-label="Previous month"
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-            <p className="font-bold text-base-content">
-              {getMonthYear(currentMonth)}
-            </p>
-            <button
-              onClick={onNextMonth}
-              className="btn btn-ghost btn-xs btn-square text-base-content/40"
-              aria-label="Next month"
-            >
-              <ChevronRight className="size-4" />
-            </button>
-          </div>
-          <p className="font-bold text-base-content">
-            {formatCurrency(totalIncome - totalExpense)}
-          </p>
-        </div>
-      )}
-
-      <div className={`grid grid-cols-2 ${isSidebar ? 'gap-2' : 'gap-6'}`}>
-        <DonutChart
-          items={expenseBreakdown}
-          total={totalExpense}
-          label="Expenses"
-          size={isSidebar ? 112 : 128}
-        />
-        <DonutChart
-          items={incomeBreakdown}
-          total={totalIncome}
-          label="Income"
-          size={isSidebar ? 112 : 128}
-        />
-      </div>
-
+  const donuts = (
+    <div className={`grid grid-cols-2 ${isSidebar ? 'gap-2' : 'gap-6'}`}>
+      <DonutChart
+        items={expenseBreakdown}
+        total={totalExpense}
+        label="Spending"
+        size={isSidebar ? 112 : 128}
+      />
+      <DonutChart
+        items={incomeBreakdown}
+        total={totalIncome}
+        label="Income"
+        size={isSidebar ? 112 : 128}
+      />
+    </div>
+  )
+  const hasCategories = expenseBreakdown.length + incomeBreakdown.length > 0
+  const categories = (
+    <>
       <CategoryBreakdown
-        title="Expenses"
+        title="Spending"
         items={expenseBreakdown}
         total={totalExpense}
       />
@@ -82,10 +57,39 @@ export function SummaryDashboard({
         items={incomeBreakdown}
         total={totalIncome}
       />
+    </>
+  )
 
-      {!isSidebar && expenses && (
-        <ExpensesChart expenses={expenses} currentMonth={currentMonth} />
+  if (isSidebar) {
+    return (
+      <Card className="space-y-5">
+        {donuts}
+        {categories}
+      </Card>
+    )
+  }
+
+  return (
+    <>
+      <Card className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <MonthNav onPrev={onPrevMonth} onNext={onNextMonth}>
+            <p className="font-semibold whitespace-nowrap">
+              {getMonthYear(currentMonth)}
+            </p>
+          </MonthNav>
+          <p className="text-lg font-bold tabular-nums">
+            {formatCurrency(totalIncome - totalExpense)}
+          </p>
+        </div>
+        {donuts}
+      </Card>
+      {hasCategories && <Card className="space-y-6">{categories}</Card>}
+      {expenses && (
+        <Card>
+          <ExpensesChart expenses={expenses} currentMonth={currentMonth} />
+        </Card>
       )}
-    </div>
+    </>
   )
 }

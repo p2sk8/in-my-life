@@ -17,6 +17,7 @@ import {
 } from '@dnd-kit/sortable'
 import { Check, Pencil, Plus } from 'lucide-react'
 
+import { SectionTitle } from '#/components/shared/section-title'
 import { AddWidgetDialog } from './add-widget-dialog'
 import { HomeTile } from './home-tile'
 import {
@@ -97,7 +98,7 @@ export function HomeWidgets({
   // A failed refresh keeps the widgets already shown.
   if (error && !layout) {
     return (
-      <div role="alert" className="alert alert-error mb-6 text-sm">
+      <div role="alert" className="alert alert-error text-sm">
         <span>Could not load your home page: {error.message}</span>
       </div>
     )
@@ -114,13 +115,14 @@ export function HomeWidgets({
   const available = WIDGETS.filter(({ id }) => !shownIds(layout).includes(id))
 
   return (
-    <div className="mb-6 space-y-3">
-      <div className="flex items-center justify-end gap-1">
+    <div className="space-y-3">
+      <div className="flex items-center gap-1">
+        <SectionTitle className="mr-auto px-1">Widgets</SectionTitle>
         {editing && (
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="btn btn-ghost btn-xs gap-1"
+            className="btn btn-ghost btn-sm gap-1 rounded-xl"
           >
             <Plus className="size-3.5" />
             Add widget
@@ -129,7 +131,7 @@ export function HomeWidgets({
         <button
           type="button"
           onClick={() => onEditingChange(!editing)}
-          className="btn btn-ghost btn-xs gap-1"
+          className="btn btn-ghost btn-sm gap-1 rounded-xl"
         >
           {editing ? (
             <Check className="size-3.5" />
@@ -184,7 +186,7 @@ export function HomeWidgets({
       </div>
 
       {layout.widgets.length === 0 && (
-        <p className="py-4 text-center text-sm text-base-content/50">
+        <p className="py-4 text-center text-sm text-base-content/60">
           No widgets. Tap Edit, then Add widget.
         </p>
       )}

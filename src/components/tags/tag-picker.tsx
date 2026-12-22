@@ -88,14 +88,14 @@ export function TagPicker({ tags, selected, onChange }: TagPickerProps) {
             {chosen.length > 1 && <span>+{chosen.length - 1}</span>}
           </span>
         ) : (
-          <span className="text-base-content/40">Tags</span>
+          <span>Tags</span>
         )}
         <ChevronDown className="size-4" />
       </button>
 
       {mode === 'modal' ? (
         <Modal dialogRef={dialogRef} boxClassName="shadow-none">
-          <h3 className="text-lg font-semibold">Select tags</h3>
+          <h3 className="font-display text-xl">Select tags</h3>
           <div className="mt-4 grid grid-cols-2 gap-1">{options}</div>
           <button
             type="button"

@@ -54,10 +54,7 @@ export function ReducedMotionProvider({
     try {
       localStorage.setItem(STORAGE_KEY, String(value))
     } catch {}
-    document.documentElement.setAttribute(
-      'data-reduced-motion',
-      String(value),
-    )
+    document.documentElement.setAttribute('data-reduced-motion', String(value))
   }, [])
 
   return (
@@ -65,9 +62,7 @@ export function ReducedMotionProvider({
       value={{ reducedMotion, setReducedMotion: setAndPersist }}
     >
       <MotionConfig
-        reducedMotion={
-          !hydrated ? 'user' : reducedMotion ? 'always' : 'user'
-        }
+        reducedMotion={!hydrated ? 'user' : reducedMotion ? 'always' : 'user'}
       >
         {children}
       </MotionConfig>
