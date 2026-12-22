@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Settings, ExternalLink } from 'lucide-react'
 import { Modal } from './modal'
@@ -6,6 +6,7 @@ import { SettingsContent } from './settings-content'
 
 export function SettingsModal() {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const [isOpen, setIsOpen] = useState(false)
 
   function close() {
     dialogRef.current?.close()
@@ -14,7 +15,10 @@ export function SettingsModal() {
   return (
     <>
       <button
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => {
+          setIsOpen(true)
+          dialogRef.current?.showModal()
+        }}
         className="btn btn-ghost btn-square size-10 rounded-xl text-base-content/70"
         aria-label="Settings"
       >
@@ -22,6 +26,7 @@ export function SettingsModal() {
       </button>
       <Modal
         dialogRef={dialogRef}
+        onClose={() => setIsOpen(false)}
         boxClassName="max-w-5xl w-full max-h-[85vh] overflow-y-hidden p-0 flex flex-col"
       >
         <Modal.Header>
@@ -39,7 +44,7 @@ export function SettingsModal() {
           </div>
         </Modal.Header>
         <Modal.Body>
-          <SettingsContent onClose={close} />
+          <SettingsContent onClose={close} isShown={isOpen} />
         </Modal.Body>
       </Modal>
     </>

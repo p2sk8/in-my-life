@@ -40,16 +40,30 @@ export function createFakeSupabase() {
               : row
           let page: [number, number] | null = null
           let matches = (_row: Row) => true
+          const where = (test: (row: Row) => boolean) => {
+            const before = matches
+            matches = (row) => before(row) && test(row)
+            return query
+          }
           const query = {
-            eq: (column: string, value: unknown) => {
-              const before = matches
-              matches = (row) => before(row) && row[column] === value
-              return query
-            },
+            eq: (column: string, value: unknown) =>
+              where((row) => row[column] === value),
             maybeSingle: () =>
-              result('select', () => rows().filter(matches)).then(
+              result('select', () => rows().filter(matches).map(embed)).then(
                 ({ data, error }) => ({ data: data?.at(0) ?? null, error }),
               ),
+            gte: (column: string, value: string) =>
+              where((row) => String(row[column]) >= value),
+            lte: (column: string, value: string) =>
+              where((row) => String(row[column]) <= value),
+            /** Only for `%text%`, with its special letters escaped. */
+            ilike: (column: string, pattern: string) => {
+              const text = pattern.slice(1, -1).replace(/\\(.)/g, '$1')
+              return where((row) =>
+                String(row[column]).toLowerCase().includes(text.toLowerCase()),
+              )
+            },
+            limit: (count: number) => query.range(0, count - 1),
             order: () => query,
             range: (from: number, to: number) => {
               page = [from, Math.min(to, from + db.maxRows - 1)]

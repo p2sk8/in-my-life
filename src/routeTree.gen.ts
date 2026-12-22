@@ -11,16 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TodosRouteImport } from './routes/todos'
 import { Route as UnitConverterRouteImport } from './routes/unit-converter'
+import { Route as DotwellKnownOauthProtectedResourceRouteImport } from './routes/[.]well-known/oauth-protected-resource'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as ExpensesTrackerIndexRouteImport } from './routes/expenses-tracker/index'
 import { Route as ExpensesTrackerSummaryRouteImport } from './routes/expenses-tracker/summary'
 import { Route as ExpensesTrackerTagsRouteImport } from './routes/expenses-tracker/tags'
+import { Route as OauthConsentRouteImport } from './routes/oauth/consent'
 import { Route as VocabularyBuilderIndexRouteImport } from './routes/vocabulary-builder/index'
 import { Route as VocabularyBuilderReviewRouteImport } from './routes/vocabulary-builder/review'
+import { Route as DotwellKnownOauthProtectedResourceMcpRouteImport } from './routes/[.]well-known/oauth-protected-resource.mcp'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const CalendarRoute = CalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -47,6 +56,12 @@ const UnitConverterRoute = UnitConverterRouteImport.update({
   path: '/unit-converter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownOauthProtectedResourceRoute =
+  DotwellKnownOauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
@@ -72,6 +87,11 @@ const ExpensesTrackerTagsRoute = ExpensesTrackerTagsRouteImport.update({
   path: '/expenses-tracker/tags',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OauthConsentRoute = OauthConsentRouteImport.update({
+  id: '/oauth/consent',
+  path: '/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VocabularyBuilderIndexRoute = VocabularyBuilderIndexRouteImport.update({
   id: '/vocabulary-builder/',
   path: '/vocabulary-builder/',
@@ -82,105 +102,138 @@ const VocabularyBuilderReviewRoute = VocabularyBuilderReviewRouteImport.update({
   path: '/vocabulary-builder/review',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownOauthProtectedResourceMcpRoute =
+  DotwellKnownOauthProtectedResourceMcpRouteImport.update({
+    id: '/mcp',
+    path: '/mcp',
+    getParentRoute: () => DotwellKnownOauthProtectedResourceRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/mcp': typeof McpRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/unit-converter': typeof UnitConverterRoute
+  '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
+  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/mcp': typeof McpRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/unit-converter': typeof UnitConverterRoute
+  '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder': typeof VocabularyBuilderIndexRoute
+  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/mcp': typeof McpRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/unit-converter': typeof UnitConverterRoute
+  '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
+  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/calendar'
+    | '/mcp'
     | '/settings'
     | '/todos'
     | '/unit-converter'
+    | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
     | '/auth/login'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
+    | '/oauth/consent'
     | '/vocabulary-builder/review'
     | '/expenses-tracker/'
     | '/vocabulary-builder/'
+    | '/.well-known/oauth-protected-resource/mcp'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/calendar'
+    | '/mcp'
     | '/settings'
     | '/todos'
     | '/unit-converter'
+    | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
     | '/auth/login'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
+    | '/oauth/consent'
     | '/vocabulary-builder/review'
     | '/expenses-tracker'
     | '/vocabulary-builder'
+    | '/.well-known/oauth-protected-resource/mcp'
   id:
     | '__root__'
     | '/'
     | '/calendar'
+    | '/mcp'
     | '/settings'
     | '/todos'
     | '/unit-converter'
+    | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
     | '/auth/login'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
+    | '/oauth/consent'
     | '/vocabulary-builder/review'
     | '/expenses-tracker/'
     | '/vocabulary-builder/'
+    | '/.well-known/oauth-protected-resource/mcp'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalendarRoute: typeof CalendarRoute
+  McpRoute: typeof McpRoute
   SettingsRoute: typeof SettingsRoute
   TodosRoute: typeof TodosRoute
   UnitConverterRoute: typeof UnitConverterRoute
+  DotwellKnownOauthProtectedResourceRoute: typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
   ExpensesTrackerSummaryRoute: typeof ExpensesTrackerSummaryRoute
   ExpensesTrackerTagsRoute: typeof ExpensesTrackerTagsRoute
+  OauthConsentRoute: typeof OauthConsentRoute
   VocabularyBuilderReviewRoute: typeof VocabularyBuilderReviewRoute
   ExpensesTrackerIndexRoute: typeof ExpensesTrackerIndexRoute
   VocabularyBuilderIndexRoute: typeof VocabularyBuilderIndexRoute
@@ -202,6 +255,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -221,6 +281,13 @@ declare module '@tanstack/react-router' {
       path: '/unit-converter'
       fullPath: '/unit-converter'
       preLoaderRoute: typeof UnitConverterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof DotwellKnownOauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -258,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpensesTrackerTagsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/oauth/consent': {
+      id: '/oauth/consent'
+      path: '/oauth/consent'
+      fullPath: '/oauth/consent'
+      preLoaderRoute: typeof OauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vocabulary-builder/': {
       id: '/vocabulary-builder/'
       path: '/vocabulary-builder'
@@ -272,19 +346,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VocabularyBuilderReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-protected-resource/mcp': {
+      id: '/.well-known/oauth-protected-resource/mcp'
+      path: '/mcp'
+      fullPath: '/.well-known/oauth-protected-resource/mcp'
+      preLoaderRoute: typeof DotwellKnownOauthProtectedResourceMcpRouteImport
+      parentRoute: typeof DotwellKnownOauthProtectedResourceRoute
+    }
   }
 }
+
+interface DotwellKnownOauthProtectedResourceRouteChildren {
+  DotwellKnownOauthProtectedResourceMcpRoute: typeof DotwellKnownOauthProtectedResourceMcpRoute
+}
+
+const DotwellKnownOauthProtectedResourceRouteChildren: DotwellKnownOauthProtectedResourceRouteChildren =
+  {
+    DotwellKnownOauthProtectedResourceMcpRoute:
+      DotwellKnownOauthProtectedResourceMcpRoute,
+  }
+
+const DotwellKnownOauthProtectedResourceRouteWithChildren =
+  DotwellKnownOauthProtectedResourceRoute._addFileChildren(
+    DotwellKnownOauthProtectedResourceRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalendarRoute: CalendarRoute,
+  McpRoute: McpRoute,
   SettingsRoute: SettingsRoute,
   TodosRoute: TodosRoute,
   UnitConverterRoute: UnitConverterRoute,
+  DotwellKnownOauthProtectedResourceRoute:
+    DotwellKnownOauthProtectedResourceRouteWithChildren,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
   ExpensesTrackerSummaryRoute: ExpensesTrackerSummaryRoute,
   ExpensesTrackerTagsRoute: ExpensesTrackerTagsRoute,
+  OauthConsentRoute: OauthConsentRoute,
   VocabularyBuilderReviewRoute: VocabularyBuilderReviewRoute,
   ExpensesTrackerIndexRoute: ExpensesTrackerIndexRoute,
   VocabularyBuilderIndexRoute: VocabularyBuilderIndexRoute,

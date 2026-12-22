@@ -104,11 +104,13 @@ src/
       category-picker-modal.tsx
     shared/                     # Page, Card, SectionTitle, Segmented, EmptyState, MonthNav, DateRow, EditActions, date picker, category picker, confirm delete dialog, editable card
     app-colors/                 # apps.ts (the app list), palette.ts (cardStyle), app-color-button.tsx
+    agents/                     # consent-card.tsx (approve an AI agent), return-address.ts
     app-switcher.tsx            # Name of the current app in the top bar, with a menu of all apps
     unit-converter/             # units.ts (kinds, factors, convert), format.ts, converter-view.tsx, amount-row.tsx, unit-picker.tsx (modal)
     vocabulary/                 # word-list.json (NGSL, generated), schedule.ts, review-queue.ts, hide-word.ts, words.ts, vocabulary-view.tsx, word-modal.tsx, review-session.tsx, review-card.tsx
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
+  mcp/                          # What AI agents use: auth.ts, client.ts, server.ts, tool.ts (shared helpers), tools/ (one file per app)
   hooks/
     use-app-colors.ts           # The user's app colors, from the cookie until loaded
     use-current-app.ts          # The app of the current page
@@ -123,9 +125,14 @@ src/
   lib/
     auth.ts                     # requireAuth(), redirectIfAuthenticated()
     head.ts                     # Root meta, scripts and links
+    fetch-all.ts                # Read all rows of a query, page by page
+    fetch-saved-words.ts        # Every marked word
+    pending-approval.ts         # The agent request waiting during sign-in
+    save-tagged.ts              # Save an expense or event with its tags
     unsplash.ts                 # Server functions for word pictures
     fonts.ts                    # Font pair definitions
   queries/
+    agents.ts                   # Approve, list and disconnect AI agents
     calendar-events.ts          # calendarEventsQueryOptions + save/delete hooks
     calendar-tags.ts            # calendarTagsQueryOptions + save/delete hooks
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
@@ -140,6 +147,9 @@ src/
     __root.tsx                  # Root layout: providers, Navbar, devtools, 404, head scripts
     index.tsx                   # Home page: 5 app cards
     settings.tsx                # Full-page settings
+    mcp.ts                      # Where AI agents connect
+    [.]well-known/              # Tells agents where to sign in
+    oauth/consent.tsx           # Approve an AI agent (public; signs in first)
     todos.tsx                   # Todos CRUD (requireAuth)
     vocabulary-builder/
       index.tsx                 # Word list and search (requireAuth)
@@ -182,7 +192,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']` and `['home-layout']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']` and `['home-layout']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -266,6 +276,15 @@ src/
 - **Two pictures**: each word shows its main picture (saved, or the first from Unsplash) and one from Wikimedia Commons, to swipe between (`word-pictures.tsx`). Commons is searched from the browser (`queries/wikimedia.ts`): no key, 200 requests a minute for each person, credit the author and license. Its links go in `word_pictures` with `source` `wikimedia`. Search Commons files, not Wikipedia articles, whose pictures seldom fit
 - **Own pictures**: the picture box also takes a pasted `https` link, saved once the browser has loaded it as a picture. Only the link is saved, without an `unsplash` credit, and a link that stops working is hidden
 - **Dictionary**: freedictionaryapi.com, free, 1,000 requests an hour; credit Wiktionary. Tests must not call live services
+
+## AI agents (MCP)
+
+- **What**: Claude connects to `/mcp` and reads, adds and changes the user's data through the tools in `src/mcp/tools/`. Built with the official `@modelcontextprotocol/server`, stateless: a new server and Supabase client for every request, never shared between users
+- **Sign-in**: Supabase Auth's OAuth 2.1 server. A request without a token gets a 401 that points to `/.well-known/oauth-protected-resource/mcp`, which names Supabase. Supabase sends the user to `/oauth/consent` to allow or deny. Set in the Supabase dashboard: OAuth server on, authorization path `/oauth/consent`, dynamic client registration on, Site URL the live address
+- **No deleting**: tokens of agents have a `client_id` claim. Restrictive policies named "Agents cannot …" refuse deletes with one, and any change to tags, home layouts, app colors and word pictures. Give a new table the same policies, and no tool may delete
+- **`/mcp` accepts only tokens with a `client_id`**, as the app's own sessions may delete, and asks Supabase about each token, so that a disconnected agent stops at once
+- **Tools**: wrap the work in `answer()`, and throw `ToolError` for what the agent can fix; it sees no other error text. Check everything before saving, as an agent cannot undo. "Today" is `context.today`, in Thailand: the server runs on UTC. Mark each tool `READS`, `ADDS` or `CHANGES`. Never return `user_id`
+- **Consent page**: an agent can register under any name, so the page shows the return address and warns about unknown ones
 
 ## Testing
 

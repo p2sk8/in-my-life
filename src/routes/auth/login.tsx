@@ -26,7 +26,7 @@ function Login() {
             Sign in to continue
           </p>
           <button
-            onClick={signInWithGoogle}
+            onClick={() => void signInWithGoogle()}
             className="btn btn-primary mt-6 h-12 w-full rounded-xl transition-all duration-200 active:scale-[0.98]"
           >
             <svg className="size-5" viewBox="0 0 24 24" aria-hidden="true">

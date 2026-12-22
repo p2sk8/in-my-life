@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { takePendingApproval } from '../../lib/pending-approval'
 import { supabase } from '../../utils/supabase'
 
 export const Route = createFileRoute('/auth/callback')({
@@ -30,7 +31,16 @@ function Callback() {
       }
       // Not in the history: going back to it would show an error, as a code
       // works only once.
-      navigate({ to: '/', replace: true })
+      const authorizationId = takePendingApproval()
+      if (authorizationId) {
+        navigate({
+          to: '/oauth/consent',
+          search: { authorization_id: authorizationId },
+          replace: true,
+        })
+      } else {
+        navigate({ to: '/', replace: true })
+      }
     }
     handleCallback()
   }, [navigate])

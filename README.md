@@ -40,6 +40,10 @@
 
 The home page is a phone-home-screen style grid of widgets (Quick add, Todos, This month, Today, Upcoming). Tap **Edit** to drag, resize, remove or add widgets, and to pick each app card's color (themed, fixed or custom). Layout and colors are saved per user.
 
+### AI agents
+
+Claude can read, add and change your data by chat, but never delete it. In Claude, add a custom connector with the address `https://<your site>/mcp`, sign in and tap **Allow**. Connected agents are listed under **Settings → AI agents**, where you can disconnect them. See [Let AI agents connect](#5-let-ai-agents-connect-optional) for the setup.
+
 ## Tech Stack
 
 | Technology               | Usage                                                                  |
@@ -156,6 +160,29 @@ Differences: `word_pictures` has no `user_id`; signed-in users can select and in
 In Supabase Dashboard → **Authentication → Providers**, enable Google and add your Google OAuth client ID and secret from the [Google Cloud Console](https://console.cloud.google.com/). Set the redirect URL to `{your-site}/auth/callback`.
 
 ---
+
+### 5. Let AI agents connect (optional)
+
+1. Run this in the SQL editor, so that agents can add and change but not delete. Tokens given to agents have a `client_id`; the app's own sessions do not:
+
+```sql
+do $$
+declare t text;
+begin
+  foreach t in array array['expenses', 'todos', 'calendar_events', 'vocabulary_words', 'tags', 'calendar_tags', 'home_layouts', 'app_colors'] loop
+    execute format('create policy "Agents cannot delete" on public.%I as restrictive for delete to authenticated using ((select auth.jwt() ->> ''client_id'') is null)', t);
+  end loop;
+  foreach t in array array['tags', 'calendar_tags', 'home_layouts', 'app_colors', 'word_pictures'] loop
+    execute format('create policy "Agents cannot add" on public.%I as restrictive for insert to authenticated with check ((select auth.jwt() ->> ''client_id'') is null)', t);
+  end loop;
+  foreach t in array array['tags', 'calendar_tags', 'home_layouts', 'app_colors'] loop
+    execute format('create policy "Agents cannot change" on public.%I as restrictive for update to authenticated using ((select auth.jwt() ->> ''client_id'') is null)', t);
+  end loop;
+end $$;
+```
+
+2. In **Authentication → OAuth Server**, turn on the OAuth server, set the authorization path to `/oauth/consent`, and turn on dynamic client registration.
+3. In **Authentication → URL Configuration**, set the Site URL to your live address.
 
 ## Implementation Guides
 

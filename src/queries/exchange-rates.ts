@@ -2,7 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 
 import type { Unit } from '#/components/unit-converter/units'
 
-const CURRENCIES: Record<string, string> = {
+export const CURRENCIES: Record<string, string> = {
   THB: 'Thai baht',
   USD: 'US dollar',
   EUR: 'Euro',
@@ -57,17 +57,19 @@ export function toExchangeRates(rows: unknown): ExchangeRates {
 }
 
 /** Daily rates from https://frankfurter.dev: free, no key. */
+export async function fetchExchangeRates(): Promise<ExchangeRates> {
+  const quotes = Object.keys(CURRENCIES).filter((code) => code !== BASE)
+  const response = await fetch(
+    `https://api.frankfurter.dev/v2/rates?base=${BASE}&quotes=${quotes.join(',')}`,
+    { signal: AbortSignal.timeout(10_000) },
+  )
+  if (!response.ok) throw new Error(`Exchange rates: ${response.status}`)
+  return toExchangeRates(await response.json())
+}
+
 export const exchangeRatesQueryOptions = queryOptions({
   queryKey: ['exchange-rates'],
-  queryFn: async () => {
-    const quotes = Object.keys(CURRENCIES).filter((code) => code !== BASE)
-    const response = await fetch(
-      `https://api.frankfurter.dev/v2/rates?base=${BASE}&quotes=${quotes.join(',')}`,
-      { signal: AbortSignal.timeout(10_000) },
-    )
-    if (!response.ok) throw new Error(`Exchange rates: ${response.status}`)
-    return toExchangeRates(await response.json())
-  },
+  queryFn: fetchExchangeRates,
   staleTime: SIX_HOURS,
   gcTime: SIX_HOURS,
   retry: 1,

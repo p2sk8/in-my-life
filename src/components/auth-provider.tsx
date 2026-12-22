@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import type { User } from '@supabase/supabase-js'
 import { clearHomeCookies } from '../lib/home-cookies'
+import { setPendingApproval } from '../lib/pending-approval'
 
 // Load the Supabase client lazily so it stays out of the initial JS bundle.
 const getSupabase = () => import('../utils/supabase').then((m) => m.supabase)
@@ -12,7 +13,8 @@ interface AuthContextValue {
   user: User | null
   isAuthenticated: boolean
   isPending: boolean
-  signInWithGoogle: () => Promise<void>
+  /** Given an agent's request, comes back to it after signing in. */
+  signInWithGoogle: (authorizationId?: string) => Promise<void>
   signOut: () => Promise<void>
 }
 
@@ -56,7 +58,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [queryClient, router])
 
-  async function signInWithGoogle() {
+  async function signInWithGoogle(authorizationId?: string) {
+    setPendingApproval(authorizationId ?? null)
     const supabase = await getSupabase()
     await supabase.auth.signInWithOAuth({
       provider: 'google',
