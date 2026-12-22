@@ -27,40 +27,39 @@
 </p>
 <!-- End of section -->
 
-
 ## Apps
 
-| App | Route | Auth | Status |
-|-----|-------|------|--------|
-| 🏠 **Home** (widget grid) | `/` | Widgets need sign-in | ✅ Live |
-| 💰 **Expenses Tracker** (tags, summary) | `/expenses-tracker` | Required | ✅ Live |
-| ✅ **Todos** | `/todos` | Required | ✅ Live |
-| 📅 **Calendar** (Thai holidays, events) | `/calendar` | Public; events need sign-in | ✅ Live |
-| 📐 **Unit Converter** (units, currencies) | `/unit-converter` | Public | ✅ Live |
-| 📖 **Vocabulary Builder** (word list, flashcards) | `/vocabulary-builder` | Required | ✅ Live |
+| App                                               | Route                 | Auth                        | Status  |
+| ------------------------------------------------- | --------------------- | --------------------------- | ------- |
+| 🏠 **Home** (widget grid)                         | `/`                   | Widgets need sign-in        | ✅ Live |
+| 💰 **Expenses Tracker** (tags, summary)           | `/expenses-tracker`   | Required                    | ✅ Live |
+| ✅ **Todos**                                      | `/todos`              | Required                    | ✅ Live |
+| 📅 **Calendar** (Thai holidays, events)           | `/calendar`           | Public; events need sign-in | ✅ Live |
+| 📐 **Unit Converter** (units, currencies)         | `/unit-converter`     | Public                      | ✅ Live |
+| 📖 **Vocabulary Builder** (word list, flashcards) | `/vocabulary-builder` | Required                    | ✅ Live |
 
 The home page is a phone-home-screen style grid of widgets (Quick add, Todos, This month, Today, Upcoming). Tap **Edit** to drag, resize, remove or add widgets, and to pick each app card's color (themed, fixed or custom). Layout and colors are saved per user.
 
 ## Tech Stack
 
-| Technology | Usage |
-|-----------|-------|
-| **TanStack Start** | React 19, SSR, file-based routing via `src/routes/` |
-| **TypeScript** | Strict mode, `verbatimModuleSyntax`, `noUnusedLocals` |
-| **daisyUI 5** | UI components, class-based theme switching via `data-theme` |
-| **Tailwind CSS v4** | Styling — `@import "tailwindcss"` in `src/styles.css` |
-| **Catppuccin daisyUI** | 4 custom themes (Latte/Frappe/Macchiato/Mocha) in `src/themes/` |
-| **Lucide React** | Icons |
-| **framer-motion** | Component animations |
-| **recharts** | Expense charts |
-| **@dnd-kit** | Drag-to-reorder home widgets |
-| **react-day-picker v10** | Date picker in expense forms |
-| **Supabase** | Auth (Google OAuth) + PostgreSQL database |
-| **TanStack Query** | Data fetching + mutations with auto cache invalidation |
-| **Vite 8** | Build tool |
-| **Vitest + Playwright** | Unit tests + E2E tests |
-| **PWA** | `public/sw.js` (production only) caches hashed assets, fonts and icons |
-| **Cloudflare Workers** | Deploy target via `@cloudflare/vite-plugin` + `wrangler` |
+| Technology               | Usage                                                                  |
+| ------------------------ | ---------------------------------------------------------------------- |
+| **TanStack Start**       | React 19, SSR, file-based routing via `src/routes/`                    |
+| **TypeScript**           | Strict mode, `verbatimModuleSyntax`, `noUnusedLocals`                  |
+| **daisyUI 5**            | UI components, class-based theme switching via `data-theme`            |
+| **Tailwind CSS v4**      | Styling — `@import "tailwindcss"` in `src/styles.css`                  |
+| **Catppuccin daisyUI**   | 4 custom themes (Latte/Frappe/Macchiato/Mocha) in `src/themes/`        |
+| **Lucide React**         | Icons                                                                  |
+| **framer-motion**        | Component animations                                                   |
+| **recharts**             | Expense charts                                                         |
+| **@dnd-kit**             | Drag-to-reorder home widgets                                           |
+| **react-day-picker v10** | Date picker in expense forms                                           |
+| **Supabase**             | Auth (Google OAuth) + PostgreSQL database                              |
+| **TanStack Query**       | Data fetching + mutations with auto cache invalidation                 |
+| **Vite 8**               | Build tool                                                             |
+| **Vitest + Playwright**  | Unit tests + E2E tests                                                 |
+| **PWA**                  | `public/sw.js` (production only) caches hashed assets, fonts and icons |
+| **Cloudflare Workers**   | Deploy target via `@cloudflare/vite-plugin` + `wrangler`               |
 
 ## Quick Start
 
@@ -85,13 +84,13 @@ npm run dev
 
 ## Keys and services
 
-| Name | Needed for | Where it goes | Get it from |
-|------|------------|---------------|-------------|
-| `VITE_SUPABASE_URL` | Everything signed in | `.env`, and a GitHub repository secret | Supabase → Project Settings → API |
-| `VITE_SUPABASE_KEY` | Everything signed in (the publishable key, safe in the browser) | `.env`, and a GitHub repository secret | Supabase → Project Settings → API |
-| `UNSPLASH_ACCESS_KEY` | Vocabulary Builder photos (optional; without it, words show only Wikimedia photos or none) | `.env`, and a Cloudflare secret. Never with a `VITE_` prefix, which would publish it | [unsplash.com/developers](https://unsplash.com/developers): create an app and copy its Access Key. The demo key allows 50 requests an hour |
-| `CLOUDFLARE_API_TOKEN` | Deploying from GitHub | GitHub repository secret | Cloudflare → My Profile → API Tokens, with the "Edit Cloudflare Workers" template |
-| `CLOUDFLARE_ACCOUNT_ID` | Deploying from GitHub | GitHub repository secret | Cloudflare dashboard → Workers & Pages (right side) |
+| Name                    | Needed for                                                                                 | Where it goes                                                                        | Get it from                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `VITE_SUPABASE_URL`     | Everything signed in                                                                       | `.env`, and a GitHub repository secret                                               | Supabase → Project Settings → API                                                                                                          |
+| `VITE_SUPABASE_KEY`     | Everything signed in (the publishable key, safe in the browser)                            | `.env`, and a GitHub repository secret                                               | Supabase → Project Settings → API                                                                                                          |
+| `UNSPLASH_ACCESS_KEY`   | Vocabulary Builder photos (optional; without it, words show only Wikimedia photos or none) | `.env`, and a Cloudflare secret. Never with a `VITE_` prefix, which would publish it | [unsplash.com/developers](https://unsplash.com/developers): create an app and copy its Access Key. The demo key allows 50 requests an hour |
+| `CLOUDFLARE_API_TOKEN`  | Deploying from GitHub                                                                      | GitHub repository secret                                                             | Cloudflare → My Profile → API Tokens, with the "Edit Cloudflare Workers" template                                                          |
+| `CLOUDFLARE_ACCOUNT_ID` | Deploying from GitHub                                                                      | GitHub repository secret                                                             | Cloudflare dashboard → Workers & Pages (right side)                                                                                        |
 
 `VITE_` values are built into the page, so they are set at build time (`.env` locally, GitHub secrets in the workflow), not as Cloudflare secrets. `UNSPLASH_ACCESS_KEY` is read by the server when it runs, so the deployed Worker needs it as a Cloudflare secret:
 
@@ -113,19 +112,19 @@ Go to [supabase.com](https://supabase.com), create a project, then copy your pro
 
 Every table has a `user_id uuid default auth.uid()` column and row-level security that limits each user to their own rows. Create them in the Supabase SQL editor (or ask an AI with the Supabase MCP to match the app's queries in `src/queries/`):
 
-| Table | Columns | Used by |
-|-------|---------|---------|
-| `todos` | id, name, is_done, user_id, created_at | Todos |
-| `expenses` | id, user_id, amount, description, category, date, type (`income`/`expense`), created_at | Expenses Tracker |
-| `tags` | id, user_id (null = universal tag), name, icon, logo_url, created_at; unique on owner + lower(name) | Expense tags |
-| `expense_tags` | expense_id, tag_id (both cascade) | Tags on transactions |
-| `calendar_events` | id, user_id, title, date, end_date, start_time, end_time, color, note, repeats_yearly, created_at | Calendar |
-| `calendar_tags` | id, user_id, name, icon, color, created_at | Calendar event tags |
-| `calendar_event_tags` | event_id, tag_id | Tags on events |
-| `home_layouts` | user_id (primary key), widgets jsonb, columns (unused) | Home widget grid |
-| `vocabulary_words` | user_id and word (primary key), status (`known`/`learning`/`unmarked`), meaning, image jsonb, due_at, interval_days, ease, reviews, lapses, thai (the user's own, may be null), note (may be null), created_at | Vocabulary Builder |
-| `word_pictures` | scene and source (`unsplash`/`wikimedia`; primary key), pictures jsonb, created_at; shared by all users, add and read only | Vocabulary Builder pictures |
-| `app_colors` | user_id (primary key), colors jsonb | Home app card colors |
+| Table                 | Columns                                                                                                                                                                                                                | Used by                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `todos`               | id, name, is_done, user_id, created_at                                                                                                                                                                                 | Todos                       |
+| `expenses`            | id, user_id, amount, description, category, date, type (`income`/`expense`), created_at                                                                                                                                | Expenses Tracker            |
+| `tags`                | id, user_id (null = universal tag), name, icon, logo_url, created_at; unique on owner + lower(name)                                                                                                                    | Expense tags                |
+| `expense_tags`        | expense_id, tag_id (both cascade)                                                                                                                                                                                      | Tags on transactions        |
+| `calendar_events`     | id, user_id, title, date, end_date, start_time, end_time, color, note, repeats_yearly, created_at                                                                                                                      | Calendar                    |
+| `calendar_tags`       | id, user_id, name, icon, color, created_at                                                                                                                                                                             | Calendar event tags         |
+| `calendar_event_tags` | event_id, tag_id                                                                                                                                                                                                       | Tags on events              |
+| `home_layouts`        | user_id (primary key), widgets jsonb, columns (unused)                                                                                                                                                                 | Home widget grid            |
+| `vocabulary_words`    | user_id and word (primary key), status (`known`/`learning`/`later`/`unmarked`), meaning, image jsonb, due_at, interval_days, ease, reviews, lapses, thai (the user's own, may be null), note (may be null), created_at | Vocabulary Builder          |
+| `word_pictures`       | scene and source (`unsplash`/`wikimedia`; primary key), pictures jsonb, created_at; shared by all users, add and read only                                                                                             | Vocabulary Builder pictures |
+| `app_colors`          | user_id (primary key), colors jsonb                                                                                                                                                                                    | Home app card colors        |
 
 Notes:
 
@@ -177,7 +176,9 @@ In Supabase Dashboard → **Authentication → Providers**, enable Google and ad
 
 ```tsx
 export const Route = createFileRoute('/todos')({
-  beforeLoad: async () => { await requireAuth() },
+  beforeLoad: async () => {
+    await requireAuth()
+  },
   component: Todos,
 })
 ```
@@ -239,18 +240,18 @@ Animations use **framer-motion** for JS-driven component animations and **Tailwi
 
 ### What animates
 
-| Pattern | Location | Mechanism |
-|---------|----------|-----------|
-| **List add/remove/reorder** | `expenses-tracker/index.tsx`, `todos.tsx` | `AnimatePresence mode="popLayout"` + `motion.div layout` on each item |
-| **View/edit toggle** | `expense-item.tsx`, `todo-item.tsx` | `AnimatePresence mode="wait"` with fade-up keyed children |
-| **Dropdown menus** | `expense-form.tsx`, `expense-item.tsx`, `expenses-tracker/index.tsx` | `AnimatePresence` with `opacity` + `scale` + `y` |
-| **Count-up numbers** | `month-summary.tsx` → `animated-number.tsx` | `AnimatedNumber` component using `animate` + `useMotionValue`/`useTransform` |
-| **Progress bars** | `summary-dashboard.tsx` | `motion.div` animating `width` from `0` → target `%` |
-| **Skeleton loaders** | `expenses-tracker/index.tsx`, `todos.tsx` | `motion.div` with staggered `delay` for sequential fade-in |
-| **Empty states** | `expenses-tracker/index.tsx`, `todos.tsx` | `motion.div` fade-up on mount |
-| **Error shake** | `expense-form.tsx` | CSS `animate-shake` utility class |
-| **Hover/active** | All interactive elements | Tailwind `transition-all duration-200` + `hover:-translate-y-0.5` etc. |
-| **Scroll shadow** | `navbar.tsx` | Conditional `shadow-sm` class on `window.scrollY > 50` |
+| Pattern                     | Location                                                             | Mechanism                                                                    |
+| --------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **List add/remove/reorder** | `expenses-tracker/index.tsx`, `todos.tsx`                            | `AnimatePresence mode="popLayout"` + `motion.div layout` on each item        |
+| **View/edit toggle**        | `expense-item.tsx`, `todo-item.tsx`                                  | `AnimatePresence mode="wait"` with fade-up keyed children                    |
+| **Dropdown menus**          | `expense-form.tsx`, `expense-item.tsx`, `expenses-tracker/index.tsx` | `AnimatePresence` with `opacity` + `scale` + `y`                             |
+| **Count-up numbers**        | `month-summary.tsx` → `animated-number.tsx`                          | `AnimatedNumber` component using `animate` + `useMotionValue`/`useTransform` |
+| **Progress bars**           | `summary-dashboard.tsx`                                              | `motion.div` animating `width` from `0` → target `%`                         |
+| **Skeleton loaders**        | `expenses-tracker/index.tsx`, `todos.tsx`                            | `motion.div` with staggered `delay` for sequential fade-in                   |
+| **Empty states**            | `expenses-tracker/index.tsx`, `todos.tsx`                            | `motion.div` fade-up on mount                                                |
+| **Error shake**             | `expense-form.tsx`                                                   | CSS `animate-shake` utility class                                            |
+| **Hover/active**            | All interactive elements                                             | Tailwind `transition-all duration-200` + `hover:-translate-y-0.5` etc.       |
+| **Scroll shadow**           | `navbar.tsx`                                                         | Conditional `shadow-sm` class on `window.scrollY > 50`                       |
 
 ### What does NOT animate (and why)
 
@@ -294,15 +295,15 @@ For keys, see [Keys and services](#keys-and-services): `VITE_` values must be in
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Vite dev server on :3000 |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build |
-| `npm run test` | Vitest (unit tests) |
-| `npm run test:e2e` | Playwright (headless) |
-| `npm run test:e2e:ui` | Playwright with UI |
-| `npm run lint` | ESLint |
-| `npm run format` | Prettier + ESLint fix |
-| `npm run deploy` | Build + wrangler deploy |
+| Command                   | Description                               |
+| ------------------------- | ----------------------------------------- |
+| `npm run dev`             | Vite dev server on :3000                  |
+| `npm run build`           | Production build                          |
+| `npm run preview`         | Preview production build                  |
+| `npm run test`            | Vitest (unit tests)                       |
+| `npm run test:e2e`        | Playwright (headless)                     |
+| `npm run test:e2e:ui`     | Playwright with UI                        |
+| `npm run lint`            | ESLint                                    |
+| `npm run format`          | Prettier + ESLint fix                     |
+| `npm run deploy`          | Build + wrangler deploy                   |
 | `npm run generate-routes` | Regenerate route tree after adding routes |

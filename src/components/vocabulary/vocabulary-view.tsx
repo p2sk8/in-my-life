@@ -39,6 +39,8 @@ const VIEWS = [
 const EMPTY: Record<WordStatus, string> = {
   unmarked: 'You have sorted all of these. Pick another group or list.',
   learning: 'No words here yet. Add some from Explore, or search.',
+  later:
+    'No words here yet. Tap Later on a word you are learning to put it off.',
   known: 'No words here yet. Tap Known on a word you already know.',
 }
 
@@ -90,6 +92,7 @@ export function VocabularyView() {
   const counts: Record<WordStatus, number> = {
     unmarked: 0,
     learning: 0,
+    later: 0,
     known: 0,
   }
   for (const { word } of words) counts[statusOf(word)]++
@@ -249,7 +252,7 @@ export function VocabularyView() {
                 entry={entry}
                 status={statusOf(entry.word)}
                 progress={
-                  tab === 'learning' && !query
+                  (tab === 'learning' || tab === 'later') && !query
                     ? progressOf(savedWords[entry.word] ?? { interval_days: 0 })
                     : undefined
                 }

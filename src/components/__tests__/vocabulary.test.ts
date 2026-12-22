@@ -134,6 +134,19 @@ describe('reviewQueue', () => {
     ])
   })
 
+  it('takes the Learn later words only when asked', () => {
+    const words = {
+      a: card('a'),
+      b: card('b', { status: 'later', due_at: inMinutes(-5) }),
+    }
+    const names = (withLater?: boolean) =>
+      reviewQueue(words, now, rank, withLater).map((c) => c.word)
+    expect(names()).toEqual(['a'])
+    expect(names(true)).toEqual(['b', 'a'])
+    expect(nextDue(words)).toBeNull()
+    expect(nextDue(words, true)?.toISOString()).toBe(inMinutes(-5))
+  })
+
   it('finds the next due time of learning cards only', () => {
     expect(
       nextDue({

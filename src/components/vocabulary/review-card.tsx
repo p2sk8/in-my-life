@@ -113,7 +113,7 @@ export function ReviewCard({
               <NoteText note={card.note} />
             </div>
           )}
-          {isFlipped && card.status === 'learning' && (
+          {isFlipped && card.status !== 'known' && (
             <ProgressBar value={progressOf(card)} className="mt-2 w-40" />
           )}
         </div>

@@ -810,6 +810,58 @@ describe('Review', () => {
     ).toEqual(['0', '100'])
   })
 
+  it('puts a word off, and leaves it out unless it is included', async () => {
+    const user = userEvent.setup()
+    db.tables.vocabulary_words = [
+      learning('run', 'to run fast', { interval_days: 5, reviews: 2 }),
+      learning('be', 'to be alive'),
+    ]
+    renderPage(ListPage)
+    const marks = within(await markGroup('run'))
+    await user.click(marks.getByRole('button', { name: 'Later' }))
+    await user.click(marks.getByRole('button', { name: /^Later:\s?Tap again/ }))
+
+    expect(
+      await screen.findByRole('heading', { name: '1 card to review' }),
+    ).toBeInTheDocument()
+    // Its history stays for when it is learned again.
+    await waitFor(() =>
+      expect(savedRow('run')).toMatchObject({
+        status: 'later',
+        interval_days: 5,
+        reviews: 2,
+      }),
+    )
+    await user.click(screen.getByRole('button', { name: /^Later 1$/ }))
+    expect(await markGroup('run')).toBeInTheDocument()
+
+    const include = screen.getByRole('checkbox', {
+      name: 'Include Learn later (1)',
+    })
+    expect(include).not.toBeChecked()
+    await user.click(include)
+    expect(
+      screen.getByRole('heading', { name: '2 cards to review' }),
+    ).toBeInTheDocument()
+    expect(localStorage.getItem('vocabulary-include-later')).toBe('on')
+  })
+
+  it('practices Learn later words only when they are included', async () => {
+    db.tables.vocabulary_words = [
+      learning('run', 'to run fast', { status: 'later' }),
+    ]
+    const page = renderPage(PracticePage)
+    expect(
+      await screen.findByText('Nothing to practice', {}, { timeout: 15_000 }),
+    ).toBeInTheDocument()
+    page.unmount()
+
+    renderPage(() => <Review mode="practice" withLater />)
+    expect(
+      await screen.findByText('1 left', {}, { timeout: 15_000 }),
+    ).toBeInTheDocument()
+  })
+
   it('says when there is nothing to practice', async () => {
     renderPage(PracticePage)
     expect(

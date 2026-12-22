@@ -1,4 +1,4 @@
-import { Check, GraduationCap } from 'lucide-react'
+import { Check, Clock, GraduationCap } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import type { WordStatus } from './types'
@@ -17,6 +17,13 @@ const BUTTONS = [
     icon: GraduationCap,
     active: 'tint-primary/15 tint-border-primary/40 text-base-content',
     iconActive: 'text-primary',
+  },
+  {
+    status: 'later',
+    label: 'Later',
+    icon: Clock,
+    active: 'tint-info/15 tint-border-info/40 text-base-content',
+    iconActive: 'text-info',
   },
 ] as const
 
@@ -58,13 +65,19 @@ export function MarkButtons({
     onMark(status === value ? 'unmarked' : value)
   }
 
+  // In a row there is room for it only where it matters: on words to learn.
+  const buttons =
+    wide || status === 'learning' || status === 'later'
+      ? BUTTONS
+      : BUTTONS.filter((button) => button.status !== 'later')
+
   return (
     <div
       role="group"
       aria-label={`Mark ${word}`}
-      className={wide ? 'grid grid-cols-2 gap-2' : 'flex shrink-0 gap-1.5'}
+      className={wide ? 'grid grid-cols-3 gap-2' : 'flex shrink-0 gap-1'}
     >
-      {BUTTONS.map(
+      {buttons.map(
         ({ status: value, label, icon: Icon, active, iconActive }) => {
           const isActive = status === value
           const isArmed = armed === value
@@ -76,7 +89,9 @@ export function MarkButtons({
               disabled={disabled}
               onClick={() => press(value)}
               className={`flex cursor-pointer touch-manipulation items-center justify-center rounded-xl border font-medium transition-all duration-200 active:scale-95 disabled:cursor-default disabled:opacity-50 ${
-                wide ? 'h-11 gap-2 text-sm' : 'size-12 flex-col gap-0.5 text-xs'
+                wide
+                  ? 'h-11 gap-2 text-sm'
+                  : 'h-12 w-11 flex-col gap-0.5 text-xs'
               } ${
                 isArmed
                   ? 'tint-warning/20 tint-border-warning/60 text-base-content'

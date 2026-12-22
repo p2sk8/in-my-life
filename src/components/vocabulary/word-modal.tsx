@@ -49,7 +49,7 @@ export function WordDetails({ word, entry, saved }: WordDetailsProps) {
   const isMissing = dictionary.data === null && !entry?.meaning
 
   function mark(next: WordStatus) {
-    const image = next === 'learning' ? shown : savedPicture
+    const image = next === 'learning' || next === 'later' ? shown : savedPicture
     if (image && image.url !== savedPicture?.url) reportPicture(image)
     save.mutate({
       ...(saved ?? newSavedWord({ word, meaning }, next)),

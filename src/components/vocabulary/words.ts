@@ -2,6 +2,7 @@ import type { SavedWords, WordEntry, WordStatus } from './types'
 
 export const TABS = [
   { id: 'learning', label: 'Learning' },
+  { id: 'later', label: 'Later' },
   { id: 'unmarked', label: 'Explore' },
   { id: 'known', label: 'Known' },
 ] as const satisfies { id: WordStatus; label: string }[]

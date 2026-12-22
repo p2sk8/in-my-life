@@ -171,7 +171,9 @@
   --btn-fg: #fff;
 }
 [data-theme^='punpun']
-  :is(.checkbox-primary, .toggle-primary, .radio-primary):checked {
+  :is(.checkbox-primary, .toggle-primary, .radio-primary):checked:not(
+    .navy-panel *
+  ) {
   --input-color: var(--color-fill);
 }
 [data-theme^='punpun'] .checkbox-primary:checked {

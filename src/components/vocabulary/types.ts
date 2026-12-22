@@ -1,4 +1,5 @@
-export type WordStatus = 'known' | 'learning' | 'unmarked'
+/** `later` is for words to learn, but not now: reviews leave them out. */
+export type WordStatus = 'known' | 'learning' | 'later' | 'unmarked'
 
 export interface WordPicture {
   url: string
@@ -17,7 +18,7 @@ export interface WordPicture {
 /** A row of `vocabulary_words`: only words the user has marked have one. */
 export interface SavedWord {
   word: string
-  /** `unmarked` keeps the review history of a word taken off both lists. */
+  /** `unmarked` keeps the review history of a word taken off every list. */
   status: WordStatus
   meaning: string
   image: WordPicture | null

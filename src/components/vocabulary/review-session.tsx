@@ -13,7 +13,7 @@ import {
   wordListQueryOptions,
 } from '#/queries/vocabulary'
 import { ReviewCard } from './review-card'
-import { reviewQueue } from './review-queue'
+import { reviewQueue, studiedWords } from './review-queue'
 import { KNOWN_DAYS, review } from './schedule'
 import type { Rating } from './schedule'
 import type { SavedWords, WordEntry, WordPicture } from './types'
@@ -23,11 +23,9 @@ type Mode = 'review' | 'practice'
 
 const TYPING_KEY = 'vocabulary-typing'
 
-/** Every learning word, in a new order each time. */
-function shuffledLearning(words: SavedWords): string[] {
-  const learning = Object.values(words)
-    .filter((word) => word?.status === 'learning')
-    .map((word) => word?.word ?? '')
+/** Every word to learn, in a new order each time. */
+function shuffledWords(words: SavedWords, withLater: boolean): string[] {
+  const learning = studiedWords(words, withLater).map(({ word }) => word)
   for (let i = learning.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[learning[i], learning[j]] = [learning[j], learning[i]]
@@ -35,14 +33,26 @@ function shuffledLearning(words: SavedWords): string[] {
   return learning
 }
 
-export function ReviewPage({ mode = 'review' }: { mode?: Mode }) {
+export function ReviewPage({
+  mode = 'review',
+  withLater = false,
+}: {
+  mode?: Mode
+  /** Adds the words of the Learn later list. */
+  withLater?: boolean
+}) {
   const list = useQuery(wordListQueryOptions)
   const saved = useQuery(savedWordsQueryOptions)
 
   return (
     <Page width="narrow">
       {list.data && saved.data ? (
-        <ReviewSession list={list.data} saved={saved.data} mode={mode} />
+        <ReviewSession
+          list={list.data}
+          saved={saved.data}
+          mode={mode}
+          withLater={withLater}
+        />
       ) : list.isError || saved.isError ? (
         <>
           <BackLink />
@@ -69,10 +79,12 @@ function ReviewSession({
   list,
   saved,
   mode,
+  withLater,
 }: {
   list: WordEntry[]
   saved: SavedWords
   mode: Mode
+  withLater: boolean
 }) {
   const save = useSaveWord()
   const [entries] = useState(() => new Map(list.map((e) => [e.word, e])))
@@ -81,11 +93,12 @@ function ReviewSession({
       words,
       new Date(),
       (word) => entries.get(word)?.rank ?? Infinity,
+      withLater,
     )
   // Set when a card is answered, so that a refetch does not swap the card.
   const [queue, setQueue] = useState(() =>
     mode === 'practice'
-      ? shuffledLearning(saved)
+      ? shuffledWords(saved, withLater)
       : queueOf(saved).map((c) => c.word),
   )
   const [typing, setTyping] = useState(false)

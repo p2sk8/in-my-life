@@ -2,8 +2,10 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { Layers } from 'lucide-react'
 
-import { nextDue, reviewQueue } from './review-queue'
+import { nextDue, reviewQueue, studiedWords } from './review-queue'
 import type { SavedWords } from './types'
+
+const LATER_KEY = 'vocabulary-include-later'
 
 /** How many cards are waiting, with the way into the review. */
 export function ReviewBanner({ saved }: { saved: SavedWords }) {
@@ -14,11 +16,21 @@ export function ReviewBanner({ saved }: { saved: SavedWords }) {
     return () => clearInterval(timer)
   }, [])
 
-  const count = reviewQueue(saved, now, () => 0).length
-  const next = nextDue(saved)
-  const learning = Object.values(saved).filter(
-    (word) => word?.status === 'learning',
+  const [includesLater, setIncludesLater] = useState(false)
+  // After the first render, as the server does not know it.
+  useEffect(
+    () => setIncludesLater(localStorage.getItem(LATER_KEY) === 'on'),
+    [],
+  )
+  const later = Object.values(saved).filter(
+    (word) => word?.status === 'later',
   ).length
+  const withLater = includesLater && later > 0
+  const search = withLater ? { later: true as const } : {}
+
+  const count = reviewQueue(saved, now, () => 0, withLater).length
+  const next = nextDue(saved, withLater)
+  const learning = studiedWords(saved, withLater).length
 
   return (
     <section className="navy-panel flex flex-wrap items-center gap-4 rounded-2xl border tint-border-primary/25 tint-primary/7 p-4 md:p-5">
@@ -55,6 +67,7 @@ export function ReviewBanner({ saved }: { saved: SavedWords }) {
           {count > 0 && (
             <Link
               to="/vocabulary-builder/review"
+              search={search}
               className="btn btn-primary h-11 flex-1 rounded-xl"
             >
               Start
@@ -63,14 +76,28 @@ export function ReviewBanner({ saved }: { saved: SavedWords }) {
           {learning > 0 && (
             <Link
               to="/vocabulary-builder/review"
-              search={{ mode: 'practice' }}
-              aria-label={`Practice all ${learning} learning words`}
+              search={{ mode: 'practice', ...search }}
+              aria-label={`Practice all ${learning} words`}
               className="btn h-11 flex-1 rounded-xl border-base-300 bg-base-100 text-primary shadow-none"
             >
               Practice
             </Link>
           )}
         </div>
+      )}
+      {later > 0 && (
+        <label className="flex w-full cursor-pointer items-center justify-between gap-3 text-sm">
+          Include Learn later ({later})
+          <input
+            type="checkbox"
+            className="toggle toggle-sm toggle-primary"
+            checked={includesLater}
+            onChange={(e) => {
+              setIncludesLater(e.target.checked)
+              localStorage.setItem(LATER_KEY, e.target.checked ? 'on' : 'off')
+            }}
+          />
+        </label>
       )}
     </section>
   )
