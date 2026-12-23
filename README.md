@@ -251,7 +251,7 @@ createTodo.mutate('Buy groceries')
 
 ### Theme and Font Switching
 
-1. **Themes are loaded** in `src/styles.css` via daisyUI's `@plugin "daisyui" { themes: all }` plus the Catppuccin plugins
+1. **Themes are loaded** in `src/styles.css` via daisyUI's `@plugin "daisyui" { themes: all }` plus the Catppuccin plugins and our own (Punpun, Punpun Dark, P2SK8 Cobalt)
 2. **Switching** happens by setting `data-theme` on `<html>`; the saved name lives in `localStorage` key `theme`
 3. **No flash** — an inline script in `src/lib/head.ts` reads `theme` and `font-pair` before React hydrates
 4. **Selector UI** — Settings (modal from the navbar gear, or `/settings`) shows the current theme and font on a button; tapping it opens a modal (`src/components/shared/choice-modal.tsx`). Each theme shows its own palette (primary, secondary, accent, neutral) and each font previews itself

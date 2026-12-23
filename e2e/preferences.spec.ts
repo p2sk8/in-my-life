@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import type { Route } from '@playwright/test'
 import { gotoHydrated } from './helpers'
 
 test.describe('Preferences', () => {
@@ -16,6 +17,39 @@ test.describe('Preferences', () => {
 
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dracula')
+  })
+
+  test('P2SK8 Cobalt is there from the first paint, with its browser color', async ({
+    page,
+  }) => {
+    const html = page.locator('html')
+    const browserColor = page.locator('meta[name="theme-color"]').first()
+    const choose = async (name: string) => {
+      await page.getByRole('button', { name: 'Change theme' }).click()
+      await page
+        .getByRole('dialog', { name: 'Theme' })
+        .getByRole('button', { name })
+        .click()
+    }
+    await gotoHydrated(page, '/settings')
+    await choose('P2SK8 Cobalt')
+    await expect(html).toHaveAttribute('data-theme', 'p2sk8-cobalt')
+    await expect(browserColor).toHaveAttribute('content', '#091145')
+
+    // Without script files React never starts, so this is the script in the head.
+    const scripts = (route: Route) =>
+      route.request().resourceType() === 'script'
+        ? route.abort()
+        : route.fallback()
+    await page.route('**/*', scripts)
+    await page.reload()
+    await expect(html).toHaveCSS('background-color', 'rgb(9, 17, 69)')
+    await expect(browserColor).toHaveAttribute('content', '#091145')
+    await page.unroute('**/*', scripts)
+
+    await gotoHydrated(page, '/settings')
+    await choose('Dracula')
+    await expect(browserColor).toHaveAttribute('content', '#1e1e2e')
   })
 
   test('a saved catppuccin-* theme is renamed to the flavor name', async ({

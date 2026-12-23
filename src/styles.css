@@ -78,6 +78,42 @@
   --noise: 0;
 }
 
+/* The navy, cobalt and white of the P2SK8 Cobalt theme in the owner's Mac apps. */
+@plugin "daisyui/theme" {
+  name: 'p2sk8-cobalt';
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #091145;
+  --color-base-200: #121f66;
+  --color-base-300: #22328a;
+  --color-base-content: #f5f7ff;
+  --color-primary: #9bb2ff;
+  --color-primary-content: #091145;
+  --color-secondary: #7b96ff;
+  --color-secondary-content: #091145;
+  --color-accent: #dce6ff;
+  --color-accent-content: #091145;
+  --color-neutral: #1a2c86;
+  --color-neutral-content: #f5f7ff;
+  --color-info: #5fe0ff;
+  --color-info-content: #091145;
+  --color-success: #4fe0ae;
+  --color-success-content: #091145;
+  --color-warning: #ffd166;
+  --color-warning-content: #091145;
+  --color-error: #ff6b86;
+  --color-error-content: #091145;
+  --radius-selector: 0.5625rem;
+  --radius-field: 0.5625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 @theme {
   /* Money in and out. Many themes' own success and error are too pale to read. */
   --color-income: light-dark(
@@ -224,6 +260,73 @@
   border-color: #163673;
   background-color: #163673;
   color: #fff;
+}
+
+/*
+ * P2SK8 Cobalt. The bright cobalt is too dark to read as text on navy, so
+ * `primary` is its paler periwinkle, and `fill` puts the cobalt itself behind
+ * white text.
+ */
+[data-theme='p2sk8-cobalt'] {
+  --color-fill: #3d63ff;
+  --color-income: var(--color-success);
+  --color-spend: var(--color-error);
+  --color-danger: var(--color-error);
+  /* The brown of older calendar events is too dark on navy. */
+  --color-amber-800: #c9803f;
+  --category-food: #ff7a8a;
+  --category-transport: #ffc857;
+  --category-utilities: #8fa2ff;
+  --category-entertainment: #ff8fcf;
+  --category-shopping: #b79cff;
+  --category-health: #4fe0ae;
+  --category-necessities: #b5e655;
+  --category-education: #ff9f5a;
+  --category-salary: #4fe0ae;
+  --category-freelance: #6ccbff;
+  --category-investment: #b79cff;
+  --category-gift: #ffc857;
+  --category-refund: #8fa2ff;
+  --category-other: #a9b4d6;
+}
+/* A faint blueprint grid behind the cards. Solid lines, as with the tints. */
+[data-theme='p2sk8-cobalt'] body {
+  background-image:
+    linear-gradient(to right, #101c56 1px, transparent 1px),
+    linear-gradient(to bottom, #101c56 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+[data-theme='p2sk8-cobalt'] .bg-primary.text-primary-content {
+  background-color: var(--color-fill);
+  color: #fff;
+}
+[data-theme='p2sk8-cobalt'] .btn-primary:not(.btn-soft) {
+  --btn-color: var(--color-fill);
+  --btn-fg: #fff;
+  outline-color: var(--color-primary);
+}
+[data-theme='p2sk8-cobalt']
+  :is(.checkbox-primary, .toggle-primary, .radio-primary):checked {
+  --input-color: var(--color-fill);
+  outline-color: var(--color-primary);
+}
+[data-theme='p2sk8-cobalt'] .checkbox-primary:checked {
+  color: #fff;
+}
+/* The usual faded focus rings, placeholders and disabled buttons are too dim. */
+[data-theme='p2sk8-cobalt'] [class*='outline-primary/40'] {
+  outline-color: var(--color-primary);
+}
+[data-theme='p2sk8-cobalt'] .menu li > :focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+[data-theme='p2sk8-cobalt'] ::placeholder {
+  color: #93a8f5;
+}
+[data-theme='p2sk8-cobalt'] .btn:disabled {
+  opacity: 1;
+  color: color-mix(in srgb, var(--color-base-content) 60%, transparent);
 }
 
 /*

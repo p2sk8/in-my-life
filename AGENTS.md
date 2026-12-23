@@ -134,6 +134,7 @@ src/
     pending-approval.ts         # The agent request waiting during sign-in
     save-tagged.ts              # Save an expense or event with its tags
     unsplash.ts                 # Server functions for word pictures
+    browser-color.ts            # Browser bar color of the themes that have their own
     fonts.ts                    # Font pair definitions
   queries/
     agents.ts                   # Approve, list and disconnect AI agents
@@ -204,6 +205,7 @@ src/
 - **daisyUI 5**: All built-in themes can be used. Theme switching via `data-theme` attribute on `<html>`.
 - **Catppuccin themes**: 4 variants defined as daisyUI plugins in `src/themes/`. Used via `data-theme="latte"`, `frappe`, `macchiato`, `mocha` (no `catppuccin-` prefix; the script in `__root.tsx` strips it from older saved values).
 - **Own themes**: `punpun` and `punpun-dark`, in `src/styles.css`, follow the owner's site (p2sk8.github.io): solid navy `#163673` blocks with white text, pale navy surfaces, and `#2a58b3` buttons on dark. `navy-panel` makes a block solid navy in these themes only (app cards, app icons, the month's total, the review card). They also replace category (`--category-*`), holiday and money colors; coral is only for errors and Delete. Check them whenever a fixed color is added. `punpun:` is a Tailwind variant
+- **P2SK8 Cobalt**: `p2sk8-cobalt`, a dark theme in `src/styles.css`, matches the owner's Mac apps. `primary` (`#9bb2ff`) is for text and icons; the bright cobalt `--color-fill` (`#3d63ff`) goes only behind white text, as it is too dark to read on navy. It has its own category colors and a faint grid on `body`. `src/lib/browser-color.ts` gives it its own browser bar color
 - **App color**: the color a user picks for an app is only for its home card and its icon in the top bar. Everything inside an app uses the theme's own `primary`
 - **Surfaces**: build pages from `Page`, `Card` (or the `CARD` and `LIST_CARD` classes) and `SectionTitle` in `src/components/shared/`. Cards are flat: `bg-base-100` on a `base-100` page, a soft `base-200` border and a light shadow. No glass look, bright borders or grey page behind them. Cards are `rounded-2xl`, controls `rounded-xl`
 - **Lists**: one card with divided rows. Tapping a row edits it, and Delete is in the edit form (`EditActions`), not on the row

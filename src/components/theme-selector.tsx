@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ChoiceModal } from './shared/choice-modal'
+import { applyBrowserColor } from '#/lib/browser-color'
 
 interface ThemeEntry {
   id: string
@@ -10,6 +11,7 @@ interface ThemeEntry {
 const OWN_THEMES: ThemeEntry[] = [
   { id: 'punpun', label: 'Punpun' },
   { id: 'punpun-dark', label: 'Punpun Dark' },
+  { id: 'p2sk8-cobalt', label: 'P2SK8 Cobalt' },
 ]
 
 const DAISY_THEMES: ThemeEntry[] = [
@@ -103,6 +105,7 @@ export function ThemeSelector() {
 
   const handleThemeChange = (themeId: string) => {
     document.documentElement.setAttribute('data-theme', themeId)
+    applyBrowserColor(themeId)
     setTheme(themeId)
   }
 
