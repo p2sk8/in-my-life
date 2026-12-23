@@ -111,6 +111,7 @@ describe('ConsentCard', () => {
 describe('Return addresses', () => {
   it.each([
     ['https://claude.ai/api/mcp/auth_callback', 'claude.ai', true],
+    ['https://antigravity.google/oauth-callback', 'antigravity.google', true],
     ['http://127.0.0.1:5123/callback', 'An app on this computer', true],
     ['http://claude.ai/callback', 'http://claude.ai/callback', false],
     ['https://claude.ai:444/x', 'claude.ai:444', false],

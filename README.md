@@ -42,7 +42,7 @@ The home page is a phone-home-screen style grid of widgets (Quick add, Todos, Th
 
 ### AI agents
 
-Claude can read, add and change your data by chat, but never delete it. In Claude, add a custom connector with the address `https://<your site>/mcp`, sign in and tap **Allow**. Connected agents are listed under **Settings → AI agents**, where you can disconnect them. See [Let AI agents connect](#5-let-ai-agents-connect-optional) for the setup.
+AI agents such as Claude can read, add and change your data by chat, but never delete it. In Claude, add a custom connector with the address `https://<your site>/mcp`, sign in and tap **Allow**. Any agent that supports remote MCP servers with OAuth works the same way, for example Antigravity (**Plugins → Installed → MCP Servers**) or OpenCode (`mcp` in `opencode.jsonc`). Connected agents are listed under **Settings → AI agents**, where you can disconnect them. See [Let AI agents connect](#5-let-ai-agents-connect-optional) for the setup.
 
 ## Tech Stack
 

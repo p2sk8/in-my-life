@@ -1,3 +1,6 @@
+/** Claude and Google Antigravity. */
+const KNOWN_HOSTS = ['claude.ai', 'claude.com', 'antigravity.google']
+
 /**
  * Where an agent sends the user back to. Its name can be made up, but this is
  * where the access goes, so it is what the user should judge by.
@@ -14,6 +17,6 @@ export function describeReturnAddress(address: string): {
   if (protocol !== 'https:') return { label: address, isKnown: false }
   return {
     label: host,
-    isKnown: host === 'claude.ai' || host === 'claude.com',
+    isKnown: KNOWN_HOSTS.includes(host),
   }
 }

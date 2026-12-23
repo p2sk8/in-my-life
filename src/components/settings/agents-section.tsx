@@ -29,7 +29,7 @@ function ConnectHelp() {
   return (
     <div className="space-y-2 py-3">
       <p className="text-sm">
-        Let Claude read, add and change your data by chat. It can’t delete
+        Let AI agents read, add and change your data by chat. They can’t delete
         anything.
       </p>
       <div className="flex items-center gap-2 rounded-xl bg-base-200 py-1 pr-1 pl-3">
@@ -56,7 +56,8 @@ function ConnectHelp() {
       </div>
       <p className="text-xs text-base-content/70">
         In Claude, open Settings, then Connectors, add a custom connector and
-        paste this address.
+        paste this address. Other agents work too, such as Antigravity: add it
+        there as a remote MCP server.
       </p>
     </div>
   )

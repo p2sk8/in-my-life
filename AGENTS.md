@@ -284,7 +284,7 @@ src/
 
 ## AI agents (MCP)
 
-- **What**: Claude connects to `/mcp` and reads, adds and changes the user's data through the tools in `src/mcp/tools/`. Built with the official `@modelcontextprotocol/server`, stateless: a new server and Supabase client for every request, never shared between users
+- **What**: Claude, or any agent that supports remote MCP servers with OAuth, connects to `/mcp` and reads, adds and changes the user's data through the tools in `src/mcp/tools/`. Built with the official `@modelcontextprotocol/server`, stateless: a new server and Supabase client for every request, never shared between users
 - **Sign-in**: Supabase Auth's OAuth 2.1 server. A request without a token gets a 401 that points to `/.well-known/oauth-protected-resource/mcp`, which names Supabase. Supabase sends the user to `/oauth/consent` to allow or deny. Set in the Supabase dashboard: OAuth server on, authorization path `/oauth/consent`, dynamic client registration on, Site URL the live address
 - **No deleting**: tokens of agents have a `client_id` claim. Restrictive policies named "Agents cannot …" refuse deletes with one, and any change to tags, home layouts, app colors and word pictures. Give a new table the same policies, and no tool may delete
 - **`/mcp` accepts only tokens with a `client_id`**, as the app's own sessions may delete, and asks Supabase about each token, so that a disconnected agent stops at once

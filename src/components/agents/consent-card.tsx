@@ -131,8 +131,8 @@ function Request({
             className="mt-0.5 size-4 shrink-0 text-danger"
             aria-hidden="true"
           />
-          We don’t know this address, and any program can call itself Claude.
-          Allow it only if you trust the address above.
+          We don’t know this address, and any program can use the name of a
+          known agent. Allow it only if you trust the address above.
         </p>
       )}
 
