@@ -1,0 +1,373 @@
+import {
+  NAVY,
+  CREAM,
+  PAPER,
+  CORAL,
+  RED,
+  TEAL,
+  GOLD,
+  SAGE,
+  WOOD,
+  BARK,
+  STONE,
+  SLATE,
+  n,
+  path,
+  line,
+  circle,
+  oval,
+  rect,
+  each,
+  FURS,
+  head,
+  cat,
+  GINGER,
+  GREY,
+  stack,
+  text,
+  star,
+  tri,
+  at,
+  drops,
+  cross,
+  arrow,
+  bubble,
+  sack,
+  jar,
+  flower,
+  trophy,
+  rays,
+  sun,
+  rain,
+  crown,
+  POLICE,
+  stage,
+  stars,
+  bed,
+  bird,
+  mug,
+  bowl,
+} from './art.mjs'
+import { ring, curve, note, umbrellaUp } from './extra.mjs'
+
+const HAPPY = { eyes: 'happy', mouth: 'smile' }
+const GRIN = { eyes: 'happy', mouth: 'grin' }
+const SAD = { brows: 'sad', mouth: 'sad' }
+const desk = (x, y, w) =>
+  rect(x + 8, y, w - 16, 180 - y, WOOD) + rect(x, y - 9, w, 11, BARK, 2)
+const face = (x, y, s, fur, look) =>
+  at(x - 50 * s, y - 55 * s, head(fur, look), s)
+const count = (n) => Array.from({ length: n }, (_, i) => i)
+const NIGHT = [
+  [20, 24],
+  [60, 50],
+  [104, 18],
+  [180, 30],
+  [240, 16],
+  [296, 44],
+  [140, 60],
+]
+export const WORDS_ZBE = {
+  revelation: stage(
+    'night',
+    0,
+    stars(NIGHT),
+    path('M196 170V60Q196 40 216 30V170Z', RED),
+    path('M300 170V60Q300 40 280 30V170Z', RED),
+    rect(190, 24, 116, 9, GOLD, 4),
+    rays(248, 100, 26, GOLD, 12, 5, 12),
+    star(248, 100, 2, GOLD),
+    cat(90, 172, 1.02, {
+      eyes: 'open',
+      mouth: 'open',
+      look: 2,
+      left: [58, 110],
+      right: [130, 100],
+    }),
+  ),
+  unjust: stage(
+    'sand',
+    0,
+    line('M160 40V150M90 70L230 36', BARK, 7),
+    rect(130, 150, 60, 12, BARK, 4),
+    line('M90 70L66 112M90 70L114 112M230 36L206 78M230 36L254 78', BARK, 3),
+    path('M60 112H120Q90 136 60 112Z', GOLD),
+    path('M200 78H260Q230 102 200 78Z', GOLD),
+    stack(90, 112, 4),
+    cat(40, 174, 0.7, { ...GINGER, eyes: 'sly', mouth: 'smirk', look: 2 }),
+    cat(270, 174, 0.7, { ...SAD, look: -2 }),
+  ),
+  unpunished: stage(
+    'mint',
+    0,
+    cat(80, 172, 0.98, { ...GINGER, eyes: 'sly', mouth: 'smirk', look: -2 }),
+    sack(126, 172, 0.7),
+    cat(250, 172, 0.9, { ...POLICE, eyes: 'closed', mouth: 'smile', look: 2 }),
+    arrow(110, 34, 40, 34, RED, 6),
+    ring(154, 66, 12, SLATE, 5),
+    ring(184, 66, 12, SLATE, 5),
+    cross(169, 66, 1.6),
+  ),
+  arrogance: stage(
+    'gold',
+    0,
+    cat(110, 158, 1.1, {
+      ...HAPPY,
+      eyes: 'closed',
+      brows: 'angry',
+      mouth: 'smirk',
+      hat: crown,
+      shadow: false,
+      look: -2,
+      left: [84, 128],
+      right: [136, 128],
+    }),
+    rect(70, 158, 80, 16, STONE, 3),
+    cat(236, 174, 0.66, { ...SAD, look: -2 }),
+    cat(284, 174, 0.6, { ...GREY, ...SAD, look: -2 }),
+    star(50, 40, 0.9, GOLD),
+    star(170, 34, 0.9, GOLD),
+  ),
+  falsely: stage(
+    'lilac',
+    0,
+    cat(80, 172, 1.02, {
+      ...GINGER,
+      eyes: 'open',
+      brows: 'angry',
+      mouth: 'open',
+      look: 2,
+      right: [150, 100],
+    }),
+    cat(240, 172, 0.92, {
+      eyes: 'open',
+      brows: 'sad',
+      mouth: 'open',
+      look: -2,
+      left: [206, 116],
+      right: [274, 116],
+    }),
+    bubble(160, 40, 80, 46, 112, 78),
+    sack(150, 56, 0.6),
+    cross(176, 42, 1),
+  ),
+  gloat: stage(
+    'rose',
+    0,
+    rect(50, 150, 90, 24, GOLD, 3),
+    cat(95, 150, 0.98, {
+      ...GINGER,
+      ...GRIN,
+      look: 2,
+      shadow: false,
+      left: [66, 112],
+      right: [150, 76],
+    }),
+    trophy(156, 74, 0.8),
+    cat(250, 174, 0.8, { ...SAD, eyes: 'cry', look: -2 }),
+    line('M178 100L194 94M182 116H200', RED, 5),
+  ),
+  myrrh: stage(
+    'sand',
+    0,
+    jar(110, 156, 60, 50),
+    rect(84, 116, 52, 36, '#8a4a2a', 5),
+    each(
+      [
+        [180, 154],
+        [200, 158],
+        [190, 142],
+        [216, 154],
+        [206, 144],
+      ],
+      ([x, y]) =>
+        path(
+          `M${x - 9} ${y + 4}L${x - 4} ${y - 8}L${x + 6} ${y - 7}L${x + 9} ${y + 4}Z`,
+          '#b56a34',
+        ) + circle(x - 2, y - 2, 2, '#e2a872'),
+    ),
+    curve('M196 124q10 -12 0 -24t0 -24', '#b98a3a', 4),
+    at(
+      280,
+      160,
+      line('M0 0V-40M0 -20L-20 -50M0 -30L20 -60', BARK, 6) +
+        each(
+          [
+            [-20, -54],
+            [20, -64],
+            [0, -46],
+            [-8, -40],
+            [12, -50],
+          ],
+          ([x, y]) => circle(x, y, 8, SAGE),
+        ),
+    ),
+    cat(40, 176, 0.6, { ...HAPPY, eyes: 'closed', look: 2 }),
+  ),
+  outstretch: stage(
+    'sky',
+    0,
+    cat(160, 172, 1.08, { ...HAPPY, left: [70, 112], right: [250, 112] }),
+    arrow(110, 80, 56, 80, RED, 6),
+    arrow(210, 80, 264, 80, RED, 6),
+    bird(258, 106, 0.6),
+  ),
+  purge: stage(
+    'mint',
+    0,
+    cat(80, 172, 1, {
+      eyes: 'closed',
+      brows: 'angry',
+      mouth: 'flat',
+      look: 2,
+      right: [130, 118],
+    }),
+    line('M124 70L160 154', BARK, 6),
+    path('M146 146L176 140L188 164L150 168Z', GOLD),
+    each(
+      [
+        [204, 160, SLATE],
+        [222, 152, BARK],
+        [240, 162, SAGE],
+        [262, 150, SLATE],
+        [284, 160, BARK],
+        [250, 140, SAGE],
+      ],
+      ([x, y, c]) => at(x, y, rect(-7, -7, 14, 14, c, 2), 1, x),
+    ),
+    arrow(210, 110, 290, 110, RED, 7),
+    star(40, 60, 0.8, PAPER),
+    star(170, 60, 0.7, PAPER),
+  ),
+  rouse: stage(
+    'gold',
+    0,
+    bed(190, 168, 1.8, TEAL),
+    face(134, 100, 0.68, FURS.navy, { eyes: 'closed', mouth: 'open' }),
+    cat(50, 172, 0.94, {
+      ...GREY,
+      eyes: 'open',
+      mouth: 'open',
+      look: 2,
+      right: [104, 106],
+    }),
+    sun(270, 40, 18),
+    line('M104 76L96 66M116 64L110 52', RED, 5),
+  ),
+  taunt: stage(
+    'rose',
+    0,
+    cat(70, 172, 0.96, {
+      ...GINGER,
+      eyes: 'closed',
+      brows: 'angry',
+      mouth: 'open',
+      look: 2,
+      left: [34, 74],
+      right: [106, 74],
+    }),
+    path('M66 116H80V126Q73 132 66 126Z', CORAL),
+    cat(240, 172, 0.98, {
+      eyes: 'open',
+      brows: 'angry',
+      mouth: 'flat',
+      look: -2,
+    }),
+    each(
+      [
+        [270, 60],
+        [286, 76],
+      ],
+      ([x, y]) => curve(`M${x} ${y}q6 -14 -4 -20`, RED, 4),
+    ),
+    line('M130 80L144 74M134 96H150M130 112L144 118', RED, 5),
+  ),
+  brier: stage(
+    'green',
+    0,
+    each([0, 1, 2], (k) => {
+      const f = (x) => 60 + k * 42 + Math.sin(x / 34 + k * 2) * 24
+      const pts = count(33).map((i) => `${i * 10} ${f(i * 10).toFixed(1)}`)
+      return (
+        line(`M${pts.join('L')}`, ['#5e8a5a', '#6f9a67', '#4f7a55'][k], 8) +
+        each(count(10), (i) => {
+          const x = 14 + i * 32
+          const y = f(x)
+          return i % 2
+            ? tri(x - 6, y - 2, x + 6, y - 2, x + 5, y - 19, '#3f6a45')
+            : tri(x - 6, y + 2, x + 6, y + 2, x - 5, y + 19, '#3f6a45')
+        })
+      )
+    }),
+    flower(70, 66, 1, CORAL, 1.3),
+    flower(210, 90, 1, CORAL, 1.3),
+    flower(130, 150, 1, CORAL, 1.3),
+    cat(286, 178, 0.5, { eyes: 'cry', brows: 'sad', mouth: 'open' }),
+  ),
+  edict: stage(
+    'gold',
+    0,
+    cat(70, 172, 0.98, {
+      ...HAPPY,
+      eyes: 'open',
+      hat: crown,
+      look: 2,
+      right: [116, 100],
+    }),
+    rect(140, 40, 120, 110, PAPER),
+    rect(130, 32, 140, 14, '#e0cfa4', 7),
+    rect(130, 144, 140, 14, '#e0cfa4', 7),
+    text(158, 62, [84, 70, 80, 60, 40]),
+    circle(232, 132, 15, RED),
+    star(232, 132, 0.8, GOLD),
+  ),
+  timbrel: stage(
+    'rose',
+    160,
+    circle(150, 90, 56, WOOD),
+    circle(150, 90, 46, CREAM),
+    each(count(8), (i) => {
+      const a = (i / 8) * Math.PI * 2
+      return oval(150 + Math.cos(a) * 53, 90 + Math.sin(a) * 53, 9, 9, GOLD)
+    }),
+    note(230, 50, RED),
+    note(256, 80, NAVY),
+    line('M216 116q12 8 8 22M228 104q18 12 12 36', RED, 4),
+    cat(280, 178, 0.6, GRIN),
+  ),
+  useless: stage(
+    'grey',
+    0,
+    umbrellaUp(100, 80, 1.6, RED),
+    circle(74, 62, 9, '#d8dde6'),
+    circle(104, 50, 10, '#d8dde6'),
+    circle(132, 66, 8, '#d8dde6'),
+    rain([
+      [74, 80],
+      [104, 74],
+      [132, 84],
+    ]),
+    cat(100, 176, 0.62, { ...SAD, eyes: 'closed' }),
+    mug(240, 150, 1.6, TEAL),
+    circle(238, 132, 9, '#d8dde6'),
+    drops([
+      [238, 152],
+      [246, 166],
+    ]),
+    oval(240, 168, 34, 5, '#6fa6c4'),
+  ),
+  wineskin: stage(
+    'sand',
+    160,
+    path(
+      'M150 40H174V60Q220 74 220 116Q216 156 164 158Q104 156 104 112Q108 76 150 62Z',
+      BARK,
+    ),
+    rect(148, 34, 28, 10, GOLD, 3),
+    line('M150 60H174', GOLD, 5),
+    curve('M112 90Q60 40 154 44', '#5d3f26', 5),
+    curve('M130 86Q118 104 124 126', '#b98a63', 5),
+    bowl(260, 160, 50, STONE, '#75305a'),
+    drops([[90, 160]]),
+  ),
+}

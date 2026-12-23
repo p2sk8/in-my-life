@@ -1,0 +1,546 @@
+import {
+  NAVY,
+  CREAM,
+  PAPER,
+  CORAL,
+  RED,
+  TEAL,
+  GOLD,
+  SAGE,
+  MAUVE,
+  WOOD,
+  BARK,
+  STONE,
+  SLATE,
+  DARK,
+  n,
+  path,
+  line,
+  circle,
+  oval,
+  rect,
+  each,
+  wide,
+  FURS,
+  head,
+  cat,
+  WHITE,
+  GINGER,
+  GREY,
+  cloud,
+  star,
+  clock,
+  tri,
+  at,
+  drops,
+  fish,
+  cross,
+  arrow,
+  table,
+  cake,
+  sun,
+  stage,
+  dash,
+  bed,
+  pane,
+  plate,
+  bottle,
+  flag,
+  shieldUp,
+  bolt,
+  germ,
+  thermometer,
+  DOCTOR,
+} from './art.mjs'
+import { ring, curve } from './extra.mjs'
+
+const HAPPY = { eyes: 'happy', mouth: 'smile' }
+const GRIN = { eyes: 'happy', mouth: 'grin' }
+const SAD = { brows: 'sad', mouth: 'sad' }
+const desk = (x, y, w) =>
+  rect(x + 8, y, w - 16, 180 - y, WOOD) + rect(x, y - 9, w, 11, BARK, 2)
+const face = (x, y, s, fur, look) =>
+  at(x - 50 * s, y - 55 * s, head(fur, look), s)
+const count = (n) => Array.from({ length: n }, (_, i) => i)
+const NIGHT = [
+  [20, 24],
+  [60, 50],
+  [104, 18],
+  [180, 30],
+  [240, 16],
+  [296, 44],
+  [140, 60],
+]
+const SKIN = '#e8b892'
+const david = (x, y, s, c) =>
+  at(
+    x,
+    y,
+    `<path d="M0 -16L14 8H-14ZM0 16L14 -8H-14Z" fill="none" stroke="${c}" stroke-width="3.5"/>`,
+    s,
+  )
+const belly = (x, y, s, fill, inside) =>
+  at(
+    x,
+    y,
+    path(
+      'M-8 -58H10V-34Q14 -22 34 -24Q60 -18 48 16Q34 48 0 44Q-22 42 -34 58L-46 48Q-30 26 -16 20Q-4 8 -8 -20Z',
+      fill,
+    ) + inside,
+    s,
+  )
+const barbell = (x, y, w, turn = 0) =>
+  at(
+    x,
+    y,
+    rect(-w / 2, -3, w, 6, SLATE) +
+      rect(-w / 2 - 4, -22, 11, 44, DARK, 3) +
+      rect(w / 2 - 7, -22, 11, 44, DARK, 3),
+    1,
+    turn,
+  )
+const mat = (c = MAUVE) => rect(40, 158, 240, 10, c, 5)
+
+export const WORDS_ZZQ = {
+  sac: stage(
+    'rose',
+    160,
+    path(
+      'M148 20H172V58Q214 70 212 110Q206 154 160 156Q114 154 108 110Q106 70 148 58Z',
+      CORAL,
+    ),
+    path('M116 106Q160 94 204 106Q202 146 160 148Q118 146 116 106Z', '#f0cf8a'),
+    oval(138, 80, 10, 5, '#f4c4b8'),
+    arrow(280, 110, 222, 110, RED, 6),
+  ),
+  saliva: stage(
+    'blue',
+    0,
+    table(236, 168, 120, 50),
+    cake(236, 114, 1.1),
+    cat(110, 172, 1.15, { eyes: 'open', mouth: 'open', look: 2 }),
+    drops([
+      [116, 116],
+      [122, 130],
+      [114, 142],
+    ]),
+  ),
+  tailbone: stage(
+    'sand',
+    0,
+    each(count(5), (i) =>
+      rect(136 - i * 2, 16 + i * 20, 48 + i * 4, 15, CREAM, 6),
+    ),
+    path('M118 118H202L186 146H134Z', PAPER),
+    path('M142 148H178L166 172Q158 178 154 170Z', RED),
+    arrow(256, 160, 184, 160, RED, 7),
+  ),
+  shinbone: stage(
+    'mint',
+    0,
+    path(
+      'M116 10H188L180 92Q186 130 174 150H226Q238 154 236 166H138Q128 130 126 92Z',
+      SKIN,
+    ),
+    rect(150, 70, 14, 84, PAPER, 6),
+    oval(157, 70, 14, 9, PAPER),
+    oval(157, 154, 13, 7, PAPER),
+    oval(154, 48, 13, 11, CREAM),
+    arrow(60, 112, 140, 112, RED, 7),
+  ),
+  hairline: stage(
+    'sand',
+    0,
+    circle(160, 96, 54, SKIN),
+    path(
+      'M104 96Q92 24 160 26Q228 24 216 96Q212 66 188 62Q160 76 132 62Q108 66 104 96Z',
+      BARK,
+    ),
+    dash('M108 82Q114 66 134 66Q160 80 186 66Q206 66 212 82', RED, 5),
+    circle(140, 102, 5, DARK),
+    circle(180, 102, 5, DARK),
+    curve('M144 124Q160 134 176 124', DARK, 4),
+    arrow(268, 40, 200, 60, RED, 6),
+  ),
+  stiff: stage(
+    'grey',
+    0,
+    cat(110, 172, 1.05, {
+      eyes: 'closed',
+      brows: 'sad',
+      mouth: 'flat',
+      left: [54, 108],
+      right: [166, 108],
+    }),
+    line('M210 60V160', BARK, 12),
+    line('M240 60V160', BARK, 12),
+    cross(278, 60, 1.1),
+    curve('M256 100Q300 120 256 146', RED, 5),
+    line('M66 60L54 50M154 60L166 50', RED, 5),
+  ),
+  fatty: stage(
+    'gold',
+    0,
+    plate(150, 148, 190),
+    path(
+      'M80 140Q70 84 140 86Q214 80 220 122Q214 146 150 146Q96 148 80 140Z',
+      RED,
+    ),
+    path(
+      'M88 134Q84 98 140 98Q196 94 208 122Q170 112 130 118Q100 124 88 134Z',
+      CREAM,
+    ),
+    drops(
+      [
+        [120, 162],
+        [160, 166],
+        [196, 160],
+      ],
+      GOLD,
+    ),
+    cat(276, 174, 0.7, { eyes: 'open', look: -2, brows: 'sad' }),
+  ),
+  unwell: stage(
+    'mint',
+    0,
+    bed(170, 168, 1.8, SAGE),
+    face(110, 102, 0.8, FURS.navy, {
+      eyes: 'closed',
+      brows: 'sad',
+      mouth: 'sad',
+    }),
+    thermometer(152, 100, 0.9, 60),
+    pane(236, 50, 66, 48),
+  ),
+  tingling: stage(
+    'lilac',
+    0,
+    cat(110, 172, 1.1, {
+      eyes: 'open',
+      mouth: 'open',
+      brows: 'sad',
+      look: 2,
+      right: [178, 84],
+    }),
+    circle(178, 84, 13, NAVY),
+    each(count(12), (i) =>
+      at(
+        178,
+        84,
+        line('M0 -24V-36', RED, 3.5) + circle(0, -40, 3.5, GOLD),
+        1,
+        i * 30,
+      ),
+    ),
+  ),
+  immunity: stage(
+    'mint',
+    160,
+    cat(130, 172, 1.05, { ...HAPPY, right: [180, 118] }),
+    shieldUp(196, 110, 1.7, TEAL),
+    germ(276, 60, 18),
+    germ(284, 112, 16),
+    germ(262, 152, 14),
+    germ(40, 60, 16),
+    line('M246 74L234 80M254 116H240M240 142L232 136', RED, 4),
+  ),
+  indigestion: stage(
+    'sand',
+    0,
+    cat(110, 172, 1.1, {
+      eyes: 'closed',
+      brows: 'sad',
+      mouth: 'flat',
+      left: [100, 142],
+      right: [122, 142],
+    }),
+    bolt(110, 136, 0.6, RED),
+    table(236, 170, 130, 50),
+    plate(210, 118, 60),
+    plate(210, 112, 60),
+    plate(210, 106, 60),
+    oval(262, 116, 24, 5, PAPER),
+    line('M246 112H276', BARK, 3),
+  ),
+  paralyzation: stage(
+    'grey',
+    0,
+    circle(140, 142, 32, DARK),
+    circle(140, 142, 25, STONE),
+    line('M140 117V167M115 142H165', DARK, 3),
+    circle(194, 164, 11, DARK),
+    rect(100, 96, 14, 50, RED, 5),
+    rect(104, 130, 76, 12, RED, 5),
+    cat(146, 158, 0.9, { eyes: 'open', mouth: 'flat', shadow: false }),
+    cross(236, 146, 1),
+    dash('M168 152L214 152', RED, 4),
+  ),
+  lesion: stage(
+    'rose',
+    0,
+    rect(0, 90, 320, 90, SKIN),
+    rect(0, 90, 320, 10, '#f4d2b8'),
+    oval(110, 134, 46, 25, CORAL),
+    oval(110, 134, 30, 15, RED),
+    oval(110, 134, 14, 7, '#8e3b32'),
+    cat(250, 176, 1, {
+      ...WHITE,
+      ...DOCTOR,
+      eyes: 'open',
+      look: -2,
+      left: [196, 124],
+    }),
+    ring(172, 112, 20, DARK, 6),
+    line('M188 122L200 128', DARK, 7),
+  ),
+  digest: stage(
+    'mint',
+    0,
+    belly(
+      140,
+      86,
+      1.45,
+      CORAL,
+      fish(16, 2, 0.5, TEAL) +
+        circle(4, 20, 4, GOLD) +
+        circle(24, 22, 3, GOLD) +
+        circle(30, 4, 3, GOLD) +
+        circle(-2, 32, 3, GOLD),
+    ),
+    arrow(140, 4, 140, 34, RED, 6),
+    arrow(98, 168, 70, 168, RED, 5),
+    clock(262, 60, 24),
+  ),
+  suck: stage(
+    'blue',
+    0,
+    cat(150, 172, 1.15, {
+      eyes: 'closed',
+      mouth: 'flat',
+      left: [128, 146],
+      right: [172, 146],
+    }),
+    line('M150 112L166 144', GOLD, 6),
+    path('M138 134H188L182 178H144Z', '#ffffffdd'),
+    path('M140 148H186L182 178H144Z', RED),
+    arrow(226, 150, 226, 104, NAVY, 7),
+  ),
+  warmup: stage(
+    'gold',
+    0,
+    mat(TEAL),
+    cat(110, 164, 1, { ...HAPPY, left: [58, 70], right: [162, 70] }),
+    cat(222, 164, 0.8, { ...GINGER, ...HAPPY, kick: true, left: [190, 104] }),
+    sun(160, 30, 16),
+    barbell(286, 138, 44),
+  ),
+  upright: stage(
+    'blue',
+    0,
+    rect(196, 60, 14, 110, BARK, 4),
+    rect(130, 124, 80, 12, BARK, 3),
+    rect(134, 134, 10, 40, BARK),
+    cat(166, 128, 0.98, { ...HAPPY, shadow: false }),
+    arrow(260, 160, 260, 30, RED, 8),
+    dash('M116 20V176', SLATE, 4),
+  ),
+  sideways: stage(
+    'sand',
+    0,
+    wide(150, 30, '#d9b98e'),
+    at(
+      160,
+      150,
+      path('M-40 -14Q-44 -46 0 -48Q44 -46 40 -14Z', RED) +
+        circle(-16, -54, 6, DARK) +
+        circle(16, -54, 6, DARK) +
+        line('M-16 -50V-40M16 -50V-40', RED, 4) +
+        line('M-36 -16L-54 -2M-20 -14L-30 0M36 -16L54 -2M20 -14L30 0', RED, 5) +
+        path('M-46 -30L-70 -44L-62 -20Z', RED) +
+        path('M46 -30L70 -44L62 -20Z', RED) +
+        curve('M-8 -30Q0 -24 8 -30', DARK, 3),
+      1.2,
+    ),
+    arrow(74, 50, 20, 50, TEAL, 8),
+    arrow(246, 50, 300, 50, TEAL, 8),
+  ),
+  perpendicular: stage(
+    'mint',
+    0,
+    line('M50 146H270', RED, 11),
+    line('M160 146V20', TEAL, 11),
+    `<path d="M160 120H186V146" fill="none" stroke="${DARK}" stroke-width="5"/>`,
+    cat(236, 140, 0.7, { ...HAPPY, look: -2, shadow: false }),
+  ),
+  jackknife: stage(
+    'lilac',
+    0,
+    mat(),
+    at(
+      160,
+      152,
+      path('M-84 -50L-68 -62L4 -10L70 -72L86 -58L10 8H-6Z', TEAL) +
+        path('M46 -50L70 -72L86 -58L60 -34Z', GOLD) +
+        circle(80, -68, 9, NAVY) +
+        line('M-60 -52L54 -66', '#3b7374', 9) +
+        circle(54, -66, 7, NAVY),
+    ),
+    face(70, 82, 0.66, FURS.navy, { eyes: 'closed', mouth: 'grin' }),
+    arrow(130, 34, 160, 66, RED, 5),
+    arrow(200, 34, 176, 66, RED, 5),
+  ),
+  kickbox: stage(
+    'rose',
+    0,
+    line('M220 0V40', SLATE, 5),
+    rect(196, 40, 48, 122, RED, 14),
+    rect(196, 62, 48, 8, GOLD),
+    cat(110, 170, 1.08, {
+      brows: 'angry',
+      mouth: 'open',
+      look: 2,
+      kick: true,
+      left: [74, 100],
+      right: [156, 100],
+    }),
+    circle(72, 98, 14, RED),
+    circle(158, 98, 14, RED),
+    star(184, 146, 1.4, GOLD),
+    line('M256 80L270 74M258 100H274M256 120L270 126', RED, 5),
+  ),
+  uppercut: stage(
+    'sand',
+    0,
+    cat(110, 172, 1.05, {
+      brows: 'angry',
+      mouth: 'open',
+      look: 2,
+      left: [70, 110],
+      right: [180, 78],
+    }),
+    circle(68, 110, 14, RED),
+    circle(182, 76, 15, RED),
+    cat(240, 166, 0.95, {
+      ...GREY,
+      eyes: 'closed',
+      mouth: 'open',
+      left: [204, 130],
+      right: [280, 130],
+    }),
+    arrow(186, 58, 186, 18, RED, 8),
+    star(206, 50, 0.9, GOLD),
+  ),
+  goddess: stage(
+    'lilac',
+    0,
+    mat(MAUVE),
+    cat(160, 140, 0.92, {
+      ...HAPPY,
+      eyes: 'closed',
+      shadow: false,
+      left: [106, 60],
+      right: [214, 60],
+    }),
+    path(
+      'M134 118H186L210 112Q222 118 222 158H204Q204 138 190 138L160 142L130 138Q116 138 116 158H98Q98 118 110 112Z',
+      GOLD,
+    ),
+    oval(104, 160, 15, 6, NAVY),
+    oval(216, 160, 15, 6, NAVY),
+  ),
+  pullover: stage(
+    'mint',
+    0,
+    rect(96, 122, 150, 14, RED, 5),
+    rect(110, 134, 9, 36, SLATE),
+    rect(222, 134, 9, 36, SLATE),
+    rect(130, 98, 90, 26, TEAL, 12),
+    face(112, 100, 0.62, FURS.navy, { eyes: 'closed', mouth: 'flat' }),
+    path('M214 104H262L268 160H252L248 124H214Z', GOLD),
+    line('M146 104L58 96', '#3b7374', 10),
+    at(
+      48,
+      96,
+      rect(-6, -22, 12, 44, DARK, 3) + rect(-22, -5, 44, 10, SLATE, 3),
+    ),
+    curve('M52 58Q92 14 146 46', RED, 6),
+    tri(140, 34, 160, 52, 136, 56, RED),
+  ),
+  dehydration: stage(
+    'gold',
+    0,
+    sun(270, 40, 24),
+    wide(142, 38, '#d9b98e'),
+    line('M20 160L50 150L70 170M250 150L270 166L300 156', BARK, 3),
+    cat(130, 172, 1.05, { eyes: 'closed', brows: 'sad', mouth: 'open' }),
+    drops([
+      [82, 90],
+      [180, 88],
+      [186, 110],
+    ]),
+    at(228, 150, bottle(0, 0, 1.1, '#ffffffaa'), 1, 80),
+  ),
+  lap: stage(
+    'green',
+    0,
+    `<ellipse cx="160" cy="94" rx="126" ry="62" fill="none" stroke="${RED}" stroke-width="38"/><ellipse cx="160" cy="94" rx="126" ry="62" fill="none" stroke="${PAPER}" stroke-width="3"/>`,
+    cat(160, 164, 0.72, { ...HAPPY, look: 2, kick: true }),
+    flag(252, 154, 56, GOLD),
+    curve('M104 96Q104 70 160 70T214 92', NAVY, 6),
+    tri(204, 88, 224, 88, 214, 104, NAVY),
+  ),
+  flush: stage(
+    'rose',
+    0,
+    cat(160, 176, 1.3, { eyes: 'closed', brows: 'sad', mouth: 'open' }),
+    oval(120, 98, 20, 14, '#d9483acc'),
+    oval(200, 98, 20, 14, '#d9483acc'),
+    curve('M70 60q8 -10 0 -20t0 -20M250 60q8 -10 0 -20t0 -20', RED, 5),
+    drops([
+      [90, 70],
+      [232, 76],
+    ]),
+  ),
+  lifter: stage(
+    'blue',
+    0,
+    mat(SLATE),
+    cat(160, 164, 1.1, {
+      eyes: 'closed',
+      brows: 'angry',
+      mouth: 'grin',
+      left: [106, 40],
+      right: [214, 40],
+    }),
+    barbell(160, 36, 210),
+    line('M88 100L74 96M232 100L246 96', RED, 5),
+  ),
+  inward: stage(
+    'lilac',
+    0,
+    circle(160, 92, 74, PAPER),
+    circle(160, 92, 40, '#e3d9f2'),
+    face(160, 92, 0.6, FURS.navy, HAPPY),
+    each([0, 90, 180, 270], (t) =>
+      at(160, 92, arrow(0, -86, 0, -50, RED, 7), 1, t + 45),
+    ),
+  ),
+  outward: stage(
+    'gold',
+    0,
+    circle(160, 92, 36, PAPER),
+    face(160, 92, 0.6, FURS.navy, HAPPY),
+    each([0, 45, 90, 135, 180, 225, 270, 315], (t) =>
+      at(160, 92, arrow(0, -44, 0, -78, RED, 7), 1, t),
+    ),
+  ),
+  puff: stage(
+    'sky',
+    0,
+    cat(100, 172, 1.15, { eyes: 'closed', mouth: 'open', look: 2 }),
+    cloud(182, 118, PAPER, 0.7),
+    cloud(230, 104, PAPER, 0.95),
+    cloud(284, 86, PAPER, 1.1),
+    line('M140 118H156M140 126H152', PAPER, 4),
+  ),
+}

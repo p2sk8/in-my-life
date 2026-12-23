@@ -73,6 +73,61 @@ import { WORDS_ZZJ } from './cartoons/words-zzj.mjs'
 import { WORDS_ZZK } from './cartoons/words-zzk.mjs'
 import { WORDS_ZZL } from './cartoons/words-zzl.mjs'
 import { WORDS_ZZM } from './cartoons/words-zzm.mjs'
+import { WORDS_ZZN } from './cartoons/words-zzn.mjs'
+import { WORDS_ZZO } from './cartoons/words-zzo.mjs'
+import { WORDS_ZZP } from './cartoons/words-zzp.mjs'
+import { WORDS_ZZQ } from './cartoons/words-zzq.mjs'
+import { WORDS_ZZR } from './cartoons/words-zzr.mjs'
+import { WORDS_ZZS } from './cartoons/words-zzs.mjs'
+import { WORDS_ZZT } from './cartoons/words-zzt.mjs'
+import { WORDS_ZZU } from './cartoons/words-zzu.mjs'
+import { WORDS_ZZV } from './cartoons/words-zzv.mjs'
+import { WORDS_ZZW } from './cartoons/words-zzw.mjs'
+import { WORDS_ZZX } from './cartoons/words-zzx.mjs'
+import { WORDS_ZZY } from './cartoons/words-zzy.mjs'
+import { WORDS_ZAA } from './cartoons/words-zaa.mjs'
+import { WORDS_ZAB } from './cartoons/words-zab.mjs'
+import { WORDS_ZAC } from './cartoons/words-zac.mjs'
+import { WORDS_ZAD } from './cartoons/words-zad.mjs'
+import { WORDS_ZAE } from './cartoons/words-zae.mjs'
+import { WORDS_ZAF } from './cartoons/words-zaf.mjs'
+import { WORDS_ZAG } from './cartoons/words-zag.mjs'
+import { WORDS_ZAH } from './cartoons/words-zah.mjs'
+import { WORDS_ZAI } from './cartoons/words-zai.mjs'
+import { WORDS_ZAJ } from './cartoons/words-zaj.mjs'
+import { WORDS_ZAK } from './cartoons/words-zak.mjs'
+import { WORDS_ZAL } from './cartoons/words-zal.mjs'
+import { WORDS_ZAM } from './cartoons/words-zam.mjs'
+import { WORDS_ZAN } from './cartoons/words-zan.mjs'
+import { WORDS_ZAO } from './cartoons/words-zao.mjs'
+import { WORDS_ZAP } from './cartoons/words-zap.mjs'
+import { WORDS_ZAQ } from './cartoons/words-zaq.mjs'
+import { WORDS_ZAR } from './cartoons/words-zar.mjs'
+import { WORDS_ZAS } from './cartoons/words-zas.mjs'
+import { WORDS_ZAT } from './cartoons/words-zat.mjs'
+import { WORDS_ZAU } from './cartoons/words-zau.mjs'
+import { WORDS_ZAV } from './cartoons/words-zav.mjs'
+import { WORDS_ZAW } from './cartoons/words-zaw.mjs'
+import { WORDS_ZAX } from './cartoons/words-zax.mjs'
+import { WORDS_ZAY } from './cartoons/words-zay.mjs'
+import { WORDS_ZAZ } from './cartoons/words-zaz.mjs'
+import { WORDS_ZBA } from './cartoons/words-zba.mjs'
+import { WORDS_ZBB } from './cartoons/words-zbb.mjs'
+import { WORDS_ZBC } from './cartoons/words-zbc.mjs'
+import { WORDS_ZBD } from './cartoons/words-zbd.mjs'
+import { WORDS_ZBE } from './cartoons/words-zbe.mjs'
+import { WORDS_ZBF } from './cartoons/words-zbf.mjs'
+import { WORDS_ZBG } from './cartoons/words-zbg.mjs'
+import { WORDS_ZBH } from './cartoons/words-zbh.mjs'
+import { WORDS_ZBI } from './cartoons/words-zbi.mjs'
+import { WORDS_ZBJ } from './cartoons/words-zbj.mjs'
+import { WORDS_ZBK } from './cartoons/words-zbk.mjs'
+import { WORDS_ZBL } from './cartoons/words-zbl.mjs'
+import { WORDS_ZBM } from './cartoons/words-zbm.mjs'
+import { WORDS_ZBN } from './cartoons/words-zbn.mjs'
+import { WORDS_ZBO } from './cartoons/words-zbo.mjs'
+import { WORDS_ZBP } from './cartoons/words-zbp.mjs'
+import { WORDS_ZBQ } from './cartoons/words-zbq.mjs'
 
 const OUT = new URL('../src/components/vocabulary/cartoons/', import.meta.url)
 const SCENES = {
@@ -137,6 +192,61 @@ const SCENES = {
   ...WORDS_ZZK,
   ...WORDS_ZZL,
   ...WORDS_ZZM,
+  ...WORDS_ZZN,
+  ...WORDS_ZZO,
+  ...WORDS_ZZP,
+  ...WORDS_ZZQ,
+  ...WORDS_ZZR,
+  ...WORDS_ZZS,
+  ...WORDS_ZZT,
+  ...WORDS_ZZU,
+  ...WORDS_ZZV,
+  ...WORDS_ZZW,
+  ...WORDS_ZZX,
+  ...WORDS_ZZY,
+  ...WORDS_ZAA,
+  ...WORDS_ZAB,
+  ...WORDS_ZAC,
+  ...WORDS_ZAD,
+  ...WORDS_ZAE,
+  ...WORDS_ZAF,
+  ...WORDS_ZAG,
+  ...WORDS_ZAH,
+  ...WORDS_ZAI,
+  ...WORDS_ZAJ,
+  ...WORDS_ZAK,
+  ...WORDS_ZAL,
+  ...WORDS_ZAM,
+  ...WORDS_ZAN,
+  ...WORDS_ZAO,
+  ...WORDS_ZAP,
+  ...WORDS_ZAQ,
+  ...WORDS_ZAR,
+  ...WORDS_ZAS,
+  ...WORDS_ZAT,
+  ...WORDS_ZAU,
+  ...WORDS_ZAV,
+  ...WORDS_ZAW,
+  ...WORDS_ZAX,
+  ...WORDS_ZAY,
+  ...WORDS_ZAZ,
+  ...WORDS_ZBA,
+  ...WORDS_ZBB,
+  ...WORDS_ZBC,
+  ...WORDS_ZBD,
+  ...WORDS_ZBE,
+  ...WORDS_ZBF,
+  ...WORDS_ZBG,
+  ...WORDS_ZBH,
+  ...WORDS_ZBI,
+  ...WORDS_ZBJ,
+  ...WORDS_ZBK,
+  ...WORDS_ZBL,
+  ...WORDS_ZBM,
+  ...WORDS_ZBN,
+  ...WORDS_ZBO,
+  ...WORDS_ZBP,
+  ...WORDS_ZBQ,
 }
 
 mkdirSync(OUT, { recursive: true })
