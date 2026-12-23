@@ -128,6 +128,7 @@ import { WORDS_ZBN } from './cartoons/words-zbn.mjs'
 import { WORDS_ZBO } from './cartoons/words-zbo.mjs'
 import { WORDS_ZBP } from './cartoons/words-zbp.mjs'
 import { WORDS_ZBQ } from './cartoons/words-zbq.mjs'
+import { WORDS_ZBR } from './cartoons/words-zbr.mjs'
 
 const OUT = new URL('../src/components/vocabulary/cartoons/', import.meta.url)
 const SCENES = {
@@ -247,6 +248,7 @@ const SCENES = {
   ...WORDS_ZBO,
   ...WORDS_ZBP,
   ...WORDS_ZBQ,
+  ...WORDS_ZBR,
 }
 
 mkdirSync(OUT, { recursive: true })
