@@ -42,6 +42,10 @@ Route tree generation (`npm run generate-routes`) is needed after adding/renamin
 - The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`.
 - Known lint errors: `public/sw.js` and `.agents/` files are not in the TypeScript project (parsing errors). Any other lint error is new.
 
+## Wiki
+
+If `.wiki/` exists (git ignores it), it explains how the app works and why, with lessons from past bugs. Start at `.wiki/_index.md` and read only the articles you need. Where it differs from the code or this guide, the wiki is out of date.
+
 ## Path aliases
 
 Both `#/*` and `@/*` map to `./src/*`.

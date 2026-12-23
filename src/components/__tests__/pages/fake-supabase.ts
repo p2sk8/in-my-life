@@ -17,14 +17,20 @@ export function createFakeSupabase() {
     /** The most rows one ranged response holds, like Supabase's own cap. */
     maxRows: 1000,
     tables,
+    /** By action, or by action and table: `insert expense_tags`. */
     failures,
+    /** As for agents: deleting removes nothing, without an error. */
+    refusesDeletes: false,
     reset() {
       db.maxRows = 1000
+      db.refusesDeletes = false
       for (const key of Object.keys(tables)) delete tables[key]
       for (const key of Object.keys(failures)) delete failures[key]
     },
     from(table: string) {
       const rows = () => (tables[table] ??= [])
+      const only = (action: string) =>
+        `${action} ${table}` in failures ? `${action} ${table}` : action
       return {
         select(columns = '*') {
           // Embedded link rows, as in `*, calendar_event_tags(tag_id)`.
@@ -88,7 +94,7 @@ export function createFakeSupabase() {
         insert(values: Record<string, unknown> | Record<string, unknown>[]) {
           let inserted: Row | undefined
           const done = () =>
-            result('insert', () => {
+            result(only('insert'), () => {
               for (const value of [values].flat()) {
                 inserted = {
                   id: nextId++,
@@ -147,14 +153,17 @@ export function createFakeSupabase() {
         },
         delete: () => ({
           eq(column: string, value: unknown) {
-            const remove = (keep: number[] = []) =>
-              result('delete', () => {
+            const remove = (keep: number[] = []) => {
+              const before = rows().length
+              return result('delete', () => {
+                if (db.refusesDeletes) return null
                 tables[table] = rows().filter(
                   (r) =>
                     r[column] !== value || keep.includes(r.tag_id as number),
                 )
                 return null
-              })
+              }).then((r) => ({ ...r, count: before - rows().length }))
+            }
             return {
               not: (_column: string, _operator: string, list: string) =>
                 remove(list.slice(1, -1).split(',').map(Number)),

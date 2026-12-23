@@ -84,6 +84,11 @@ describe('schedule', () => {
     })
   })
 
+  it('never takes a forgotten card for known, however long its wait was', () => {
+    const next = review(card('a', { interval_days: 365 }), 'again', now)
+    expect(next.interval_days).toBe(KNOWN_DAYS - 1)
+  })
+
   it('does not hold a wrong first answer against a card', () => {
     const next = review(card('a'), 'again', now)
     expect(next).toMatchObject({ interval_days: 0, ease: 2.5, lapses: 0 })

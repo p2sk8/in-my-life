@@ -157,6 +157,28 @@ describe('Expenses tools', () => {
     expect(db.tables.expenses).toEqual([])
   })
 
+  it('says so when the tags of a new transaction fail to save', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const lunch = { amount: 50, description: 'Lunch', type: 'expense' }
+    db.failures['insert expense_tags'] = 'down'
+    db.refusesDeletes = true
+
+    const { error } = await call('add_transaction', {
+      ...lunch,
+      tags: ['Work'],
+    })
+    expect(db.tables.expenses).toHaveLength(1)
+    expect(error).toContain(`saved with id ${db.tables.expenses[0].id}`)
+    expect(error).toContain('Do not add it again')
+
+    // Where deleting is allowed, as in the app, nothing is left behind.
+    db.tables.expenses = []
+    db.refusesDeletes = false
+    const again = await call('add_transaction', { ...lunch, tags: ['Work'] })
+    expect(again.error).toContain('Something went wrong')
+    expect(db.tables.expenses).toEqual([])
+  })
+
   it('changes only what is given', async () => {
     db.tables.expenses = [expense(1, { description: 'Lunch' })]
     db.tables.expense_tags = [{ id: 1, expense_id: 1, tag_id: 2 }]

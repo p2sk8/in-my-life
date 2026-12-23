@@ -2,6 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
+import { SavedUntaggedError } from '#/lib/save-tagged'
+
 export interface ToolContext {
   server: McpServer
   db: SupabaseClient
@@ -36,6 +38,15 @@ export const CHANGES = {
 export const dateSchema = z.iso.date().describe('YYYY-MM-DD')
 export const idSchema = z.number().int().positive()
 
+/** What the agent is told; other errors keep their details to themselves. */
+function describeError(error: unknown): string {
+  if (error instanceof ToolError) return error.message
+  if (error instanceof SavedUntaggedError) {
+    return `It was saved with id ${error.id}, but without its tags. Do not add it again: set its tags by changing it.`
+  }
+  return 'Something went wrong in In My Life. If this was a change, check whether it was saved before trying again.'
+}
+
 /** Turns a tool's answer, or what went wrong, into what the agent reads. */
 export async function answer(
   work: () => Promise<unknown>,
@@ -48,15 +59,7 @@ export async function answer(
     if (!(error instanceof ToolError)) console.error('Agent tool failed', error)
     return {
       isError: true,
-      content: [
-        {
-          type: 'text',
-          text:
-            error instanceof ToolError
-              ? error.message
-              : 'Something went wrong in In My Life. If this was a change, check whether it was saved before trying again.',
-        },
-      ],
+      content: [{ type: 'text', text: describeError(error) }],
     }
   }
 }

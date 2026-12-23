@@ -8,6 +8,16 @@ const LINKS = {
 
 type TaggedTable = keyof typeof LINKS
 
+/** The row was saved but its tags were not, and it could not be removed. */
+export class SavedUntaggedError extends Error {
+  constructor(
+    readonly id: number,
+    cause: unknown,
+  ) {
+    super('Saved, but without its tags. Add them by editing it.', { cause })
+  }
+}
+
 const toLinks = (table: TaggedTable, id: number, tagIds: number[]) =>
   tagIds.map((tagId) => ({ [LINKS[table].key]: id, tag_id: tagId }))
 
@@ -31,8 +41,14 @@ export async function insertTagged(
     .insert(toLinks(table, id, tag_ids))
   if (tagError) {
     // Remove the half-saved row so that retrying doesn't duplicate it.
-    await db.from(table).delete().eq('id', id)
-    throw tagError
+    // Agents may not delete: that is no error, but removes nothing.
+    const { error: undoError, count } = await db
+      .from(table)
+      .delete({ count: 'exact' })
+      .eq('id', id)
+    throw undoError || count === 0
+      ? new SavedUntaggedError(id, tagError)
+      : tagError
   }
   return id
 }

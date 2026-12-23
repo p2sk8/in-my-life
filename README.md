@@ -191,7 +191,7 @@ end $$;
 **How it works:** Three pieces — a client-side Supabase instance, a provider component that listens for auth state changes, and a server-side client that reads cookies.
 
 1. **Browser client** (`src/utils/supabase.ts`) — `createBrowserClient` with your project URL + anon key
-2. **AuthProvider** (`src/components/auth-provider.tsx`) — wraps the app tree, listens to `supabase.auth.onAuthStateChange`, exposes `signInWithGoogle()` / `signOut()` via `useAuth()` hook. `signOut()` also calls `queryClient.clear()`.
+2. **AuthProvider** (`src/components/auth-provider.tsx`) — wraps the app tree, listens to `supabase.auth.onAuthStateChange`, exposes `signInWithGoogle()` / `signOut()` via `useAuth()` hook. On Supabase's `SIGNED_OUT` event it clears the query cache and reruns the route guards.
 3. **Server client** (`src/utils/supabase-server.ts`) — `createServerClient` that reads cookies via `getRequest()` and writes them via `setCookie()`
 4. **Login page** (`src/routes/auth/login.tsx`) — calls `signInWithGoogle()` which triggers Supabase's OAuth flow
 5. **Callback handler** (`src/routes/auth/callback.tsx`) — extracts `?code=` from URL, calls `exchangeCodeForSession()`, redirects to `/`
@@ -210,7 +210,7 @@ export const Route = createFileRoute('/todos')({
 })
 ```
 
-`requireAuth()` is a server function that calls `getUser()` and throws a redirect to `/auth/login` if no user is found.
+`requireAuth()` redirects to `/auth/login` if nobody is signed in. For the first page, rendered on the server, it asks Supabase who the user is. When moving between pages in the browser, it only reads the saved session, which is instant. That check does not protect the data; row-level security does, so every table needs it.
 
 ### Building a CRUD Feature (Todos Reference)
 

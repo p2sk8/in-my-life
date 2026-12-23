@@ -8,6 +8,12 @@ type Progress = Pick<
   'due_at' | 'interval_days' | 'ease' | 'reviews' | 'lapses'
 >
 
+/**
+ * A word is known once it was recalled over three weeks: its next wait is this
+ * long. Anki calls such cards mature.
+ */
+export const KNOWN_DAYS = 21
+
 const AGAIN_MS = 60_000
 const MAX_DAYS = 365
 const MIN_EASE = 1.3
@@ -41,7 +47,11 @@ export function review(card: Progress, rating: Rating, now: Date): Progress {
     due_at: due.toISOString(),
     interval_days:
       days === 0 && !isNew
-        ? Math.max(1, Math.round(card.interval_days / 5))
+        ? // Short of known, however long the wait was: it was just forgotten.
+          Math.min(
+            KNOWN_DAYS - 1,
+            Math.max(1, Math.round(card.interval_days / 5)),
+          )
         : days,
     // Getting a new card wrong says nothing yet about how hard it is.
     ease:
@@ -55,12 +65,6 @@ export function review(card: Progress, rating: Rating, now: Date): Progress {
     lapses: card.lapses + (rating === 'again' && !isNew ? 1 : 0),
   }
 }
-
-/**
- * A word is known once it was recalled over three weeks: its next wait is this
- * long. Anki calls such cards mature.
- */
-export const KNOWN_DAYS = 21
 
 /** How far a learning word is toward known, from 0 to 1. */
 export const progressOf = ({
