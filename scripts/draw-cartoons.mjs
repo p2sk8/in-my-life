@@ -49,6 +49,30 @@ import { WORDS_ZL } from './cartoons/words-zl.mjs'
 import { WORDS_ZM } from './cartoons/words-zm.mjs'
 import { WORDS_ZN } from './cartoons/words-zn.mjs'
 import { WORDS_ZO } from './cartoons/words-zo.mjs'
+import { WORDS_ZP } from './cartoons/words-zp.mjs'
+import { WORDS_ZQ } from './cartoons/words-zq.mjs'
+import { WORDS_ZR } from './cartoons/words-zr.mjs'
+import { WORDS_ZS } from './cartoons/words-zs.mjs'
+import { WORDS_ZT } from './cartoons/words-zt.mjs'
+import { WORDS_ZU } from './cartoons/words-zu.mjs'
+import { WORDS_ZV } from './cartoons/words-zv.mjs'
+import { WORDS_ZW } from './cartoons/words-zw.mjs'
+import { WORDS_ZX } from './cartoons/words-zx.mjs'
+import { WORDS_ZY } from './cartoons/words-zy.mjs'
+import { WORDS_ZZ } from './cartoons/words-zz.mjs'
+import { WORDS_ZZA } from './cartoons/words-zza.mjs'
+import { WORDS_ZZB } from './cartoons/words-zzb.mjs'
+import { WORDS_ZZC } from './cartoons/words-zzc.mjs'
+import { WORDS_ZZD } from './cartoons/words-zzd.mjs'
+import { WORDS_ZZE } from './cartoons/words-zze.mjs'
+import { WORDS_ZZF } from './cartoons/words-zzf.mjs'
+import { WORDS_ZZG } from './cartoons/words-zzg.mjs'
+import { WORDS_ZZH } from './cartoons/words-zzh.mjs'
+import { WORDS_ZZI } from './cartoons/words-zzi.mjs'
+import { WORDS_ZZJ } from './cartoons/words-zzj.mjs'
+import { WORDS_ZZK } from './cartoons/words-zzk.mjs'
+import { WORDS_ZZL } from './cartoons/words-zzl.mjs'
+import { WORDS_ZZM } from './cartoons/words-zzm.mjs'
 
 const OUT = new URL('../src/components/vocabulary/cartoons/', import.meta.url)
 const SCENES = {
@@ -89,6 +113,30 @@ const SCENES = {
   ...WORDS_ZM,
   ...WORDS_ZN,
   ...WORDS_ZO,
+  ...WORDS_ZP,
+  ...WORDS_ZQ,
+  ...WORDS_ZR,
+  ...WORDS_ZS,
+  ...WORDS_ZT,
+  ...WORDS_ZU,
+  ...WORDS_ZV,
+  ...WORDS_ZW,
+  ...WORDS_ZX,
+  ...WORDS_ZY,
+  ...WORDS_ZZ,
+  ...WORDS_ZZA,
+  ...WORDS_ZZB,
+  ...WORDS_ZZC,
+  ...WORDS_ZZD,
+  ...WORDS_ZZE,
+  ...WORDS_ZZF,
+  ...WORDS_ZZG,
+  ...WORDS_ZZH,
+  ...WORDS_ZZI,
+  ...WORDS_ZZJ,
+  ...WORDS_ZZK,
+  ...WORDS_ZZL,
+  ...WORDS_ZZM,
 }
 
 mkdirSync(OUT, { recursive: true })

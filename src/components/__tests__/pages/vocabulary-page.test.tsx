@@ -277,10 +277,10 @@ describe('Vocabulary list', () => {
     unsplash.searchPictures.mockResolvedValue([picture(1)])
     renderPage(ListPage)
     await openExplore()
-    await user.click(await screen.findByRole('button', { name: /^like\s?#/ }))
+    await user.click(await screen.findByRole('button', { name: /^say\s?#/ }))
     expect(await screen.findByAltText('Picture 1')).toBeInTheDocument()
     expect(unsplash.searchPictures).toHaveBeenCalledExactlyOnceWith({
-      data: 'thumbs up smiling person',
+      data: 'person talking to friend',
     })
 
     await user.click(screen.getByRole('button', { name: 'Close' }))
@@ -292,7 +292,7 @@ describe('Vocabulary list', () => {
   })
 
   it('uses the links already saved instead of searching', async () => {
-    const scene = 'thumbs up smiling person'
+    const scene = 'person talking to friend'
     const user = userEvent.setup()
     db.tables.word_pictures = [
       { id: 1, scene, source: 'unsplash', pictures: [picture(7)] },
@@ -301,7 +301,7 @@ describe('Vocabulary list', () => {
     ]
     renderPage(ListPage)
     await openExplore()
-    await user.click(await screen.findByRole('button', { name: /^like\s?#/ }))
+    await user.click(await screen.findByRole('button', { name: /^say\s?#/ }))
     expect(await screen.findByAltText('Picture 7')).toBeInTheDocument()
     expect(unsplash.searchPictures).not.toHaveBeenCalled()
 
@@ -346,14 +346,14 @@ describe('Vocabulary list', () => {
     vi.stubGlobal('fetch', answer)
     renderPage(ListPage)
     await openExplore()
-    await user.click(await screen.findByRole('button', { name: /^like\s?#/ }))
+    await user.click(await screen.findByRole('button', { name: /^say\s?#/ }))
     expect(
       await screen.findByRole('link', { name: 'Wikimedia Commons' }),
     ).toBeInTheDocument()
     await waitFor(() =>
       expect(db.tables.word_pictures).toMatchObject([
         {
-          scene: 'thumbs up smiling person',
+          scene: 'person talking to friend',
           source: 'wikimedia',
           pictures: [commonsPicture],
         },
