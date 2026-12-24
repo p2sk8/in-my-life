@@ -4803,6 +4803,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   pulmonary: 'Two lungs with arrows pointing at them',
   pulse: 'A heart with a line that shows its beat',
   pump: 'A cat bringing water up from the ground with a machine',
+  pun: 'A cat joking that a small animal and the thing you click with share one name, as its friend cries laughing',
   punch: 'A cat hitting another with a closed paw',
   punctual: 'A cat arriving exactly on time',
   punish: 'A naughty cat sent to sit in the corner',

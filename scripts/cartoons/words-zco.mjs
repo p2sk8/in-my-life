@@ -73,6 +73,7 @@ import {
   hill,
   hall,
   castle,
+  mouse,
 } from './art.mjs'
 import {
   dotted,
@@ -937,5 +938,31 @@ export const WORDS_ZCO = {
     rect(244, 88, 8, 12, GOLD, 2),
     arrow(250, 56, 232, 72, GOLD, 4),
     cat(62, 172, 0.88, { ...GRIN, look: 3, right: [118, 108] }),
+  ),
+  pun: stage(
+    'gold',
+    160,
+    cat(62, 170, 0.92, {
+      eyes: 'sly',
+      mouth: 'grin',
+      look: 2,
+      right: [108, 108],
+    }),
+    cat(262, 170, 0.92, {
+      ...GINGER,
+      eyes: 'cry',
+      mouth: 'grin',
+      tears: true,
+      left: [246, 138],
+      right: [280, 138],
+    }),
+    // One sound, two meanings: the animal and the one for a computer
+    bubble(160, 40, 136, 58, 100, 88, PAPER),
+    mouse(118, 58, 0.9),
+    line('M154 37H168M154 45H168', GOLD, 4),
+    line('M198 26Q198 16 208 17T218 13', SLATE, 3),
+    rect(184, 25, 28, 38, STONE, 14),
+    line('M185 41H211M198 26V41', SLATE, 2.5),
+    rect(195.5, 30, 5, 9, CORAL, 2.5),
   ),
 }
