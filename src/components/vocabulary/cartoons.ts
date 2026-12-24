@@ -6,6 +6,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   abdomen: 'An arrow to the part of the body with the stomach in it',
   abdominal: 'A cat holding its painful belly',
   abhor: 'A cat that cannot bear a big ugly insect',
+  ability:
+    'The smiling cat juggles three colorful balls smoothly in an arc above its paws',
   ablaze: 'A house with flames coming out everywhere',
   aboard: 'Cats on a boat, and one more stepping on',
   abolish: 'A cat striking out a whole law as another cheers',
@@ -15,15 +17,21 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   absent: 'An empty chair between two pupils in class',
   absorb: 'A yellow sponge taking in water',
   absorption: 'A sponge drinking up spilled water',
+  abstract:
+    'A solid red apple on a wooden table on the left contrasts with floating weightless shapes and wavy curves on the right',
   absurd: 'A cat standing on the ceiling, a fish with legs and a hat',
   abundance: 'A happy cat on top of a mountain of fish',
   abundant: 'A box with more fruit than it can hold',
+  abuse:
+    'An angry grey cat stomps at a tipped potted flower beneath a red prohibition circle while the cat steps in to protect it',
   acacia: 'A flat-topped tree with yellow flowers on a hot plain',
   academic: 'A cat in a gown and square hat with a pile of books',
   accelerate: 'A car going faster and faster',
   acceleration: 'A car going faster and faster',
   accent: 'Two cats from different places whose voices sound different',
   accept: 'A cat gladly taking a gift from a friend',
+  acceptable:
+    'The smiling cat nods calmly beside a neat home-baked pie beneath a green approval tick',
   access: 'A cat going in through an open entrance',
   accessible: 'A cat in a wheelchair that can easily go up to the door',
   accessory: 'Two masked cats, one helping the other to carry off a sack',
@@ -32,7 +40,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   accommodate: 'A cat welcoming a guest with a suitcase into its house',
   accommodation: 'A hotel with four stars where a traveler can sleep',
   accompany: 'A big cat walking along with a small one',
+  accomplish:
+    'Standing proudly atop a snowy mountain peak, the grinning cat plants a red summit flag under stars',
   accomplishment: 'A cat with a flag at the top of a mountain',
+  accord:
+    'Two smiling cats shaking paws in harmony beneath musical notes and a glowing coral heart',
   account: 'A book from the bank with the money that is saved in it',
   accountant: 'A cat counting a company’s money at its desk',
   accumulate: 'A cat rolling a snowball that grows down the hill',
@@ -49,7 +61,13 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   achievement: 'A proud cat with a medal and a trophy',
   acid: 'A cut lemon and a glass with sour yellow liquid',
   acidic: 'A cat making a face because of a sour lemon',
+  acknowledge:
+    'Looking calmly at a spilled red mug, the cat speaks a green checkmark bubble accepting the truth',
   acne: 'A young cat with lots of red spots on its face',
+  acquire:
+    'The grinning cat earns stacks of gold coins and a sparkling teal gem arranged proudly on a wooden counter',
+  acquisition:
+    'The grinning cat steps out of a teal shop proudly carrying a brand-new guitar with a golden tag',
   acre: 'A field measured from one side to the other',
   across: 'A cat going from one side of the street to the other',
   act: 'Two cats behaving in a play on a stage',
@@ -60,6 +78,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   actively:
     'A grinning cat paddling a red boat energetically toward a gold flag while a grey cat naps behind',
   activist: 'A cat with a megaphone and a sign with a leaf',
+  activity:
+    'Three cats busy with different tasks: kicking a soccer ball, painting on an easel and watering a flower',
   actor: 'A cat playing a part on a stage with a skull in its paw',
   actress: 'A white cat playing a part on stage',
   acute:
@@ -71,12 +91,21 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   adapter: 'An arrow to the piece that lets a plug fit a wall',
   adaptive:
     'A cat changing its shirt color to match green, sand and blue backgrounds as it moves across',
+  add: 'A table showing two red apples plus two red apples combined into one bowl of four apples',
   addict: 'A cat chained to a bottle',
+  addition:
+    'A red-roofed cottage with a brand-new golden side room wing being built onto it beneath a plus sign',
+  additional:
+    'The smiling cat adds one bright red gift box with a plus mark atop three blue boxes already on the table',
   address: 'A letter and a pin that shows at which house it must arrive',
   adhere: 'A cat staying exactly on the path that the sign shows',
   adhesive: 'A bottle of something sticky to mend a broken cup',
   adjacent: 'Two houses standing side by side',
   adjust: 'A cat changing the height of a chair',
+  adjustment:
+    'A small curved red arrow nudges a slightly tilted framed landscape painting upward until it hangs straight',
+  administration:
+    'The suited cat wearing glasses works behind an orderly office desk with stacked folders, computer, calendar, and filing cabinet',
   administrator:
     'A cat in glasses running an office with files, a phone and papers',
   admiration: 'A cat looking up with love at a crowned cat',
@@ -90,6 +119,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   adorn: 'A cat hanging bright balls on a tree',
   adult: 'A fully grown cat next to a kitten',
   advance: 'Three soldiers marching forward together',
+  advantage:
+    'The cat climbs a ladder to pick high red apples while a ginger cat jumps short on the ground',
   adventure: 'A cat with a torch going into a dark cave in the jungle',
   adversary: 'Two cats with swords against each other',
   adverse:
@@ -97,11 +128,19 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   advertise: 'A big sign telling everyone to buy a new shoe',
   advertisement: 'A huge picture beside the road that wants you to buy a drink',
   advice: 'A wise old cat giving a good idea to a worried young one',
+  advise:
+    'An older grey cat in glasses shows a safe bridge route in a speech bubble to a listening cat traveler',
   adviser: 'A cat in glasses telling a king which way is better',
+  advocate:
+    'Standing on a box with a red megaphone, the cat holds up a tree-and-heart sign while two friends listen',
   aerosol: 'A can that sprays a fine cloud',
   aesthetic:
     'A smiling cat admiring a graceful teal vase with a blooming red flower on a museum stand',
   afar: 'A cat looking at a tiny castle a long way away',
+  affair:
+    'Two startled cats gasp in exclamation bubbles on either side of a spilled broken red teapot on the floor',
+  affect:
+    'A cat dropping a pebble into a pond so expanding ripples rock a little paper boat across the water',
   affection: 'Two cats hugging among hearts',
   affirm:
     "A grinning cat raising its paw beside a large green checkmark to support a friend's star idea",
@@ -112,7 +151,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   afterward:
     'A horizontal timeline with a navy milestone flag and a green dot marked clearly after it',
   again: 'A cat throwing its yarn with an arrow going back to the start',
+  against:
+    'Two determined cats pushing from opposite sides of a wooden crate with clashing arrows above',
   age: 'The same cat as a baby, a child, a grown cat and an old cat',
+  agency:
+    'A travel agent cat behind a desk with a plane poster hands tickets across to a smiling traveler with a suitcase',
   agenda: 'A cat pointing at a checklist, two of four points ticked',
   agent: 'A cat in glasses speaking to others for a star with a crown',
   aggregate:
@@ -120,6 +163,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   aggression: 'A furious cat waving its fists at a scared one',
   aggressive: 'A dog barking at a frightened cat',
   agree: 'Two cats who think the same and shake paws',
+  agreement:
+    'Two smiling cats shake paws warmly across a desk holding a ticked paper',
   agricultural: 'A red tractor working in a farmer’s fields',
   agriculture: 'A tractor working in a field of grain',
   ahead: 'A cat in the lead of a race with two others behind it',
@@ -143,6 +188,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   align: 'Crooked blocks put into one straight line',
   alike: 'Two cats that look exactly the same',
   alive: 'A cat whose heart is beating',
+  all: 'A grinning cat holding a full wooden box packed with a complete set of six rainbow pencils',
   allege: 'An angry cat blaming another cat for a broken vase',
   allergy: 'A sneezing cat with a red nose beside flowers',
   alliance: 'Three cats with different flags holding hands',
@@ -155,11 +201,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   ally: 'Two cats standing together behind a shield against a third',
   almond: 'A flat brown seed with a white inside',
   alone: 'One small sad cat with nobody around',
+  along:
+    'A happy cat strolling steadily forward down a long fenced stone garden path',
   alongside: 'Two boats moving side by side in the same direction',
   aloud: 'A cat reading a book so that its friend can hear',
   altar: 'A holy table with candles where a cat prays',
   alter: 'A dress on one cat, and shorter on the next, with scissors between',
   alternate: 'A closed road and another way to go',
+  alternative:
+    'A straight road is blocked by a boulder with a red cross while a green curved side path loops around to the house',
   altitude: 'A balloon high above the mountains, beside a scale',
   aluminum: 'Two drink cans and a piece of shiny foil',
   alveoli: 'Tiny round bags at the ends of the tubes in the lungs',
@@ -179,10 +229,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   among: 'A cat in the middle of a group of sheep',
   amongst:
     'A grinning navy cat standing right in the middle of four other cats under a pointing red arrow',
+  amount:
+    'A teal market scale with a red dial pointer weighing a big stacked pile of bright oranges',
   amplitude: 'A wave with arrows showing how far it goes up and down',
   amuse: 'A juggling clown cat making two others laugh',
   analogy:
     'A winged bird on the left compared by wavy lines to a winged airplane on the right',
+  analysis:
+    'The cat wearing glasses studies separated gears and parts of a clock laid out on a desk through a magnifying glass',
   analyst: 'A cat in glasses studying numbers on a screen',
   analyze: 'A cat in glasses studying a flower through a big lens',
   anatomy: 'A chart of the heart, lungs and other parts inside a cat',
@@ -202,6 +256,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   annals: 'A row of old books, one for each year',
   anniversary: 'Two cats with a cake on the day they married years ago',
   announce: 'A cat telling everybody the news with a loudspeaker',
+  announcement:
+    'Three cats gather to read a pinned notice on a public board beneath a red loudspeaker horn',
   announcer: 'A cat telling the news into a microphone',
   annoy: 'A kitten poking a cross cat, with bees around',
   annual: 'The same winter holiday coming back each year',
@@ -216,11 +272,17 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   antibiotic: 'A red and white pill that kills germs',
   antibodies: 'Small helpers in the blood that hold on to a germ',
   antibody: 'Small helpers in the body that hold on to a germ',
+  anticipate:
+    'Setting out a cake and mugs early, the grinning cat happily pictures two friends arriving soon',
   antique: 'A cat with glasses looking at a very old vase and clock',
   antiquity: 'Broken columns and a vase from thousands of years ago',
   antiseptic: 'A liquid that cleans a cut and kills germs',
   anxiety: 'A worried cat with thoughts going round and round',
   anxious: 'A sweating cat thinking of bad things that could happen',
+  anyone:
+    'Four very different cats arrive happily from all sides toward a wide-open welcoming doorway',
+  anywhere:
+    'The cat stands with a suitcase at the center as four arrows fan out to mountains, beach, cottage, and city',
   aorta: 'An arrow to the biggest tube coming out of the heart',
   apart: 'Two sad cats on opposite sides of the water',
   apartment: 'One home on one floor of a big building',
@@ -248,6 +310,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   appreciate: 'A cat thanking its friend for tea with all its heart',
   appreciation: 'A cat giving flowers to a friend who helped',
   apprentice: 'A young cat learning woodwork from an old one',
+  approach:
+    'A grinning cat walking along footprints getting very close to a cozy red-roofed cottage ahead',
+  appropriate:
+    'In falling snow the cat wears a warm winter hat and scarf with a green tick while a beach umbrella is crossed out',
   approval: 'A cat with its thumb up and a page with a tick',
   approve: 'A cat putting a green stamp on a paper to say yes',
   approximate:
@@ -265,6 +331,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   architect: 'A cat drawing the plan of a house',
   architecture: 'Buildings of many shapes: a dome, a block, a tower and a hall',
   archive: 'A cat before a wall of drawers full of old papers',
+  area: 'A green park with trees and a pond framing one fenced sandy section where a cat stands',
   arena: 'A big place full of people watching a game',
   argue: 'Two cats each giving their own reasons loudly',
   argument: 'Two angry cats, one saying right and the other saying wrong',
@@ -276,6 +343,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   aroma: 'A cat enjoying the smell that comes from a hot cup',
   around: 'A cat walking in a circle about a tree',
   arrange: 'A cat putting things in a row from small to tall',
+  arrangement:
+    'The cat sets plates and centerpiece flowers around a banquet table matching a neat seating diagram on the wall',
   array: 'Cats standing in neat rows and columns',
   arrest:
     'A police cat catching a criminal and closing metal rings on its wrists',
@@ -310,16 +379,34 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   assembly: 'Many cats meeting to hear a speaker',
   assert:
     'A cat standing tall on a wooden box raising its paw beside a bold red exclamation bubble',
+  assess:
+    'The cat wearing glasses inspects a red gem on a velvet pillow with a magnifying lens beside a small balance scale',
+  assessment:
+    'The cat wearing glasses grades a clay vase on a table beside a clipboard showing three gold stars out of four',
+  asset:
+    'The suited cat points to a gold-framed display of valuable owned items: a house, a car, and tall stacks of coins',
+  assign:
+    'The suited cat points two arrows giving a gardening task to a ginger cat and a reading task to a white cat',
   assignment: 'A teacher in glasses handing a cat its work to do',
   assist: 'A cat holding an old cat’s arm and carrying a bag',
   assistance: 'A cat reaching down to pull a friend up a wall',
   assistant: 'A young cat helping a cook',
+  associate:
+    'Two suited cats work side by side at a shared desk with thick books and a small balance scale between them',
   association: 'Four cats who all love books meeting as a group',
+  assume:
+    'The cat looks at wet footprints indoors by a closed door and pictures a visitor with an umbrella in its mind',
+  assumption:
+    'Looking at a closed wrapped gift box, the cat imagines a red bicycle inside with a question mark',
+  assure:
+    "The smiling cat places a comforting paw on a worried ginger friend's shoulder beneath a sunny green-tick bubble",
   asthma: 'A cat that cannot breathe well, using its spray',
   astonish: 'A magician pulling fish from a hat before two amazed cats',
   astray: 'A lost cat off the path in a forest',
   athlete: 'A cat in sports clothes jumping over a bar',
   athletic: 'A strong cat jumping high over a bar',
+  atmosphere:
+    'Earth floats in starry space wrapped in a glowing sky-blue outer ring admired by the smiling cat',
   atom: 'The smallest bit of matter, with tiny parts moving around the middle',
   atomic: 'The tiny center of everything, with smaller pieces flying around it',
   atone: 'A cat repairing a wall to make up for damaging it',
@@ -329,14 +416,20 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   attack: 'Soldiers running at a castle with swords',
   attempt: 'A cat jumping to see if it can get over a high bar',
   attend: 'Cats sitting at a talk',
+  attendance:
+    'Three smiling cats sit neatly at desks while a grey cat in glasses checks off three green ticks on a wall sheet',
   attendant: 'A cat in red who brings drinks to people on a plane',
   attendee: 'A cat with a name card at a talk',
   attention: 'A cat looking only at the red ball',
   attire: 'A dress, a suit, a hat and shoes',
+  attitude:
+    'Two cats look at the same half-filled water glass, one picturing bright sunshine and the other picturing a dark cloud',
   attorney: 'A cat in a suit speaking to a judge in court',
   attract: 'A magnet pulling nails toward it',
   attraction: 'A big wheel that people come to see and ride',
   attractive: 'A pretty cat that two others cannot stop looking at',
+  attribute:
+    'Dotted lines link a red apple in the center to three tags showing its red color, round shape, and size bar',
   auction: 'Cats raising their offers for a vase',
   audience: 'Cats sitting and watching a singer on stage',
   audio: 'A speaker with sound coming out of it',
@@ -363,13 +456,19 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   autumn: 'The season when leaves turn red and yellow and fall',
   availability:
     'A stocked wooden shelf topped by a bright green circle and checkmark as a cat reaches in gladly',
+  available:
+    'An empty sunlit wooden park bench beneath a green checkmark badge as a grinning cat walks over',
   avenue: 'A wide road with trees on both sides',
+  average:
+    'A medium-sized cat standing right on a dashed middle height line between a tall cat and a tiny kitten',
   aviation: 'A plane flying over an airport tower',
   avoid: 'A cat going around some water so that it stays dry',
   await: 'A cat on a bench at the bus stop looking down the road',
   awake: 'A cat in bed at night with its eyes wide open',
   awaken: 'A cat stretching in bed as the sun comes up',
   award: 'A cat crying with joy as it receives a golden cup',
+  awareness:
+    'Surrounded by gentle golden rings, the alert cat notices a bird, sun, flower, and puddle all around it',
   away: 'A cat leaving its house with a bag on a stick',
   awe: 'Two cats amazed by colored lights in the night sky',
   awful: 'A cat holding its nose over a green soup with a fish in it',
@@ -430,9 +529,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   barrel: 'A big round wooden container with metal bands',
   barren: 'A sad cat in a dry land with one dead tree',
   barrier: 'A red and white fence that stops a cat on the road',
+  base: 'A tall red-and-white lighthouse resting firmly on a wide sturdy grey stone platform at the bottom',
   baseball: 'A cat with a bat about to hit a small white ball',
   basement: 'An arrow to the room under a house',
+  basic:
+    'The smiling cat points to three simple starter shapes, a square, a circle, and a triangle, on a desk',
   basin: 'A cat about to wash its face under a tap below a mirror',
+  basis:
+    'The cat points to a wide solid golden foundation slab supporting a sturdy building rising above it',
   basket: 'A container made of woven wood, full of fruit',
   basketball: 'A cat jumping to throw an orange ball through a ring',
   bass: 'A big speaker playing very low sounds',
@@ -466,9 +570,17 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   beg: 'A crying cat with an empty bowl asking for a fish',
   begin: 'An empty page with only the first word written',
   beginner: 'A cat falling over on its first day of skiing',
+  behave:
+    'Sitting neatly upright at a tidy desk beneath a gold star, the smiling cat earns a green approval tick from a teacher cat',
+  behavior:
+    'Two contrasting scenes: a smiling cat sharing cake under a heart beside an angry cat spilling a mug',
   behavioral:
     'Three panels showing friendly, angry and generous actions observed by a cat taking notes',
   behind: 'A cat at the back of a wooden box',
+  belief:
+    'Under a starry night sky the cat holds a paw over its heart while picturing a bright shining star',
+  believe:
+    'A hopeful cat gazing up under a starry sky at a glowing cloud house in its thoughts with a heart',
   bell: 'A cat ringing a big golden one that makes a loud sound',
   belly: 'An arrow to the round front of a body',
   belong: 'A cat happy to be part of its group of friends',
@@ -487,6 +599,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   between: 'A cat with one box on its left and one on its right',
   beverage: 'Tea, juice, water and milk',
   beyond: 'An arrow over a mountain to the house on its other side',
+  bias: 'Two identical red apples sit on a balance scale tilted unfairly by a sly grey cat favoring one side with a heart',
   bicep: 'An arrow to the big muscle in the upper arm',
   bicycle: 'Something with two wheels and pedals to ride on',
   bid: 'A cat holding up a card with the price it will pay for a painting',
@@ -501,6 +614,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   biodiversity:
     'A vibrant meadow teeming with a tree, flower, butterfly, bird, bee, pond fish and smiling cat',
   biography: 'A book about one cat’s whole life',
+  biological:
+    'A green-framed display pairs a double helix, a fluttering butterfly, a green leaf, and a living cell',
   biologist: 'A scientist looking closely at a frog',
   biology: 'A leaf, a cell and a butterfly studied by a cat in glasses',
   bird: 'A small red animal with wings singing on a branch',
@@ -547,6 +662,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   boat: 'A cat sailing on the sea',
   bodily:
     'A grinning cat physically lifting a big heavy wooden box straight overhead with both strong arms',
+  body: 'A grinning cat stretching its arms wide before a tall full-length mirror showing its whole physical self',
   bodybuild: 'A cat with huge arms lifting two weights',
   boil: 'A pot of bubbling hot water over a fire',
   bold: 'A small cat standing in front of a dragon without fear',
@@ -573,6 +689,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   borrower: 'A cat taking a book that it must give back later',
   boss: 'A cat at a big desk telling two workers what to do',
   both: 'An arrow to one cup and an arrow to the other',
+  bother:
+    'A grinning ginger cat bangs a loud red drum with noisy sound waves right beside the annoyed cat trying to read a book',
   bottle: 'A tall container for water with a red cap',
   bottom: 'An arrow to the lowest part of a ladder',
   bounce: 'A ball going up and down along the ground',
@@ -599,6 +717,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   breakdown: 'A car stopped at the roadside with smoke coming out',
   breakfast: 'A cat eating eggs with coffee in the morning',
   breakthrough: 'A scientist who gets past a wall and finds a bright idea',
+  breast:
+    'A gentle mother cat cuddles and nurses a tiny sleeping white kitten wrapped in a soft blanket beside milk',
   breastbone: 'An arrow to the red bone down the front of the chest',
   breastpiece: 'A priest with a gold square of twelve jewels on the chest',
   breath: 'White air coming out of a cat’s mouth on a cold day',
@@ -609,6 +729,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   bride: 'A white cat in a wedding dress with flowers',
   bridegroom: 'An arrow to the man on his wedding day',
   bridge: 'A road that goes over the water between two sides',
+  brief:
+    'A tiny two-line speech bubble with a green tick from the cat contrasts with a huge crossed-out wall of lines beside an hourglass',
   briefcase: 'A flat brown case for carrying work papers',
   brier: 'Wild branches full of sharp points and a few flowers',
   bright: 'A light so strong that a cat covers its eyes',
@@ -700,7 +822,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   canteen: 'Workers getting their lunch from a cook',
   canvas: 'A white cloth on a stand, ready to be painted',
   cap: 'A small, soft, red hat with a part that keeps the sun off',
+  capability:
+    'The grinning cat stands beside an open red toolbox stocked with a wrench, paintbrush, and magnifying lens',
+  capable:
+    'The grinning cat easily lifts a heavy wooden crate overhead beside stars and a green tick',
+  capacity:
+    'A clear measuring glass pitcher is filled right to its top red line while the cat points to the mark',
   capillary: 'Very thin blood vessels between a red one and a blue one',
+  capital:
+    'A grand domed hall glows in the center between two modest cottages on the sides',
   capitalism:
     'A top-hatted cat holding a gold key beside its private shop, coin stacks and a rising green arrow',
   capitalist:
@@ -712,10 +842,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   capture: 'A cat that has caught a butterfly in its net',
   car: 'A red thing with four wheels for driving',
   carbohydrate: 'Rice, bread and a potato that give energy',
+  carbon:
+    'A dark lump of coal, a sparkling diamond, and a green leaf connect by dotted lines to a dark six-dot atomic ring',
   card: 'A piece of stiff paper with hearts for playing games',
   cardiac: 'A heart and the line of its beat',
   care: 'A cat gently feeding a baby bird in a box with a dropper',
+  career:
+    'Three stages show a cat progressing from a simple mixing bowl to a kitchen stove to head chef beside a restaurant',
   careful: 'A cat slowly carrying a full cup past a wet floor',
+  carefully:
+    'The focused cat sweats slightly as it balances a tall teetering stack of four delicate teacups on a tray',
   careless:
     'A cat walking on without looking, spilling, dropping and breaking things',
   cargo: 'A ship loaded with colorful metal boxes',
@@ -741,6 +877,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   cataract: 'An eye with a white cloud in the middle',
   catastrophe: 'A volcano destroying a village',
   catch: 'A cat stopping a flying ball with a glove',
+  category:
+    'The cat drops a red apple into the fruit bin lined up beside separate bins for books and toys',
   cater: 'A cook with a long table of food for a party',
   caterer: 'A cook bringing all the food for somebody’s party',
   cathedral: 'A huge church with two towers',
@@ -765,7 +903,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   cent: 'The smallest coin, compared with a bank note',
   center: 'A cat in the innermost ring of a target',
   centimeter: 'A small red mark on a ruler, about as wide as a finger',
+  central:
+    'Four small cottages sit around the edges while the cat stands beside a glowing fountain plaza right in the middle',
   centurion: 'A Roman officer in front of his soldiers',
+  century:
+    'A hundred-year timeline stretching from an old steam locomotive to a sleek modern airplane',
   ceramic: 'A vase, a cup and a bowl made of baked clay',
   cereal: 'A breakfast bowl of little rings with milk',
   ceremony: 'A queen giving a medal while guards stand in rows',
@@ -789,6 +931,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   chap: 'A gentleman cat with a top hat and a cane',
   chapel: 'A little church in the country',
   chapter: 'An arrow to the place in a book where part 1 begins',
+  character:
+    'One park scene shows three distinct personalities side by side: a lively guitar player, a quiet book reader in glasses, and a generous friend offering cake',
+  characteristic:
+    'The cat points to a red ring highlighting the signature long spotted neck of a tall giraffe',
   characterization:
     'A ginger cat on stage described by floating heart, star and sun badges around it',
   charge: 'A seller holding out a bill for a cup of tea',
@@ -856,13 +1002,20 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   circular: 'A clock, a ball and a ring: all of them round',
   circulate: 'Letters passed around a ring of cats',
   circulation: 'A heart sending blood around in a loop',
+  circumstance:
+    'The cat pedals a bicycle uphill facing rain, wind lines, and rocks along the steep slope',
   circus: 'A red and white tent where clowns do a show',
   cistern: 'A big tank filling with rain water',
   citadel: 'A castle on a hill that protects the houses below',
+  cite: 'A red arrow with golden quote marks links an open source book directly to a highlighted line on a report page',
   citizen: 'A cat with the flag and the passport of its country',
   city: 'Many tall buildings with lights at night',
+  civil:
+    'Everyday citizen cats walk and greet one another peacefully in a sunny town square before a public hall',
   civilian: 'An arrow to the one who is not a soldier',
   civilization: 'A great old city with pyramids, temples and ships',
+  claim:
+    'A sly ginger cat grabbing a trophy on a table as its own while another cat looks doubtful with a question mark',
   clan: 'Many cats of the same family under one flag',
   clap: 'A happy cat hitting its paws together',
   clarify:
@@ -871,6 +1024,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   clasp: 'Two cats holding a heart tightly in their arms',
   class: 'A king at the top, rich cats in the middle and the poor below',
   classic: 'A beautiful old car that people still love',
+  classical:
+    'A golden antique harp plays graceful music notes between tall white fluted marble columns',
   classification:
     'Three sorting boxes for apples, fish and stars as a cat drops another star into the right box',
   classify: 'A cat sorting fish, stars and yarn into boxes',
@@ -883,6 +1038,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   cleanliness: 'A cat with a mop in a room that shines',
   cleanse: 'A cat washing itself with water and bubbles',
   clear: 'A confusing grey page, and a simple one with a tick',
+  clearly:
+    'The cat wipes a foggy window pane spotless so a crisp mountain and sun appear outside',
   clench: 'A hand closed very tightly',
   cleric: 'A cat in black with a holy book and candles',
   clerk: 'A cat serving a customer at a shop counter',
@@ -901,6 +1058,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   clock: 'A round thing that shows the time',
   clone: 'Two sheep that are exactly the same',
   close: 'Two cats standing side by side with no space between them',
+  closely:
+    'Two smiling cats sit snug shoulder to shoulder right next to each other on a wooden park bench',
   closet: 'A tall cupboard full of shirts and shoes',
   closure: 'A shop with its shutter down and a lock on it',
   cloth: 'A soft green piece of material',
@@ -970,10 +1129,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   commandment: 'Two stone tables with ten lines of rules',
   commence: 'A flag that goes up as two runners are about to go',
   commend: 'A boss praising a cat that has done well',
+  comment:
+    "A ginger cat speaking a bright star remark in a bubble while admiring a friend's easel painting",
   commentary:
     'A cat speaking into a microphone with a speech bubble to explain a scene shown on a screen',
   commercial: 'A cat on television telling everyone to buy a jar',
+  commission:
+    'Three suited cats sit together as an official panel behind a formal desk with books, papers, and a magnifying lens',
   commit: 'A thief breaking a window at night',
+  commitment:
+    'Two cats shake paws warmly below a wall calendar showing five green checkmarks across every day',
   committee: 'Five cats in suits sitting at a long table to decide something',
   commodity: 'Sacks of coffee and wheat and a barrel that are bought and sold',
   common: 'Fifteen cats that all look the same',
@@ -985,6 +1150,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A cheerful cat sending heart and star speech bubbles happily to two listening friends',
   communist:
     'Three cats in matching red caps beneath a red star banner sharing one cake equally among them',
+  community:
+    'Three cozy cottages around a shared green garden where varied cats wave and tend flowers together',
   commute: 'Sleepy cats on a morning bus to work',
   commuter: 'Cats in a full train on the way to work',
   compact: 'Many things packed into one small suitcase',
@@ -1002,6 +1169,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   compatible: 'Two puzzle pieces that fit together',
   compel: 'A big cat pushing a small one towards a bath',
   compensate: 'A cat paying another for a broken vase',
+  compensation:
+    'Beside a tipped broken flowerpot, the cat hands a green bill and gold coin to a sad ginger friend to pay for the loss',
   compete: 'Two runners who both want the same cup',
   competence: 'A chef cat balancing two stacks of plates with ease',
   competent:
@@ -1017,6 +1186,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   complete: 'A cat reaching the end of its race',
   completion: 'A cat reaching the end of a long road',
   complex: 'Lines so mixed up that nobody can follow them',
+  complexity:
+    'The wide-eyed cat marvels at a huge machine packed with crisscrossing pipes, gears, and coiled springs',
   complicate: 'A simple straight line that turns into a tangle',
   complication:
     'A straight teal path blocked by a boulder, a closed padlock and a red detour while a cat worries',
@@ -1025,12 +1196,20 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   comply:
     'A smiling cat wearing a matching star badge to follow a star rule sign beneath a green checkmark',
   component: 'An arrow to one of the wheels inside a machine',
+  compose:
+    'Holding a coral feather quill, the grinning cat writes colorful musical notes across a five-line music staff',
   composer: 'A cat writing its own music',
   composite:
     'Three strips of wood, metal and blue glass pressing together into one sturdy layered block',
+  composition:
+    'A framed painting combines a teal vase, flower, and red apple matching the separate real objects arranged on a table',
   compound: 'One red ball and white ones joined to make a new thing',
   comprehension:
     'A cat reading a book as a tangled line turns into a bright lightbulb and green tick in its thoughts',
+  comprehensive:
+    'A huge wide-open book covers all subjects at once with a globe, tree, music note, house, flask, and sun',
+  compromise:
+    'One cat imagining two apples and another imagining two fish meet happily sharing one apple and one fish together',
   computation:
     'A computer screen with turning gears outputting a gold star while a cat works beside it',
   compute: 'A machine with buttons that works out sums',
@@ -1042,6 +1221,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   concentrate:
     'A cat busy with its work that does not see the music and butterflies around it',
   concentration: 'A cat with a bow that sees nothing but the target',
+  concept:
+    'The cat imagines an unbuilt winged bicycle sketched inside a thought cloud with a glowing bulb',
   conception:
     'A glowing star spark inside a warm heart thought bubble at the very birth of a new idea',
   conceptual:
@@ -1049,11 +1230,19 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   concern: 'A worried cat beside a friend that is ill in bed',
   concert: 'A singer on stage in front of many fans',
   concierge: 'A cat in a red hat at a hotel desk handing over a key',
+  conclude:
+    'The cat closes a finished thick book with a dangling red bookmark beside a golden flag and green tick',
+  conclusion:
+    'A red arrow connects cookie crumbs on a clue card to a framed answer card showing a happy mouse under a glowing bulb',
   concrete: 'A grey block of hard building material',
+  condition:
+    'Two side-by-side cards comparing a healthy smiling cat under a heart with a sniffling bandaged cat',
   conditional:
     'A golden decision diamond with a cloud branching to an umbrella on top and a sun below',
   conditioner: 'A purple bottle to make fur soft after washing',
   condominium: 'A tall building with a different cat in every window',
+  conduct:
+    'The cat in a suit stands on a podium waving a baton while two friends play guitar and horn in harmony',
   conduction:
     'A flame heating one end of a metal rod as red heat travels rightward along an arrow',
   conductor: 'A cat leading musicians with a thin white stick',
@@ -1066,6 +1255,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   configuration:
     'A cat arranging colored blocks into a structured layout on a blue grid',
   confine: 'A cat stuck inside a small box',
+  confirm:
+    'The cat wearing glasses matches two identical golden-stamped papers with a big green tick between them',
+  conflict:
+    'Two angry cats disagree across a lightning bolt, one wanting snowy mountains and the other wanting a sunny beach',
   confound:
     'A startled cat surrounded by swirling question marks and spirals looking utterly baffled',
   confront: 'A brave cat facing the big one who took its fish',
@@ -1091,22 +1284,34 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   consensus: 'Four cats around a table all saying yes',
   consent:
     'A smiling cat stamping a big green checkmark onto a paper held out by a friend',
+  consequence:
+    'The cat taps the first domino in a row, sending a chain reaction that knocks over a red mug on the right',
   conservation: 'A cat watering trees where a bird lives',
   conservative:
     'An old cat dressed just like its grandfather, beside an old clock',
   conserve: 'A cat keeping a tree safe behind a shield',
   consider: 'A cat thinking about whether to have fish or soup',
   considerate: 'A cat holding the door open for an old one',
+  consideration:
+    'Sitting thoughtfully under a tree, the cat weighs a house and a boat evenly on a mental balance scale',
   consignment: 'Many boxes that came on a ship to be delivered',
+  consistent:
+    'Four identical green columns on a chart all reach the exact same steady red dotted line',
   consonant:
     'A speaking cat emitting sharp diamond speech bursts representing crisp stopped sounds',
   conspiracy: 'Three hooded cats with a map around a candle',
   conspire: 'Three cats making a secret bad plan by candlelight',
+  constant:
+    'Three panels for morning, noon, and night all show the exact same steady rain falling nonstop',
   constitution:
     'A grand rolled law scroll with a red seal standing before a pillared government building',
   constrain: 'A cat tied with ropes that hold it back',
+  constraint:
+    'Two tall grey stone walls press inward from both sides limiting a potted green tree from spreading wider',
   construct: 'A cat in a helmet putting up a house with a crane',
   construction: 'A house that builders are still making',
+  consult:
+    'Over a plan on a desk, the cat with a question bubble discusses closely with a wise suited cat with a glowing bulb',
   consultant:
     'An expert in glasses explaining to a cat what to do with its money',
   consultation:
@@ -1119,12 +1324,20 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   contain: 'A box with a ball, a book and a bottle inside',
   container: 'A jar, a box, a bucket and a tin to keep things in',
   contemplate: 'A cat sitting on a rock, thinking about the world',
+  contemporary:
+    'A faded old cottage window on the left contrasts with a bright modern city tower and a cat holding a smartphone on the right',
+  content:
+    'The cat shows a large screen neatly filled with a landscape picture, text lines, a music note, and bar charts inside',
   contest: 'Three cats showing cakes, and the best will win',
   contestant: 'Three cats in a quiz show, one pressing its button',
+  context:
+    'The cat under an umbrella stands in the center linked by dotted lines to surrounding clues of rain clouds and wet puddles',
   continent: 'A huge piece of land in the middle of the oceans',
   continue: 'A cat walking on along a road without stopping',
   continuity:
     'A bright unbroken infinity loop ribbon stretching smoothly across the scene above a walking cat',
+  continuous:
+    'A smooth unbroken blue river ribbon flows seamlessly from edge to edge beneath red arrows with zero breaks',
   contour: 'A red line around the outside edge of the hills',
   contract: 'Two cats in suits signing a paper',
   contractor: 'A cat in a hard hat putting up a brick wall',
@@ -1139,12 +1352,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   contribute: 'Two cats each adding a coin to the same jar',
   contribution: 'Cats putting money and things into a box with a heart',
   control: 'A cat driving a toy car from far away',
+  controversial:
+    'A bold geometric statue on a pedestal divides two cats, one cheering with a heart bubble and the other glaring with a cross',
   controversy:
     'Two angry cats holding a red cross sign and a green tick sign arguing over a gold box under lightning',
   convenience:
     'A small shop close by where a cat buys all it needs in one place',
   convenient: 'A shop right next to the house and open at any time',
   convention: 'A big hall full of cats that all do the same work',
+  conventional:
+    'Three identical classic white cottages with red roofs stand lined up uniformly behind the suited cat',
   converge: 'Two roads coming together into one',
   convergence: 'Three paths that come together and become one',
   conversation: 'Two cats talking on a bench',
@@ -1159,6 +1376,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   cooldown: 'A cat stretching slowly after exercise as it gets less hot',
   cooler: 'A box full of ice to keep drinks cold',
   cooperate: 'Cats standing on each other to reach a jar of fish',
+  cooperation:
+    'Three joyful cats work together in unison lifting and carrying one long heavy wooden log beneath a heart',
   coordinate: 'One cat telling each of four others what to do',
   coordination:
     'Three cats tossing colorful balls together in one smooth synchronized dotted arc beneath a tick',
@@ -1176,6 +1395,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   corner: 'An arrow to the place where two walls meet',
   cornerstone: 'The first and most important block at the bottom of a wall',
   coronary: 'A heart with an arrow to the small golden tubes on it',
+  corporate:
+    'Two suited cats walk with a briefcase in front of three tall glass office towers',
+  corporation:
+    'Three smaller company buildings at the bottom connect upward by golden lines into one tall grand skyscraper',
   corpus:
     'A tall bookcase packed with colorful bound volumes of texts examined by a cat with a lens',
   correct: 'A cat at a board where two and one make three',
@@ -1208,6 +1431,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A long flat place in a shop with bread, a plate and a cook behind it',
   country: 'A land with its own flag and borders',
   countryside: 'Green hills with sheep, a river and trees',
+  county:
+    'A regional map is divided into neat zones with one highlighted area holding its own little public hall',
   couple: 'Two cats in love on a bench',
   coupon: 'A small paper that makes something cheaper',
   courage: 'A small cat with a sword standing up to a huge monster',
@@ -1236,6 +1461,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   crazy: 'A cat with a pot on its head talking to a fish',
   cream: 'A glass full of thick, white, sweet topping from milk',
   crease: 'A sheet of paper with a red line where it folds',
+  create:
+    'A grinning cat artist at a workbench painting and bringing a colorful miniature house to life',
   creation: 'A cat making a figure out of clay',
   creative: 'A cat with a paintbrush and lots of colorful ideas',
   creativity: 'A cat full of colorful new ideas',
@@ -1252,6 +1479,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   crisis: 'A ship in terrible trouble in a storm',
   crisp: 'Thin potato slices that break with a crack',
   critic: 'A cat giving a painting two stars out of four',
+  critical:
+    'The cat in a hard hat rushes with a golden repair block toward an urgent leaking crack in a brick dam',
   critically:
     'A flashing red siren light above a vital monitor displaying a sharp red warning spike',
   criticism: 'A cat in glasses telling a painter what is bad about the picture',
@@ -1278,6 +1507,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   cue: 'A helper behind the curtain telling an actor when to speak',
   culinary: 'A cat in a white hat cooking in a kitchen',
   cultivate: 'A farmer growing rows of plants',
+  cultural:
+    'Two smiling cats in festive outfits celebrate beneath curved red eaves and hanging lanterns with music',
+  culture:
+    'Two cheerful cats celebrating beneath a traditional red temple gate with glowing gold lanterns and music',
   cup: 'A thing with a handle to drink from',
   cupbearer: 'A servant bringing wine to the king',
   cupboard: 'Shelves with doors, full of cups and jars',
@@ -1285,6 +1518,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   curious: 'A cat that wants to know what is in the box',
   curl: 'A cat bending its arm to lift a weight',
   currency: 'Notes and coins with the money signs of four places',
+  current:
+    'A bright red-framed sunny today card shining between faded past and future calendars',
   curriculum:
     'A school board grouping four course tiles together: a lab flask, a triangle, a music note and a book',
   curse: 'A witch turning someone into a frog',
@@ -1293,6 +1528,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   curve: 'A road that bends left and right',
   cushion: 'Soft square things to lean on, on a sofa',
   custody: 'A paper that says a kitten will live with this cat',
+  custom:
+    'Two smiling cats greet each other with closed eyes beneath blossoms beside neat pairs of shoes lined up by the doorway',
   customer: 'A cat paying for something in a shop',
   customize: 'A cat painting a car just the way it likes it',
   cut: 'A cat dividing paper with scissors',
@@ -1307,6 +1544,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   dairy: 'Milk, cheese and butter',
   dam: 'A high wall that holds back the water of a river',
   damage: 'A car with a broken front after hitting a post',
+  damn: 'A stern suited cat judge slams a wooden gavel with red burst lines at a guilty grey cat beside a raided jar',
   damp: 'Wet clothes dripping on a line',
   dance: 'Two cats moving to music',
   dancer: 'A cat in a skirt moving to the music',
@@ -1345,12 +1583,18 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   december:
     'The last of twelve squares marked, and a cat with a decorated tree and a gift',
   decide: 'A cat where the road splits, taking the way to the right',
+  decision:
+    'A thoughtful cat standing at a fork between a snowy mountain path and a sunny beach path',
   deck: 'A wooden floor outside a house, with a table',
+  declare:
+    'The suited cat stands on a stone balcony announcing through a red horn while holding up a sealed scroll',
   decline: 'A cat saying no to an invitation',
   decorate: 'A cat hanging colored balls on a tree',
   decoration: 'A cat putting stars and flags on things for a party',
   decrease: 'Four balls of yarn, each smaller than the one before',
   decree: 'A king reading out his order to everyone',
+  dedicate:
+    'Beneath day and night icons and a warm heart, the devoted cat faithfully tends a lush rose garden',
   deduct: 'Four coins taken off a pile of ten',
   deep: 'A cat at the bottom of a hole that goes far down',
   deer: 'A forest animal with horns like branches',
@@ -1365,11 +1609,17 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   deficiency:
     'A nearly empty red gauge beside a drooping pale plant lacking nourishment as a sad cat watches',
   deficit: 'A worried cat with empty pockets, two coins and a long bill',
+  define:
+    'The cat wearing glasses points to a large open book showing an apple on one page and neat meaning lines on the other',
   definite:
     'A heavy carved stone block stamped with a green checkmark and locked with a golden padlock',
+  definition:
+    'A magnifying lens hovers over a framed entry card pairing a clear tree picture with four neat explanation lines',
   deflection: 'A ball that hits a shield and flies off another way',
   degrade:
     'A tall gold pillar crumbling down a red arrow into a small pile of grey rubble',
+  degree:
+    'A split card shows a thermometer with tick marks beside a sun and an angle arc measured on a corner',
   dehydrate: 'A very thirsty cat in the hot sun without water',
   dehydration: 'A weak, sweating cat with an empty bottle in the hot sun',
   delay: 'A tired cat at the airport whose plane is still not here',
@@ -1388,8 +1638,12 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   deltoid: 'The red muscle on top of the shoulder',
   deluxe:
     'A cat in a huge golden bed with a roof of its own, and cake beside it',
+  demand:
+    'An angry cat pounding a counter with a cake speech bubble while a startled ginger waiter sweats',
   dementia: 'An old cat that forgets faces and where things are',
   democracy: 'Every cat holding up its own vote',
+  democratic:
+    'Three diverse everyday cats happily drop ballot slips together into a central navy ballot box beneath a green tick',
   demolish: 'A wrecking ball smashing a building',
   demon: 'A red monster with horns and a tail',
   demonstrate: 'A cat showing people how a new kitchen machine works',
@@ -1406,7 +1660,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   dentist: 'A cat in white checking another cat’s teeth',
   deny: 'A cat in a suit refusing the request of another',
   depart: 'A plane leaving as a cat waves goodbye',
+  department:
+    'A cutaway building is divided into rooms for books, hats, and a highlighted bakery room with a chef cat',
   departure: 'A plane taking off, with a board that shows the times',
+  depend:
+    "A small ginger cat holds onto the bigger cat's steady arm for support while crossing stepping stones over a stream",
   dependable: 'A cat holding the rope tight so that its friend does not fall',
   dependence:
     "A small cat holding a bowl to catch coins flowing steadily from a larger cat's tall coin stacks",
@@ -1414,6 +1672,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   depict:
     'A cat artist painting a house and sun on an easel to match the real house and sun nearby',
   deposit: 'A cat paying a little money first to get the key of a house',
+  depress:
+    'A dark rain cloud and a downward red arrow hang heavily over a weeping cat sitting on a grey bench',
   depression: 'A very sad cat with a dark tangle over its head',
   deprive: 'A big cat taking a bowl of milk from a crying kitten',
   depth: 'An arrow from the top of the sea down to the dark bottom',
@@ -1424,10 +1684,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   descendent:
     'A three-generation family tree from elder grey cat to parent cat down to a tiny kitten under a red arrow',
   describe: 'A cat telling the color, shape and smell of an apple',
+  description:
+    'The cat describes a house with shape clues in a speech bubble while a friend paints the matching house on an easel',
   descriptor:
     'A wooden box with a large crisp white tag label tied to it showing a star and teal circle',
   desert: 'A hot, dry land of sand with a camel',
   deserve: 'A cat that worked hard and an arrow to the prize it gets',
+  design:
+    'A cat in glasses sketching a white cottage blueprint on a blue board with a pencil at a drafting table',
   designer: 'A cat drawing the plan for a new dress',
   desire: 'A cat looking through a shop window at a red car',
   desk: 'A table with drawers for working, with a lamp and a book',
@@ -1447,10 +1711,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   detection: 'A plane that shows up as a red dot on a round screen',
   detective: 'A cat with a magnifying glass following footprints',
   deteriorate: 'A house in three stages, from new to ruin',
+  determination:
+    'Against rain and gusty wind lines, the focused cat climbs steadily up a steep slope toward a red summit flag',
+  determine:
+    'A captain cat firmly steering a wooden ship wheel to guide its course cleanly around grey rocks',
   detest: 'A cat pushing away a bowl of food that it cannot stand',
   devastate: 'A tornado tearing up houses, trees and cars',
   develop: 'A tiny plant that becomes a big tree',
   developer: 'A cat in a suit and hard hat planning new buildings',
+  development:
+    'A small cottage growing across arrows into two houses and then a tall lively town skyline',
   developmental:
     'Four stages of growth connected by arrows from a seed to a sprout, sapling and full tree',
   deviation:
@@ -1481,6 +1751,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   die: 'A sad cat at a grave with flowers',
   diet: 'A cat eating only a little salad, not cake',
   dietary: 'A list of what a cat should eat and drink',
+  differ:
+    'A tall pointy red-roofed cottage contrasts with a round smooth teal dome house across opposing arrows',
   difference: 'A row of round red balls with one green square among them',
   different: 'An arrow to the one cat that is not like the others',
   differential:
@@ -1519,6 +1791,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   direction: 'A compass that shows which way to go',
   directive:
     'A crowned authority cat sending a red-sealed order scroll down an arrow to a cat below',
+  directly:
+    'Two cats speak face to face along a bold straight green arrow below a crossed-out winding detour curve',
   director: 'A cat in a suit behind the biggest desk, with workers around it',
   directory: 'A book of names and phone numbers',
   dirt: 'A brown pile from the ground and a shovel',
@@ -1588,6 +1862,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   dissolve: 'A lump of sugar melting away in water',
   distance: 'How far one cat is from another',
   distant: 'An arrow to a house so far away that it looks tiny',
+  distinct:
+    'Three separate white cards display three unmistakably different things: a bright flame, a blue snowflake, and a green leaf',
+  distinction:
+    'A magnifying lens spotlights the one golden star mark that sets the middle brown mug apart from two identical mugs',
   distinguish: 'A cat noticing how one red flower is not like the other',
   distort: 'A mirror that makes a cat look short and wide',
   distract: 'A kitten dangling a butterfly before a cat that is studying',
@@ -1619,6 +1897,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   dolphin: 'A friendly gray sea animal jumping out of the water',
   domain:
     'A cat standing with a flag inside one circled science area beside music and book areas',
+  domestic:
+    'Two cats relax cozily together on a teal living-room sofa beside a warm glowing lamp and mug',
   dominance:
     'A giant towering chess king standing over three tiny grey pawns on a checkered board',
   dominant: 'A huge crowned cat towering over two much smaller worried cats',
@@ -1681,6 +1961,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   dry: 'Wet laundry hanging in the sun and wind',
   dual: 'A machine with two of the same part side by side',
   duck: 'A cat lowering its head under a flying ball',
+  due: 'A closed library book beside a red-circled calendar date and a ringing clock as a startled cat looks',
   dull: 'A bored cat in front of a grey screen',
   dumbbell: 'A short weight lifted with one hand',
   dump: 'A truck dropping a load of rubbish',
@@ -1704,19 +1985,25 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   earring: 'A white cat with a gold ring and a blue stone on its ear',
   earth: 'The blue and green planet where we live',
   earthquake: 'The ground shaking and splitting under buildings',
+  ease: 'With closed smiling eyes, the cat lounges comfortably in a coral hammock slung between two sunny palm trees',
   east: 'The morning sun coming up, and a compass that points to it',
   eastern: 'A red gate, a red sun and pink trees in Japan',
+  easy: 'A smiling cat effortlessly balancing a wooden box on one paw while humming a tune as a friend marvels',
   eat: 'A cat having fish for dinner',
   ecg: 'A green line on a screen that jumps with each beat of the heart',
   echo: 'A cat calling to the mountains and the sound coming back',
   ecological:
     'A tree, a fish in a stream, a flying bird and a sun linked together by a green cycle',
   ecology: 'The Earth with its plants and animals living together',
+  economic:
+    'A busy harbor market with a sailing boat, coin stacks, banknotes and two cats trading at a stall',
   economical: 'A cat saving its coins in a pig',
   economically:
     'A crossed-out pile of six coins beside a single coin efficiently earning the exact same gold star',
   economist: 'A cat in glasses explaining two lines that cross on a chart',
   economize: 'A cat turning off a lamp and putting a coin in a pig',
+  economy:
+    'A bustling town cycle linking a brick factory, a teal shop and stacks of gold coins with arrows',
   edge: 'A cat standing where the cliff stops',
   edict: 'A king with an order on a long sheet with a red seal',
   edit: 'A cat marking corrections on a page in red',
@@ -1725,6 +2012,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   educate: 'A teacher showing kittens how to add',
   education: 'A teacher and students learning at school',
   educational: 'A teacher with a globe on the board, books and a happy pupil',
+  effect:
+    'A kicked soccer ball knocking over a flower pot and spilling soil as the direct result',
+  effective:
+    'A droopy wilted potted plant turns into a tall vibrant blooming flower after the cat waters it',
   effectiveness:
     'Lush blooming flowers under five full gold stars and a green checkmark',
   efficiency: 'A cat with a neat pile of boxes finished in a very short time',
@@ -1751,6 +2042,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   electron: 'A tiny ball with a minus sign circling the middle of an atom',
   electronic: 'A board with golden lines and electricity, and a phone',
   elegant: 'A lady in a beautiful long dress and pearls, by candlelight',
+  element:
+    'A glowing egg is spotlighted in a red ring above baking ingredients combining into a cake while the chef cat watches',
   elementary:
     'Three large simple primary blocks, a square, a circle and a triangle, beside a grinning kitten',
   elephant: 'A huge grey animal with a long trunk',
@@ -1779,6 +2072,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   emotion: 'A joyful, a sad and an angry face',
   emotional: 'A cat crying at a love story on television',
   emperor: 'A cat with a crown who rules many lands',
+  emphasis:
+    "Speaking into a microphone, the cat's speech bubble shows two small grey dots followed by one huge blazing red star",
+  emphasize:
+    'The cat uses a bright yellow highlighter to boldly mark one central red line on a document page',
   empire: 'Many lands with the same flag under one castle',
   empirical:
     'A cat in glasses examining a bubbling lab flask with a lens beside a ticked checklist',
@@ -1788,11 +2085,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   employment:
     'Cats who each have work: a builder, a cook, a driver and a doctor',
   empty: 'A box with nothing inside',
+  enable:
+    'The cat sets a wooden ramp over steps so a smiling ginger friend rolls smoothly upward on a scooter',
   enamel: 'The white outside of a tooth',
   encamp: 'Three tents set up around a fire for the night',
   encircle: 'Many cats in a ring around one',
   enclose: 'Sheep with a fence on every side',
   encode: 'A letter turned into secret signs with a lock',
+  encounter:
+    'A hiker cat rounding a forest path suddenly comes face to face with a big startled brown bear',
   encourage: 'A cat cheering for a tired runner',
   encyclopedia: 'A long row of matching books about everything',
   end: 'A cat reaching the finish of a race',
@@ -1805,10 +2106,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   enforce: 'A police cat stopping a car at a red light',
   enforcement:
     'A police cat standing beside a red stop sign as a red car halts cleanly behind the white line',
+  engage:
+    'Three smiling cats actively plant and tend flowers together side by side in a sunny garden',
   engagement: 'A cat offering a diamond ring to its love',
   engine: 'The part that makes a car go',
   engineer: 'A cat in a hard hat with the plan of a house',
   engrave: 'A cat cutting a heart into gold',
+  enhance:
+    'A plain grey block transforms via a golden arrow into a gleaming frosted two-tier celebration cake with sparkles',
   enjoy: 'A cat with a hot drink, music and cake',
   enjoyable: 'A cat laughing on a roller coaster',
   enlarge: 'A picture of a fish made bigger and bigger',
@@ -1819,13 +2124,21 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   enroll: 'A cat signing a paper to start at a school',
   enrollment: 'A new pupil signing up for a school',
   ensnare: 'A cat caught in a net under a tree',
+  ensure:
+    'The cat tests a locked brass padlock on a sturdy wooden gate beside a green shield with a tick',
   enter: 'A cat going in through an open door',
+  enterprise:
+    'Two energetic cats run a cheerful shop with a teal awning and a red delivery car loaded with a box outside',
   entertain: 'A cat doing tricks for its guests on the sofa',
   entertainment: 'A juggler and a singer on a stage',
   enthrone: 'A cat on a big chair being given a crown',
   enthusiasm: 'A very excited cat jumping up with energy',
   enthusiastic: 'A cat jumping up and down with a flag',
   entice: 'A sly cat with a fish on a line that another cannot resist',
+  entire:
+    'A whole uncut round pizza glows inside a green ring while a missing-slice circle sits crossed out in the corner',
+  entitle:
+    'A suited cat awards a golden medal and key to the grinning cat beside golden entrance posts',
   entity:
     'A solid three-dimensional teal cube with a shadow and green tick beside a crossed-out dotted outline',
   entrance: 'An arrow going in through an open door',
@@ -1834,6 +2147,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   entrust: 'An old cat giving its key to a friend to look after',
   entry: 'A cat walking in through an open door',
   envelope: 'A white paper cover for a letter',
+  environment:
+    'A lush natural valley with snowy mountains, pine trees, wildflowers, a blue pond with fish and a flying bird',
+  environmental:
+    'A glowing Earth globe is surrounded by pine trees, green leaves, a flying bird, and a leaping fish',
   envoy: 'A messenger with a flag bringing a letter to a king',
   envy: 'A cat unhappy about another’s fine house and car',
   enzyme:
@@ -1853,6 +2170,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   era: 'A line through time from pyramids to castles to tall buildings',
   erase: 'A cat wiping the writing off a board',
   erode: 'Waves slowly wearing away a cliff',
+  error:
+    'The puzzled cat looks at a chalkboard showing an apple plus an apple equaling a boot marked with a big red cross',
   escalator: 'Moving stairs carrying two cats up',
   escape: 'A cat running away from prison at night',
   escort: 'A princess walking between two guards',
@@ -1860,8 +2179,12 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   essay: 'A page of writing about what a cat likes and thinks',
   essence:
     'Three red roses pressed through a funnel distilling into one single glowing drop of red extract',
+  essential:
+    'Water and bread glow gold as they go into an open backpack while a small red ball sits crossed out on the right',
   essentially:
     'Outer layers peeling away to reveal one glowing red diamond core at the very center',
+  establish:
+    'A hard-hat cat setting a gleaming golden cornerstone into the base of a newly founded teal building',
   establishment: 'A place to do business with a sign and customers in front',
   estate: 'A large house with gardens, trees and a fence around the land',
   estimate: 'A cat guessing how many balls are in a jar',
@@ -1872,14 +2195,22 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A cat holding a found wallet weighing a golden halo with a tick against red horns with a cross',
   ethics:
     'An open rulebook with a green tick on one page and a red cross on the other beneath scales',
+  ethnic:
+    'Three smiling cats wearing colorful patterned outfits gather warmly beneath festive triangular bunting',
   euro: 'A golden coin inside a circle of stars',
   evacuate: 'A fire warden leading cats out of a burning building',
   evaluate: 'A cat judging two fruits and giving them stars',
+  evaluation:
+    'The cat wearing glasses inspects a red car beside a panel showing three filled horizontal rating bars',
   evening: 'The sun going down and the first stars over a house',
+  event:
+    'A festive town celebration with bunting flags, balloons, a crowned cat on stage and cheering friends',
   everybody: 'Ten cats of every color all together',
   everyday:
     'Ordinary things on a table: a cup, keys, a phone, a book and a brush',
   everyone: 'All the cats together with none left out',
+  everything:
+    'A grinning cat opening its arms wide inside a golden circle embracing a house, sun, flower, book and cake',
   everywhere: 'A globe with a cat in every part of it',
   evidence: 'A knife in a bag and a fingerprint under a glass',
   evident:
@@ -1895,7 +2226,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   exam: 'Three nervous cats answering questions on paper while a clock runs',
   examination: 'A nervous cat writing answers while the clock runs',
   examine: 'A doctor listening carefully to a patient’s heart',
+  example:
+    'A basket of red apples beside a cat holding up one crisp apple on a plate to show what they are like',
+  exceed:
+    'A tall green bar shoots straight past a red dotted limit line and bursts upward with stars',
   excellent: 'A page with a big gold star for very good work',
+  except:
+    'Four red apples sit neatly inside a framed tray while one lone green pear sits crossed out separately beside it',
+  exception:
+    'Three matching teal umbrellas stand lined up together while one bright red umbrella stands apart inside a golden ring',
   excess: 'A cat struggling to shut a suitcase bursting with too many clothes',
   excessive: 'A sandwich with far too many layers',
   exchange: 'One cat gives a fish and gets a cup for it',
@@ -1919,23 +2258,35 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   exhibit: 'Two cats looking at paintings on show in a museum',
   exhibition: 'Cats looking at paintings and an old pot on show',
   exile: 'A cat sent away from its castle into the desert',
+  exist:
+    'A grinning cat beneath a heart in a lively sunny garden with a blooming flower, tree and flying bird',
+  existence:
+    'A radiant sun rises over green hills, a swimming fish, a fluttering butterfly, and the smiling cat',
   exit: 'A cat leaving through the door',
   exotic: 'A parrot, a pineapple and strange plants from far away',
   expand: 'A small ball growing bigger in all directions',
   expansion: 'A red circle that becomes bigger and bigger',
   expect:
     'A cat watching a friend walk toward a banana skin and picturing the fall',
+  expectation:
+    'The smiling cat waits eagerly by a teal mailbox picturing a red gift parcel arriving soon',
   expedite: 'A cat taking a parcel to a house by rocket',
   expedition: 'A team with ropes on its way to a far mountain',
   expenditure: 'Money flying out of a cat’s wallet to a house, food and a car',
   expense: 'A cat whose money goes to a house, a car and food',
   expensive: 'A diamond that costs five coins, and a shocked cat',
+  experience:
+    'An older grey cat in glasses with a stickered suitcase beside wall photos of mountains, sea and woods',
   experiment: 'A cat in a lab testing colored liquids',
+  experimental:
+    'Wearing teal goggles, the grinning cat pours a purple flask into a bubbling teal beaker sparking colorful stars',
   expert: 'A wise cat with a medal and many books',
   expertise:
     'A cat in glasses wearing a gold star badge deftly aligning three colorful interlocking gears',
   expire: 'Milk that is too old to drink',
   explain: 'A cat using simple pictures to teach two others',
+  explanation:
+    'The cat wearing glasses points to a board showing rain making a flower grow while a ginger cat gets a glowing bulb',
   explicit:
     'A vague dotted cloud turning into a clearly spotlighted, ticked diagram',
   explicitly:
@@ -1953,12 +2304,24 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   export: 'A ship carrying boxes away from the coast',
   exporter: 'A ship full of goods leaving for another country',
   expose: 'A cat pulling off the cover that hid a pile of coins',
+  exposure:
+    'Standing outdoors with open arms and no shelter, the cat directly feels both warm sunbeams and cool raindrops',
+  express:
+    'The smiling cat paints a bright heart and sun onto an easel canvas with a brush',
+  expression:
+    'Three framed portraits of the cat show distinct feelings side by side: joyful grin, wide-eyed surprise, and tears',
   extend: 'A cat on a mat stretching its leg out straight',
+  extension:
+    'A green curved arrow on a wall calendar moves a crossed-out deadline smoothly three squares forward while the cat smiles',
+  extensive:
+    'A giant detailed map covered with hills, rivers, and houses unrolls across the entire table and drapes off both ends',
   external: 'A cat pointing at the outside of a house',
   extinguisher: 'A cat putting out a fire with foam',
   extol: 'Cats singing the praises of their king',
   extra: 'An arrow to one more ball than the four that are needed',
   extract: 'A dentist pulling out a tooth',
+  extraordinary:
+    'Above three ordinary grey mice on the ground, one flying mouse soars overhead in a bright red cape with stars',
   extreme: 'A thermometer at its very top beside a fire',
   extremities: 'A cat with red rings around its paws and feet',
   eye: 'The part of the face that sees',
@@ -1974,6 +2337,9 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   facial: 'A cat with cream on its cheeks and green slices on its eyes',
   facilitate:
     'A cat placing a smooth ramp over steep stairs so a friend pushes a heavy box up easily',
+  facility:
+    'A bright indoor swimming building features an arched roof, blue lap lanes, a diving board, and smiling swimmers',
+  fact: 'A cat in glasses comparing a bright real sun outside the window to the matching ticked sun in a book',
   factorial:
     'A chalkboard multiplying three dots by two dots by one dot beside a bold golden exclamation mark',
   factory: 'A big building where machines make things',
@@ -1990,11 +2356,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   false: 'A sum with the wrong answer',
   falsely: 'A cat blaming another for a theft that never happened',
   fame: 'A star that a whole crowd loves',
+  familiar:
+    'The cat waves warmly with a heart to a smiling neighbor dog and cat along its cozy home lane',
   family: 'A father, a mother and their two kittens',
   famine: 'Hungry cats with an empty bowl and a dead tree',
   famous: 'A star in sunglasses with fans all around',
   fan: 'A cat waving a folding paper thing to keep cool',
   fancy: 'A dinner with a chandelier, fine glasses and a cat in a top hat',
+  fantastic:
+    'The grinning cat marvels at a whimsical spotted mushroom cottage beneath a bright rainbow and floating stars',
   fantasy: 'A unicorn, a rainbow and a castle in the clouds',
   far: 'A house that is a very long way off',
   fare: 'A cat paying the driver to ride the bus',
@@ -2013,16 +2383,24 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   fatty: 'A greasy piece of meat dripping with oil',
   fault: 'A red arrow pointing at the cat that broke the vase',
   faulty: 'A broken cup that lets the coffee out',
+  favor:
+    'The smiling cat carries a heavy grocery bag for a grateful older grey cat walking with a cane',
   favorite: 'A cat hugging one red ball of yarn and leaving the others',
   fax: 'A phone machine that sends a page to another place',
   fear: 'A cat in bed that sees a dark shape at night',
   feast: 'A big table full of food for a king and friends',
   feather: 'A light blue thing from a bird’s wing',
+  feature:
+    'A sleek red car with its special golden star highlight circled brightly as a grinning cat admires it',
   february: 'The second of twelve squares marked, and two cats with a heart',
+  federal:
+    'A central domed hall at the top connects by golden lines to three smaller regional houses below',
   fee: 'A cat paying a coin at the window of a ticket office',
   feed: 'A cat giving a kitten some soup with a spoon',
   feedback: 'A teacher telling a cat what was good about its work',
   feel: 'A joyful, a sad, an angry and a frightened face around a heart',
+  fellow:
+    'Two smiling cats in matching red caps walk cheerfully side by side beneath a warm heart',
   female: 'A girl cat with the sign for women',
   femur: 'The longest bone in the body, from the top of the leg',
   fence: 'A cat looking over a row of white boards around a garden',
@@ -2053,9 +2431,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   film: 'A black and white board used when making a movie',
   filter: 'A paper that lets only clean water through',
   fin: 'An arrow to the flat part on the back of a fish',
+  final:
+    'Three plain grey blocks leading to the gleaming gold last block topped with a star and red flag',
+  finally:
+    'A beaming cat raising both paws beside a red summit flag at the end of a long winding mountain trail',
   finance: 'A cat in a suit looking after money and a chart',
   financial: 'Notes, coins and a calculator',
   find: 'A cat that discovers its lost ball in a bush',
+  fine: 'A relaxed smiling cat lounging in a cozy coral armchair sipping a hot mug of tea beside a tick',
   finely: 'A red apple cut into very small pieces',
   finger: 'One of the five long parts at the end of a person’s hand',
   fingertip: 'An arrow to the very end of a finger',
@@ -2065,6 +2448,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   fire: 'A cat keeping warm beside hot flames',
   firefighter: 'A brave cat with a hose putting out a fire',
   firework: 'Colorful lights bursting in the night sky',
+  firm: 'The cat presses on a solid grey stone block that does not budge while a ginger cat sinks deeply into a soft coral cushion beside it',
   first: 'A cat running in front of all the others',
   firstborn: 'The biggest and oldest of four brothers',
   firstfruit: 'A cat bringing the earliest wheat, apples and grapes',
@@ -2072,6 +2456,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   fish: 'A big orange animal swimming in the sea',
   fisherman: 'A cat in a boat who has just caught a fish',
   fist: 'A paw closed tight, ready to hit',
+  fit: 'The grinning cat wears a neat teal sweater that is just the right size between a tiny coral sweater and a huge baggy gold sweater on hangers',
   fitness: 'A cat running on a machine to stay healthy',
   five: 'As many fish as you have fingers on one hand',
   fix: 'A cat repairing a broken car',
@@ -2120,6 +2505,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   fog: 'A cat with a lamp that can hardly see through thick mist',
   fold: 'A cat bending paper to make a bird',
   folder: 'A yellow cover with papers in it',
+  folk: 'Four everyday townsfolk cats wearing a sunhat, cap, apron hat, and glasses smile warmly together on a street',
   follow: 'Kittens walking behind their mother',
   follower: 'Three cats walking behind one with a star',
   food: 'Fish, bread, fruit and cheese on a table',
@@ -2132,6 +2518,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   footstool: 'An arrow to the small seat where a cat rests its feet',
   footwear: 'A trainer, a boot, a heel and a sandal',
   forbid: 'A cat with its paw up in front of a blocked door',
+  force:
+    'A determined cat physically pushing a reluctant ginger cat forward toward a soapy bubble bath',
   forearm: 'An arrow to the part between the hand and the elbow',
   forecast: 'A cat showing the sun, rain and storms of the next days',
   forecaster: 'A cat showing the weather on a map',
@@ -2142,16 +2530,23 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   foreman: 'A cat in a white helmet leading two builders',
   forest: 'A place full of tall trees',
   foretell: 'A cat that sees tomorrow’s rain in a glass ball',
+  forever:
+    'A bold golden infinity loop floats between sun and moon above two smiling cats holding paws beneath a heart',
   forge: 'A smith shaping hot metal with a hammer',
   forget: 'A cat before its house that does not remember where its key is',
   forgive: 'A cat holding the paw of a crying friend who broke its toy car',
   forgiveness: 'Two cats that make peace after one broke a cup',
   fork: 'A thing with four points for eating',
+  form: 'A potter cat shaping clay beside a shelf showing three distinct shapes: a bowl, a tall vase and a square pot',
   formal: 'A cat with a bow tie and a cat in a long dress',
   formally:
     'Two cats in suits and top hats politely shaking paws beneath a glowing golden chandelier',
   format: 'Three pages with the same text put in different ways',
   formation: 'Birds flying in the shape of an arrow',
+  former:
+    'An older grey cat in glasses looking warmly at an old framed portrait of itself wearing a crown',
+  formula:
+    'The cat wearing glasses points to a chalkboard showing a visual equation of sun plus water equaling a blooming flower',
   formulation:
     'A cat in glasses sketching a structured plan with arrows and a pencil on a clean sheet',
   forsake: 'A kitten left alone in a box as a car drives away',
@@ -2189,6 +2584,12 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   freeze: 'A cat turned into a block of ice',
   freight: 'A train carrying heavy boxes, not people',
   freighter: 'A big dark ship that carries goods over the ocean',
+  frequency:
+    'Two stacked panels compare slow sparse grey waves on top against rapid tightly packed red waves on the bottom',
+  frequent:
+    'Three red buses follow closely one after another along the road beneath a ticking clock',
+  frequently:
+    'A wall calendar shows bright red marks on nearly every square across the week while the cat points',
   fresh: 'Clean, new fruit and vegetables just picked',
   fret: 'A cat that lies awake at night thinking of bills and time',
   friction: 'Two sticks rubbed together until they smoke',
@@ -2209,8 +2610,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   fry: 'A cat cooking eggs in hot oil',
   fuel: 'Wood, coal and petrol that burn to give heat',
   fugitive: 'An escaped prisoner running from a searchlight',
+  fulfill:
+    'Beneath a completed green-ticked checklist, the grinning cat hands a finished cake to a delighted friend',
   full: 'A glass with no more room, so the juice spills',
   fun: 'Two cats laughing on a slide',
+  function:
+    'A bright red umbrella doing its exact job keeping a grinning cat dry beneath pouring rain',
+  functional:
+    'A sturdy teal teapot actively pours hot tea into a mug beneath a green tick beside an unused decorative vase',
   fund: 'A rich cat bringing a bag of money for a new building',
   fundamentally:
     'A house resting on a bright red highlighted foundation slab deep below, pointed to by two arrows',
@@ -2223,6 +2630,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   furnace: 'A closed place of brick with a very hot fire inside',
   furnish: 'A cat putting a sofa and a lamp in its new room',
   furniture: 'A sofa, a table and a cupboard for a home',
+  further:
+    'A cat holding three stacked books as a friend adds one extra red book right on top',
   fury: 'A cat burning with anger',
   fuse: 'A cat changing a small burnt part in the electricity box',
   fusion:
@@ -2252,19 +2661,28 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   gather: 'Four friends coming together around a fire',
   gauge: 'A cat reading a round dial with a needle',
   gauze: 'A roll of thin white cloth to cover a cut',
+  gay: 'Two joyful cats wearing matching teal caps hold paws lovingly beneath a bright rainbow and warm heart',
   gaze: 'A cat looking at the moon for a long time',
   gazelle: 'A slim wild animal with thin horns running fast',
   gear: 'Everything you need to go climbing',
+  gender:
+    'A majestic maned male lion and a sleek gentle lioness sit peacefully side by side beside the smiling cat',
   gene: 'An arrow to one small part of a twisted ladder in our cells',
   genealogy: 'A chart of a family from the grandparents down',
+  general:
+    'Four matching ordinary houses lined up along a sunny street showing the usual neighborhood look',
   generalization:
     'Two red apples in a tiny box leading by an arrow to a thought bubble claiming a whole tree is red',
   generalize:
     'One cat with a star expanding through three arrows to a whole group of cats with stars',
+  generate:
+    'A spinning wind turbine sends power along a golden wire to light up three glowing bulbs',
   generation:
     'Children, parents and a grandparent, each group under its own line',
   generator: 'A red machine that makes power for a light',
   generous: 'A cat giving away its biggest fish and keeping the smallest',
+  genetic:
+    'A colorful double-helix spiral stands beside a ginger parent cat and a matching ginger baby kitten',
   genetically:
     'A DNA helix flowing from a smiling ginger parent cat to a matching ginger kitten',
   genetics: 'A twisted double line, and kittens that look like their parents',
@@ -2272,6 +2690,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   gentle: 'A cat holding a chick very softly',
   gentleman: 'A polite cat taking off his hat to a lady',
   gently: 'A cat softly touching a tiny bird in its nest',
+  genuine:
+    'A sparkling blue diamond with stars and a green tick contrasts with a taped cardboard fake marked with a red cross',
   geography: 'A globe and a map',
   geriatric: 'A doctor listening to the heart of an old cat',
   germ: 'Tiny harmful creatures seen through a lens',
@@ -2310,6 +2730,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   go: 'A cat walking off to another place',
   goal: 'A cat looking up at a flag on top of a hill it wants to reach',
   goat: 'A white farm animal with horns and a beard',
+  god: 'Radiant golden beams stream down through parted clouds over serene green hills as the cat gazes upward in awe',
   goddess: 'A cat in a wide-legged yoga pose',
   godly: 'A cat holding a holy book and praying among candles',
   gold: 'A cat with a pile of shiny yellow metal bars',
@@ -2324,6 +2745,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   gorgeous: 'A cat with a flower, pearls and stars all around it',
   gospel: 'An open holy book with a shining cross above it',
   gossip: 'Two cats whispering about a third one',
+  govern:
+    'A crowned suited cat sits behind a formal desk flanked by small town houses before a pillared hall',
   government: 'Three cats in front of a building with columns and a flag',
   governor: 'A cat in a suit with a red sash in front of a state building',
   grab: 'A cat quickly taking a fish with its paw',
@@ -2345,6 +2768,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   grandmother: 'An old cat in glasses knitting in a chair, with her grandson',
   grandparent: 'A kitten between two old cats of its family',
   grandson: 'An arrow to the boy with his grandfather',
+  grant:
+    'The crowned cat hands a shining golden key over a desk to an overjoyed ginger cat',
   grape: 'A bunch of small purple fruits used to make wine',
   graph: 'A red line on a chart going up over time',
   graphic: 'A cat painting a colorful picture of mountains',
@@ -2380,6 +2805,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   grow: 'A small plant becoming a tall tree',
   growth: 'A plant getting taller and taller until it flowers',
   grumble: 'A cat complaining in a low, angry voice',
+  guarantee:
+    'The suited cat presents a gold-bordered promise card with a red ribbon seal and green tick beside a gift box',
   guard: 'Two cats with spears watching a door',
   guardian: 'A winged cat with a shield watching over a kitten',
   guerrilla: 'A fighter hiding in the bushes of the jungle',
@@ -2387,12 +2814,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   guest: 'A white cat with flowers visiting a friend’s home',
   guidance: 'An old cat with a lantern leading a young one along a dark path',
   guide: 'A cat with a small flag showing travelers the way',
+  guideline:
+    'The grinning cat hikes along a neat park path lined cleanly with wooden guide posts and a white dashed centerline',
   guilt: 'A cat feeling bad about the vase it broke',
   guilty: 'A judge telling a sad thief that it did the crime',
   guitar: 'A cat playing music on six strings',
   gum: 'A tube of something sticky that holds things together',
   gun: 'A sign that says this weapon is not allowed',
   gut: 'A cutaway body outline showing coiled coral digestive loops inside, pointed to by a red arrow',
+  guy: 'A cheerful casual cat wearing a red cap waving hello on a sunny neighborhood sidewalk',
   gym: 'Cats running and lifting weights in a big room',
   gymnasium: 'A big room with bars and rings for exercise',
   habit: 'A cat drinking its cup of tea every single morning',
@@ -2494,6 +2924,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   hesitate: 'A cat on a high board that is not sure about jumping',
   hesitation:
     'A cat that stops at the end of a diving board and does not dare to jump',
+  hi: 'Two smiling cats wave enthusiastically to each other as they meet on a sunny sidewalk',
   hide: 'A cat behind a tree so that another cannot find it',
   hierarchy: 'A king above two officials, above five ordinary cats',
   high: 'A flag on top of a very tall mountain',
@@ -2508,6 +2939,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   hire: 'A boss giving a cat a job',
   histogram: 'Bars side by side that are highest in the middle',
   historian: 'A cat with glasses studying old pictures from the past',
+  historic:
+    'The cat wearing a cap admires an ancient stone castle protected behind golden museum posts and a red velvet rope',
   historical: 'A cat dressed as a knight in front of a castle',
   historically:
     'A timeline stretching from an ancient gold pyramid to a stone castle to a modern teal tower',
@@ -2568,6 +3001,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   humidity: 'A cat sweating because the air is full of water',
   humiliate: 'A crying cat on a stage with cream on its head, as others laugh',
   humility: 'A cat that wins but says that its friend did just as well',
+  humor:
+    'The grinning cat in a party hat and red clown nose juggles balls while a ginger cat laughs with happy tears',
   hundred: 'Ten rows of ten',
   hunger: 'A cat with an empty plate and an empty stomach dreaming of fish',
   hungry: 'A cat with an empty stomach dreaming of fish',
@@ -2588,10 +3023,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A light sky-blue balloon floating upward beside an atom with one red center and one orbiting dot',
   hygiene: 'A cat washing its paws with soap',
   hypocrite: 'A cat holding a cake while pointing at a “no cake” sign',
+  hypothesis:
+    'With a question bubble in mind, the cat scientist compares a thriving plant under a sun lamp against a tiny shaded sprout',
   ice: 'A cat touching a big frozen block',
   icon: 'Small pictures on a phone screen, one for each app',
   icy: 'A round house made of frozen blocks',
   idea: 'A cat with a bright light above, as a new thought comes',
+  ideal:
+    'A sunlit cottage glows beneath a rainbow, blooming flowers, and stars while the cat smiles with a heart',
   identical: 'Two cats with the same hat, the same shirt and the same smile',
   identification: 'A card with the photo and name of a cat',
   identify: 'A cat pointing out the one from its photo among three',
@@ -2607,7 +3046,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   illness: 'A sick cat in bed with a fever',
   illuminate: 'A cat with a lamp that lights up the dark garden',
   illusion: 'A small mouse with a monster’s shadow scaring a cat',
+  illustrate:
+    'The cat draws a bright red sailboat next to plain lines on a whiteboard so a ginger friend lights up with a bulb',
   illustration: 'An arrow to the picture beside the words in a book',
+  image:
+    'A grinning cat proudly standing beside a framed portrait painting and a small stone statue of itself',
   imagination: 'A cat dreaming of riding a snake past a rainbow',
   imagine: 'A cat with closed eyes seeing itself as a king in its mind',
   immense: 'A tiny cat next to an enormous elephant',
@@ -2617,14 +3060,26 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   immunity: 'A cat with a shield that keeps germs away',
   impact: 'A rock hitting the ground with great force',
   impatient: 'A cat tapping its foot and watching the clock',
+  implement:
+    'A curved arrow leads from a blue park blueprint directly to the hard-hat cat building the real trees and house',
+  implementation:
+    'A curved green arrow leads from a blue bicycle-lane plan directly to the grinning cat riding along a real green lane',
   implicit:
     'A cat saying a polite flower bubble on top while a hidden dashed box below shows a gold coin',
+  imply:
+    'The cat glances slyly at a wall clock while a ginger guest catches the unspoken hint and pictures the exit door',
   import: 'A ship bringing goods from another country',
+  importance:
+    'A glowing golden keystone at the top center holds up an entire grey stone arch bridge above the smiling cat',
   important: 'A page with a big red sign: read this one first',
   importantly:
     'Two faded small grey notes beside one huge red-framed golden banner with a bold exclamation mark',
+  impose:
+    "A tall stern grey cat in a top hat presses a heavy red rule block downward onto a small ginger cat's desk",
   impossible: 'A small cat trying to push a whole building',
   impress: 'A cat lifting weights while the others stare with open mouths',
+  impression:
+    'The cat leaves a crisp pawprint in soft clay while a friend holds a glowing golden star memory in mind',
   impressive: 'A cat lifting a car while others stare with open mouths',
   improve: 'A sad cat at the bottom of some steps and a happy one at the top',
   improvement: 'A broken old house that became a beautiful new one',
@@ -2639,6 +3094,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   incident: 'Two cars that hit each other while a police cat arrives',
   incision: 'A doctor’s sharp knife that opens the skin along a line',
   incline: 'A cat pushing a cart up a slope',
+  include:
+    'Cats on a picnic blanket reaching out warmly to pull a smiling white kitten onto the blanket',
   inclusion:
     'Three cats inside a warm dashed circle welcoming a fourth cat stepping inside along a red arrow',
   inclusive: 'All kinds of cats together in one red ring',
@@ -2646,15 +3103,25 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   incoming: 'A plane coming down to land',
   incomplete: 'A puzzle with one piece that is not there',
   inconvenience: 'A broken lift, heavy bags and many stairs to climb',
+  incorporate:
+    'The chef cat folds fresh red berries downward into a teal mixing bowl of batter so they blend right in',
   increase: 'Bars that get taller and taller',
   incredible: 'A tiny mouse lifting a huge box over its head',
   incredibly:
     'A tiny grey mouse effortlessly lifting a giant boulder high overhead as a cat gasps beneath an exclamation mark',
   incumbent:
     'A crowned suited cat seated behind an official desk with a gold badge while a challenger watches',
+  independence:
+    'A bright teal bird flies joyfully out through the wide-open door of a cage into sunny skies as the cat cheers',
+  independent:
+    'The grinning cat sails its own red boat solo across open sunny blue water',
   independently:
     'A small grinning cat painting its own house on one side while a grey cat watches from across a line',
   index: 'The last page of a book, with a list of words and numbers',
+  indicate:
+    'The cat stands beside a wooden trail signpost pointing down a path toward a sunny mountain',
+  indication:
+    'Curling white smoke puffs rising from a cabin chimney across green hills are highlighted in a golden ring as the cat points',
   indicator: 'A needle on a dial that goes from green to red',
   indifference:
     'Exciting fireworks, a trophy and a cake bursting on the right while a flat-faced cat turns away',
@@ -2696,6 +3163,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   inflammation: 'A paw and a joint that are red, hot and thick',
   inflate: 'A cat filling a balloon with air',
   inflation: 'The same milk costing more and more',
+  influence:
+    'A white cloud blowing a gentle breeze that pushes a little red sailboat smoothly across blue water',
   influential:
     'A crowned cat with a microphone sending waves that inspire three other cats to raise gold stars',
   inform: 'A cat on television telling people the news',
@@ -2715,10 +3184,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A row of rolling teal balls blocked by a heavy red wall held in place beneath a red cross',
   inhibition:
     'A fast red wave stopped by a navy pause button so the line stays calm before reaching a heart',
+  initial:
+    'The cat crouches at the white starting line beside a red start flag at the very start of a running track',
   initiate:
     'A cat pressing a big green play triangle button that starts a golden gear turning ahead',
   initiation:
     'A crowned elder cat welcoming a proud younger cat beneath a golden ceremonial arch with a star badge',
+  initiative:
+    'While two cats hesitate behind a fallen log blocking the path, the cat steps forward first with a glowing bulb to move it',
   inject: 'A doctor giving a cat a shot in the arm',
   injection: 'A doctor putting medicine in a cat’s arm with a needle',
   injure: 'A crying cat hurt after falling off a ladder',
@@ -2733,11 +3206,17 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   innovative: 'A cat showing a new kind of car with an umbrella on top',
   inoculation: 'A doctor with a needle that keeps a cat safe from germs',
   inpatient: 'A cat in a hospital bed for days and nights',
+  input:
+    'Two smiling cats drop idea cards from both sides down into a teal suggestion box on the ground',
   inquire: 'A cat asking a question at the desk',
   inquiry: 'A cat asking a question at an information desk',
   insect: 'A small red animal with six legs and black spots',
   insert: 'A cat putting a coin into a machine',
   inside: 'A cat in a box',
+  insight:
+    'Under a blazing lightbulb, the cat sees right inside a closed grey box revealing the glowing golden key within',
+  insist:
+    'The determined cat pounds a wooden desk firmly with red burst lines while leaning forward toward a startled friend',
   insomnia: 'A cat wide awake in bed late at night',
   inspect: 'A cat looking closely at a bowl to find its crack',
   inspection: 'A cat checking a car closely for problems',
@@ -2750,10 +3229,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   installation: 'A cat putting up a new screen on the wall',
   installment: 'A car paid for with one coin every month',
   instant: 'A hot drink that is ready in a flash',
+  instead:
+    'A grinning cat pushing away a crossed-out plate of broccoli and happily reaching for a ticked cake',
   instep: 'A red line along the top of a foot',
   instinct: 'A cat that watches a mouse without ever being taught',
   institute: 'A school with a clock where cats go with their books',
   institution: 'A large old building with columns and books on its front',
+  institutional:
+    'A grand symmetrical brick complex with a central clocktower and broad entrance stands behind the suited cat',
   instruct: 'A cat in glasses showing two others how to knit',
   instruction: 'Four pictures that show how to build a chair, step by step',
   instructor: 'A cat in a red cap showing two others what to do',
@@ -2767,17 +3250,29 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   intact: 'A vase that arrived in its box without a scratch',
   integral:
     'A cat holding the one essential missing golden gear that completes a clockwork machine',
+  integrate:
+    'Separate roof, wall, and window shapes slide together via an arrow to form one complete cozy house',
   integration:
     'Four colored pieces sliding inward along arrows to join into one complete circle',
+  intellectual:
+    'The cat wearing glasses studies an open book surrounded by a globe, a glowing bulb, and a chess piece',
   intelligence: 'A cat in glasses with a big brain and a pile of books',
   intelligent: 'A cat in glasses that finds every answer on the board',
+  intend:
+    'The cat stands by the door with a backpack and hiking stick picturing a sunny mountain camp in its mind',
   intense: 'A cat staring hard with flames on both sides',
   intensify: 'Four flames, each bigger than the last',
   intensity: 'Three fires, each hotter and stronger than the last',
   intensive:
     'A straining cat lifting a heavy barbell under sparks beside a stopwatch showing a short red slice',
+  intention:
+    'Holding a paint roller before a blank white wall, the cat pictures a bright rainbow mural painted across it',
   interact: 'Two cats throwing a ball back and forth',
+  interaction:
+    'Two smiling cats toss a colorful beach ball back and forth along two-way curved arrows',
   intercept: 'A cat jumping up to catch a ball meant for another',
+  interest:
+    'A wide-eyed cat leaning eagerly toward a friend holding an open book with a fluttering butterfly',
   interestingly:
     'A fascinated wide-eyed cat looking closely at a purple butterfly beneath an exclamation and question bubble',
   interface:
@@ -2789,16 +3284,24 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   intermediate:
     'The middle one of three cats, not the smallest and not the biggest',
   intern: 'A young cat carrying papers and coffee for two workers',
+  internal:
+    'A red arrow points right inside a sliced-open clock revealing its shining golden gears ticking within',
+  international:
+    'An Earth globe beneath a flying airplane with cats waving different flags on both sides',
   internationally: 'Flags, a plane and a boat all around the world',
   internet: 'Computers all over the world joined together',
   internship: 'A young cat learning a job from an older one in a suit',
   interpret:
     'A cat between two others, saying again in other signs what the first one said',
+  interpretation:
+    'Two cats view the exact same abstract teal painting, one picturing a swimming fish and the other a flying bird',
   interpreter: 'A cat in the middle turning one language into another',
   interrupt: 'A loud cat talking over two others',
   intersection: 'Two streets that cross, with traffic lights',
   interval: 'The space between two flags, with a clock in the middle',
   intervene: 'A police cat stepping between two fighters',
+  intervention:
+    'The calm cat steps smoothly between two angry cats raising both paws beneath a green heart to prevent a quarrel',
   interview: 'A boss asking a cat questions about a job',
   interviewer: 'A cat in a suit and glasses asking another one questions',
   intestine: 'An arrow to the long folded tube in the belly',
@@ -2822,6 +3325,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   invite: 'A cat giving a friend a card for its party',
   invoice: 'A paper that lists what must be paid',
   invoke: 'A cat calling up to the sky at night for help',
+  involve:
+    'Two cats baking at a table as one hands a wooden spoon to bring a delighted white cat into the work',
+  involvement:
+    'Two cats build a colorful block tower while the grinning cat steps right in adding a golden brick on top',
   inward: 'Four arrows pointing to a cat in the middle',
   ion: 'An atom with a lightning bolt and a plus sign beside it',
   iris: 'An arrow to the green ring around the black center of an eye',
@@ -2834,7 +3341,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   island: 'A cat on a piece of land with water all around it',
   isolate: 'One red ball kept away from the others',
   isolation: 'A cat alone on a tiny island',
+  issue:
+    'Two cats at a table earnestly debating a central topic card showing a green tree versus a factory',
   itch: 'A cat with red spots that has to scratch',
+  item: 'The cat lifts one single teal mug from a shelf holding a book, an apple, and a box',
   itinerary: 'A list for a trip: first a plane, then a car, a boat and a house',
   ivory: 'The white tusk of an elephant',
   jab: 'A cat with red gloves hitting quickly and straight',
@@ -2869,6 +3379,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   joy: 'A cat jumping because it is so happy',
   joyful: 'A very happy cat jumping among balloons and flowers',
   judge: 'A cat thinking carefully about which of two cakes is good',
+  judgment:
+    'The cat judge wearing glasses sits thoughtfully behind a wooden bench with balanced scales and a gavel',
   juice: 'A glass of drink made from oranges',
   juicy: 'An orange full of drops',
   july: 'The seventh of twelve squares marked, and a cat in sunglasses at the beach',
@@ -2894,6 +3406,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   kid: 'A very young cat with a balloon and toys',
   kidnap: 'A masked cat taking a crying kitten away to a car',
   kidney: 'Two bean-shaped parts of the body that clean the blood',
+  kill: 'A harsh freezing storm cloud turning a potted flower lifeless and grey as a sad cat watches',
   kilogram: 'A bag of flour on a scale that shows 1',
   kilometer: 'A long road with a sign at each end',
   kindle: 'A cat starting a small fire with a match',
@@ -2913,6 +3426,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   knock: 'A cat hitting a door to call the people inside',
   knot: 'A rope tied so that it does not come loose',
   know: 'A cat with books and a bright idea, sure of the answer',
+  knowledge:
+    'A smiling cat in glasses beside a tall stack of books beneath a glowing lightbulb and globe',
   knuckle: 'An arrow to the red joints of a closed hand',
   lab: 'A scientist cat between two bubbling bottles',
   label: 'A small paper on a jar that says what is inside',
@@ -2959,6 +3474,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   lazy: 'A cat that lies on the sofa all day and does nothing',
   lead: 'A cat with a flag walking in front, and others coming after it',
   leader: 'One cat in red that the others look up to',
+  leadership:
+    'The grinning cat holds a red flag up front on a mountain slope guiding two smiling friends upward',
   leaf: 'A flat green part of a plant with a ladybug on it',
   leaflet: 'A folded paper that tells you about something',
   league: 'Four teams playing each other for one cup',
@@ -2977,6 +3494,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   left: 'An arrow and a cat pointing to one side, not right',
   leg: 'The long part of the body between the hip and the foot',
   legacy: 'An old cat handing its book on to the younger ones',
+  legal:
+    'The suited cat stands beside a desk holding a thick book, brass balance scales, and a green approval tick',
   legend: 'A long-necked monster that people say lives in a lake',
   legendary: 'A statue of the most famous hero of old stories',
   legislation: 'Four cats raising their paws to pass a law',
@@ -2999,9 +3518,13 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   lever: 'A cat pulling a red handle on a machine',
   lexical:
     'A magnifying lens zooming in on one highlighted word bar inside a large open dictionary',
+  liability:
+    'With empty turned-out pockets, the sad cat faces a red-marked bill and coin stack pointing toward a suited grey cat',
   liable:
     'A broken teal vase beside a sad ginger cat paying coins as a suited cat points a red arrow at it',
   liar: 'A cat whose nose grows long as it hides an empty plate',
+  liberal:
+    'Outside a bright open community hall, smiling cats welcome neighbors sharing books and warm bowls of soup',
   liberty: 'A bird flying free from its open cage',
   librarian: 'A cat who takes care of many books',
   library: 'A cat reading among tall shelves full of books',
@@ -3029,6 +3552,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   lily: 'A tall white flower with long petals',
   limb: 'Red rings around the arms and legs of a cat',
   limit: 'A cat in front of a wall that it may not go past',
+  limitation:
+    'Inward red arrows shrink a large faded block cleanly down inside a smaller red dashed boundary box',
   line: 'A long thin mark drawn with a pencil',
   linear:
     'Dots lined up along one straight red line on a graph with a ruler beside it',
@@ -3045,6 +3570,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   listen: 'A cat with headphones hearing music',
   listener: 'A cat paying attention as another one talks',
   liter: 'A jug of water filled up to the line',
+  literary:
+    'The cat wearing glasses reads an open book at a desk with stacked classic volumes and a feather quill pen',
   literature: 'A cat in glasses reading under shelves of fine books',
   litter: 'A cat dropping rubbish on the ground, not in the bin',
   little: 'An arrow to a tiny cat beside a tall tree',
@@ -3071,6 +3598,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   lodge: 'A wooden house among snowy mountains',
   lofty: 'A mountain so high that its top is above the clouds',
   log: 'A cut piece of a tree',
+  logic:
+    'A chalkboard shows a clean cause-and-effect chain from rain cloud to red umbrella to a dry green tick',
   logical:
     'A deduction board showing a red circle equals a coin and a coin equals a star, so the circle equals a star',
   login: 'A screen that asks for your name and password',
@@ -3127,11 +3656,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   magnitude:
     'A tiny house next to a colossal sphere with huge vertical red arrows measuring its giant size',
   mail: 'A cat putting letters in a red box',
+  main: 'A wide grand golden central avenue leading straight to a red arch flanked by two narrow side paths',
   mainland: 'A large coast with three small islands beside it',
+  maintain:
+    'The cat paints a wooden garden fence fresh white with a brush and paint bucket to keep it spotless',
   maintenance:
     'A cat oiling a bicycle chain with a ticked checklist on the wall',
   majestic: 'Huge snowy mountains with an eagle flying over them',
   majesty: 'A great king on his golden throne',
+  major:
+    'A colossal snow-capped mountain towering high beside one tiny minor green hill',
   majority: 'Seven navy cats and only three ginger ones',
   make: 'A cat building a small house for birds',
   maker: 'A cat building a robot',
@@ -3143,12 +3677,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   mammal: 'A dog, whose two puppies drink its milk',
   man: 'A grown person with a beard and a tie',
   manage: 'A boss telling three workers what to do',
+  management:
+    'A suited cat in glasses beside a ticked schedule board directing two busy hard-hat cats with a box',
   manager: 'A cat in a suit giving tasks to its workers',
   mandatory: 'A round blue sign that says everybody needs a helmet here',
   manipulate: 'A sly cat moving another one with strings like a doll',
   manipulation:
     'A sly grey cat high up pulling wooden puppet strings attached to a worried little cat below',
   manna: 'Small white bread falling from the clouds to hungry cats',
+  manner:
+    'Two framed panels contrast a polite cat sipping neatly from a teacup with a ginger cat splashing messily',
   mantra: 'A cat with closed eyes saying the same thing over and over',
   manual:
     'A cat digging hard with a spade, and a book that tells how to use tools',
@@ -3189,11 +3727,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   mathematics: 'A blackboard with adding, taking away and shapes',
   matrix:
     'Bold square brackets holding a neat grid of colored tiles in rows and columns',
+  matter:
+    'A caring cat with a question bubble checking gently on a crying friend beside a broken bicycle',
   mature: 'A kitten, a young cat and a grown one',
   maximize: 'A small block that becomes as large as it can be',
   maximum: 'An arrow to the highest of five bars',
+  maybe:
+    'A cat flipping a spinning gold coin midair while picturing a sun and a moon in its thought bubble',
   mayor: 'The leader of a city with a tall hat and a gold chain',
   meal: 'A cat about to eat fish and rice',
+  mean: 'The cat wearing glasses points to a two-row chart linking a heart icon to two friends holding paws and a red traffic light to a stopped car',
   meaningful:
     'An open gift box glowing warmly with a floating red heart and sparkling stars',
   measles: 'A cat in bed with a fever and tiny red spots',
@@ -3202,6 +3745,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   meat: 'A hungry cat looking at a big steak',
   mechanic: 'A cat with a tool repairing a red car',
   mechanical: 'A machine full of turning wheels',
+  mechanism:
+    'A cutaway machine frame exposes interlocking gears, a connecting rod, and a coiled spring working together',
   medal: 'A round gold prize on a ribbon',
   media: 'A TV, a newspaper and a phone',
   median: 'The orange cat in the middle of five standing in order of size',
@@ -3225,6 +3770,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   memorize: 'A cat putting what it reads into its head',
   memory: 'An old cat thinking of when it was young',
   mental: 'A head with the brain inside',
+  mention:
+    'Two cats chatting casually as one briefly brings up a small red bicycle in a speech bubble',
   mentor: 'An old cat guiding a kitten as it paints',
   menu: 'A card with the food and drinks of a restaurant',
   merchandise: 'Shelves full of things that you can buy',
@@ -3243,6 +3790,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   metaphor:
     'A golden lion head linked by an equals sign to a brave grinning cat with a red heart',
   meter: 'A stick as tall as this cat, for measuring',
+  method:
+    'The chef cat follows a three-step chart on the wall from mixing bowl to oven to finished cake',
   methodology:
     'A cat in glasses following a three-step manual board from tool to checkmark to gold star',
   micro:
@@ -3261,6 +3810,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   migrate: 'Birds flying south together for the winter',
   migration: 'Birds flying south together in autumn',
   mild: 'A calm day with a soft wind, a little sun and flowers',
+  mile: 'The cat jogs along a long winding country road lined with spaced marker posts stretching toward distant hills',
   mileage: 'A car passing signs that count the distance',
   milestone: 'A happy cat at a stone that marks how far it has come',
   military: 'A soldier cat and a tank',
@@ -3302,12 +3852,19 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   mobility: 'A cat in a wheelchair that can go wherever it likes',
   mock: 'Two cats laughing at a small one in a silly paper hat',
   mocker: 'A ginger cat making fun of a sad one',
+  mode: 'The cat stands beside a round selector dial with a red pointer switching cleanly between moon, sun, and airplane icons',
   model: 'A real house and a tiny copy of it on a table',
   modem: 'A black box that brings the internet into the home',
+  moderate:
+    'Between a tiny cup and a giant overflowing cauldron, a balanced medium green soup bowl sits ticked in the center',
   modern: 'A new house with a flat roof and very large windows',
   modest: 'A winner that looks down and does not talk about its trophy',
   modification:
     'A small red car on the left beside the same car on the right upgraded with a gold roof rack',
+  modify:
+    'A plain red car transforms via a wrench arrow into the same red car tweaked with a gold roof rack and stripe',
+  module:
+    'A coral pod clicks neatly via a golden arrow onto the right port of a multi-part teal and white space station',
   mold: 'Green spots growing on an old slice of bread',
   mole: 'A small dark animal coming up out of its hole in the grass',
   molecular: 'Balls joined by sticks, to show the tiny parts of matter',
@@ -3330,6 +3887,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   mood: 'Four faces of a cat: happy, calm, sad and angry',
   moody: 'A cat that is glad, then angry, then sad',
   moon: 'A cat looking at the big round light in the night sky',
+  moral:
+    'Finding a dropped wallet on the ground, the cat weighs returning it kindly with a green tick against keeping it with a cross',
   morality:
     'A cat between a good friend with a tick and a bad one with a cross',
   more: 'An arrow to the bigger pile of cookies',
@@ -3348,6 +3907,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   mother: 'A white cat holding her baby',
   motif: 'A cloth where the same flower comes back again and again',
   motion: 'A red ball bouncing from one place to the next',
+  motivate:
+    'A cheering coach cat waves a red flag while an energized ginger cat bursts forward with golden speed lines',
+  motivation:
+    'With a glowing heart on its chest, the eager cat springs forward picturing a shining golden trophy ahead',
   motive:
     'A cat sprinting eagerly forward while a thought bubble reveals the golden trophy driving it',
   motor: 'A cat riding a noisy machine with two wheels',
@@ -3358,6 +3921,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   mouse: 'A small grey animal with big ears, watched by a cat',
   mouth: 'The part of a face used for eating and speaking',
   move: 'A cat pushing a heavy box to another place',
+  movement:
+    'The cat conductor holds a baton before a three-section musical score with the middle section highlighted in gold',
   movie: 'Cats watching a love story on a big screen',
   mower: 'A cat cutting the grass with a red machine',
   mri: 'A cat lying still as it slides into a big round machine',
@@ -3395,9 +3960,12 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   naked:
     'A bare navy cat with no clothes smiling shyly beside its folded teal shirt and gold trousers on a table',
   namaste: 'A cat with its paws together and closed eyes',
+  name: 'A smiling ginger cat wearing a red-and-white clip-on tag badge introducing itself to a friend',
   namely:
     'A box of four items with a bold arrow pointing specifically to the cake framed in red',
   nap: 'A cat having a short sleep on the sofa in the daytime',
+  narrative:
+    'An older grey cat reads from an open book while a swirling cloud above unfolds a castle and sailboat story for a kitten',
   narrow: 'A cat stuck between two walls that are too close',
   nasty: 'A cat pushing away a horrible smelly soup',
   nation: 'A land with its own flag',
@@ -3405,6 +3973,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   nationalism: 'Cats with a hand on the heart under the flag of their country',
   nationwide: 'Red flags in every part of a country',
   native: 'A cat that still lives by the house where it was little',
+  natural:
+    'The cat admires an untouched wild forest waterfall tumbling into a clear pool beside pine trees and wildflowers',
   nature: 'Mountains, a river, trees and flowers',
   nausea: 'A cat with green cheeks that feels sick in its stomach',
   nauseous: 'A cat with a green face that is about to throw up',
@@ -3421,9 +3991,13 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   need: 'A thirsty cat in the desert reaching for water',
   needle: 'A thin, sharp piece of metal with red thread',
   needy: 'A poor cat with nothing to eat and no home',
+  negative:
+    'A dark cloud rains on a wilted potted flower beside a downward red arrow while the cat frowns',
   neglect:
     'A cat glued to its phone while a houseplant dries up beside cobwebs',
   negotiate: 'Two cats at a table each naming a price until they meet',
+  negotiation:
+    'Two suited cats sit across a table trading back-and-forth coin offer bubbles over a document',
   neighbor: 'Two cats who live next door to each other',
   neighborhood: 'Houses on one street with cats who live there',
   neo: 'An old grey house leading across an arrow to a sleek sparkling modern teal glass building with gold stars',
@@ -3445,6 +4019,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   newspaper: 'A cat reading today’s stories on big sheets of paper',
   newsstand: 'A small street shop full of papers and magazines',
   next: 'An arrow to the cat whose turn comes after this one',
+  nice: 'A grinning cat enjoying a pink ice cream cone in a sunny flower garden as a butterfly flutters by',
   nicely:
     'A polite smiling cat handing a wrapped teal gift to a delighted friend beneath a pink heart',
   niche:
@@ -3474,6 +4049,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A graph showing a twisting curved wave beside a crossed-out straight line',
   noon: 'A clock with both hands straight up and the sun high above',
   norm: 'Three cats standing neatly under a dashed red standard line, each earning a green tick',
+  normal:
+    'Three everyday cats walk calmly upright together while one quirky cat wears an upside-down red pot on its head',
   north: 'A compass whose red needle points up',
   northern: 'A cold land of snow and green lights in the night sky',
   northwest: 'A compass pointing up and to the left',
@@ -3481,8 +4058,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   nostril: 'An arrow to one of two holes in a nose',
   notation:
     'A sheet showing musical notes on a staff above plus, minus, times and equals signs',
+  note: 'A cat walking with a friend and pointing out a rare blooming golden flower beside a stone',
   notebook: 'A book with empty pages and a pencil',
   nothing: 'A cat finding an empty box',
+  notice:
+    'A startled cat stopping mid-stride with surprise lines as it spots a gleaming gold coin on the ground',
   notify: 'A phone showing a new message with a bell',
   noun: 'Cat, house, book and ball',
   novel: 'A cat reading a long story about a castle',
@@ -3490,6 +4070,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'The eleventh of twelve squares marked, and a cat in a scarf by a bare tree',
   novice: 'A cat riding a bike for the first time',
   now: 'A clock ringing out while a cat points at it',
+  nowhere:
+    'In a vast empty sandy desert, a blank double-arrow signpost sits beneath a question mark while the puzzled cat looks around',
   nuclear: 'The yellow and black sign for dangerous rays',
   nucleus: 'A cell with an arrow to the round part in its middle',
   null: 'A large empty ring crossed through with a bold red slash beside a flat-faced cat',
@@ -3511,18 +4093,32 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   obey: 'A dog doing what the cat tells it',
   obituary:
     'A page in the paper with a photo of an old cat, a candle and a flower',
+  object:
+    'The cat stands firmly at a meeting table with a bold red cross speech bubble protesting a plan from a ginger cat',
   objection:
     'A cat standing up sharply raising a paw with a bold red cross speech bubble against a board plan',
   objective: 'A cat looking at the flag it plans to reach',
+  obligation:
+    'Standing dutifully at a sink piled with dirty plates, the cat glances wistfully at a thought bubble of a sunny park ball',
   obscure: 'A shape that is hard to see through the mist',
+  observation:
+    'Crouched behind a green bush, the cat watches a blue bird in a tree nest through binoculars',
   observe: 'A cat in the bushes watching a red bird',
   observer: 'A cat watching a bird from behind a bush',
   obsession: 'A cat that has nothing but red balls of yarn, even on the walls',
   obstacle: 'A giant rock blocking a cat’s road',
   obtain: 'A cat reaching up and getting a golden key',
+  obvious:
+    'An enormous sparkling red apple sits right in the center under a bright golden spotlight while the cat points effortlessly',
+  occasion:
+    'A starred calendar date hangs above balloons and a celebration cake with two cheering cats',
   occupancy: 'A building with a cat living in every room',
   occupant: 'An arrow to the cat that lives behind one window',
   occupation: 'A builder, a cook, a police cat and a doctor',
+  occupy:
+    'The lounging cat and pillows completely fill every inch of a teal couch while a ginger friend looks for space',
+  occur:
+    'A dark rain cloud clearing as a vivid rainbow suddenly arches across the sky while a cat watches in wonder',
   occurrence:
     'A calendar page with one specific date circled in red and marked with a bright star',
   ocean: 'A whale and fish in the deep, wide sea',
@@ -3537,6 +4133,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   offer: 'A cat asking its friend whether it would care for a cookie',
   office: 'A cat working at a desk with a computer',
   officer: 'A cat in uniform with a medal in front of a building',
+  official:
+    'A suited cat behind a wooden desk stamping a red wax seal onto a formal paper beside a red flag',
   offset: 'A scale where small red balls balance a heavy stone',
   offshore: 'A sack of money hidden on an island far from land',
   offspring: 'A hen and her three little chicks',
@@ -3556,9 +4154,19 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   onyx: 'A shiny black jewel',
   open: 'A cat going through a door that is not closed',
   opera: 'A grand singer on stage in a long dress',
+  operate:
+    'The cat in a hard hat sits inside a crane cab pulling a lever to lift a wooden crate smoothly into the air',
+  operation:
+    'The cat watches a working bakery machine with turning gears and a belt carrying dough into baked loaves',
   operator: 'A cat in a yellow hat moving a crane with a stick',
   ophthalmology: 'A cat covering one eye and looking at a chart of rings',
+  opinion:
+    'Two cats watching the same screen while one thinks of a bright gold star and the other a grey cloud',
   opponent: 'The cat on the other side in a board game',
+  opportunity:
+    'A grand wooden door swung wide open to a bright sunlit sky and stars as a grinning cat steps forward',
+  oppose:
+    'Two determined cats pull opposite ends of a taut tug-of-war rope across a red center marker',
   opposite: 'Two cats facing each other across a table',
   opposition: 'Two cats pushing against each other in different directions',
   oppressor: 'A cruel king with a whip over sad, small cats',
@@ -3569,20 +4177,28 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   optimistic: 'A happy cat in the rain, thinking of sunshine',
   optimum:
     'A smooth green hill curve rising to one gleaming red dot and gold star at the very highest peak',
+  option:
+    'The cat stands before a counter displaying three distinct ice-cream flavors to choose from',
   oral: 'A spoon of medicine going into the mouth of a cat',
   orange: 'Red and yellow mixed to make the color of a carrot',
   orbit: 'A satellite and a moon going around the Earth',
   orchestra: 'A conductor leading cats with violins and horns',
   order: 'A cat at a restaurant asking the waiter for fish',
+  ordinary:
+    'Three plain everyday grey mugs stand in a row on a counter beside one flashy jeweled golden chalice',
   organ: 'A cat playing a big instrument with golden pipes',
   organic: 'A farmer growing carrots in a natural way among butterflies',
   organism: 'A tiny living thing as seen through a microscope',
+  organization:
+    'Four suited cats working together around a wooden meeting table beneath a shared star emblem',
   organize: 'A cat putting circles, squares and triangles on their own shelves',
   organizer: 'A cat with a list planning a whole event',
   orient:
     'Three arrows from different spots all turning to aim squarely at one golden ringed star',
   orientation:
     'A cat holding a large compass to find its bearings between a house and the sun',
+  origin:
+    'A red ring spotlights the tiny mountain spring where a winding blue river first begins',
   original: 'A framed painting with a star, and three grey copies of it',
   ornament: 'Pretty glass balls that hang on a tree',
   orthodontics: 'Teeth with metal wires that make them straight',
@@ -3594,6 +4210,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   outage:
     'A dark city at night with a broken power line and a cat with a candle',
   outbreak: 'A sickness that spreads from cat to cat',
+  outcome:
+    'A small potted sprout leads via a golden arrow to a full basket overflowing with ripe red apples',
   outdated: 'An old broken television next to a new phone',
   outdoor: 'Two cats eating at a table in the open air',
   outer: 'A target with its red ring on the outside marked',
@@ -3637,6 +4255,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   owl: 'A bird with big round eyes on a branch at night',
   own: 'A cat with the key to its very first house',
   owner: 'A cat with the key to its own house',
+  ownership:
+    'The grinning cat stands beside a framed gold-sealed house deed and brass key next to its red-roofed cottage',
   ox: 'A strong farm animal with horns',
   oxidize:
     'A shiny silver nail exposed to red oxygen bubbles turning across an arrow into a crusty rusty nail',
@@ -3698,6 +4318,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A large white circle with only one third filled in teal while the rest remains blank',
   participant: 'Four cats with numbers who take part in a race',
   participate: 'A cat joining in the dance of three others',
+  participation:
+    'Three joyful cats all hold brushes painting one big colorful shared banner together side by side',
   particle: 'A tiny red speck seen through a big lens',
   partition: 'A wall between two cats in the same room',
   partner: 'Two cats in suits who run a business together',
@@ -3757,14 +4379,22 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   pensioner: 'An old cat in a rocking chair that gets coins every month',
   people: 'Five men, women and children together',
   pepper: 'A shaker of black powder that is strong and makes a cat sneeze',
+  perceive:
+    'Alert with surprise lines, the cat spots a subtle camouflaged green butterfly perched quietly on a leafy bush',
   percent:
     'One red square out of a hundred beside a symbol of two circles and a line',
   percentage: 'A quarter of a circle in red, with a slash between two dots',
+  perception:
+    'Wearing pink glasses while looking at a dark grey cloud, the cat pictures a fluffy pink cloud and heart in its mind',
   perfect: 'An arrow in the exact middle of the target',
   perform: 'A cat dancing very well on a stage',
   performance: 'A cat dancing on a stage while others watch',
   performer: 'A cat in a tall hat dancing on a stage',
   perfume: 'A small bottle of liquid that smells lovely',
+  perhaps:
+    'A cat holding both an umbrella and an ice cream cone while imagining half sun and half cloud with a question mark',
+  period:
+    'A museum dinosaur exhibit clearly bracketed between two red start and end markers on a timeline',
   periodic:
     'A timeline with three evenly spaced recurring wave peaks topped with stars beneath a clock',
   periodical: 'Three copies of a magazine, one for each week',
@@ -3779,7 +4409,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   persistent: 'A sweating cat that keeps pushing a rock uphill',
   person: 'Someone smiling, with a small cat beside them',
   personal: 'A cat with its own locked diary that nobody else may read',
+  personality:
+    'Two cats stand side by side with contrasting thought clouds showing a musical guitar lover and a quiet book lover',
   personnel: 'Five workers in the same shirts in front of their company',
+  perspective:
+    'Two cats view the same cylinder from opposite sides, one seeing a round circle and the other seeing a square',
   persuade: 'A cat giving many reasons to a friend who is not sure',
   pest: 'Mice and insects eating a farmer’s sack of grain',
   pesticide: 'A farmer spraying plants to kill insects',
@@ -3790,11 +4424,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   pharmaceutical: 'A white-coated cat making pills and medicine',
   pharmacist: 'A cat who prepares and sells medicine',
   pharmacy: 'A shop with a green cross that sells medicine',
+  phase:
+    'Four distinct moon shapes cross a starry night sky with the half-moon highlighted inside a golden ring',
   phenomenal:
     'A blazing shooting comet and glowing aurora ribbons streaking across a starry night sky as a cat gasps',
   philosopher: 'A wise cat on a rock, thinking about big questions',
   philosophical:
     'A thoughtful cat under a starry sky imagining a globe and a big question mark in its thoughts',
+  philosophy:
+    'Sitting thoughtfully under night stars, the cat ponders a large thought cloud holding Earth, a heart, a clock, and a question',
   phone: 'A cat calling a friend who is far away',
   phonological:
     'Sound waves flowing from a speaking cat into a row of rhythmic audio waveform bars',
@@ -3877,6 +4515,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   plunder: 'A soldier stealing a bag of gold from a burning house',
   plunge: 'A cat diving fast into deep water',
   plural: 'One mouse on the left and five on the right',
+  plus: 'A vertical gauge with a zero line across the middle shows the sunny green upper half marked with a bold cross mark',
   pocket: 'A kitten inside the small bag sewn on some trousers',
   podcast: 'A cat with headphones talking into a microphone',
   poem: 'A page of short lines about love, with a pen and a flower',
@@ -3889,8 +4528,12 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   pole: 'A tall thin metal post that holds a flag',
   police: 'A cat in uniform beside a car with red and blue lights',
   policeman: 'A cat in uniform next to his car',
+  policy:
+    'A framed official office poster displaying ticked picture rules stamped with a red wax seal',
   polish: 'A cat making a brown shoe shine with a cloth',
   polite: 'A cat kindly holding the door open for another',
+  political:
+    'Two suited candidate cats speaking at red and teal podiums before a capitol hall and listening voters',
   politically:
     'Two suited cats debating in front of a pillared government hall beside a teal ballot box',
   politician: 'A cat giving a speech between two flags',
@@ -3919,8 +4562,18 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   portrayal:
     'A plain ginger cat in the center flanked by two framed portraits, one crowned king and one silly clown',
   pose: 'A cat standing still in a nice way for a photo',
+  position:
+    'A bright red map pin floating directly above the exact park bench where a cat is sitting',
+  positive:
+    'The cat smiles under rain holding a bright flower while imagining sunshine and blooming flowers ahead',
   positively:
     'A cheering cat beside a huge green circle stamped with a bold white checkmark and gold stars',
+  possess:
+    'The grinning cat holds a large shining key beside its own red-roofed cottage and teal car',
+  possession:
+    'The grinning cat hugs its cherished guitar beside a personal shelf holding its golden trophy and books',
+  possibility:
+    'The curious cat looks up between two thought clouds showing a sunny rainbow on one side and a rain cloud on the other',
   post: 'A cat putting a letter into a red box',
   postage: 'A stamp to pay for sending a letter',
   postal: 'A cat in a blue cap putting letters in a red box',
@@ -3934,6 +4587,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   potassium:
     'Bright yellow bananas beside a soft silvery metal cube and a thriving green farm sprout',
   potato: 'A brown vegetable that grows under the ground, and fries',
+  potential:
+    'The cat watches a tiny planted sprout while a thought cloud above pictures a towering full-grown tree',
   potter: 'A cat shaping a clay vase on a wheel',
   pottery: 'A cat shaping a clay bowl on a turning wheel',
   pound: 'A scale balancing a ball of yarn against a weight',
@@ -3942,6 +4597,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   powder: 'A bowl of something white, dry and very fine',
   power: 'A cat with a crown on a throne while others bow',
   powerful: 'A large cat with a crown and lightning, with small ones bowing',
+  practical:
+    'In the rain a sturdy yellow rain boot stands in a puddle with a green tick beside a crossed-out fancy slipper',
   practice: 'A cat playing the same song again and again to get better',
   practitioner:
     'A friendly doctor cat beside a red cross badge caring for a smiling ginger cat under a heart',
@@ -3957,6 +4614,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   precipitate:
     'A tiny snowball nudged down a snowy slope triggering a massive avalanche below',
   precipitation: 'Rain, snow and hail falling from the clouds',
+  precise:
+    'The cat wearing glasses uses fine tweezers to place a tiny red jewel right at the dead center of a golden watch face',
   predator: 'A lion creeping up on a deer to eat it',
   predecessor: 'The old boss who leaves before the new one starts',
   predict: 'A cat seeing in a glass ball that it is going to rain',
@@ -3975,11 +4634,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   prepare: 'A cat in a chef hat getting everything ready to cook',
   prescribe: 'A doctor telling a sick cat which pills to take',
   prescription: 'A doctor’s paper that says which medicine to take',
+  presence:
+    'Beside an empty dim desk on the left, the smiling cat sits glowing warmly at its desk on the right',
   present: 'A cat giving its friend a box with a ribbon',
   presentation: 'A cat in a suit pointing at a chart in front of others',
   presenter: 'A cat showing a chart to three listeners',
   preserve: 'Fruit in closed jars so that it stays good for years',
   president: 'The leader of a country in front of a white building',
+  presidential:
+    'The suited cat stands behind a grand star-crested podium flanked by flags before a pillared hall',
   press: 'A finger pushing down a big red button',
   pressure: 'A weight pushing down hard on something soft',
   presume:
@@ -3992,15 +4655,23 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   prevention: 'A cat building a fence at a cliff before a kitten gets there',
   preview:
     'A curtain half open, with a film shown before the others can see it',
+  previous:
+    'Three date frames show rain yesterday, sun today, and tomorrow, with a red arrow pointing back to yesterday',
   prey: 'A mouse about to be caught by an eagle',
   price: 'A tag with two coins on it, tied to a ball of yarn',
   pride: 'A cat feeling very good about its medal',
   priest: 'A religious cat praying in a church',
   priestly: 'A cat in white and gold clothes in a holy building',
+  primary:
+    'One giant gleaming golden crowned block stands tall in front between two small faded grey blocks behind',
+  prime:
+    'A huge ruby-red apple crowned in gold shines on a central pedestal between two smaller dull apples',
   primer: 'A simple first book with shapes on it for a beginner',
   primitive: 'A cat in a cave long ago with a stone tool and a fire',
   prince: 'A young cat with a crown beside its father, the king',
   principal: 'A cat in a suit in front of its school, with three small pupils',
+  principle:
+    'The upright cat stands firmly by brass balance scales raising a paw to refuse a coin sack offered by a sneaky grey cat',
   print: 'A machine putting a red star on paper',
   printer: 'A machine that puts a picture of a fish on paper',
   prior: 'A big cat, and the time before when it was small',
@@ -4008,13 +4679,24 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   prison: 'A guarded building with bars where criminals are kept',
   prisoner: 'A sad cat behind bars',
   privacy: 'A cat closing the curtain on someone looking in',
+  private:
+    'A smiling cat holding a locked personal pink diary beside a closed bedroom door with a gold padlock',
   privately: 'Two cats talking behind a door while another may not hear',
+  privilege:
+    'A crowned cat steps onto a red carpet past a golden velvet rope while two cats wait behind on the left',
   prize: 'A big golden cup for the winner',
+  pro: 'The suited cat performs skillfully with a guitar on stage beside a golden trophy and a tall stack of coins',
+  probability:
+    'A jar holding five blue marbles and one red marble sits beside a big blue circle and a tiny red circle comparing the odds',
   probe: 'A machine sent through space to study a planet',
   problem: 'A worried cat with something difficult to solve',
   problematic:
     'A worried cat looking at a cracked leaking teal pipe tangled with red and gold wires inside a frame',
+  procedure:
+    'The cat washes its paws at a sink beneath a three-step wall chart showing soap, water, and a clean towel',
   proceed: 'A cat walking on as the light turns green',
+  process:
+    'A kitchen counter showing baking steps from a mixing bowl to rolled dough to a finished pie',
   processor:
     'Raw golden wheat entering a teal machine on the left and coming out as a sliced bread loaf on the right',
   prod: 'A cat poking a lazy donkey with a stick to make it move',
@@ -4026,6 +4708,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A grinning cat at a busy table piled with finished books, a gift box, green ticks and a gold star',
   productivity:
     'A conveyor belt turning out neat gift boxes beneath a clock and a rising green arrow',
+  profession:
+    'Three skilled specialist cats stand proudly together as a doctor, hard-hat builder, and suited advisor below a scroll',
   professional: 'A doctor, a lawyer and a builder ready for work',
   professor: 'A cat with glasses teaching students at a university',
   profile: 'A card with a photo of a cat and a few facts about it',
@@ -4033,6 +4717,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   profitable: 'A small shop that makes more and more money',
   profound:
     'A calm ocean surface above a deep glowing underwater realm filled with radiant golden stars',
+  program:
+    'A theater schedule board listing three planned timed acts: music, a star show and cake',
   programmer: 'A cat writing code on a dark screen',
   progress: 'A cat climbing step by step toward a flag',
   progression:
@@ -4049,6 +4735,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   promise: 'Two cats giving their word with a ring',
   promote: 'A cat telling everyone about a new drink through a megaphone',
   promotion: 'A cat in a suit moving up to a higher step',
+  prompt:
+    'Right as the alarm clock rings, the grinning cat speeds eagerly toward the open door beneath a green tick',
   prone: 'A cat lying on a mat with its face down',
   pronounce: 'A cat saying a word from a book aloud and clearly',
   proof: 'A photo that shows who really took the fish',
@@ -4060,9 +4748,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   prophesy: 'An old cat that sees a flood before it comes',
   prophet: 'An old cat telling people the words of God',
   proportion: 'One of three equal parts colored red',
+  proposal:
+    'The cat presents a formal ribbon-topped park plan on a desk before two attentive cats seated across the table',
+  propose:
+    'The cat in a suit holds up a house-plan card with a glowing bulb for two seated colleagues to consider',
   proposition:
     'A cat presenting a glowing lightbulb idea across a table to a listening friend',
   prosecutor: 'A cat in a suit pointing at the one on trial in court',
+  prospect:
+    'Standing on a green hill, the grinning cat looks through a brass telescope toward a golden sunlit city ahead',
   prosperity: 'A happy cat with a big house and plenty of gold',
   prosperous: 'A cat in a top hat with a fine house and stacks of coins',
   prostrate: 'A cat lying flat with its face on the ground before a holy light',
@@ -4078,14 +4772,26 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A zoomed-in atom center highlighting bright red positive-charge spheres stamped with white plus signs',
   prototype: 'A rough first model of a car, and the red car it will become',
   proud: 'A cat standing tall beside its trophy',
+  prove:
+    'The cat with a magnifying glass points at muddy footprints leading to a muddy boot while a surprised friend looks on',
+  provide:
+    'A friendly cat behind a wooden supply stand handing a box of food and milk to a grateful traveler',
+  province:
+    'A large country map is divided into four colorful areas with one teal region lifted slightly out and starred',
+  provision:
+    'An open wooden crate is packed with water bottles, a loaf of bread, and red apples beside a travel suitcase',
   provoke: 'A cat poking a big sleeping cat with a stick',
   psalm: 'A cat singing with closed eyes from an old holy book',
   psychiatric:
     'A doctor cat taking notes beside a cat on a sofa as a dark storm cloud clears into a bright sun',
+  psychological:
+    'Sitting peacefully across from a counselor cat with a notepad, the cat has clouds, sun, and heart swirling in mind',
   psychologist: 'A cat on a sofa telling its troubles to an expert',
   psychology:
     'A thought cloud showing a mind connected by arrows to a happy mask and a sad mask',
   pub: 'A cosy house at night that sells beer and food',
+  public:
+    'Four different cats all sharing a sunny open city park plaza around a stone water fountain',
   publication: 'Books and magazines new in the shop',
   publicity: 'A cat with a loud horn next to a big sign',
   publish: 'Pages going into a press and coming out as a pile of books',
@@ -4110,6 +4816,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   purge: 'A cat sweeping everything bad out',
   purify: 'Dirty water becoming clean through a filter',
   purple: 'Red and blue mixed to make the color of grapes',
+  purpose:
+    'The cat plants a small seed in soil while picturing a tall apple tree growing from it',
   purse: 'A woman’s small pink bag',
   purser: 'An officer on a ship with a list, looking after a passenger',
   pursue: 'A cat running after a mouse',
@@ -4121,6 +4829,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   pyramid: 'Weights that get heavier and then lighter again',
   quack: 'The sound that a yellow duck makes',
   quake: 'A cat shaking with fear in front of a monster',
+  qualification:
+    'Wearing a square graduation cap, the grinning cat holds up a framed gold-sealed diploma certificate',
+  qualify:
+    'Green steps climb past a red line into a gold-framed badge where the grinning cat stands beneath a star and tick',
   qualitative:
     'One sparkling blue diamond under three stars and a tick beside a crossed-out pile of grey stones',
   quality: 'A golden ribbon with a star for the very best',
@@ -4140,6 +4852,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   questionnaire: 'A page of questions with circles to fill in',
   queue: 'Cats waiting one behind another at a ticket window',
   quick: 'A mouse that runs away before the cat can move',
+  quickly:
+    'The cat zooms past a slow snail with speed lines trailing behind it beneath a fast clock',
   quiet: 'A cat asking for silence while another sleeps',
   quietly: 'A cat on tiptoe beside a friend who is asleep',
   quit: 'A happy cat leaving its job with its things in a box',
@@ -4179,9 +4893,13 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   ransom: 'A kidnapper taking a sack of money to free a kitten',
   rap: 'A cat with a cap speaking fast words to music',
   rapid: 'A cat running very fast',
+  rapidly:
+    'A sleek red train streaks across the track leaving long horizontal speed trails while the cat watches amazed',
   rare: 'One gold butterfly among many gray ones',
   rash: 'A cat with small red spots all over its skin',
   rat: 'A grey animal like a big mouse with a long tail',
+  ratio:
+    'A divided chart shows one red apple paired with three green apples above two red apples paired with six green apples',
   ration: 'One loaf of bread cut up so that each cat gets just one small piece',
   rational:
     'A balance scale where a book and glowing bulb outweigh a heart, approved by a cat in glasses',
@@ -4193,6 +4911,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   raw: 'Red meat that nobody has cooked yet',
   ray: 'Lines of sunlight coming through a cloud',
   reach: 'A cat arriving at the end of a long road',
+  react:
+    'A red balloon pops with sharp burst lines on the left as the startled cat leaps high into the air',
   reaction: 'A cat jumping high in fright right after a balloon pops',
   reactive:
     'A tiny red drop falling into a flask and triggering a huge fizzy burst of bubbles as a cat leaps back',
@@ -4202,15 +4922,22 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   readily:
     'A grinning cat zooming over with speed lines to help a friend with a wooden box right away',
   ready: 'A cat with its cap, bag and drink, prepared for school',
+  real: 'A grinning cat happily petting a solid brown dog beside a crossed-out misty daydream in the sky',
   realism:
     'A crossed-out castle daydream beside a cat standing calmly with an umbrella in real rain under a tick',
   realistic:
     'A lifelike red apple painted on an easel so convincing that a real blue bird flies over to peck it',
+  reality:
+    'The cat sits at a plain desk beside a rainy window while its dreamy thought cloud of a fairy castle floats aside',
+  realize:
+    'A cat heading out into the rain suddenly getting a bright lightbulb moment about its umbrella by the door',
   realm: 'All the land that belongs to a king',
   realtor: 'A cat in a suit with the key of a house for sale',
   reap: 'A farmer cutting wheat with a long curved blade',
   rear: 'A car with an arrow to its back',
   rearrange: 'The same three blocks put in another order',
+  reason:
+    'A soaked wet cat standing in a puddle pointing out the window at pouring rain to explain why',
   reassure: 'A cat telling a worried friend all will be well',
   rebel: 'A cat with its fist up that will not follow the king’s rules',
   rebellion: 'Angry cats with a red flag marching against their king',
@@ -4228,8 +4955,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   recession: 'A sad shopkeeper by a closed shop, and a falling arrow',
   recipe: 'A cook with a page that tells how to make a cake',
   recipient: 'An arrow to the cat that is being given a present',
+  reckon:
+    'Looking thoughtfully at a clear jar stuffed with colorful marbles, the cat estimates a neat count in its mind',
   recline: 'A cat lying back in a comfortable chair',
+  recognition:
+    'Spotting a coral butterfly outdoors, the cat matches it to its open field guide with a green tick',
   recognize: 'A cat that remembers this friend’s face',
+  recommend:
+    'The cat beams beside a steaming soup bowl with three gold stars in its speech bubble while a friend smiles eagerly',
+  recommendation:
+    'An older grey cat hands a three-star sealed letter to a friend while pointing proudly to the suited cat',
   reconcile: 'Two cats shaking paws under a mended heart',
   reconstruct:
     'A crumbled pile of bricks leading by a curved arrow to a hard-hat cat beside a restored house',
@@ -4249,12 +4984,18 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   reduce: 'A big ball becoming smaller and smaller',
   reduction: 'A balloon that gets smaller and smaller',
   reed: 'Tall thin plants growing at the water’s edge',
+  refer:
+    'The cat speaks while a curved arrow links its speech bubble directly to an open book on a stand',
   referee: 'A cat with a yellow card who makes sure players follow the rules',
+  reference:
+    'A curved arrow links a highlighted line on a report page directly to a source book on a shelf while the cat points',
   referendum: 'Everybody votes yes or no on one question',
   refinery: 'Towers and tanks where oil is made pure',
   reflect: 'Sunlight that hits a mirror and bounces back',
   reflection: 'A cat that sees itself in the water',
   reflex: 'A leg that kicks by itself when a small hammer taps the knee',
+  reform:
+    'A crooked broken grey balance scale transforms via an arrow into a gleaming straight golden scale of fairness',
   refresh: 'A cat full of new energy after a cold drink',
   refreshment: 'A sandwich, a cold drink and a piece of cake',
   refrigerator: 'A tall white box that keeps food cold',
@@ -4263,7 +5004,11 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   refund: 'A shop giving a cat its money back',
   refundable: 'A cat bringing back a shirt and getting its coins again',
   refuse: 'A cat saying no to a piece of cake',
+  regard:
+    'The attentive cat looks up respectfully with a crown and star in mind toward a wise older cat standing on a wooden step',
   regime: 'A stern cat with a crown ruling over bowing cats',
+  region:
+    'Three distinct landscapes divided by dotted lines: snowy mountains, green pine forest and cactus desert',
   regional: 'An arrow to one red area on a map',
   register: 'A cat signing its name on a list',
   registration: 'A cat writing its name on a list at a desk',
@@ -4271,6 +5016,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A red curved arrow going backward down a flight of stairs as a sad cat steps back',
   regret: 'A sad cat thinking of the time it shouted at a friend',
   regular: 'A calendar with the same day marked every week',
+  regulate:
+    'Wearing a uniform, the cat holds up a round red stop paddle as two cars wait neatly in order',
+  regulation:
+    'Two cats wait politely at a white crosswalk before a red traffic signal and an official circular sign',
   rehabilitation:
     'Three steps showing a cat on a crutch helped by a doctor cat until it jogs happily under a sun',
   rehearsal: 'Two actors practicing with a script before the real show',
@@ -4283,12 +5032,22 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   rejection: 'A cat turning away from the flower that another offers',
   rejoice: 'Three cats jumping with great joy',
   rejuvenate: 'A tired old cat that looks young and fresh again',
+  relate:
+    'A caring cat comforting a crying friend over a dropped ice cream while remembering its own dropped cone',
+  relation:
+    'Two neighboring islands with different flags connect by an arched bridge where two cats greet each other warmly',
+  relationship:
+    'Two smiling cats holding paws warmly beneath a glowing red heart and soft rainbow arch',
+  relative:
+    'Two panels compare the cat looking tiny beside a giant mountain on the left and huge beside a tiny mouse on the right',
   relax: 'A cat resting on a beach chair with a drink',
   relaxation: 'A cat sitting quietly with closed eyes among flowers',
   release: 'A cat letting birds fly out of their cage',
   relent: 'A father who first said no and now gives in',
   reliability:
     'A smiling cat crossing a sturdy stone bridge beneath four consecutive green checkmarks',
+  reliable:
+    'Right on time beneath a ticked clock, the grinning cat holds an umbrella steadily in the rain waiting for its friend',
   relief: 'A cat that can relax again because the test went well',
   relieve: 'A cat taking a heavy rock off the hands of another',
   religion: 'A church, a mosque and a temple, with cats praying',
@@ -4300,6 +5059,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   rely: 'A cat leaning on a strong friend',
   remain: 'A cat that stays behind while its friends walk away',
   remainder: 'The last piece of cake on a big plate',
+  remark:
+    'Walking past a giant sunflower, the cat smiles and speaks a gold star comment to a friend beside it',
+  remarkable:
+    'Two cats stare wide-eyed in amazement at a giant glowing teal-and-gold flower towering with sparkles',
   remedy: 'Hot soup for a sick cat in bed',
   remember: 'A cat thinking of happy times from the past',
   remind: 'A cat giving its friend the lunch it nearly forgot',
@@ -4339,10 +5102,22 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   reply: 'A question in one bubble and the answer in another',
   report: 'A cat showing a paper with results and numbers',
   reporter: 'A cat with a microphone asking questions for the news',
+  represent:
+    'A cat in a red scarf stepping past a dotted line to shake paws with a king on behalf of its group',
+  representation:
+    "A suited cat speaks up before a judge's bench on behalf of a quiet ginger cat sitting safely behind it",
+  representative:
+    'One typical red apple glows inside a golden ring lifted above a full crate of identical red apples',
   reproduce: 'A picture of a flower and several copies of it',
   reproduction: 'Two parent cats and their three kittens',
   republic: 'Cats voting for their leaders in front of a hall',
+  reputation:
+    'The smiling chef cat stands beside its shop while two neighbors praise it in speech bubbles with stars and a heart',
   request: 'A cat asking a friend for a piece of cake',
+  require:
+    'A gatekeeper beside a closed red barrier and a ticket sign while a traveler holds up a golden ticket',
+  requirement:
+    'The cat holds up a golden ticket at a closed entrance gate displaying a required ticket sign',
   reschedule: 'A meeting that moves from one day to another on the calendar',
   rescue: 'A cat in a boat saving another from the sea',
   research: 'A scientist studying a leaf very carefully',
@@ -4365,11 +5140,23 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   resist: 'A cat that says no to a cake',
   resistance: 'A cat that pulls back hard against two others',
   resistant: 'A cat that stays dry because the rain cannot come through',
+  resolution:
+    'Three cats around a council table raise their paws in agreement beneath a gold-bordered ticked official paper',
   resolve: 'A tangled string that becomes straight, and a cat glad about it',
   resort: 'A hotel with a pool and palm trees for holidays',
+  resource:
+    'The cat checks a well-stocked supply shed filled with water bottles, a grain sack, and stacked firewood logs',
   respect: 'A cat bowing to an old cat with a medal',
   respiration: 'A cat taking air in and letting it out again',
   respiratory: 'The two lungs with air going in',
+  respond:
+    'The cat sits at a desk writing a reply letter beside an incoming envelope with a question mark',
+  response:
+    'A ginger cat asking a question bubble while a grinning navy cat answers back with a red apple bubble',
+  responsibility:
+    'The dependable cat waters a potted plant beside a goldfish bowl and house key while a suitcase sits ready by the door',
+  responsible:
+    'The cat calmly uses a broom to sweep up spilled soil beside a tipped clay flowerpot',
   rest: 'A cat lying under a tree with its eyes closed',
   restaurant: 'A waiter bringing food to a cat at a table',
   restitution: 'A cat giving back the money that it took',
@@ -4384,6 +5171,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A doctor pressing on the chest of a cat that does not wake up',
   retail: 'A shop where people can buy clothes',
   retailer: 'A cat waving at the door of its shop',
+  retain:
+    'As strong wind blows autumn leaves away, the cat grips its bright red umbrella tightly keeping it safe',
   retina: 'An arrow to the red back wall inside an eye',
   retire: 'An old cat resting in the garden after a life of work',
   retirement: 'An old cat that stopped working and now goes fishing',
@@ -4395,10 +5184,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   revelation: 'Red curtains open and show a bright star to a surprised cat',
   revenge:
     'A cat remembers being splashed, and tips a bucket on the one who did it',
+  revenue:
+    'A customer hands money across a busy shop counter where stacks of gold coins pile up beside the smiling cashier cat',
   revere: 'Two young cats full of respect for a wise old one',
   reverence: 'A cat with closed eyes in front of a holy light',
   reverse: 'A car going backward',
+  review:
+    'The cat wearing glasses holds a magnifying glass to inspect a framed painting while checking a clipboard',
   reviewer: 'A cat with glasses marking a paper with a red pen',
+  revise:
+    'Holding a red pencil, the cat crosses out a messy squiggly line and writes a clean green line with a tick below',
   revive: 'A dry plant that is green and in flower again after some water',
   revolt: 'Angry people with torches marching on the king’s castle',
   revolution: 'Angry people with flags on their way to the king’s castle',
@@ -4478,6 +5273,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   rude: 'A cat sticking out its tongue at another',
   rug: 'A cat sleeping on a small red carpet',
   ruin: 'A ball falling on a cake and spoiling it',
+  rule: 'A framed wall poster showing a ticked trash bin beside a crossed-out messy spill',
   ruler: 'A king in his chair with the map of his land',
   rumor: 'A story passed from one ear to the next',
   run: 'A cat moving very fast on its feet',
@@ -4526,6 +5322,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   sauce: 'Red, thick liquid poured over noodles',
   sauna: 'Two cats sweating in a hot wooden room full of steam',
   save: 'A cat pulling another out of the water with a rope',
+  say: 'A cat opening its mouth to tell a friend a message about a sunny house in a speech bubble',
   scale: 'A cat standing on a machine that shows how heavy it is',
   scalp: 'An arrow to the skin on top of a cat’s head',
   scan: 'A cat looking quickly over many faces to find one',
@@ -4544,6 +5341,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   scent: 'A dog following a smell along a trail of paw prints',
   scepter: 'An arrow to the gold stick that a king holds',
   schedule: 'A plan that shows what happens at each hour',
+  scheme:
+    'A sly grey cat in a tall hat plans a secret dotted route to a cookie jar on a dark blueprint board',
   scholar: 'A cat reading among tall piles of books',
   scholarship: 'A student cat that gets a sack of money for college',
   school: 'A building where young cats learn',
@@ -4581,10 +5380,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   seasonal: 'A tree in spring, summer, autumn and winter',
   seat: 'A red place for sitting on a train or plane',
   second: 'An arrow to the cat that came after the winner',
+  secondary:
+    'Beside a huge crowned golden main block on the left, a red ring and arrow highlight a smaller grey block on the right',
   secret: 'A cat telling something very quietly to only one friend',
   secretary: 'A cat in an office answering calls and writing letters',
   secrete: 'A leaf with drops of liquid coming out of it',
   section: 'An arrow to one of the parts of an orange',
+  sector:
+    'A round wheel is divided into three work slices for farming, building, and health, with the green slice pulled out',
   secure: 'A strong metal safe that nobody can open',
   security: 'A guard, a camera and a lock keeping a door safe',
   sedan: 'A dark blue car with four doors',
@@ -4595,11 +5398,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   seek: 'A cat with a magnifying glass looking for a hidden friend',
   seeker: 'A cat with a magnifying glass looking for the one behind the rock',
   seer: 'An old cat that sees the future in a glass ball',
+  segment:
+    'One juicy wedge lifts cleanly out of a round sliced orange wheel while the grinning cat points',
   seize: 'An angry cat snatching a fish from a white cat',
   select: 'A pointer picking one red dot out of twelve',
   selection: 'Many different shoes to choose from',
   selective:
     'Three dull apples beside one shiny red apple lifted up with a star and green checkmark',
+  self: 'The cat stands before a tall oval mirror seeing its own smiling reflection with a warm heart',
   sell: 'A cat that gives a fish and is paid for it',
   seller: 'A cat at a market giving out fruit for a coin',
   semantic:
@@ -4613,6 +5419,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   senior: 'An old cat with three stars beside a young one with only one',
   sensation:
     'A cat touching a soft blue feather with one paw and a spiky green cactus with the other',
+  sense:
+    'A cat closing its eyes in a sunny garden to smell a red rose and listen to a singing bird',
   sensible:
     'A smiling cat choosing a red umbrella under rainclouds while crossing out dark sunglasses',
   sensitive: 'A cat that cries when a cactus touches its paw',
@@ -4631,11 +5439,17 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   sergeant: 'A soldier shouting orders at his men',
   serial: 'A story on television that goes on in the next part',
   series: 'Five books that follow one after another',
+  serious:
+    'The cat wearing glasses sits upright with focused brows studying a chessboard intently',
+  seriously:
+    'Two focused cats talk earnestly across a desk beneath an exclamation bubble while a party balloon sits crossed out',
   serpent: 'A large green snake near a tree',
   servant: 'A cat bringing tea to a queen in her house',
   serve: 'A waiter carrying a drink and a cake to a table',
   server: 'A cat bringing a cake to a guest at a table',
   service: 'A cat repairing a car that is lifted up',
+  session:
+    'Two cats study open books together at a desk beneath a wall clock with a shaded green time slice',
   set: 'All the pieces of a chess game on their board',
   settle: 'A cat with bags and boxes beginning its life in a new house',
   settlement: 'Two cats shaking paws over a signed paper after a fight',
@@ -4646,6 +5460,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   severe: 'A very bad storm near a house',
   sew: 'A cat joining cloth with a needle and red thread',
   sewer: 'Dirty water running through a big pipe under the street',
+  sex: 'A colorful crested rooster and a warm brown hen sitting beside a nest of eggs rest peacefully in a green field',
   sexuality:
     'Standard coral female and teal male biological symbols side by side beneath a red heart',
   shackle: 'A cat with metal rings and chains on its wrists',
@@ -4721,6 +5536,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   sign: 'A post with arrows that shows two directions',
   signal: 'A green light that tells a cat it can cross the road',
   signature: 'A name written by hand at the bottom of a page',
+  significance:
+    'One tiny golden pebble drops into calm blue water, creating huge expanding golden ripples across the whole lake',
   silence: 'A cat with a paw on its lips, and no noise at all',
   silent: 'Two cats who make no sound at night',
   silently: 'A cat walking on its toes past one who sleeps',
@@ -4730,6 +5547,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   similar: 'Two houses that are almost the same, but not quite',
   similarity:
     'Two nearly identical cats standing side by side with wavy equals lines between them',
+  simple:
+    'The cat points at a straight arrow leading to a house below a crossed-out tangled zig-zag path',
   simplify: 'A tangled red line that becomes straight and easy',
   simulate:
     'A grinning cat inside a cardboard cockpit holding a steering wheel in front of a cloud screen',
@@ -4746,6 +5565,9 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   sir: 'A cat bowing politely to an old gentleman in a top hat',
   sister: 'Two girl kittens from the same family',
   sit: 'A cat resting on a chair',
+  site: 'A fenced grassy plot with corner stakes and a dotted blueprint outline of the house to be built there',
+  situation:
+    'A worried cat sitting in a small rowboat on a rainy pond beside a broken oar looking around',
   six: 'Two rows with three fish in each',
   sixteen: 'A row of ten balls and six gold ones',
   sixty: 'Six rows of ten balls',
@@ -4777,6 +5599,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   sleeve: 'An arrow to the part of a shirt that covers the arm',
   slice: 'A thin flat piece cut from a loaf of bread',
   slide: 'A cat going down a yellow playground chute',
+  slight:
+    'A magnifying lens highlights just a tiny razor-thin sliver of blue water at the very bottom of a tall glass',
   slim: 'A thin and healthy cat',
   sling: 'A cat with its hurt arm held up by a white cloth',
   slip: 'A cat losing its balance on a banana skin',
@@ -4813,10 +5637,14 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   soap: 'A pink bar with bubbles for washing',
   soar: 'An eagle flying very high above the clouds',
   soccer: 'Two teams kicking a ball on a green field',
+  social:
+    'Four cheerful cats enjoying a sunny park picnic with guitar music and cake on a red blanket',
   socialize:
     'Three varied cats mingling happily with mugs beneath festive colorful bunting flags',
   socially:
     'Four cheerful cats gathered warmly together exchanging heart and star speech bubbles',
+  society:
+    'A lively town of homes and a clinic where a doctor cat, suited cat and neighbors live together',
   sock: 'A striped soft thing to wear inside a shoe',
   sodium:
     'A soft silvery-white metal cube sliced neatly beside a sparkling glass salt shaker',
@@ -4833,10 +5661,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   soluble: 'White cubes that disappear completely in water',
   solute:
     'A spoon pouring golden crystals into a blue water beaker where they dissolve into swirling dots',
+  solution:
+    'The cat places the final golden piece into the last gap of a nearly finished jigsaw puzzle',
   solve: 'A cat putting the last piece into a puzzle',
   solvent: 'A cat with a bottle that takes a purple stain off a cloth',
+  someone:
+    'A shadowy cat silhouette with a question mark standing in a doorway as another cat looks on',
   sometime:
     'A forward timeline arrow with a floating clock and red question mark marking an unknown future time',
+  sometimes:
+    'A five-day calendar strip where only two scattered days have a bright sun while the other three are plain',
   son: 'A little boy cat between his parents',
   song: 'A page of music and a cat singing it',
   sophisticate:
@@ -4845,6 +5679,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   sorrow: 'A crying cat by a window in the rain',
   sorry: 'A cat giving flowers after it broke something',
   sort: 'Three boxes, one for each kind of shape',
+  soul: 'Sitting peacefully with closed eyes under stars, the cat radiates a glowing heart and star aura above',
   sound: 'A ringing bell that a cat hears',
   soup: 'A hot bowl of liquid food with vegetables',
   source: 'A river starting high on a mountain',
@@ -4865,6 +5700,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   speak: 'A cat with its mouth open and sound coming out',
   speaker: 'A cat talking to a group from behind a stand',
   spear: 'A hunter throwing a long pole with a sharp point',
+  special:
+    'Three plain brown cupcakes beside one tall sparkling pink-frosted cupcake topped with a red cherry',
   specialist: 'A doctor that only looks after hearts',
   specialize: 'A cat that leaves everything else and does only knitting',
   specialty:
@@ -4872,6 +5709,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   species: 'Six different kinds of butterfly',
   specification:
     'A blue architectural house plan with red measurement arrows and three material swatches',
+  specify:
+    'A crisp red ring and arrow pick out the exact cake from a shelf holding an apple, a mug, a cake, and a book',
   specimen:
     'A butterfly preserved inside a glass dome beside a corked lab tube with a red sample',
   spectacle: 'Cats watching wonderful fireworks',
@@ -4928,6 +5767,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   squeak: 'A mouse making its small high sound',
   squeeze: 'A cat pressing a lemon to get the juice out',
   stab: 'A cat pushing a knife into a loaf of bread',
+  stability:
+    'A wide sturdy stone pyramid stands level beneath a green tick in blowing wind beside a tiny tilting coral stick',
   stabilize:
     'A wild jagged red zigzag line straightening out into a calm level teal line beneath a green tick',
   stable: 'A horse in its house',
@@ -4956,6 +5797,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   starry: 'A night sky full of tiny lights',
   start: 'A cat ready to run from the line when a race begins',
   starve: 'A very thin cat dreaming of food beside an empty bowl',
+  state:
+    'A colorful country map divided into regions, with one golden region highlighted by its own capitol hall',
+  statement:
+    'The cat in a suit stands behind a wooden podium with a microphone speaking formally to two listening cats',
   static: 'A cat pushing a huge rock that does not move at all',
   station: 'Cats with a suitcase waiting where the train stops',
   stationery: 'Paper, pens, envelopes and a notebook',
@@ -4966,6 +5811,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A cat in glasses inspecting a bell curve with a shaded middle band and dashed center line',
   statistics: 'Bars, a circle in parts and dots that show numbers',
   statue: 'A stone cat standing in a park',
+  status:
+    'Three cats stand on stepped tiers showing rank, with a crowned cat highest, a suited cat middle, and a casual cat lower',
   stay: 'A cat sleeping a night in a hotel',
   steady: 'A ball on heavy stones that will not move',
   steak: 'A thick piece of cooked beef on a plate',
@@ -4988,6 +5835,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A cat that cannot move easily beside straight rods that will not bend',
   still: 'A cat fishing on a calm lake',
   stillness: 'A calm lake under the moon and a cat that does not move',
+  stimulate:
+    'After smelling a steaming red mug of coffee, the cat bounces up wide-eyed and energized with golden sparks',
   stimulus: 'A cat that touches a flame and pulls back at once',
   sting: 'A bee hurting a cat’s paw',
   stir: 'A cat moving a spoon round and round in a bowl',
@@ -5041,6 +5890,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   stroll: 'Two cats walking slowly in an autumn park',
   strong: 'A cat lifting very heavy weights',
   stronghold: 'A castle on a rock that attackers cannot get into',
+  structural:
+    'A red steel bridge clearly exposes its triangular truss beams and towers supporting the roadway over blue water',
+  structure:
+    'A hard-hat cat inspecting a half-built house showing its neat wooden beams, roof truss and brick base',
   struggle: 'A cat trying hard to pull a cart out of the mud in the rain',
   stubborn: 'A cat that will not move while two others pull on a rope',
   student: 'A cat raising its paw in class',
@@ -5050,8 +5903,12 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   stumble: 'A cat tripping over a stone',
   stun: 'A cat so surprised that it cannot move',
   stupid: 'A cat with a pot on its head going the wrong way',
+  style:
+    'The cat admires three very different hats displayed on wooden stands: a tall hat, a cap, and a sunhat',
   sub: 'A bright yellow submarine diving cleanly under the blue ocean waves beside a downward red arrow',
   subdue: 'A cat that has brought a wild horse under control',
+  subject:
+    'Two cats chatting with matching fish speech bubbles all focused on one spotlighted fish between them',
   subjective:
     'Two cats looking at the same painting, one thinking of a pink heart and the other a grey cloud',
   submission: 'A cat giving its paper to the office',
@@ -5060,6 +5917,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   subscription: 'A payment every month, and a new magazine every month',
   subset: 'A few red dots in a yellow circle inside a bigger circle',
   substance: 'Three jars with a red, a yellow and a green material',
+  substantial:
+    'One tiny coin on the left contrasts with a towering mountain of stacked gold coins on the right',
   substitute: 'A new player taking the place of one that is hurt',
   substitution:
     'Two cats trading places at a golden podium with curved swap arrows between them',
@@ -5072,6 +5931,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   suburban: 'Houses with gardens outside the big city',
   subway: 'A tunnel under the road for people on foot',
   succeed: 'A cat with its arms up on the top of a mountain',
+  success:
+    'A beaming cat standing atop a golden podium lifting a shining trophy amidst celebratory stars',
+  successful:
+    'The chef cat smiles proudly beside a tall three-tier celebration cake while a cheering friend applauds',
   successor: 'An old king giving his crown to the next one',
   suck: 'A cat drinking through a straw',
   sudden: 'Something jumps out of a box when nobody expects it',
@@ -5081,6 +5944,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   sufficiently:
     'A glass tank filled past the dashed green target line with a bright checkmark beside it',
   sugar: 'A bowl of sweet white grains for coffee',
+  suggest:
+    'Two cats indoors on a rainy day as one smiles and proposes a hot mug of cocoa in a speech bubble',
+  suggestion:
+    'The helpful cat offers a speech bubble with a glowing bulb and new umbrella to a ginger cat holding a broken one',
   suicide:
     'A grieving cat sitting gently beside a warm glowing memorial candle and flowers beneath a starry night sky',
   suit: 'A hat and a jumper that look just right on a cat',
@@ -5088,6 +5955,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   suite: 'A bedroom and a living room together in a hotel',
   sulfur: 'A yellow rock with a very bad smell',
   sum: 'Two red balls and three green ones added together make five',
+  summarize:
+    'A tall stack of five thick books funnels via a red arrow into one concise three-line summary card',
   summary: 'Many long pages made into one short page',
   summer: 'A cat eating ice cream in the hottest season',
   summit: 'Leaders of four countries meeting around a table',
@@ -5139,6 +6008,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   suspicion: 'A cat that thinks its friend with the crumbs ate the cake',
   suspicious:
     'A detective cat, an empty birdcage and a cat with feathers on it',
+  sustain:
+    'Under night stars the cat adds fresh wooden logs to a warm glowing campfire so the bright flame keeps burning',
   sustainable:
     'A green circular renewal ring connecting a tree, a smiling sun and a clean water drop harmoniously',
   suture: 'A curved needle and thread sewing a cut',
@@ -5220,9 +6091,13 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   tear: 'An angry cat ripping a paper in two',
   tease: 'A cat playfully holding a fish just out of its reach of its friend',
   tech: 'A cat in glasses beside a glowing smartphone, a gold microchip and a friendly robot',
+  technical:
+    'The cat wearing glasses examines a green circuit board lined with golden traces, a dark chip, and a gear',
   technically:
     'A cat in glasses inspecting precise red caliper measurement ticks on a golden gear beneath a tick',
   technician: 'A cat with tools repairing computer machines',
+  technique:
+    "The smiling cat carefully shapes a graceful spinning clay vase on a potter's wheel",
   technology: 'A robot, a computer and a phone',
   teddy: 'A soft brown toy bear',
   teen: 'A cat of about fifteen with headphones and a phone',
@@ -5244,6 +6119,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   temptation: 'A sweating cat reaching for a shining cake',
   ten: 'As many fish as you have fingers on both hands',
   tenant: 'A cat with a key moving into a flat it pays rent for',
+  tend: 'Three daily window cards each show the cat curling up to nap in the exact same sunny spot',
   tendency: 'A cat pushing yet another cup off a table',
   tender: 'A mother cat touching her kitten softly with love',
   tendon: 'An arrow to the white cord between muscle and heel',
@@ -5251,6 +6127,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   tense: 'Two cats pulling a rope as hard as they can',
   tension: 'A nervous cat with a test and a clock beside it',
   tent: 'A cat camping in a cloth shelter in the woods',
+  term: 'Three monthly calendars bracketed together above an open school book to show a fixed learning period',
   terminal: 'A train at the place where the rails stop',
   terminate: 'A big red sign that says no further',
   terminology:
@@ -5276,6 +6153,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   theft: 'A cat in a mask running off with a bag of money',
   theme: 'Four pages that are all about love',
   theorem: 'A teacher showing on a board why a rule about triangles is true',
+  theoretical:
+    'A dark blackboard displays dotted chalk planetary orbits and geometry triangles beside the thoughtful cat in glasses',
   theorist:
     'A cat in glasses with a glowing lightbulb standing before a chalkboard of orbits and diagrams',
   theory: 'A scientist explaining an idea about the stars',
@@ -5315,6 +6194,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   throne: 'The golden chair of a king',
   throng: 'So many cats together that there is no space left',
   through: 'A car going into a tunnel and out of the other end',
+  throughout:
+    'Autumn leaves scatter evenly from edge to edge and top to bottom across the whole scene around the smiling cat',
   throw: 'A cat sending a ball through the air',
   thumb: 'The short, thick finger, pointing up',
   thunder: 'A very loud noise from the clouds after lightning',
@@ -5360,6 +6241,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   tomb: 'A stone house for the dead',
   tomorrow: 'An arrow to the day after today',
   ton: 'A colossal dark-iron weight block crushing a heavy metal scale under a downward red arrow',
+  tone: 'Two speech bubbles contrast gentle smooth blue waves and a heart with sharp jagged red spikes',
   toner: 'A printer and the dark cartridge that goes into it',
   tongue: 'The soft pink part inside the mouth, stuck out',
   tonight: 'A calendar with a moon on it, under a starry sky',
@@ -5446,6 +6328,10 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   treadmill: 'A machine for running without going anywhere',
   treasure: 'A chest full of gold coins and jewels',
   treasury: 'A stone room full of the coins of a king',
+  treat:
+    'The cat shares an umbrella and offers a warm mug to a ginger cat standing in the rain',
+  treatment:
+    'Two framed panels contrast a cat offering a flower to a smiling friend with a grey cat turning coldly away',
   treaty: 'Two leaders shaking hands over a signed paper',
   tree: 'A tall plant with a thick trunk and red apples',
   tremble: 'A frightened cat shaking all over',
@@ -5479,6 +6365,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   trust:
     'A cat falling back with closed eyes, sure that its friend will catch it',
   trustworthy: 'A cat that keeps another’s box safe',
+  truth:
+    'The cat shines a flashlight at a big spooky shadow on the wall, revealing it comes from a tiny friendly mouse',
   try: 'A cat reaching with all its might for the cookies',
   tube: 'A long, hollow, round object',
   tuck: 'A parent folding the blanket in around a sleeping cat',
@@ -5511,20 +6399,30 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   ultimate:
     'A dotted path climbing all the way to the very last highest snowy peak topped by a flag and star',
   umbrella: 'A cat staying dry in the rain',
+  unable:
+    'The sweating cat strains hard against a huge immovable grey boulder beneath a bold red cross',
   unattended: 'A suitcase left alone while its owner walks away',
   uncertain: 'A cat that is not sure and does not know what to say',
+  uncertainty:
+    'Standing at a misty fork, the puzzled cat faces three paths vanishing into fog banks marked with question marks',
   uncle: 'A father cat with his brother, who holds a kitten’s paw',
   unclean: 'A cat covered in mud with flies around it',
+  unclear:
+    'The cat squints through thick swirling grey fog at a blurry signpost with a question mark',
   uncomfortable: 'A cat sitting on a chair full of sharp points',
   uncover: 'A cat lifting the lid off a dish and finding a fish',
   under: 'A cat with a table on top of it',
   underfoot: 'Two feet standing on fallen yellow leaves',
+  undergo:
+    'Walking steadily through dark pouring rain, the cat moves forward along an arrow toward a bright sunny clearing',
   undergraduate: 'A cat with books at college dreaming of a square black hat',
   underground: 'A train running below the street',
   underline: 'A red pen marking the words above it as important',
   undermine: 'A cat digging a tunnel under a king’s castle',
   underneath: 'An arrow to a mouse below a bed',
   understand: 'A cat with a light bulb coming on above a page',
+  undertake:
+    'Wearing a backpack, the grinning cat takes its first bold step up a dotted trail toward a mountain flag',
   underweight: 'A cat that is much too thin',
   unemployed: 'A sad cat in a suit looking for a job in the newspaper',
   unemployment: 'Sad cats in line outside a closed office',
@@ -5540,6 +6438,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A ginger cat speaking tangled red scribbles while a puzzled cat has a red cross over its lightbulb',
   union: 'Workers in yellow hats holding hands under one flag',
   unique: 'One red butterfly among seven grey mice',
+  unit: 'The cat lifts one single golden block cleanly out of a neat wall of identical bricks',
   unite: 'Two pieces coming together to make one',
   unity:
     'Four cats of different colors holding paws side by side beneath one giant red heart',
@@ -5563,6 +6462,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   unwell: 'A cat in bed with a thermometer',
   up: 'A balloon rising from the ground',
   upcoming: 'A cat looking at a cake on the calendar only a few days away',
+  update:
+    'The cat pins a fresh bright card with a star over an old faded sheet on a bulletin board beneath a curved arrow',
   upgrade: 'An old phone changed for a much better one',
   uphold: 'A strong cat holding the scales of the law up high',
   uplift:
@@ -5585,8 +6486,12 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   usage:
     'A red mug in the middle branching into two uses: holding steaming tea and holding pencils',
   use: 'A cat with a tool in its paws turning a screw',
+  useful:
+    'The smiling cat uses a handy wrench to tighten a wooden chair leg cleanly with a green approval tick',
   useless: 'An umbrella with holes and a cup that lets the water out',
   user: 'A cat working with a computer',
+  usual:
+    'Four identical steaming teal mugs stand in a row beneath a morning clock as the cat reaches calmly for one',
   utensil: 'A fork, a spoon, a knife and a turner for the kitchen',
   utility:
     'A house connected to three public supply pipes carrying water, electricity and gas',
@@ -5617,11 +6522,16 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   vanish: 'A cat that disappears little by little',
   variability:
     'Five dots scattered at widely varying heights above and below a dashed center line',
+  variable:
+    'The cat moves a red slider knob on a weather panel that switches smoothly between sun, cloud, and rain',
   variance:
     'A narrow tall curve beside a wide spread-out curve with wide red arrows underneath',
   variant:
     'Three identical blue flowers in a row beside one bright red flower highlighted by an arrow',
+  variation:
+    'Four matching teacups of the same shape sit side by side, each painted with a slightly different color and pattern',
   variety: 'Twelve small things that are all different',
+  vary: 'A chart shows a wavy line going high up and low down above three flowers of matching changing heights',
   vascular: 'Red and blue tubes that carry blood from the heart',
   vase: 'A blue pot holding cut flowers',
   vast: 'A tiny cat walking across an endless desert',
@@ -5645,6 +6555,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A speaking cat with sound waves and a green tick beside a written page crossed out in red',
   verdict: 'A judge with a hammer giving the decision',
   verify: 'A cat with a glass making sure that a paper is true',
+  version:
+    'Three editions of a car sit side by side evolving from an old boxy car to a red car to a sleek teal car',
   vertebra:
     'One small bone of the back marked in red, and the same bone close up',
   vertebrae: 'An arrow to the small bones down the middle of the back',
@@ -5655,6 +6567,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   veteran: 'An old soldier with many medals',
   viable:
     'A healthy flowering plant growing strongly beside a large green circle stamped with a white tick',
+  vice: 'Beneath a night moon and a bold red prohibition circle, a sly grey cat tiptoes off clutching a sack',
   vicinity: 'A red ring around a house and everything close to it',
   victim: 'A hurt, crying cat whose bag was stolen',
   victorious: 'A winner lifting a trophy as others cheer',
@@ -5678,11 +6591,15 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A haloed smiling cat kindly giving a flower to a smaller cat beneath a floating pink heart',
   virus: 'A nasty germ that makes a cat ill',
   visa: 'A stamp in a passport that lets you enter a country',
+  visible:
+    'A striped lighthouse sweeps a bright golden searchlight across dark water clearly revealing a white sailboat',
   vision: 'One big open eye',
   visit: 'A cat with a present going to see a friend at home',
   visitor: 'A cat knocking on a door with a cake',
   visual: 'A big eye looking at a picture',
   visualize: 'A cat with closed eyes seeing a beach in its mind',
+  vital:
+    'In a sunny desert, a sparkling blue oasis pool glows beneath a bright red heart and stars as essential for life',
   vitamin: 'An orange, a pill and a jar of tablets for good health',
   vitamins: 'Fruit, green leaves and small pills that keep you healthy',
   vivid: 'Very bright red, orange, yellow, green, blue and purple',
@@ -5695,6 +6612,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
     'A cat with a glowing lightbulb freely choosing the golden star path at a fork in the road',
   volleyball: 'A cat hitting a ball over a high net on the beach',
   volume: 'Bars that show how loud a sound is',
+  voluntary:
+    'Raising a paw eagerly beneath a bright heart, the grinning cat steps willingly forward to help with a donation box',
   volunteer: 'A cat putting up its paw to help for free',
   vomit: 'A sick cat throwing up into a bucket',
   vote: 'A cat putting its choice in a box on election day',
@@ -5855,6 +6774,8 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   worsen: 'Three pictures where the weather and the mood go from fine to awful',
   worship: 'Cats bowing down in prayer to the sun',
   worshiper: 'A cat praying with candles in front of a temple',
+  worth:
+    'A balance scale holds a red gem on one pan matching a stack of gold coins on the other while the cat watches',
   worthless: 'Money that nobody can use any more, going in the bin',
   wound: 'A cat with a bleeding cut on its arm',
   wrap: 'A cat putting pretty paper around a box',
@@ -5868,6 +6789,7 @@ const DESCRIPTIONS: Partial<Record<string, string>> = {
   wrong: 'An arrow to the answer with a red cross',
   yard: 'Grass and a fence around a house',
   yarn: 'Balls of thread for knitting',
+  yeah: 'The casual cat in a red cap cheers happily with both paws raised beside a speech bubble with a green tick',
   year: 'Winter, spring, summer and autumn, one after the other',
   yearly: 'A birthday cake with one more candle each time',
   yeast: 'Rising bread dough, and tiny round cells under a lens',
