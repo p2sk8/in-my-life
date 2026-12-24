@@ -1,0 +1,718 @@
+import {
+  NAVY,
+  PAPER,
+  CORAL,
+  RED,
+  TEAL,
+  GOLD,
+  SAGE,
+  MAUVE,
+  SKY,
+  WOOD,
+  BARK,
+  STONE,
+  SLATE,
+  DARK,
+  TEAR,
+  path,
+  line,
+  circle,
+  oval,
+  rect,
+  each,
+  cat,
+  WHITE,
+  GINGER,
+  BROWN,
+  GREY,
+  coin,
+  heart,
+  star,
+  clock,
+  tri,
+  at,
+  tick,
+  cross,
+  arrow,
+  bubble,
+  thought,
+  box,
+  house,
+  tree,
+  sun,
+  moon,
+  crown,
+  glasses,
+  DOCTOR,
+  stage,
+  dash,
+  book,
+  lens,
+  bolt,
+  flower,
+  leaf,
+  butterfly,
+  flag,
+  jar,
+  mug,
+  cake,
+  bird,
+  cloud,
+  rain,
+  hammer,
+  bottle,
+} from './art.mjs'
+import { dotted, ring, curve, sofa, umbrellaUp } from './extra.mjs'
+
+const HAPPY = { eyes: 'happy', mouth: 'smile' }
+const GRIN = { eyes: 'happy', mouth: 'grin' }
+const SAD = { brows: 'sad', mouth: 'sad' }
+
+export const WORDS_ZBW = {
+  fetal: stage(
+    'rose',
+    0,
+    // Soft glowing warm oval womb silhouette holding a tiny curled sleeping kitten under a heart.
+    oval(208, 92, 62, 54, '#f7d6ce'),
+    oval(208, 92, 46, 40, '#fae9e4'),
+    cat(208, 120, 0.44, { eyes: 'closed', mouth: 'smile', shadow: false }),
+    heart(208, 26, 1.1, CORAL),
+    cat(76, 172, 0.92, { ...WHITE, ...HAPPY, look: 3, right: [136, 110] }),
+  ),
+  comprehension: stage(
+    'mint',
+    0,
+    // Cat reading an open book as a tangled grey question transforms into a glowing gold lightbulb + tick!
+    cat(78, 172, 0.9, { ...HAPPY, look: 2, right: [118, 134] }),
+    book(106, 148, 0.72, TEAL),
+    thought(214, 62, 162, 86, 126, 100),
+    // Tangled question on left -> arrow -> bright lightbulb + green tick on right
+    curve('M150 62Q160 44 170 62T152 72', SLATE, 3),
+    arrow(176, 62, 204, 62, RED, 4),
+    circle(232, 54, 16, '#f6d658'),
+    rect(226, 68, 12, 8, SLATE, 2),
+    tick(268, 62, 0.95, SAGE),
+  ),
+  implicit: stage(
+    'lilac',
+    0,
+    // Ginger cat says a polite flower bubble above, while a hidden dotted thought reveals a gold coin underneath.
+    cat(78, 172, 0.88, { ...GINGER, eyes: 'sly', mouth: 'smirk', look: 3 }),
+    bubble(148, 40, 82, 42, 108, 76, PAPER),
+    flower(148, 52, 16, CORAL, 0.8),
+    // Hidden unspoken meaning in a subtle dashed box clear of the navy cat
+    rect(126, 98, 78, 42, '#e2d9ec', 16),
+    dotted('M126 98H204V140H126Z', MAUVE, 3),
+    coin(165, 119, 13),
+    cat(266, 172, 0.84, { eyes: 'sly', mouth: 'flat', look: -3 }),
+  ),
+  span: stage(
+    'blue',
+    0,
+    // Two clock milestones at left and right with a bold sweeping red bracket spanning the whole duration between.
+    line('M36 108H284', SLATE, 4),
+    clock(54, 66, 22),
+    line('M54 90V116', NAVY, 4),
+    clock(266, 66, 22),
+    line('M266 90V116', NAVY, 4),
+    // Big spanning arch with arrows at both ends
+    curve('M64 102Q160 32 256 102', RED, 5.5),
+    tri(58, 92, 62, 108, 74, 100, RED),
+    tri(262, 92, 258, 108, 246, 100, RED),
+    cat(160, 174, 0.72, { ...HAPPY, look: 2 }),
+  ),
+  formulation: stage(
+    'sand',
+    0,
+    // Cat at a desk sketching a 3-step blueprint scroll with pencil and gears coming together into a plan.
+    rect(116, 22, 184, 122, PAPER, 8),
+    rect(134, 40, 44, 34, '#e6eef5', 4),
+    circle(156, 57, 9, TEAL),
+    arrow(182, 57, 196, 57, RED, 3.5),
+    rect(200, 40, 44, 34, '#e6eef5', 4),
+    star(222, 57, 0.75, GOLD),
+    // Blueprint lines below
+    rect(134, 90, 140, 8, NAVY, 3),
+    rect(134, 108, 104, 8, TEAL, 3),
+    // Big pencil drawing the plan
+    at(
+      272,
+      106,
+      rect(-4, -22, 8, 34, GOLD, 2) + tri(-4, 12, 4, 12, 0, 22, DARK),
+      1,
+      28,
+    ),
+    cat(62, 172, 0.9, {
+      ...HAPPY,
+      hat: glasses(DARK),
+      look: 3,
+      right: [114, 114],
+    }),
+  ),
+  dialect: stage(
+    'sky',
+    0,
+    // One island split by a ridge into north/south regions; two cats say the SAME cup of tea with different bars!
+    path('M24 146Q80 86 160 112Q240 86 296 146Z', SAGE),
+    dotted('M160 76V152', PAPER, 3.5),
+    // Left region cat
+    cat(82, 172, 0.78, { ...HAPPY, look: 2 }),
+    bubble(82, 44, 94, 42, 82, 82, PAPER),
+    mug(54, 54, 0.7, RED),
+    rect(72, 38, 42, 6, TEAL, 3),
+    rect(72, 48, 28, 6, TEAL, 3),
+    // Right region cat saying same cup with different colored speech pattern
+    cat(238, 172, 0.78, { ...GINGER, ...HAPPY, look: -2 }),
+    bubble(238, 44, 94, 42, 238, 82, PAPER),
+    mug(210, 54, 0.7, RED),
+    rect(228, 38, 24, 6, MAUVE, 3),
+    rect(228, 48, 46, 6, CORAL, 3),
+  ),
+  derivative: stage(
+    'gold',
+    0,
+    // One big red apple on left -> branching arrows -> juice glass, pie slice, and jam jar on right!
+    circle(58, 86, 26, RED),
+    line('M58 60L62 48', BARK, 4),
+    leaf(64, 52, 0.7, 35, SAGE),
+    arrow(96, 76, 140, 44, NAVY, 4),
+    arrow(96, 86, 140, 86, NAVY, 4),
+    arrow(96, 96, 140, 128, NAVY, 4),
+    // Derived products on right
+    bottle(174, 64, 0.72, CORAL),
+    cake(174, 102, 0.65),
+    jar(174, 146, 28, 30),
+    rect(162, 126, 24, 18, RED, 3),
+    cat(262, 172, 0.9, { ...HAPPY, look: -3, left: [216, 114] }),
+  ),
+  appendix: stage(
+    'sand',
+    0,
+    // Thick book with neat main pages on left and a bright highlighted gold extra section tabbed at the very end!
+    rect(114, 28, 134, 122, NAVY, 6),
+    rect(122, 36, 118, 106, PAPER, 3),
+    rect(134, 52, 86, 8, STONE, 3),
+    rect(134, 70, 94, 8, STONE, 3),
+    rect(134, 88, 72, 8, STONE, 3),
+    // Highlighted gold extra appendix pages sticking out the very back end
+    rect(248, 36, 36, 106, GOLD, 4),
+    rect(254, 54, 22, 6, PAPER, 2),
+    rect(254, 70, 22, 6, PAPER, 2),
+    rect(254, 86, 22, 6, PAPER, 2),
+    arrow(266, 10, 266, 32, RED, 5),
+    cat(60, 172, 0.9, { ...HAPPY, look: 3, right: [110, 114] }),
+  ),
+  diffusion: stage(
+    'night',
+    0,
+    // Single bright golden light beam high above the cat hitting a frosted lens and spreading rays!
+    line('M16 66H122', '#f6d658', 8),
+    oval(142, 66, 20, 42, '#ffffffcc'),
+    arrow(162, 66, 276, 18, '#f6d658', 4),
+    arrow(162, 66, 288, 50, '#f6d658', 4),
+    arrow(162, 66, 290, 84, '#f6d658', 4),
+    arrow(162, 66, 274, 118, '#f6d658', 4),
+    cat(66, 174, 0.68, { eyes: 'open', mouth: 'open', look: 3 }),
+  ),
+  specimen: stage(
+    'mint',
+    0,
+    // Glass display dome holding a butterfly specimen + a test tube with a red sample drop, cat inspecting.
+    path('M132 138V74A40 40 0 0 1 212 74V138Z', '#ffffff99'),
+    rect(124, 136, 96, 12, BARK, 4),
+    butterfly(172, 86, 1.25, CORAL),
+    // Lab test tube sample on right
+    rect(248, 64, 24, 72, '#dcebf2', 12),
+    rect(248, 102, 24, 34, RED, 10),
+    rect(244, 56, 32, 10, BARK, 3),
+    cat(64, 172, 0.9, {
+      eyes: 'open',
+      mouth: 'smile',
+      hat: glasses(DARK),
+      look: 3,
+      right: [120, 106],
+    }),
+  ),
+  assert: stage(
+    'rose',
+    0,
+    // Navy cat standing tall on a wooden box, paw raised boldly with a big confident exclamation bubble!
+    box(94, 166, 86, 32, WOOD),
+    cat(94, 138, 0.84, {
+      eyes: 'open',
+      mouth: 'open',
+      look: 3,
+      right: [142, 74],
+      shadow: false,
+    }),
+    bubble(232, 66, 114, 68, 152, 92, PAPER),
+    // Bold exclamation mark drawn with shapes (no <text>)
+    rect(226, 42, 12, 32, RED, 5),
+    circle(232, 86, 6.5, RED),
+    dash('M162 34l-10 -8M296 34l10 -8M298 66h12', GOLD, 4),
+  ),
+  widespread: stage(
+    'sky',
+    0,
+    // Wide map/globe panorama dotted everywhere from coast to coast with bright red stars/pins!
+    path(
+      'M12 110Q60 54 114 78Q168 44 224 72Q272 52 308 108V152H12Z',
+      '#b8cfb0',
+    ),
+    each(
+      [
+        [44, 104],
+        [86, 84],
+        [134, 96],
+        [176, 68],
+        [222, 86],
+        [268, 76],
+        [288, 116],
+        [106, 126],
+        [198, 122],
+      ],
+      ([x, y]) => circle(x, y, 7.5, RED) + circle(x, y, 3, GOLD),
+    ),
+    cat(54, 174, 0.64, { eyes: 'open', mouth: 'open', look: 3 }),
+  ),
+  residual: stage(
+    'sand',
+    0,
+    // Large glass jar almost completely emptied out, with just a tiny last layer/drop left at the bottom!
+    rect(144, 28, 114, 122, '#ffffff99', 10),
+    rect(152, 20, 98, 12, SLATE, 4),
+    // Just a tiny thin teal residue at the very bottom
+    rect(148, 134, 106, 12, TEAL, 4),
+    arrow(292, 116, 256, 138, RED, 5),
+    cat(72, 172, 0.92, {
+      eyes: 'open',
+      mouth: 'flat',
+      look: 3,
+      right: [134, 134],
+    }),
+  ),
+  fusion: stage(
+    'night',
+    0,
+    // Two bright orbs colliding high above the watching cat in a dazzling golden burst!
+    circle(48, 56, 20, SKY),
+    arrow(76, 56, 120, 56, SKY, 5),
+    circle(272, 56, 20, CORAL),
+    arrow(244, 56, 200, 56, CORAL, 5),
+    star(160, 56, 3.2, '#f6d658'),
+    circle(160, 56, 15, PAPER),
+    cat(160, 174, 0.64, { eyes: 'open', mouth: 'open', look: 2 }),
+  ),
+  virtue: stage(
+    'gold',
+    0,
+    // Haloed smiling cat gently sharing a heart/flower with a smaller kitten, glowing with warm rays!
+    oval(92, 40, 26, 6, GOLD),
+    cat(92, 172, 0.92, { ...HAPPY, look: 3, right: [152, 124] }),
+    flower(164, 136, 28, CORAL, 1.1),
+    heart(164, 52, 1.35, CORAL),
+    cat(236, 172, 0.68, { ...GINGER, ...GRIN, look: -3, left: [194, 132] }),
+    star(254, 48, 0.85, GOLD),
+  ),
+  differentiate: stage(
+    'blue',
+    0,
+    // Red dividing wall separating a blue circle on left from a gold star on right, cat inspecting with lens.
+    circle(72, 74, 30, TEAL),
+    line('M160 22V148', RED, 5.5),
+    star(248, 74, 3, GOLD),
+    cat(118, 172, 0.78, { ...HAPPY, look: 3, right: [154, 118] }),
+    lens(160, 108, 0.75, 45),
+  ),
+  amino: stage(
+    'mint',
+    0,
+    // Loose beads high on left snapping via arrow into a folded protein bead chain on right.
+    circle(34, 42, 11, RED),
+    circle(66, 28, 11, GOLD),
+    circle(62, 62, 11, TEAL),
+    arrow(86, 48, 124, 58, NAVY, 4.5),
+    line('M146 68L178 46L212 68L244 46L276 68L256 102L220 92', SLATE, 5),
+    each(
+      [
+        [146, 68, RED],
+        [178, 46, GOLD],
+        [212, 68, TEAL],
+        [244, 46, CORAL],
+        [276, 68, MAUVE],
+        [256, 102, SKY],
+        [220, 92, SAGE],
+      ],
+      ([x, y, c]) => circle(x, y, 11, c),
+    ),
+    cat(68, 174, 0.78, {
+      ...HAPPY,
+      hat: glasses(DARK),
+      look: 3,
+      right: [120, 120],
+    }),
+  ),
+  partially: stage(
+    'sand',
+    0,
+    // Large pale wall/circle where ONLY about a third is painted bright teal while the rest stays bare.
+    circle(206, 88, 54, PAPER),
+    path('M206 88V34A54 54 0 0 1 258 104Z', TEAL),
+    ring(206, 88, 54, SLATE, 4),
+    arrow(132, 56, 194, 62, RED, 4.5),
+    cat(72, 172, 0.9, {
+      eyes: 'open',
+      mouth: 'smile',
+      look: 3,
+      right: [128, 106],
+    }),
+  ),
+  preliminary: stage(
+    'blue',
+    0,
+    // Timeline lifted cleanly above the cat, highlighting the gold prep box BEFORE steps 1-2-3.
+    rect(24, 24, 62, 52, '#fff4cc', 8),
+    `<rect x="24" y="24" width="62" height="52" rx="8" fill="none" stroke="${RED}" stroke-width="4"/>`,
+    star(55, 50, 1.1, GOLD),
+    arrow(92, 50, 124, 50, RED, 5),
+    each(
+      [132, 192, 252],
+      (x) => rect(x, 30, 46, 40, PAPER, 6) + circle(x + 23, 50, 8, STONE),
+    ),
+    arrow(179, 50, 191, 50, SLATE, 3),
+    arrow(239, 50, 251, 50, SLATE, 3),
+    cat(160, 174, 0.64, { ...HAPPY, look: -3, left: [112, 126] }),
+  ),
+  philosophical: stage(
+    'night',
+    0,
+    // Thoughtful cat gazing up at a starry sky thought cloud holding a globe, question mark, and stars.
+    cat(76, 172, 0.9, {
+      eyes: 'open',
+      mouth: 'flat',
+      look: 3,
+      right: [116, 132],
+    }),
+    thought(210, 62, 166, 92, 126, 104, '#eef2fa'),
+    circle(172, 62, 22, '#6fa6c4'),
+    path('M158 54Q168 44 180 50Q182 62 170 68Z', SAGE),
+    // Big thoughtful question mark drawn with line + circle
+    line('M228 50Q230 38 242 38Q254 38 252 50Q250 58 242 62V68', NAVY, 5),
+    circle(242, 80, 3.5, NAVY),
+    star(274, 42, 0.75, GOLD),
+  ),
+  pre: stage(
+    'mint',
+    0,
+    // Clean horizontal timeline with a center flag milestone and a bold glowing red dot & arrow BEFORE it.
+    line('M28 96H292', SLATE, 5),
+    flag(192, 96, 56, NAVY),
+    circle(192, 96, 8, NAVY),
+    // Highlighted "before" position on the left of the flag
+    circle(92, 96, 14, RED),
+    arrow(92, 40, 92, 74, RED, 5),
+    cat(264, 172, 0.84, { ...HAPPY, look: -3, left: [220, 118] }),
+  ),
+  prominent: stage(
+    'gold',
+    0,
+    // Tall spotlighted cat standing high above a crowd of small grey cats with stars shining around it!
+    path('M160 6L96 156H224Z', '#f6d65844'),
+    rect(120, 114, 80, 42, GOLD, 4),
+    cat(160, 120, 0.86, { ...GRIN, hat: crown, shadow: false }),
+    star(96, 36, 1, GOLD),
+    star(224, 36, 1, GOLD),
+    // Small grey crowd cats below
+    each([36, 76, 244, 284], (x) =>
+      cat(x, 174, 0.5, { ...GREY, eyes: 'open', mouth: 'smile' }),
+    ),
+  ),
+  indigenous: stage(
+    'green',
+    0,
+    // Native flowering tree deeply rooted right into the earth with a green tick, beside a crossed-out crate.
+    tree(176, 132, 1.45, SAGE),
+    flower(156, 76, 8, CORAL, 0.7),
+    flower(196, 68, 8, GOLD, 0.7),
+    // Deep roots anchoring naturally into the soil
+    line('M176 132L152 156M176 132V162M176 132L200 156', BARK, 4.5),
+    tick(176, 26, 1.1, SAGE),
+    // Crossed-out shipping box on right showing NOT imported
+    box(274, 148, 44, 34, WOOD),
+    cross(274, 130, 1.1, RED),
+    cat(66, 172, 0.88, { ...HAPPY, look: 3, right: [122, 118] }),
+  ),
+  render: stage(
+    'sky',
+    0,
+    // Cold frost cloud blasting a warm water bucket and transforming/rendering it into a solid ice cube!
+    cloud(74, 48, '#a9cbd8', 0.9),
+    arrow(108, 66, 148, 92, SKY, 5),
+    // Liquid puddle/droplet on left -> arrow -> solid sparkling blue ice block on right
+    oval(146, 134, 24, 10, TEAR),
+    arrow(176, 122, 208, 122, RED, 5),
+    rect(218, 94, 46, 46, '#a9dbe8', 6),
+    line('M228 104L240 116M246 102L254 110', PAPER, 3),
+    cat(68, 172, 0.88, {
+      eyes: 'open',
+      mouth: 'open',
+      look: 3,
+      right: [118, 114],
+    }),
+  ),
+  independently: stage(
+    'mint',
+    0,
+    // Small proud navy cat building/painting its own little house all by itself while parent cat watches from afar.
+    house(104, 152, 1.1, PAPER, CORAL),
+    cat(52, 172, 0.74, { ...GRIN, look: 3, right: [88, 122] }),
+    star(104, 54, 0.9, GOLD),
+    // Dotted gap separating from hands-off parent cat watching happily on far right
+    dotted('M184 44V162', SLATE, 3),
+    cat(262, 172, 0.94, { ...GREY, ...HAPPY, look: -3 }),
+  ),
+  symbolic: stage(
+    'blue',
+    0,
+    // White dove with green leaf on left connected by a glowing golden arch to a giant heart above two cats!
+    bird(76, 62, 1.25, PAPER, STONE),
+    leaf(44, 62, 0.55, -50, SAGE),
+    arrow(122, 62, 176, 62, GOLD, 5.5),
+    circle(236, 64, 38, '#fff2ee'),
+    heart(236, 68, 2.2, CORAL),
+    cat(76, 172, 0.78, { ...HAPPY, look: 3 }),
+    cat(236, 172, 0.78, { ...GINGER, ...HAPPY, look: -3 }),
+  ),
+  utilize: stage(
+    'sand',
+    0,
+    // Navy cat placing a handy wooden plank as a bridge over a puddle and walking cleanly across it!
+    oval(196, 156, 62, 12, TEAR),
+    rect(128, 142, 136, 10, WOOD, 3),
+    cat(196, 144, 0.82, { ...GRIN, look: 3, shadow: false }),
+    hammer(78, 154, 0.75, 45),
+    tick(276, 48, 1.15, SAGE),
+  ),
+  physiological: stage(
+    'blue',
+    0,
+    // Body outline silhouette on cool blue so the peach body, pink lungs, and red heart pop!
+    oval(212, 108, 44, 50, '#f5dfd8'),
+    circle(212, 44, 22, '#f5dfd8'),
+    oval(196, 98, 12, 18, '#e89aa6'),
+    oval(228, 98, 12, 18, '#e89aa6'),
+    heart(212, 100, 1.15, RED),
+    curve('M186 126Q212 146 238 126', TEAL, 3.5),
+    cat(72, 172, 0.92, {
+      ...DOCTOR,
+      eyes: 'open',
+      mouth: 'smile',
+      look: 3,
+      right: [134, 106],
+    }),
+  ),
+  indirect: stage(
+    'sky',
+    0,
+    // Start house on left, flag on right: straight path blocked by pond+X, winding red detour loops high!
+    house(44, 108, 0.68, PAPER, RED),
+    flag(274, 108, 48, SAGE),
+    oval(160, 100, 42, 16, TEAR),
+    cross(160, 100, 0.85, RED),
+    curve('M68 92Q104 14 160 26T262 84', RED, 5),
+    tri(252, 80, 266, 90, 266, 72, RED),
+    cat(54, 174, 0.56, { ...HAPPY, look: 3 }),
+  ),
+  strictly: stage(
+    'grey',
+    0,
+    // Rigid narrow channel between thick red walls with one green arrow strictly inside; stray dot outside gets X!
+    rect(116, 44, 174, 16, RED, 3),
+    rect(116, 102, 174, 16, RED, 3),
+    arrow(128, 81, 276, 81, SAGE, 6),
+    // Stray dot outside the walls crossed out
+    circle(202, 24, 7, SLATE),
+    cross(202, 24, 0.85, RED),
+    cat(62, 172, 0.9, {
+      eyes: 'open',
+      mouth: 'flat',
+      look: 3,
+      right: [112, 82],
+    }),
+  ),
+  unity: stage(
+    'rose',
+    0,
+    // Four varied cats holding paws side by side in full harmony beneath one giant glowing red heart!
+    heart(160, 44, 2.2, RED),
+    cat(56, 172, 0.72, { ...HAPPY, right: [92, 146] }),
+    cat(126, 172, 0.72, {
+      ...GINGER,
+      ...HAPPY,
+      left: [92, 146],
+      right: [160, 146],
+    }),
+    cat(194, 172, 0.72, {
+      ...WHITE,
+      ...HAPPY,
+      left: [160, 146],
+      right: [228, 146],
+    }),
+    cat(264, 172, 0.72, { ...BROWN, ...HAPPY, left: [228, 146] }),
+  ),
+  psychiatric: stage(
+    'lilac',
+    0,
+    // Doctor cat with notepad beside ginger cat on a cozy sofa as dark storm cloud untangles into bright sun!
+    sofa(212, 164, 0.84, CORAL),
+    cat(212, 142, 0.66, {
+      ...GINGER,
+      eyes: 'open',
+      mouth: 'smile',
+      look: -3,
+      shadow: false,
+    }),
+    // Storm cloud clearing into sunshine above ginger cat
+    cloud(176, 46, SLATE, 0.65),
+    arrow(212, 46, 238, 46, GOLD, 4),
+    sun(264, 46, 14),
+    cat(70, 172, 0.88, {
+      ...DOCTOR,
+      eyes: 'open',
+      mouth: 'smile',
+      hat: glasses(DARK),
+      look: 3,
+      right: [122, 124],
+    }),
+    rect(112, 110, 26, 32, PAPER, 3),
+    tick(125, 126, 0.45, SAGE),
+  ),
+  critique: stage(
+    'sand',
+    0,
+    // Framed painting on easel inspected by a cat in glasses holding a star-rating review board!
+    line('M162 152L186 44L210 152', BARK, 5),
+    rect(144, 34, 84, 72, WOOD, 4),
+    rect(152, 42, 68, 56, '#dcebf2', 2),
+    sun(172, 58, 8),
+    tree(198, 96, 0.52, SAGE),
+    // Review card on right with stars + check + note
+    rect(244, 36, 62, 86, PAPER, 5),
+    star(258, 54, 0.55, GOLD),
+    star(275, 54, 0.55, GOLD),
+    star(292, 54, 0.55, STONE),
+    tick(260, 82, 0.5, SAGE),
+    rect(272, 80, 24, 5, STONE, 2),
+    cross(260, 104, 0.45, RED),
+    rect(272, 102, 24, 5, STONE, 2),
+    cat(72, 172, 0.9, {
+      eyes: 'open',
+      mouth: 'flat',
+      hat: glasses(DARK),
+      look: 3,
+      right: [130, 100],
+    }),
+  ),
+  differentiation: stage(
+    'mint',
+    0,
+    // One plain grey circle on left branching via 3 arrows into 3 totally distinct specialized forms on right!
+    circle(58, 86, 24, STONE),
+    arrow(90, 74, 142, 42, NAVY, 4),
+    arrow(90, 86, 142, 86, NAVY, 4),
+    arrow(90, 98, 142, 130, NAVY, 4),
+    // Three distinct specialized forms
+    leaf(174, 54, 1, 15, SAGE),
+    heart(174, 88, 1.35, CORAL),
+    star(174, 132, 1.4, GOLD),
+    cat(262, 172, 0.88, { ...HAPPY, look: -3, left: [216, 114] }),
+  ),
+  selective: stage(
+    'gold',
+    0,
+    // Three dull bruised apples and ONE gleaming red apple under a lens; cat picks ONLY the gleaming one!
+    circle(136, 136, 14, '#a69a88'),
+    circle(174, 136, 14, '#a69a88'),
+    circle(254, 136, 14, '#a69a88'),
+    // The one chosen shiny red apple lifted with a green tick and star
+    circle(214, 108, 16, RED),
+    line('M214 92L218 82', BARK, 3),
+    star(236, 86, 0.8, GOLD),
+    tick(214, 58, 1.1, SAGE),
+    cat(66, 172, 0.9, { ...HAPPY, look: 3, right: [122, 108] }),
+  ),
+  availability: stage(
+    'green',
+    0,
+    // Clean stocked shelf with glowing green OPEN circle and green ticks, cat gladly grabbing an item!
+    rect(128, 30, 154, 118, WOOD, 6),
+    rect(136, 40, 138, 44, PAPER, 3),
+    rect(136, 94, 138, 44, PAPER, 3),
+    each([158, 204, 250], (x) => mug(x, 82, 0.72, TEAL)),
+    each([158, 204, 250], (x) => box(x, 134, 24, 24, CORAL)),
+    // Bright green "ready/available" tick badge on top
+    circle(205, 22, 16, SAGE),
+    tick(205, 22, 0.8, PAPER),
+    cat(66, 172, 0.9, { ...GRIN, look: 3, right: [130, 112] }),
+  ),
+  depict: stage(
+    'sky',
+    0,
+    // Cat artist painting a picture of a house and sun onto a canvas matching the real house on the right!
+    house(266, 150, 0.85, PAPER, RED),
+    sun(282, 38, 13),
+    // Easel & canvas in the middle showing the painted version
+    line('M146 156L168 48L190 156', BARK, 5),
+    rect(130, 42, 76, 66, PAPER, 4),
+    house(168, 100, 0.55, '#fffdf8', RED),
+    sun(186, 56, 7),
+    cat(64, 172, 0.88, { ...HAPPY, look: 3, right: [124, 96] }),
+    line('M124 96L142 84', BARK, 4),
+  ),
+  parental: stage(
+    'rose',
+    0,
+    // Big caring cat sheltering a tiny smiling kitten under its red umbrella beneath a warm pink heart!
+    umbrellaUp(160, 74, 1.35, RED),
+    rain([
+      [36, 36],
+      [62, 52],
+      [268, 38],
+      [294, 56],
+    ]),
+    cat(126, 172, 0.96, { ...HAPPY, look: 3, right: [160, 114] }),
+    cat(202, 172, 0.56, { ...GINGER, ...GRIN, look: -3 }),
+    heart(160, 22, 1.05, CORAL),
+  ),
+  fertility: stage(
+    'green',
+    0,
+    // Cozy woven nest with 3 high-contrast warm cream eggs and newly hatched yellow chick, flowers on right.
+    flower(264, 150, 48, CORAL, 1.1),
+    flower(294, 150, 38, GOLD, 0.95),
+    path('M112 126Q166 160 220 126Q212 154 166 154Q120 154 112 126Z', BARK),
+    oval(138, 124, 12, 16, '#f6e4c4'),
+    oval(166, 120, 12, 16, '#fff4dc'),
+    oval(194, 124, 12, 16, '#f6e4c4'),
+    bird(166, 94, 0.85, '#f6d658', GOLD),
+    heart(166, 42, 1.2, CORAL),
+    cat(56, 174, 0.72, { ...HAPPY, look: 3 }),
+  ),
+  readily: stage(
+    'gold',
+    0,
+    // Friend asking for help with a box; grinning navy cat zooms straight over with speed lines effortlessly!
+    cat(248, 172, 0.84, { ...GINGER, ...HAPPY, look: -3 }),
+    box(200, 156, 40, 32, WOOD),
+    // Speed lines behind eager navy cat zipping in to help immediately
+    dash('M20 76H62M14 98H56M24 120H64', GOLD, 4.5),
+    cat(116, 172, 0.88, {
+      ...GRIN,
+      kick: true,
+      look: 3,
+      right: [176, 126],
+    }),
+    star(150, 46, 0.95, GOLD),
+    tick(182, 62, 1, SAGE),
+  ),
+}

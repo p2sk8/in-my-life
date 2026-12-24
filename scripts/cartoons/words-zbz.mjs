@@ -1,0 +1,770 @@
+import {
+  NAVY,
+  PAPER,
+  CORAL,
+  RED,
+  TEAL,
+  GOLD,
+  SAGE,
+  MAUVE,
+  SKY,
+  WOOD,
+  BARK,
+  STONE,
+  SLATE,
+  DARK,
+  TEAR,
+  path,
+  line,
+  circle,
+  oval,
+  rect,
+  each,
+  cat,
+  WHITE,
+  GINGER,
+  BROWN,
+  GREY,
+  coin,
+  stack,
+  heart,
+  star,
+  clock,
+  tri,
+  at,
+  tick,
+  cross,
+  arrow,
+  bubble,
+  thought,
+  table,
+  box,
+  house,
+  sun,
+  crown,
+  helmet,
+  glasses,
+  topHat,
+  SUIT,
+  DOCTOR,
+  stage,
+  sea,
+  dash,
+  book,
+  lens,
+  bolt,
+  mug,
+  cake,
+  trophy,
+  hall,
+  castle,
+  tombstone,
+  germ,
+  flag,
+  flower,
+  balloon,
+  key,
+  mic,
+  rain,
+} from './art.mjs'
+import { dotted, ring, curve, building, umbrellaUp } from './extra.mjs'
+
+const HAPPY = { eyes: 'happy', mouth: 'smile' }
+const GRIN = { eyes: 'happy', mouth: 'grin' }
+const SAD = { brows: 'sad', mouth: 'sad' }
+
+export const WORDS_ZBZ = {
+  sophisticate: stage(
+    'lilac',
+    0,
+    // Simple clay cup on left -> arrow -> ornate royal gold-trimmed porcelain teacup with saucer & stars on right!
+    mug(60, 120, 1, '#b99375'),
+    arrow(102, 102, 146, 102, RED, 5),
+    // Ornate golden-rimmed porcelain cup + saucer
+    oval(206, 128, 34, 6, PAPER),
+    path('M182 96H230Q226 124 206 124Q186 124 182 96Z', PAPER),
+    line('M182 96H230', GOLD, 4),
+    line('M230 100Q244 102 228 118', GOLD, 4),
+    star(206, 110, 0.55, GOLD),
+    star(178, 66, 0.85, GOLD),
+    star(236, 68, 0.85, GOLD),
+    cat(274, 172, 0.8, { ...HAPPY, look: -3 }),
+  ),
+  exponential: stage(
+    'blue',
+    0,
+    // Graph board showing a curve starting flat and rocketing sharply straight UP with an arrow tip!
+    rect(16, 18, 200, 130, PAPER, 8),
+    line('M34 134H202M34 134V32', SLATE, 3.5),
+    curve('M42 130Q128 130 156 104T188 30', RED, 5.5),
+    tri(180, 38, 190, 22, 198, 40, RED),
+    star(168, 44, 0.85, GOLD),
+    cat(268, 172, 0.88, {
+      eyes: 'open',
+      mouth: 'open',
+      look: -3,
+      left: [222, 104],
+    }),
+  ),
+  formally: stage(
+    'sand',
+    0,
+    // Two cats in suits and top hats politely shaking paws beside a wax-sealed invitation!
+    cat(86, 172, 0.88, {
+      ...SUIT,
+      ...HAPPY,
+      hat: topHat,
+      look: 3,
+      right: [154, 128],
+    }),
+    cat(234, 172, 0.88, {
+      ...GREY,
+      ...SUIT,
+      ...HAPPY,
+      hat: topHat,
+      look: -3,
+      left: [166, 128],
+    }),
+    // Chandelier light above
+    line('M160 0V22', GOLD, 3),
+    path('M136 32Q160 18 184 32Z', GOLD),
+    circle(144, 34, 4, '#f6d658'),
+    circle(160, 36, 4.5, '#f6d658'),
+    circle(176, 34, 4, '#f6d658'),
+  ),
+  socially: stage(
+    'rose',
+    0,
+    // Four cheerful varied cats gathered together chatting with hearts and bubbles!
+    cat(54, 172, 0.72, { ...HAPPY, look: 3 }),
+    cat(126, 172, 0.74, { ...GINGER, ...GRIN, look: 2 }),
+    cat(196, 172, 0.74, { ...WHITE, ...GRIN, look: -2 }),
+    cat(268, 172, 0.72, { ...BROWN, ...HAPPY, look: -3 }),
+    bubble(96, 48, 56, 34, 86, 82, PAPER),
+    heart(96, 50, 0.9, CORAL),
+    bubble(224, 48, 56, 34, 234, 82, PAPER),
+    star(224, 48, 0.9, GOLD),
+  ),
+  accurately: stage(
+    'mint',
+    0,
+    // Cat in glasses placing a tiny gold gear into the exact center of a watch mechanism with green tick!
+    circle(206, 92, 48, GOLD),
+    circle(206, 92, 38, PAPER),
+    circle(188, 92, 12, TEAL),
+    circle(224, 92, 12, SLATE),
+    // Exact center golden gear snapping in cleanly
+    circle(206, 92, 8, RED),
+    tick(268, 42, 1.15, SAGE),
+    cat(72, 172, 0.9, {
+      ...HAPPY,
+      hat: glasses(DARK),
+      look: 3,
+      right: [148, 98],
+    }),
+    line('M148 98L198 92', DARK, 3.5),
+  ),
+  influential: stage(
+    'gold',
+    0,
+    // One crowned cat with a mic sending ripple waves that inspire 3 cats on the right to all hold up gold stars!
+    cat(66, 172, 0.92, { ...GRIN, hat: crown, look: 3, right: [116, 114] }),
+    mic(120, 110, 0.85, 20),
+    curve('M136 86Q150 102 136 118', RED, 3.5),
+    curve('M150 76Q168 102 150 128', GOLD, 3.5),
+    each(
+      [
+        [204, GINGER],
+        [248, WHITE],
+        [290, GREY],
+      ],
+      ([x, f]) =>
+        cat(x, 174, 0.56, { ...f, ...HAPPY, look: -2 }) +
+        star(x, 82, 0.85, GOLD),
+    ),
+  ),
+  progression: stage(
+    'green',
+    0,
+    // Four ascending green blocks climbing left-to-right with high unobstructed red arrow above cat!
+    rect(26, 134, 54, 18, '#a9c9ad', 3),
+    rect(94, 112, 54, 40, '#8db995', 3),
+    rect(162, 86, 54, 66, '#71a87e', 3),
+    rect(230, 58, 58, 94, SAGE, 3),
+    arrow(36, 94, 210, 22, RED, 5.5),
+    star(259, 34, 1.1, GOLD),
+    cat(121, 114, 0.56, { ...GRIN, look: 3, shadow: false }),
+  ),
+  essence: stage(
+    'rose',
+    0,
+    // Three bright roses pressed through a funnel distilling into ONE glowing drop of pure essence!
+    flower(144, 56, 20, RED, 0.85),
+    flower(176, 56, 24, RED, 0.9),
+    flower(208, 56, 20, RED, 0.85),
+    // Funnel distilling down into one pure glowing drop
+    path('M134 62H218L184 96V110H168V96Z', '#dcebf2'),
+    circle(176, 134, 18, '#f6d65844'),
+    path('M176 116Q188 134 176 144Q164 134 176 116Z', RED),
+    star(206, 128, 0.8, GOLD),
+    cat(66, 172, 0.9, { ...HAPPY, look: 3, right: [122, 118] }),
+  ),
+  sodium: stage(
+    'storm',
+    0,
+    // High-contrast silvery-white soft metal block sliced cleanly beside a crisp white salt shaker!
+    rect(128, 104, 54, 46, '#dce3ec', 5),
+    rect(134, 110, 42, 34, '#eef3f8', 3),
+    at(196, 128, rect(-9, -22, 16, 44, PAPER, 3), 1, 14),
+    rect(236, 92, 42, 58, PAPER, 6),
+    rect(240, 80, 34, 14, DARK, 5),
+    each(
+      [
+        [248, 124],
+        [258, 132],
+        [266, 122],
+        [254, 114],
+      ],
+      ([x, y]) => circle(x, y, 2.5, SKY),
+    ),
+    star(257, 60, 0.85, GOLD),
+    cat(66, 172, 0.9, {
+      ...HAPPY,
+      hat: glasses(DARK),
+      look: 3,
+      right: [122, 114],
+    }),
+  ),
+  oscillation: stage(
+    'sand',
+    0,
+    // Classic pendulum swinging steadily back and forth along a dotted arc between two red limits!
+    rect(154, 16, 84, 10, BARK, 3),
+    circle(196, 26, 5, DARK),
+    // Left and right ghost positions + center pendulum
+    dotted('M138 112Q196 144 254 112', RED, 3.5),
+    line('M196 26L146 106', '#cfd4dc', 3),
+    circle(146, 106, 14, '#cfd4dc'),
+    line('M196 26L246 106', '#cfd4dc', 3),
+    circle(246, 106, 14, '#cfd4dc'),
+    line('M196 26V120', DARK, 4),
+    circle(196, 120, 16, GOLD),
+    arrow(182, 140, 146, 132, RED, 3.5),
+    arrow(210, 140, 246, 132, RED, 3.5),
+    cat(66, 172, 0.9, { eyes: 'open', mouth: 'smile', look: 3 }),
+  ),
+  impulse: stage(
+    'rose',
+    0,
+    // Cat suddenly struck by a bright lightning bolt + heart above its head, lunging straight toward a cake!
+    table(252, 168, 86, 46),
+    cake(252, 122, 0.95),
+    bolt(102, 34, 0.95, GOLD),
+    heart(146, 44, 1.05, RED),
+    dash('M28 96H62M20 116H56', GOLD, 4),
+    cat(116, 172, 0.88, {
+      ...GRIN,
+      kick: true,
+      look: 3,
+      right: [192, 110],
+    }),
+  ),
+  theorist: stage(
+    'green',
+    0,
+    // Scholar cat in glasses before a chalkboard full of orbits & diagrams with a glowing lightbulb overhead!
+    rect(118, 22, 186, 114, WOOD, 5),
+    rect(124, 28, 174, 102, '#3f6457', 2),
+    // Atom orbit & geometric diagram on chalkboard
+    `<ellipse cx="182" cy="78" rx="34" ry="14" fill="none" stroke="${SKY}" stroke-width="2.5" transform="rotate(-25 182 78)"/>`,
+    `<ellipse cx="182" cy="78" rx="34" ry="14" fill="none" stroke="${GOLD}" stroke-width="2.5" transform="rotate(25 182 78)"/>`,
+    circle(182, 78, 7, CORAL),
+    arrow(224, 78, 256, 78, PAPER, 3.5),
+    star(274, 78, 0.95, GOLD),
+    circle(66, 28, 14, '#f6d658'),
+    rect(61, 40, 10, 6, SLATE, 2),
+    cat(66, 172, 0.88, {
+      ...HAPPY,
+      hat: glasses(DARK),
+      look: 3,
+      right: [120, 106],
+    }),
+  ),
+  importantly: stage(
+    'gold',
+    0,
+    // Small faded grey notes on left vs ONE huge spotlighted golden star banner with red exclamation mark!
+    rect(22, 42, 46, 32, '#e2e5eb', 4),
+    rect(22, 86, 46, 32, '#e2e5eb', 4),
+    // Giant important banner with bold red !
+    rect(112, 20, 112, 114, '#fff7d6', 10),
+    `<rect x="112" y="20" width="112" height="114" rx="10" fill="none" stroke="${RED}" stroke-width="5"/>`,
+    rect(161, 38, 14, 48, RED, 6),
+    circle(168, 104, 8, RED),
+    star(106, 20, 0.95, GOLD),
+    star(230, 24, 0.95, GOLD),
+    cat(274, 172, 0.84, {
+      eyes: 'open',
+      mouth: 'open',
+      look: -3,
+      left: [228, 106],
+    }),
+  ),
+  dimensional: stage(
+    'blue',
+    0,
+    // 1D line -> 2D flat square -> 3D solid cube raised cleanly above the smiling cat!
+    line('M32 66H82', RED, 5.5),
+    circle(32, 66, 4, NAVY),
+    circle(82, 66, 4, NAVY),
+    arrow(90, 66, 112, 66, SLATE, 3.5),
+    rect(120, 38, 54, 54, GOLD, 4),
+    arrow(182, 66, 204, 66, SLATE, 3.5),
+    path('M216 40L250 24L284 40L250 56Z', '#7cc0c2'),
+    path('M216 40L250 56V96L216 80Z', TEAL),
+    path('M250 56L284 40V80L250 96Z', '#396d6e'),
+    cat(148, 174, 0.56, { ...HAPPY, look: 3 }),
+  ),
+  coordination: stage(
+    'mint',
+    0,
+    // Three cats tossing colorful balls in a synchronized circular arc guided smoothly together!
+    cat(62, 172, 0.72, { ...HAPPY, look: 3, right: [92, 116] }),
+    cat(160, 172, 0.74, {
+      ...GINGER,
+      ...HAPPY,
+      left: [130, 116],
+      right: [190, 116],
+    }),
+    cat(258, 172, 0.72, { ...WHITE, ...HAPPY, look: -3, left: [228, 116] }),
+    dotted('M82 96Q120 26 160 64Q200 26 238 96', TEAL, 3.5),
+    circle(104, 60, 9.5, RED),
+    circle(160, 42, 9.5, GOLD),
+    circle(216, 60, 9.5, CORAL),
+    tick(160, 16, 0.85, SAGE),
+  ),
+  turbulent: stage(
+    'storm',
+    0,
+    // Small red boat pitching wildly on giant jagged dark-blue crashing waves with swirling wind gusts!
+    curve('M24 38Q80 18 134 42T256 32', PAPER, 4.5),
+    curve('M56 64Q126 42 192 66T304 56', PAPER, 4),
+    // Tilted tossing boat + alarmed cat
+    at(
+      166,
+      118,
+      cat(0, -14, 0.56, { ...SAD, eyes: 'cry', mouth: 'open', shadow: false }) +
+        path('M-46 -12H46L34 10H-34Z', RED),
+      1,
+      -18,
+    ),
+    // Violent jagged crashing waves in foreground
+    path(
+      'M-20 144Q16 106 54 134Q96 96 142 134Q186 100 230 136Q274 96 340 138V190H-20Z',
+      '#4d7996',
+    ),
+    path(
+      'M-20 156Q34 126 84 152Q136 122 188 154Q246 124 340 154V190H-20Z',
+      '#3c627c',
+    ),
+  ),
+  quantum: stage(
+    'night',
+    0,
+    // Glowing atom with discrete quantized orbital rings and bright glowing energy packets jumping step by step!
+    circle(196, 88, 14, CORAL),
+    ring(196, 88, 34, '#7cc0c2', 3),
+    ring(196, 88, 56, '#a9cbd8', 3),
+    // Discrete glowing energy packets (quanta) jumping between rings
+    circle(196, 32, 8, '#f6d658'),
+    circle(230, 88, 8, '#f6d658'),
+    arrow(224, 72, 242, 48, RED, 4),
+    star(252, 36, 0.9, GOLD),
+    cat(68, 172, 0.88, {
+      ...HAPPY,
+      hat: glasses(PAPER),
+      look: 3,
+      right: [126, 108],
+    }),
+  ),
+  terminology: stage(
+    'mint',
+    0,
+    // Doctor cat beside a clean specialist glossary board pairing medical icons with colored term bars!
+    rect(120, 20, 182, 128, PAPER, 8),
+    // Row 1: heart -> term bar
+    heart(148, 50, 0.85, RED),
+    rect(172, 42, 110, 10, NAVY, 4),
+    // Row 2: pill -> term bar
+    rect(136, 78, 12, 12, RED, 6),
+    rect(146, 78, 12, 12, SKY, 6),
+    rect(172, 79, 92, 10, TEAL, 4),
+    // Row 3: cross -> term bar
+    line('M148 112V128M140 120H156', RED, 5),
+    rect(172, 115, 102, 10, GOLD, 4),
+    cat(64, 172, 0.88, { ...DOCTOR, ...HAPPY, look: 3, right: [116, 106] }),
+  ),
+  traditionally: stage(
+    'sand',
+    0,
+    // Elder grey cat with glasses passing a glowing red traditional lantern down to young navy cat under an arch!
+    path(
+      'M112 42H208V54H112ZM124 54V152H134V54ZM186 54V152H196V54Z',
+      '#c97a62',
+    ),
+    cat(82, 172, 0.92, {
+      ...GREY,
+      ...HAPPY,
+      hat: glasses(DARK),
+      look: 3,
+      right: [152, 110],
+    }),
+    // Traditional red-and-gold lantern handed across
+    rect(148, 86, 24, 34, RED, 10),
+    rect(152, 82, 16, 6, GOLD, 2),
+    rect(152, 118, 16, 6, GOLD, 2),
+    cat(238, 172, 0.78, { ...HAPPY, look: -3, left: [172, 112] }),
+  ),
+  execute: stage(
+    'night',
+    0,
+    // Non-graphic official punishment scene: suited judge cat stamping a red X seal on a dark decree scroll beside a midnight clock!
+    clock(266, 48, 22),
+    rect(128, 34, 96, 110, '#e6e0d4', 5),
+    rect(142, 54, 68, 7, SLATE, 3),
+    rect(142, 70, 56, 7, SLATE, 3),
+    circle(176, 112, 18, RED),
+    cross(176, 112, 0.9, PAPER),
+    tombstone(270, 152, 0.78),
+    cat(68, 172, 0.88, {
+      ...SUIT,
+      eyes: 'open',
+      mouth: 'flat',
+      look: 3,
+      right: [128, 112],
+    }),
+  ),
+  intensive: stage(
+    'rose',
+    0,
+    // Sweating determined cat pushing hard lifting a heavy barbell beneath a stopwatch showing a short red wedge!
+    // Stopwatch with short intense red slice
+    circle(254, 48, 24, PAPER),
+    path('M254 48V24A24 24 0 0 1 274 36Z', RED),
+    ring(254, 48, 24, DARK, 4),
+    // Cat lifting heavy barbell intensely with sparks and effort lines
+    line('M64 62H196', DARK, 6),
+    rect(50, 44, 16, 36, DARK, 4),
+    rect(194, 44, 16, 36, DARK, 4),
+    cat(130, 172, 0.9, {
+      eyes: 'cry',
+      brows: 'angry',
+      mouth: 'open',
+      left: [92, 62],
+      right: [168, 62],
+    }),
+    bolt(80, 32, 0.65, GOLD),
+    bolt(180, 32, 0.65, GOLD),
+  ),
+  reconstruct: stage(
+    'sky',
+    0,
+    // Crumbled brick ruin on left -> curved rebuild arrow -> hard-hat cat placing top brick on restored house!
+    rect(24, 140, 24, 12, '#c97a62', 2),
+    rect(52, 140, 24, 12, RED, 2),
+    at(42, 130, rect(-12, -6, 24, 12, '#c97a62', 2), 1, -22),
+    at(68, 128, rect(-12, -6, 24, 12, RED, 2), 1, 18),
+    curve('M64 96Q114 48 164 82', RED, 5),
+    tri(156, 74, 168, 86, 152, 88, RED),
+    house(218, 152, 1.15, PAPER, RED),
+    star(218, 56, 0.9, GOLD),
+    cat(284, 172, 0.72, {
+      ...HAPPY,
+      hat: helmet(GOLD),
+      look: -3,
+      left: [248, 114],
+    }),
+  ),
+  broadly: stage(
+    'mint',
+    0,
+    // Giant wide paintbrush sweeping one huge broad teal stroke high above the grinning cat!
+    rect(34, 22, 208, 44, '#6fb8ba', 12),
+    rect(34, 36, 208, 16, '#9fd4d6', 6),
+    rect(236, 14, 24, 60, GOLD, 4),
+    rect(260, 34, 12, 20, SLATE, 2),
+    rect(272, 36, 28, 16, WOOD, 4),
+    cat(116, 174, 0.72, { ...GRIN, look: 3, right: [164, 126] }),
+  ),
+  metabolism: stage(
+    'gold',
+    0,
+    // Red apple -> green gear cycle -> bright golden energy bolts high above the cheering cat!
+    circle(52, 56, 20, RED),
+    line('M52 36L56 24', BARK, 3.5),
+    arrow(80, 56, 116, 56, NAVY, 4.5),
+    circle(158, 56, 30, SAGE),
+    circle(158, 56, 13, PAPER),
+    arrow(196, 56, 232, 56, RED, 4.5),
+    bolt(266, 44, 0.9, '#f6d658'),
+    bolt(286, 76, 0.75, RED),
+    cat(158, 174, 0.64, { ...GRIN, look: 3 }),
+  ),
+  revolutionary: stage(
+    'rose',
+    0,
+    // Old wooden cart wheel -> high red arrow -> sleek futuristic rocket blasting up, cat cleanly below!
+    ring(56, 126, 24, BARK, 6),
+    line('M56 102V150M32 126H80M39 109L73 143M73 109L39 143', BARK, 3),
+    arrow(78, 86, 154, 48, RED, 6),
+    at(
+      238,
+      78,
+      path('M0 -42Q18 -20 16 14H-16Q-18 -20 0 -42Z', PAPER) +
+        path('M0 -42Q10 -28 12 -16H-12Q-10 -28 0 -42Z', RED) +
+        circle(0, -6, 7, SKY) +
+        tri(-16, 4, -28, 22, -14, 16, TEAL) +
+        tri(16, 4, 28, 22, 14, 16, TEAL) +
+        tri(-8, 16, 8, 16, 0, 34, GOLD),
+      1.05,
+      30,
+    ),
+    star(178, 30, 0.9, GOLD),
+    cat(148, 174, 0.64, { eyes: 'open', mouth: 'open', look: 3 }),
+  ),
+  motive: stage(
+    'blue',
+    0,
+    // Cat sprinting eagerly toward a goal while a thought cloud reveals its driving motive: a gleaming trophy!
+    cat(96, 172, 0.88, { ...GRIN, kick: true, look: 3, right: [148, 124] }),
+    dash('M24 106H56M18 126H52', GOLD, 4),
+    thought(224, 58, 114, 78, 152, 98, PAPER),
+    trophy(224, 82, 1.05),
+    star(188, 36, 0.7, GOLD),
+    star(260, 38, 0.7, GOLD),
+  ),
+  subtle: stage(
+    'lilac',
+    0,
+    // Four nearly identical pale circles; cat uses a magnifying lens to spot one tiny delicate star inside the 3rd!
+    each([136, 180, 224, 268], (x) => circle(x, 86, 16, '#cdd6e4')),
+    // Tiny subtle gold dot inside the 3rd circle
+    circle(224, 86, 3.5, GOLD),
+    cat(66, 172, 0.9, {
+      eyes: 'open',
+      mouth: 'smile',
+      look: 3,
+      right: [184, 108],
+    }),
+    lens(224, 86, 0.92, 52),
+  ),
+  hydrogen: stage(
+    'sky',
+    0,
+    // Single floating super-light balloon rising high beside a classic 1-proton, 1-electron glowing atom!
+    balloon(146, 56, 1.1, '#a9dbe8'),
+    arrow(146, 144, 146, 108, PAPER, 4),
+    // Classic 1-proton + 1-electron atom diagram on right
+    ring(242, 86, 36, NAVY, 3.5),
+    circle(242, 86, 11, RED),
+    circle(278, 86, 7, GOLD),
+    cat(66, 172, 0.88, { ...HAPPY, hat: glasses(DARK), look: 3 }),
+  ),
+  dissertation: stage(
+    'sand',
+    0,
+    // Huge thick bound doctoral manuscript topped with a black square graduation mortarboard cap & tassel!
+    rect(134, 62, 134, 88, NAVY, 6),
+    rect(144, 72, 118, 68, PAPER, 3),
+    each([86, 102, 118], (y) => rect(156, y, 92, 6, STONE, 3)),
+    // Square mortarboard graduation cap resting on top
+    path('M201 22L252 38L201 54L150 38Z', DARK),
+    rect(176, 44, 50, 18, DARK, 3),
+    line('M252 38V62', GOLD, 3.5),
+    circle(252, 64, 4, GOLD),
+    cat(68, 172, 0.9, {
+      ...GRIN,
+      hat: glasses(DARK),
+      look: 3,
+      right: [128, 110],
+    }),
+  ),
+  susceptible: stage(
+    'grey',
+    0,
+    // Worried cat holding a broken holey umbrella in the rain while green germs float straight toward it!
+    umbrellaUp(136, 76, 0.95, SLATE),
+    // Holes in the umbrella
+    circle(114, 54, 9, '#dfe3ea'),
+    circle(154, 58, 8, '#dfe3ea'),
+    rain([
+      [114, 64],
+      [154, 68],
+      [216, 36],
+    ]),
+    germ(236, 76, 16, SAGE),
+    germ(268, 114, 14, SAGE),
+    arrow(218, 92, 186, 106, RED, 4.5),
+    cat(136, 172, 0.88, { ...SAD, eyes: 'open', look: 3 }),
+  ),
+  communicative: stage(
+    'mint',
+    0,
+    // Cheerful talkative cat sending out three bright colorful speech bubbles to two happy listening friends!
+    cat(66, 172, 0.88, { ...GRIN, look: 3, right: [116, 114] }),
+    bubble(146, 36, 56, 34, 108, 74, PAPER),
+    heart(146, 38, 0.85, CORAL),
+    bubble(184, 74, 56, 34, 130, 96, '#fff7dc'),
+    star(184, 74, 0.85, GOLD),
+    cat(230, 172, 0.72, { ...GINGER, ...HAPPY, look: -3 }),
+    cat(284, 172, 0.7, { ...WHITE, ...HAPPY, look: -3 }),
+  ),
+  physically: stage(
+    'rose',
+    0,
+    // Energetic cat doing jumping jacks with motion arcs beside a crossed-out thought bubble!
+    cat(116, 162, 0.92, {
+      ...GRIN,
+      kick: true,
+      left: [58, 76],
+      right: [174, 76],
+    }),
+    curve('M46 102Q36 80 54 62', GOLD, 4),
+    curve('M186 102Q196 80 178 62', GOLD, 4),
+    // Crossed-out thought bubble on right to contrast bodily action vs mental
+    thought(256, 62, 74, 46, 224, 96, PAPER),
+    cross(256, 62, 1.2, RED),
+  ),
+  politically: stage(
+    'blue',
+    0,
+    // Pillared government hall behind two debating cats at podiums beside a teal ballot box!
+    hall(160, 112, 1.05),
+    cat(64, 172, 0.78, { ...SUIT, ...HAPPY, look: 3, right: [106, 116] }),
+    cat(256, 172, 0.78, {
+      ...GINGER,
+      ...SUIT,
+      eyes: 'open',
+      mouth: 'open',
+      look: -3,
+      left: [214, 116],
+    }),
+    // Ballot box in center
+    rect(134, 126, 52, 36, TEAL, 4),
+    rect(146, 126, 28, 5, DARK),
+    rect(152, 108, 16, 18, PAPER, 2),
+  ),
+  inevitably: stage(
+    'sand',
+    0,
+    // Heavy bowling ball rolling down a walled straight chute high above the watching cat toward one lone pin!
+    rect(46, 30, 232, 10, BARK, 3),
+    rect(46, 86, 232, 10, BARK, 3),
+    circle(86, 63, 18, DARK),
+    circle(80, 57, 2.5, PAPER),
+    circle(90, 57, 2.5, PAPER),
+    arrow(116, 63, 214, 63, RED, 6),
+    oval(246, 68, 9, 16, PAPER),
+    circle(246, 48, 6, PAPER),
+    rect(239, 55, 14, 4, RED),
+    cat(160, 174, 0.62, { eyes: 'open', mouth: 'open', look: 3 }),
+  ),
+  capitalism: stage(
+    'gold',
+    0,
+    // Top-hatted suited cat holding a golden key beside its own private shop, rising green arrow, and coin stacks!
+    house(224, 152, 1.15, PAPER, TEAL),
+    stack(156, 154, 6),
+    stack(288, 154, 8),
+    arrow(136, 62, 206, 26, SAGE, 6),
+    cat(72, 172, 0.9, {
+      ...SUIT,
+      ...GRIN,
+      hat: topHat,
+      look: 3,
+      right: [122, 114],
+    }),
+    key(128, 108, 0.85, -25),
+  ),
+  expertise: stage(
+    'blue',
+    0,
+    // Cat in glasses wearing a golden star medal effortlessly aligning a complex 3-gear machine with sparkles!
+    circle(188, 72, 22, TEAL),
+    circle(188, 72, 8, PAPER),
+    circle(228, 100, 18, GOLD),
+    circle(228, 100, 7, PAPER),
+    circle(254, 62, 16, CORAL),
+    circle(254, 62, 6, PAPER),
+    star(224, 28, 1.1, GOLD),
+    tick(276, 124, 1.1, SAGE),
+    cat(74, 172, 0.92, {
+      ...HAPPY,
+      hat: glasses(DARK),
+      look: 3,
+      right: [148, 92],
+    }),
+    star(74, 148, 0.65, GOLD),
+  ),
+  actively: stage(
+    'green',
+    0,
+    // Grinning navy cat paddling a red boat toward a gold finish flag with high unobstructed arrow above!
+    sea(134),
+    path('M136 122H238L222 146H152Z', RED),
+    cat(188, 128, 0.62, {
+      ...GRIN,
+      look: 3,
+      left: [164, 106],
+      right: [212, 116],
+      shadow: false,
+    }),
+    line('M164 106L144 146', BARK, 4.5),
+    flag(274, 134, 68, GOLD),
+    arrow(108, 32, 234, 32, RED, 5.5),
+    cat(54, 138, 0.52, {
+      ...GREY,
+      eyes: 'closed',
+      mouth: 'flat',
+      shadow: false,
+    }),
+  ),
+  composite: stage(
+    'mint',
+    0,
+    // Three distinct material strips (wood, grey metal, blue glass) pressing together into ONE layered block!
+    rect(24, 38, 56, 18, WOOD, 4),
+    rect(24, 76, 56, 18, SLATE, 4),
+    rect(24, 114, 56, 18, SKY, 4),
+    arrow(90, 48, 136, 72, NAVY, 4),
+    arrow(90, 85, 136, 85, NAVY, 4),
+    arrow(90, 122, 136, 98, NAVY, 4),
+    // Combined composite layered shield/block on right
+    rect(148, 56, 84, 20, WOOD, 4),
+    rect(148, 76, 84, 20, SLATE, 2),
+    rect(148, 96, 84, 20, SKY, 4),
+    `<rect x="148" y="56" width="84" height="60" rx="4" fill="none" stroke="${DARK}" stroke-width="4"/>`,
+    cat(274, 172, 0.82, { ...HAPPY, look: -3, left: [234, 108] }),
+  ),
+  historically: stage(
+    'sand',
+    0,
+    // Timeline raised cleanly above the watching cat: pyramid -> stone castle -> modern tall tower!
+    line('M20 110H300', BARK, 4),
+    tri(24, 108, 62, 42, 100, 108, GOLD),
+    arrow(98, 64, 120, 64, RED, 3.5),
+    castle(164, 108, 0.85, STONE),
+    arrow(204, 64, 224, 64, RED, 3.5),
+    building(264, 108, 54, 88, TEAL, '#dcebf2'),
+    cat(164, 174, 0.52, { ...HAPPY, look: 3 }),
+  ),
+  elementary: stage(
+    'sky',
+    0,
+    // Three oversized basic primary blocks (red circle, yellow triangle, blue square) with a smiling kitten!
+    rect(134, 104, 48, 48, TEAL, 6),
+    circle(214, 128, 24, RED),
+    tri(162, 104, 188, 56, 214, 104, GOLD),
+    cat(72, 172, 0.84, { ...GRIN, look: 3, right: [128, 120] }),
+  ),
+}
