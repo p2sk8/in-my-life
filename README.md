@@ -32,7 +32,7 @@
 | App                                               | Route                 | Auth                        | Status  |
 | ------------------------------------------------- | --------------------- | --------------------------- | ------- |
 | 🏠 **Home** (widget grid)                         | `/`                   | Widgets need sign-in        | ✅ Live |
-| 💰 **Expenses Tracker** (tags, summary)           | `/expenses-tracker`   | Required                    | ✅ Live |
+| 💰 **Expenses Tracker** (tags, subscriptions)     | `/expenses-tracker`   | Required                    | ✅ Live |
 | ✅ **Todos**                                      | `/todos`              | Required                    | ✅ Live |
 | 📅 **Calendar** (Thai holidays, events)           | `/calendar`           | Public; events need sign-in | ✅ Live |
 | 📐 **Unit Converter** (units, currencies)         | `/unit-converter`     | Public                      | ✅ Live |
@@ -135,6 +135,8 @@ Notes:
 - **Tags:** universal tags (`user_id` null) are visible to everyone and read-only in the app; you add them in Supabase (for example 7-Eleven, Grab, Cash, Mobile Banking). A tag has either a provided `icon` or a `logo_url` image link.
 - **Colors:** `calendar_events.color` and `calendar_tags.color` accept the named colors (`primary`, `secondary`, `accent`, `success`, `info`, plus the older `red`, `orange`, `yellow`, `brown`, `slate`) or a custom `#rrggbb`.
 - **Dates** are `YYYY-MM-DD`; parse them with `parseLocalDate()` in `src/components/expenses/types.ts`, not `new Date()`.
+
+**Subscriptions (optional):** run the whole of [`sql/subscriptions.sql`](sql/subscriptions.sql) once in the SQL editor, after the tables above. It creates `subscriptions` and `subscription_payments` with their row security, adds `expenses.from_subscription`, and starts the daily job (pg_cron) that adds the expenses. Its last section undoes it.
 
 ### 3. Enable Row-Level Security
 

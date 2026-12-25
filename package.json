@@ -47,6 +47,7 @@
   },
   "devDependencies": {
     "@catppuccin/daisyui": "^2.1.1",
+    "@electric-sql/pglite": "^0.6.4",
     "@modelcontextprotocol/client": "^2.6.0",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/typography": "^0.5.20",

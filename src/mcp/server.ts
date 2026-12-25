@@ -2,7 +2,7 @@ import { McpServer, createMcpHandler } from '@modelcontextprotocol/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { createAgentClient } from './client'
-import { todayInBangkok } from './tool'
+import { todayInBangkok } from '#/lib/today-in-bangkok'
 import { addCalendarTools } from './tools/calendar'
 import { addConverterTools } from './tools/converter'
 import { addExpenseTools } from './tools/expenses'

@@ -14,10 +14,6 @@ export interface ToolContext {
 /** A problem the agent can act on, so it is told the message. */
 export class ToolError extends Error {}
 
-/** The server runs on UTC, a day behind Thailand until 7 in the morning. */
-export const todayInBangkok = (now = new Date()) =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(now)
-
 /** The most rows one answer holds. */
 export const MAX_ROWS = 100
 

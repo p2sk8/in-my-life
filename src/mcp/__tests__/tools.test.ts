@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createFakeSupabase } from '#/components/__tests__/pages/fake-supabase'
 import { createServer } from '../server'
-import { todayInBangkok } from '../tool'
+import { todayInBangkok } from '#/lib/today-in-bangkok'
 
 const db = createFakeSupabase()
 let client: Client

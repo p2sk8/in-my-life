@@ -62,6 +62,7 @@ Both `#/*` and `@/*` map to `./src/*`.
 
 ```
 e2e/                            # Playwright specs: auth, navigation, preferences
+sql/                            # subscriptions.sql (run by hand in Supabase), test-setup.sql (tests only)
 public/                         # Icons, manifest.json, sw.js (service worker), _headers
 src/
   components/
@@ -104,6 +105,8 @@ src/
       transaction-list.tsx, day-header.tsx
       transaction-summary.tsx, transaction-edit-form.tsx, total-tiles.tsx
       summary-dashboard.tsx     # Donut charts + category breakdown
+      category-tile.tsx         # Icon square at the start of a row
+      subscriptions/            # types.ts, schedule.ts (date rules for the form), subscription-form.tsx, subscription-list.tsx
       category-picker-provider.tsx # Dropdown or modal category picking
       category-picker-modal.tsx
     shared/                     # Page, Card, SectionTitle, Segmented, EmptyState, MonthNav, DateRow, EditActions, date picker, category picker, confirm delete dialog, editable card
@@ -132,6 +135,7 @@ src/
     fetch-all.ts                # Read all rows of a query, page by page
     fetch-saved-words.ts        # Every marked word
     pending-approval.ts         # The agent request waiting during sign-in
+    today-in-bangkok.ts         # Today's date in Thailand
     save-tagged.ts              # Save an expense or event with its tags
     unsplash.ts                 # Server functions for word pictures
     browser-color.ts            # Browser bar color of the themes that have their own
@@ -142,6 +146,7 @@ src/
     calendar-tags.ts            # calendarTagsQueryOptions + save/delete hooks
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
     tags.ts                     # tagsQueryOptions + create/delete hooks
+    subscriptions.ts            # subscriptionsQueryOptions + create/update/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
     exchange-rates.ts           # exchangeRatesQueryOptions (Frankfurter, not Supabase)
     vocabulary.ts               # wordListQueryOptions, savedWordsQueryOptions, useSaveWord
@@ -168,6 +173,7 @@ src/
       index.tsx                 # Expenses tracker (requireAuth)
       summary.tsx               # Summary full page (requireAuth)
       tags.tsx                  # Manage tags (requireAuth)
+      subscriptions.tsx         # Subscriptions (requireAuth)
   themes/                       # Catppuccin daisyUI plugins
   utils/
     supabase.ts                 # Browser Supabase client
@@ -197,7 +203,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']` and `['home-layout']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['subscriptions']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']` and `['home-layout']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -234,6 +240,19 @@ src/
 - **DayPicker**: Used in add/edit forms; styled per daisyUI theme via CSS custom properties
 - **Charts**: import them from `lazy-charts.tsx`, never directly: `recharts` is about 125 KB compressed and would make opening the page wait for it
 - **Summary dashboard**: Full-page route at `/expenses-tracker/summary` with pie/donut charts + category breakdown
+
+## Subscriptions
+
+- **Route**: `/expenses-tracker/subscriptions` (requireAuth), linked from the tracker. Until `sql/subscriptions.sql` has been run in Supabase it says that it is not set up, and nothing else changes
+- **The database adds the expenses**, not the app, so it works while the app is closed: pg_cron runs `subscriptions_internal.add_all_due()` at 17:05 UTC, which is 00:05 in Thailand. Triggers do the same for one subscription when it is saved, so a payment due today shows at once
+- **Never twice**: `subscription_payments` has one row for each subscription and date, added together with the expense. It stays when the expense is deleted, so a deleted one does not come back
+- **`next_date`** is worked out only by the database; users have no right to write it. After resuming, or a new schedule or end date, it goes on from today. Before any change, dates the job missed are added with the old values
+- **Date rule**: `payment_on_or_after` in the SQL counts from the first date and `pay_day` (31 stays 31 after February). `schedule.ts` has the same rule for the form; change both, and a test compares them
+- **Past first date**: the form asks, and `add_past` is false by default
+- **Repeat mark**: `expenses.from_subscription`, on the expense itself, so deleting a subscription changes no expense
+- **Tags** are an array, `tag_ids`, so that a subscription is saved in one step; deleted tags, and tags of others, are left out when an expense is added
+- **Agents** may read subscriptions but not add, change or delete them
+- **Changing the SQL**: `subscriptions.sql` runs once. Put later changes in a new file. `database.test.ts` runs the real file in PGlite (Postgres inside the test), without pg_cron
 
 ## Home widget grid
 

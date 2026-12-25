@@ -19,6 +19,7 @@ import { Route as DotwellKnownOauthProtectedResourceRouteImport } from './routes
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as ExpensesTrackerIndexRouteImport } from './routes/expenses-tracker/index'
+import { Route as ExpensesTrackerSubscriptionsRouteImport } from './routes/expenses-tracker/subscriptions'
 import { Route as ExpensesTrackerSummaryRouteImport } from './routes/expenses-tracker/summary'
 import { Route as ExpensesTrackerTagsRouteImport } from './routes/expenses-tracker/tags'
 import { Route as OauthConsentRouteImport } from './routes/oauth/consent'
@@ -77,6 +78,12 @@ const ExpensesTrackerIndexRoute = ExpensesTrackerIndexRouteImport.update({
   path: '/expenses-tracker/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpensesTrackerSubscriptionsRoute =
+  ExpensesTrackerSubscriptionsRouteImport.update({
+    id: '/expenses-tracker/subscriptions',
+    path: '/expenses-tracker/subscriptions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ExpensesTrackerSummaryRoute = ExpensesTrackerSummaryRouteImport.update({
   id: '/expenses-tracker/summary',
   path: '/expenses-tracker/summary',
@@ -119,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
+  '/expenses-tracker/subscriptions': typeof ExpensesTrackerSubscriptionsRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
   '/oauth/consent': typeof OauthConsentRoute
@@ -137,6 +145,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
+  '/expenses-tracker/subscriptions': typeof ExpensesTrackerSubscriptionsRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
   '/oauth/consent': typeof OauthConsentRoute
@@ -156,6 +165,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginRoute
+  '/expenses-tracker/subscriptions': typeof ExpensesTrackerSubscriptionsRoute
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
   '/oauth/consent': typeof OauthConsentRoute
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
     | '/auth/login'
+    | '/expenses-tracker/subscriptions'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
     | '/oauth/consent'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
     | '/auth/login'
+    | '/expenses-tracker/subscriptions'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
     | '/oauth/consent'
@@ -212,6 +224,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/auth/callback'
     | '/auth/login'
+    | '/expenses-tracker/subscriptions'
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
     | '/oauth/consent'
@@ -231,6 +244,7 @@ export interface RootRouteChildren {
   DotwellKnownOauthProtectedResourceRoute: typeof DotwellKnownOauthProtectedResourceRouteWithChildren
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
+  ExpensesTrackerSubscriptionsRoute: typeof ExpensesTrackerSubscriptionsRoute
   ExpensesTrackerSummaryRoute: typeof ExpensesTrackerSummaryRoute
   ExpensesTrackerTagsRoute: typeof ExpensesTrackerTagsRoute
   OauthConsentRoute: typeof OauthConsentRoute
@@ -311,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpensesTrackerIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/expenses-tracker/subscriptions': {
+      id: '/expenses-tracker/subscriptions'
+      path: '/expenses-tracker/subscriptions'
+      fullPath: '/expenses-tracker/subscriptions'
+      preLoaderRoute: typeof ExpensesTrackerSubscriptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/expenses-tracker/summary': {
       id: '/expenses-tracker/summary'
       path: '/expenses-tracker/summary'
@@ -382,6 +403,7 @@ const rootRouteChildren: RootRouteChildren = {
     DotwellKnownOauthProtectedResourceRouteWithChildren,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
+  ExpensesTrackerSubscriptionsRoute: ExpensesTrackerSubscriptionsRoute,
   ExpensesTrackerSummaryRoute: ExpensesTrackerSummaryRoute,
   ExpensesTrackerTagsRoute: ExpensesTrackerTagsRoute,
   OauthConsentRoute: OauthConsentRoute,

@@ -9,7 +9,12 @@ export function createFakeSupabase() {
   const result = (action: string, run: () => Row[] | null) =>
     Promise.resolve(
       action in failures
-        ? { data: null, error: new Error(failures[action]) }
+        ? {
+            data: null,
+            error: Object.assign(new Error(failures[action]), {
+              code: db.errorCode,
+            }),
+          }
         : { data: run(), error: null },
     )
 
@@ -19,11 +24,17 @@ export function createFakeSupabase() {
     tables,
     /** By action, or by action and table: `insert expense_tags`. */
     failures,
+    /** The code of those errors, such as that of a missing table. */
+    errorCode: '',
+    /** By table: columns the database fills in on a new row. */
+    defaults: {} as Record<string, Record<string, unknown>>,
     /** As for agents: deleting removes nothing, without an error. */
     refusesDeletes: false,
     reset() {
       db.maxRows = 1000
       db.refusesDeletes = false
+      db.errorCode = ''
+      db.defaults = {}
       for (const key of Object.keys(tables)) delete tables[key]
       for (const key of Object.keys(failures)) delete failures[key]
     },
@@ -82,7 +93,7 @@ export function createFakeSupabase() {
                 count: number
               }) => T,
             ) =>
-              result('select', () => {
+              result(only('select'), () => {
                 const all = rows().filter(matches).map(embed)
                 return page ? all.slice(page[0], page[1] + 1) : all
               })
@@ -101,6 +112,7 @@ export function createFakeSupabase() {
                   is_done: false,
                   created_at: '',
                   user_id: '1',
+                  ...db.defaults[table],
                   ...value,
                 }
                 rows().push(inserted)
@@ -119,7 +131,7 @@ export function createFakeSupabase() {
         },
         update: (values: Record<string, unknown>) => ({
           eq: (column: string, value: unknown) =>
-            result('update', () => {
+            result(only('update'), () => {
               tables[table] = rows().map((r) =>
                 r[column] === value ? { ...r, ...values } : r,
               )

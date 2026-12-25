@@ -6,6 +6,7 @@ test.describe('Signed-out access', () => {
     '/expenses-tracker',
     '/expenses-tracker/summary',
     '/expenses-tracker/tags',
+    '/expenses-tracker/subscriptions',
     '/vocabulary-builder',
     '/vocabulary-builder/review',
   ]) {

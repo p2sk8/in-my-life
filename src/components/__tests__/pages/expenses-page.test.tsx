@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type * as Router from '@tanstack/react-router'
 
 import { Route } from '../../../routes/expenses-tracker/index'
@@ -23,6 +23,9 @@ vi.mock('#/components/expenses/summary-dashboard', () => ({
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof Router>()),
   useNavigate: () => vi.fn(),
+  Link: ({ to, children }: { to: string; children: ReactNode }) => (
+    <a href={to}>{children}</a>
+  ),
 }))
 
 const db = createFakeSupabase()
@@ -70,6 +73,22 @@ describe('Expenses page', () => {
     expect(await screen.findByText('3 transactions')).toBeInTheDocument()
     expect(listed()).toEqual(['Paycheck', 'Taxi', 'Lunch'])
     expect(screen.queryByText('Old rent')).not.toBeInTheDocument()
+  })
+
+  it('marks only what a subscription added', async () => {
+    db.tables.expenses[0].from_subscription = true
+    renderPage(ExpensesPage)
+    await screen.findByText('3 transactions')
+
+    const marks = screen.getAllByRole('img', {
+      name: 'Added by a subscription',
+    })
+    expect(marks).toHaveLength(1)
+    expect(marks[0].closest('button')).toHaveTextContent('Lunch')
+    expect(screen.getByRole('link', { name: 'Subscriptions' })).toHaveAttribute(
+      'href',
+      '/expenses-tracker/subscriptions',
+    )
   })
 
   it('switches month', async () => {

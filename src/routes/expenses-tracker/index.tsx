@@ -1,5 +1,6 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
+import { ChevronRight, Repeat } from 'lucide-react'
 import { useState } from 'react'
 
 import { requireAuth } from '#/lib/auth'
@@ -26,7 +27,7 @@ import { filterExpenses, sortExpenses } from '#/components/expenses/sorting'
 import type { SortKey } from '#/components/expenses/sorting'
 import type { TransactionInput } from '#/components/expenses/types'
 import { useAppNames } from '#/components/app-names/app-names-provider'
-import { Card } from '#/components/shared/card'
+import { CARD, Card } from '#/components/shared/card'
 import { Page } from '#/components/shared/page'
 import { ConfirmDeleteDialog } from '#/components/shared/confirm-delete-dialog'
 import { ExpensesChart } from '#/components/expenses/lazy-charts'
@@ -143,6 +144,18 @@ function ExpensesTracker() {
             isPending={newExpense.isPending}
             errorMessage={newExpense.errorMessage}
           />
+
+          <Link
+            to="/expenses-tracker/subscriptions"
+            className={`${CARD} flex min-h-11 items-center gap-2 px-4 text-sm font-medium transition-colors duration-200 hover:bg-base-200`}
+          >
+            <Repeat className="size-4 text-primary" aria-hidden="true" />
+            Subscriptions
+            <ChevronRight
+              className="ml-auto size-4 text-base-content/60"
+              aria-hidden="true"
+            />
+          </Link>
 
           {isDesktop && (
             <Card>

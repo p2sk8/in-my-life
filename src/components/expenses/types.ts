@@ -25,6 +25,8 @@ export interface Expense {
   category: string
   tag_ids: number[]
   date: string
+  /** Added by a subscription. Missing until `sql/subscriptions.sql` is run. */
+  from_subscription?: boolean
   created_at: string
 }
 
