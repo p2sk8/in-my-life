@@ -41,6 +41,7 @@
 | 🏠 **Home** (widget grid)                         | `/`                   | Widgets need sign-in        | ✅ Live |
 | 💰 **Expenses Tracker** (tags, subscriptions)     | `/expenses-tracker`   | Required                    | ✅ Live |
 | ✅ **Todos**                                      | `/todos`              | Required                    | ✅ Live |
+| 💼 **Internship Tracker** (stages, due dates)     | `/internship-tracker` | Required                    | ✅ Live |
 | 📅 **Calendar** (Thai holidays, events)           | `/calendar`           | Public; events need sign-in | ✅ Live |
 | 📐 **Unit Converter** (units, currencies)         | `/unit-converter`     | Public                      | ✅ Live |
 | 📖 **Vocabulary Builder** (word list, flashcards) | `/vocabulary-builder` | Required                    | ✅ Live |
@@ -144,6 +145,8 @@ Notes:
 - **Dates** are `YYYY-MM-DD`; parse them with `parseLocalDate()` in `src/components/expenses/types.ts`, not `new Date()`.
 
 **Subscriptions (optional):** run the whole of [`sql/subscriptions.sql`](sql/subscriptions.sql) once in the SQL editor, after the tables above. It creates `subscriptions` and `subscription_payments` with their row security, adds `expenses.from_subscription`, and starts the daily job (pg_cron) that adds the expenses. Its last section undoes it.
+
+**Internship Tracker:** run the whole of [`sql/internships.sql`](sql/internships.sql) once in the SQL editor. It creates `internship_applications` with its row security. Until then the app says that it is not set up, and nothing else changes.
 
 ### 3. Enable Row-Level Security
 

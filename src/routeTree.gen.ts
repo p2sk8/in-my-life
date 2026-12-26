@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
+import { Route as InternshipTrackerRouteImport } from './routes/internship-tracker'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TodosRouteImport } from './routes/todos'
@@ -35,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const CalendarRoute = CalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternshipTrackerRoute = InternshipTrackerRouteImport.update({
+  id: '/internship-tracker',
+  path: '/internship-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -119,6 +125,7 @@ const DotwellKnownOauthProtectedResourceMcpRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/internship-tracker': typeof InternshipTrackerRoute
   '/mcp': typeof McpRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/internship-tracker': typeof InternshipTrackerRoute
   '/mcp': typeof McpRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/internship-tracker': typeof InternshipTrackerRoute
   '/mcp': typeof McpRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/calendar'
+    | '/internship-tracker'
     | '/mcp'
     | '/settings'
     | '/todos'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/calendar'
+    | '/internship-tracker'
     | '/mcp'
     | '/settings'
     | '/todos'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/calendar'
+    | '/internship-tracker'
     | '/mcp'
     | '/settings'
     | '/todos'
@@ -237,6 +249,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalendarRoute: typeof CalendarRoute
+  InternshipTrackerRoute: typeof InternshipTrackerRoute
   McpRoute: typeof McpRoute
   SettingsRoute: typeof SettingsRoute
   TodosRoute: typeof TodosRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/calendar'
       fullPath: '/calendar'
       preLoaderRoute: typeof CalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internship-tracker': {
+      id: '/internship-tracker'
+      path: '/internship-tracker'
+      fullPath: '/internship-tracker'
+      preLoaderRoute: typeof InternshipTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -395,6 +415,7 @@ const DotwellKnownOauthProtectedResourceRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalendarRoute: CalendarRoute,
+  InternshipTrackerRoute: InternshipTrackerRoute,
   McpRoute: McpRoute,
   SettingsRoute: SettingsRoute,
   TodosRoute: TodosRoute,
@@ -414,12 +435,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

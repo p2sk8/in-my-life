@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { gotoHydrated } from './helpers'
 
 test.describe('Home navigation', () => {
-  test('lists the five apps', async ({ page }) => {
+  test('lists the six apps', async ({ page }) => {
     await gotoHydrated(page, '/')
     const main = page.getByRole('main')
     for (const name of [
@@ -10,6 +10,7 @@ test.describe('Home navigation', () => {
       /Vocabulary Builder/,
       /Calendar/,
       /Todos/,
+      /Internship Tracker/,
       /Unit Converter/,
     ]) {
       await expect(main.getByRole('link', { name })).toBeVisible()
