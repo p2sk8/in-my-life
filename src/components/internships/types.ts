@@ -11,6 +11,9 @@ export const SECTIONS = [
   { value: 'self', label: 'Applied myself' },
 ] as const
 
+/** The most stars; none means no priority. The SQL has the same limit. */
+export const MAX_PRIORITY = 3
+
 export type Stage = (typeof STAGES)[number]['value']
 export type Section = (typeof SECTIONS)[number]['value']
 
@@ -20,6 +23,8 @@ export interface ApplicationInput {
   role: string
   section: Section
   stage: Stage
+  /** Stars, from 0 to `MAX_PRIORITY`. */
+  priority: number
   /** `YYYY-MM-DD`, as is `due_on`. */
   applied_on: string | null
   next_step: string

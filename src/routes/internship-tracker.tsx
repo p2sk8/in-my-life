@@ -64,6 +64,7 @@ function InternshipTracker() {
   const update = useUpdateApplication()
   // Apart from the edits, so that its errors are not shown in the form.
   const move = useUpdateApplication()
+  const rate = useUpdateApplication()
   const remove = useDeleteApplication()
   const deletion = useDeleteConfirmation(remove.mutate)
 
@@ -95,6 +96,8 @@ function InternshipTracker() {
     setMoved(null)
     move.mutate({ id, stage: before, applied_on })
   }
+
+  const isRating = (id: number) => rate.isPending && rate.variables.id === id
 
   function renderList(all: Application[]) {
     if (all.length === 0) {
@@ -145,8 +148,16 @@ function InternshipTracker() {
                             ? (move.variables.stage ?? null)
                             : null
                         }
+                        priority={
+                          (isRating(id) ? rate.variables?.priority : null) ??
+                          application.priority
+                        }
                         onStartEdit={() => startEdit(id)}
                         onMove={(to) => moveTo(application, to)}
+                        onRate={(priority) => {
+                          // One save at a time, so that the last tap wins.
+                          if (!isRating(id)) rate.mutate({ id, priority })
+                        }}
                       />
                     }
                     edit={
@@ -290,6 +301,12 @@ function InternshipTracker() {
             <ErrorAlert
               message={`Couldn't move application: ${move.error.message}`}
               onDismiss={move.reset}
+            />
+          )}
+          {rate.error && (
+            <ErrorAlert
+              message={`Couldn't change priority: ${rate.error.message}`}
+              onDismiss={rate.reset}
             />
           )}
           {deletion.error && (

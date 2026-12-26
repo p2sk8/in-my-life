@@ -34,6 +34,7 @@ const row = (id: number, company: string, extra = {}) => ({
   role: 'Intern',
   section: 'self',
   stage: 'applied',
+  priority: 0,
   applied_on: '2026-12-10',
   next_step: '',
   due_on: null,
@@ -110,6 +111,23 @@ describe('Internship tracker page', () => {
     )
   })
 
+  it('sets the stars on the row, and takes them off again', async () => {
+    const user = userEvent.setup()
+    renderPage(InternshipsPage)
+    const stars = within(
+      await screen.findByRole('group', { name: 'Priority of Games' }),
+    )
+    const two = stars.getByRole('button', { name: '2 stars' })
+    await user.click(two)
+    await waitFor(() => expect(db.tables[TABLE][1].priority).toBe(2))
+    expect(two).toHaveAttribute('aria-pressed', 'true')
+
+    await waitFor(async () => {
+      await user.click(two)
+      expect(db.tables[TABLE][1].priority).toBe(0)
+    })
+  })
+
   it('adds one', async () => {
     const user = userEvent.setup()
     renderPage(InternshipsPage)
@@ -117,6 +135,12 @@ describe('Internship tracker page', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled()
     await user.type(screen.getByLabelText('Company'), ' Robots ')
     await user.click(screen.getByRole('button', { name: 'CEDT internship' }))
+    await user.click(
+      within(screen.getByRole('group', { name: 'Priority' })).getByRole(
+        'button',
+        { name: '3 stars' },
+      ),
+    )
     await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(await editButton('Robots')).toBeInTheDocument()
@@ -124,6 +148,7 @@ describe('Internship tracker page', () => {
       company: 'Robots',
       section: 'cedt',
       stage: 'save',
+      priority: 3,
       applied_on: null,
       due_on: null,
     })

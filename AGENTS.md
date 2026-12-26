@@ -62,7 +62,7 @@ Both `#/*` and `@/*` map to `./src/*`.
 
 ```
 e2e/                            # Playwright specs: auth, navigation, preferences
-sql/                            # subscriptions.sql and internships.sql (run by hand in Supabase), test-setup.sql (tests only)
+sql/                            # subscriptions.sql, internships.sql, then internships-priority.sql (run by hand in Supabase), test-setup.sql (tests only)
 public/                         # Icons, manifest.json, sw.js (service worker), _headers
 src/
   components/
@@ -262,7 +262,8 @@ src/
 - **Route**: `/internship-tracker` (requireAuth). Until `sql/internships.sql` has been run in Supabase it says that it is not set up, and nothing else changes
 - **Data**: `internship_applications`, one row for each application, in one of two sections (`cedt`, or `self` for one applied to directly) and at one of five stages (`STAGES` in `types.ts`; the SQL has the same values)
 - **Moving**: the stage can be changed on the row, with an Undo. Moving to Applied fills in the date sent if it was empty
-- **Order**: nearest due date first, no date after them, closed last. "Today" is the date in Thailand
+- **Priority**: 0 to 3 stars (`MAX_PRIORITY`; column added by `sql/internships-priority.sql`, which must run before this code is deployed), set on the row or in the form. Tapping the last star that is on clears them
+- **Order**: nearest due date first, no date after them, closed last; more stars first among those with the same date or none. "Today" is the date in Thailand
 - **Links** must start with `http://` or `https://`, checked in the form, the row and the database
 - **Private**: the repository is public, so never commit anyone's real applications, also not in tests
 

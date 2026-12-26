@@ -3,6 +3,7 @@ import type { HTMLInputTypeAttribute } from 'react'
 
 import { EditActions } from '#/components/shared/edit-actions'
 import { Segmented } from '#/components/shared/segmented'
+import { PriorityStars } from './priority-stars'
 import { SECTIONS, STAGES } from './types'
 import type { Application, ApplicationInput, Stage } from './types'
 
@@ -11,6 +12,7 @@ const EMPTY: ApplicationInput = {
   role: '',
   section: 'self',
   stage: 'save',
+  priority: 0,
   applied_on: null,
   next_step: '',
   due_on: null,
@@ -114,6 +116,16 @@ export function ApplicationForm({
         value={values.section}
         onChange={(section) => change({ section })}
       />
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-sm" aria-hidden="true">
+          Priority
+        </span>
+        <PriorityStars
+          label="Priority"
+          value={values.priority}
+          onChange={(priority) => change({ priority })}
+        />
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <label className="block min-w-0 space-y-1">
           <span className="text-sm">Stage</span>

@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-/** Runs the real `sql/internships.sql` in a Postgres inside this process. */
+/** Runs the real `sql/internships*.sql` files in a Postgres inside this process. */
 const script = readFileSync('sql/internships.sql', 'utf8')
+const priorityScript = readFileSync('sql/internships-priority.sql', 'utf8')
 const ALICE = '00000000-0000-0000-0000-00000000000a'
 const BOB = '00000000-0000-0000-0000-00000000000b'
 
@@ -15,6 +16,15 @@ beforeAll(async () => {
   await pg.exec(readFileSync('sql/test-setup.sql', 'utf8'))
   await pg.exec(`insert into auth.users values ('${ALICE}'), ('${BOB}')`)
   await pg.exec(script)
+  await pg.exec(
+    `insert into internship_applications (user_id, company)
+      values ('${ALICE}', 'Before the stars')`,
+  )
+  await pg.exec(priorityScript)
+  const { rows } = await pg.query(
+    'delete from internship_applications returning priority',
+  )
+  expect(rows).toEqual([{ priority: 0 }])
 }, 60_000)
 
 beforeEach(() => pg.exec('begin'))
@@ -71,12 +81,23 @@ describe('Internship applications in the database', () => {
       ['company', `' '`],
       ['company, stage', `'Bank', 'hired'`],
       ['company, section', `'Bank', 'other'`],
+      ['company, priority', `'Bank', 4`],
+      ['company, priority', `'Bank', -1`],
       ['company, link', `'Bank', 'javascript:alert(1)'`],
     ]) {
       expect(await refused(() => add(columns, values))).toMatch(
         /check constraint/,
       )
     }
+  })
+
+  it('lets its user set the stars', async () => {
+    await add('company, priority', `'Bank', 1`)
+    const { rows } = await as(
+      ALICE,
+      'update internship_applications set priority = 3 returning priority',
+    )
+    expect(rows).toEqual([{ priority: 3 }])
   })
 
   it('keeps users apart', async () => {

@@ -1,23 +1,29 @@
 import { ExternalLink } from 'lucide-react'
 
 import { daysUntil, dueLabel, sentLabel } from './applications'
+import { PriorityStars } from './priority-stars'
 import { STAGES } from './types'
 import type { Application, Stage } from './types'
 
-/** One application: tap it to edit, or move it to another stage at once. */
+/** One application: tap it to edit, or change its stage or stars at once. */
 export function ApplicationRow({
   application,
   today,
   movingTo,
+  priority,
   onStartEdit,
   onMove,
+  onRate,
 }: {
   application: Application
   today: string
   /** The stage being saved, shown before the save is done. */
   movingTo: Stage | null
+  /** Its stars, or those being saved. */
+  priority: number
   onStartEdit: () => void
   onMove: (stage: Stage) => void
+  onRate: (priority: number) => void
 }) {
   const { company, role, stage, next_step, due_on, link, note } = application
   const isClosed = stage === 'closed'
@@ -62,7 +68,7 @@ export function ApplicationRow({
           value={movingTo ?? stage}
           disabled={movingTo !== null}
           onChange={(e) => onMove(e.target.value as Stage)}
-          className="select h-10 w-44 rounded-xl tint-primary/10 text-sm font-medium"
+          className="select h-10 w-40 rounded-xl tint-primary/10 text-sm font-medium"
         >
           {STAGES.map(({ value, label }) => (
             <option key={value} value={value}>
@@ -70,6 +76,11 @@ export function ApplicationRow({
             </option>
           ))}
         </select>
+        <PriorityStars
+          label={`Priority of ${company}`}
+          value={priority}
+          onChange={onRate}
+        />
         {/^https?:\/\//i.test(link) ? (
           <a
             href={link}

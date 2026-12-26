@@ -146,7 +146,7 @@ Notes:
 
 **Subscriptions (optional):** run the whole of [`sql/subscriptions.sql`](sql/subscriptions.sql) once in the SQL editor, after the tables above. It creates `subscriptions` and `subscription_payments` with their row security, adds `expenses.from_subscription`, and starts the daily job (pg_cron) that adds the expenses. Its last section undoes it.
 
-**Internship Tracker:** run the whole of [`sql/internships.sql`](sql/internships.sql) once in the SQL editor. It creates `internship_applications` with its row security. Until then the app says that it is not set up, and nothing else changes.
+**Internship Tracker:** run the whole of [`sql/internships.sql`](sql/internships.sql) once in the SQL editor. It creates `internship_applications` with its row security. Then run [`sql/internships-priority.sql`](sql/internships-priority.sql), which adds the priority stars. Until then the app says that it is not set up, and nothing else changes.
 
 ### 3. Enable Row-Level Security
 

@@ -19,6 +19,7 @@ const application = (id: number, extra: Partial<Application> = {}) =>
     role: '',
     section: 'self',
     stage: 'applied',
+    priority: 0,
     applied_on: null,
     next_step: '',
     due_on: null,
@@ -93,6 +94,20 @@ describe('visibleApplications', () => {
 
   it('puts the nearest date first, no date later and closed last', () => {
     expect(ids({})).toEqual([4, 3, 2, 1])
+  })
+
+  it('puts more stars first only when the dates are the same', () => {
+    const due_on = '2026-12-28'
+    const starred = [
+      application(1, { due_on }),
+      application(2, { due_on, priority: 3 }),
+      application(3, { priority: 1 }),
+      application(4, { priority: 2 }),
+    ]
+    const filter = { stage: null, search: '', keepId: null }
+    expect(visibleApplications(starred, filter).map(({ id }) => id)).toEqual([
+      2, 1, 4, 3,
+    ])
   })
 
   it('filters by stage and text, but keeps the one being edited', () => {

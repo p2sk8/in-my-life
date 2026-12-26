@@ -68,7 +68,10 @@ export function soonLabel(applications: Application[], today: string): string {
   return `${count} ${count === 1 ? 'needs' : 'need'} you by ${weekday}`
 }
 
-/** What the filters leave, the most urgent first and the closed ones last. */
+/**
+ * What the filters leave, the most urgent first and the closed ones last. Stars
+ * decide between those due on the same day, or without a date.
+ */
 export function visibleApplications(
   applications: Application[],
   filter: { stage: Stage | null; search: string; keepId: number | null },
@@ -90,6 +93,7 @@ export function visibleApplications(
         Number(isOpen(b)) - Number(isOpen(a)) ||
         // No date sorts after every date.
         (a.due_on ?? '9').localeCompare(b.due_on ?? '9') ||
+        b.priority - a.priority ||
         a.company.localeCompare(b.company),
     )
 }
