@@ -62,7 +62,7 @@ Both `#/*` and `@/*` map to `./src/*`.
 
 ```
 e2e/                            # Playwright specs: auth, navigation, preferences
-sql/                            # subscriptions.sql (run by hand in Supabase), test-setup.sql (tests only)
+sql/                            # subscriptions.sql and internships.sql (run by hand in Supabase), test-setup.sql (tests only)
 public/                         # Icons, manifest.json, sw.js (service worker), _headers
 src/
   components/
@@ -115,6 +115,7 @@ src/
     app-switcher.tsx            # Name of the current app in the top bar, with a menu of all apps
     unit-converter/             # units.ts (kinds, factors, convert), format.ts, converter-view.tsx, amount-row.tsx, unit-picker.tsx (modal)
     vocabulary/                 # word-list.json (NGSL, generated), schedule.ts, review-queue.ts, hide-word.ts, words.ts, vocabulary-view.tsx, word-modal.tsx, review-session.tsx, review-card.tsx
+    internships/                # types.ts, applications.ts (labels, filter, order), stage-line, application-form, application-row, undo-toast
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
   mcp/                          # What AI agents use: auth.ts, client.ts, server.ts, tool.ts (shared helpers), tools/ (one file per app)
@@ -147,6 +148,7 @@ src/
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
     tags.ts                     # tagsQueryOptions + create/delete hooks
     subscriptions.ts            # subscriptionsQueryOptions + create/update/delete hooks
+    internships.ts              # internshipsQueryOptions + create/update/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
     exchange-rates.ts           # exchangeRatesQueryOptions (Frankfurter, not Supabase)
     vocabulary.ts               # wordListQueryOptions, savedWordsQueryOptions, useSaveWord
@@ -155,11 +157,12 @@ src/
     home-layout.ts              # homeLayoutQueryOptions + useSaveHomeLayout (the user's widget grid)
   routes/
     __root.tsx                  # Root layout: providers, Navbar, devtools, 404, head scripts
-    index.tsx                   # Home page: 5 app cards
+    index.tsx                   # Home page: 6 app cards
     settings.tsx                # Full-page settings
     mcp.ts                      # Where AI agents connect
     [.]well-known/              # Tells agents where to sign in
     oauth/consent.tsx           # Approve an AI agent (public; signs in first)
+    internship-tracker.tsx      # Internship applications (requireAuth)
     todos.tsx                   # Todos CRUD (requireAuth)
     vocabulary-builder/
       index.tsx                 # Word list and search (requireAuth)
@@ -203,7 +206,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['subscriptions']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']` and `['home-layout']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['subscriptions']`, `['internships']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']` and `['home-layout']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -253,6 +256,15 @@ src/
 - **Tags** are an array, `tag_ids`, so that a subscription is saved in one step; deleted tags, and tags of others, are left out when an expense is added
 - **Agents** may read subscriptions but not add, change or delete them
 - **Changing the SQL**: `subscriptions.sql` runs once. Put later changes in a new file. `database.test.ts` runs the real file in PGlite (Postgres inside the test), without pg_cron
+
+## Internship tracker
+
+- **Route**: `/internship-tracker` (requireAuth). Until `sql/internships.sql` has been run in Supabase it says that it is not set up, and nothing else changes
+- **Data**: `internship_applications`, one row for each application, in one of two sections (`cedt`, or `self` for one applied to directly) and at one of five stages (`STAGES` in `types.ts`; the SQL has the same values)
+- **Moving**: the stage can be changed on the row, with an Undo. Moving to Applied fills in the date sent if it was empty
+- **Order**: nearest due date first, no date after them, closed last. "Today" is the date in Thailand
+- **Links** must start with `http://` or `https://`, checked in the form, the row and the database
+- **Private**: the repository is public, so never commit anyone's real applications, also not in tests
 
 ## Home widget grid
 

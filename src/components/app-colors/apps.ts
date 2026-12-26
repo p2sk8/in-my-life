@@ -1,6 +1,7 @@
 import {
   ArrowLeftRight,
   BookOpen,
+  BriefcaseBusiness,
   Calendar,
   ListTodo,
   Receipt,
@@ -34,6 +35,12 @@ export const APPS = [
     to: '/todos',
     description: 'Manage your tasks',
     icon: ListTodo,
+  },
+  {
+    id: 'internship-tracker',
+    to: '/internship-tracker',
+    description: 'Follow your applications',
+    icon: BriefcaseBusiness,
   },
   {
     id: 'unit-converter',

@@ -70,7 +70,7 @@ describe('Navbar', () => {
 
     await user.click(button)
     const menu = within(screen.getByRole('navigation', { name: 'Apps' }))
-    expect(menu.getAllByRole('link')).toHaveLength(6)
+    expect(menu.getAllByRole('link')).toHaveLength(7)
     expect(menu.getByRole('link', { current: 'page' })).toHaveTextContent(
       'Expenses Tracker',
     )

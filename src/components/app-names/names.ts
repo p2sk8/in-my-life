@@ -11,6 +11,7 @@ const ENGLISH: AppNames = {
   'vocabulary-builder': 'Vocabulary Builder',
   calendar: 'Calendar',
   todos: 'Todos',
+  'internship-tracker': 'Internship Tracker',
   'unit-converter': 'Unit Converter',
 }
 
@@ -21,6 +22,7 @@ const THAI: AppNames = {
   'vocabulary-builder': 'ท่องศัพท์',
   calendar: 'วันเหงาๆ',
   todos: 'ดินพอกหางหมู',
+  'internship-tracker': '',
   'unit-converter': 'แปลงหน่วย',
 }
 

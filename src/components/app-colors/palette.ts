@@ -6,6 +6,7 @@ export const APP_IDS = [
   'vocabulary-builder',
   'calendar',
   'todos',
+  'internship-tracker',
   'unit-converter',
 ] as const
 
@@ -202,6 +203,7 @@ const DEFAULT_COLORS: Record<AppId, AppColor> = {
   'vocabulary-builder': 'violet',
   calendar: 'amber',
   todos: 'sky',
+  'internship-tracker': 'rose',
   'unit-converter': 'teal',
 }
 
