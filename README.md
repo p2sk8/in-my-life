@@ -343,3 +343,11 @@ For keys, see [Keys and services](#keys-and-services): `VITE_` values must be in
 | `npm run format`          | Prettier + ESLint fix                     |
 | `npm run deploy`          | Build + wrangler deploy                   |
 | `npm run generate-routes` | Regenerate route tree after adding routes |
+
+## Architecture diagram
+
+![Architecture of In My Life: the browser app, the Cloudflare Worker with its MCP server, Supabase, AI agents and outside services, with arrows showing what moves between them](docs/architecture.png)
+
+The Cloudflare Worker serves the first page. After that, the browser reads and saves data directly in Supabase, where row security protects each user's data. AI agents connect through the MCP server.
+
+To edit the diagram, open [architecture.excalidraw](docs/architecture.excalidraw) in Excalidraw.
