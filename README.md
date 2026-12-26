@@ -27,6 +27,13 @@
 </p>
 <!-- End of section -->
 
+<p align="center">
+  <img src="docs/preview-dark-desktop.gif" alt="In My Life desktop dark theme demo: adding a 120 baht Matcha Latte expense on Home, ticking off a todo, opening Expenses Tracker and Calendar via the app menu, and marking a vocabulary word as Known" />
+</p>
+<p align="center">
+  <img src="docs/preview-dark-phone.gif" alt="In My Life phone dark theme demo inside a phone frame: adding an expense, ticking off a todo, scrolling through Expenses Tracker and Calendar with Thai public holidays, and marking a vocabulary word as Known" width="300" />
+</p>
+
 ## Apps
 
 | App                                               | Route                 | Auth                        | Status  |
