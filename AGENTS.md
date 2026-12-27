@@ -68,7 +68,8 @@ src/
   components/
     auth-provider.tsx           # AuthContext with useAuth() hook
     not-found.tsx               # 404 page
-    navbar.tsx                  # Sticky top bar: logo, app switcher, settings modal
+    navbar.tsx                  # Sticky top bar: logo, app switcher, reload (installed app only), settings modal
+    reload-button.tsx           # Reload, hidden in a browser by the `standalone` variant in styles.css
     settings-modal.tsx          # Settings in a dialog
     settings-content.tsx        # Account, theme, font, picker mode, reduced motion
     settings/                   # One component per settings section

@@ -132,6 +132,9 @@
  * Punpun is navy and plain throughout, so it also replaces the colors that are
  * the same in every other theme. Coral is kept for errors and Delete.
  */
+/* The installed app (PWA), which has no browser buttons. */
+@custom-variant standalone (@media (display-mode: standalone));
+
 @custom-variant punpun (&:where([data-theme^='punpun'] *));
 
 [data-theme^='punpun'] {

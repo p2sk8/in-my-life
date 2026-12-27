@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { AppSwitcher } from './app-switcher'
 import { LogoMark } from './logo-mark'
+import { ReloadButton } from './reload-button'
 import { SettingsModal } from './settings-modal'
 import { useAppNames } from '#/components/app-names/app-names-provider'
 
@@ -21,6 +22,7 @@ export function Navbar() {
       <div className="min-w-0 flex-1">
         <AppSwitcher />
       </div>
+      <ReloadButton />
       <SettingsModal />
     </header>
   )
