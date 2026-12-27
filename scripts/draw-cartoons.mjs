@@ -152,6 +152,16 @@ import { WORDS_ZCL } from './cartoons/words-zcl.mjs'
 import { WORDS_ZCM } from './cartoons/words-zcm.mjs'
 import { WORDS_ZCN } from './cartoons/words-zcn.mjs'
 import { WORDS_ZCO } from './cartoons/words-zco.mjs'
+import { WORDS_ZCP } from './cartoons/words-zcp.mjs'
+import { WORDS_ZCQ } from './cartoons/words-zcq.mjs'
+import { WORDS_ZCR } from './cartoons/words-zcr.mjs'
+import { WORDS_ZCS } from './cartoons/words-zcs.mjs'
+import { WORDS_ZCT } from './cartoons/words-zct.mjs'
+import { WORDS_ZCU } from './cartoons/words-zcu.mjs'
+import { WORDS_ZCV } from './cartoons/words-zcv.mjs'
+import { WORDS_ZCW } from './cartoons/words-zcw.mjs'
+import { WORDS_ZCX } from './cartoons/words-zcx.mjs'
+import { WORDS_ZCY } from './cartoons/words-zcy.mjs'
 
 const OUT = new URL('../src/components/vocabulary/cartoons/', import.meta.url)
 const SCENES = {
@@ -295,6 +305,16 @@ const SCENES = {
   ...WORDS_ZCM,
   ...WORDS_ZCN,
   ...WORDS_ZCO,
+  ...WORDS_ZCP,
+  ...WORDS_ZCQ,
+  ...WORDS_ZCR,
+  ...WORDS_ZCS,
+  ...WORDS_ZCT,
+  ...WORDS_ZCU,
+  ...WORDS_ZCV,
+  ...WORDS_ZCW,
+  ...WORDS_ZCX,
+  ...WORDS_ZCY,
 }
 
 mkdirSync(OUT, { recursive: true })
