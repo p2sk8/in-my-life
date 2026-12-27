@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, Search } from 'lucide-react'
+import { BookOpen, CircleCheck, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
@@ -52,6 +52,11 @@ export function VocabularyView() {
   const [tab, setTab] = useState<WordStatus>('learning')
   const [listId, setListId] = useState<WordListId>('general')
   const [groupIndex, setGroupIndex] = useState(0)
+  /**
+   * Set until words to sort are found: on entering Explore, in any list; on
+   * choosing a list, in its groups only.
+   */
+  const [finding, setFinding] = useState<'list' | 'group' | null>(null)
   const [text, setText] = useState('')
   const [limit, setLimit] = useState(PAGE)
   const [openWord, setOpenWord] = useState<string | null>(null)
@@ -127,6 +132,36 @@ export function VocabularyView() {
       ]),
     ) as Record<WordListId, number>
   }, [list.data, savedWords, others.data])
+  if (finding && savedWords && explored.length > 0) {
+    const hasUnsorted = ({ from, to }: { from: number; to: number }) =>
+      explored.slice(from - 1, to).some(({ word }) => !isSorted(word))
+    if (finding === 'group' || explored.some(({ word }) => !isSorted(word))) {
+      // The group already open stays while it has words left.
+      if (group && !hasUnsorted(group)) {
+        setGroupIndex(Math.max(groups.findIndex(hasUnsorted), 0))
+      }
+      setFinding(null)
+    } else if (sortedByList) {
+      const next = WORD_LISTS.find(({ id, size }) => sortedByList[id] < size)
+      if (next) {
+        setListId(next.id)
+        setGroupIndex(0)
+      }
+      setFinding(next ? 'group' : null)
+    }
+  }
+  /** Every word of the lists once, as many are on several. */
+  const distinct = useMemo(() => {
+    if (!list.data || !savedWords || !others.data) return undefined
+    const all = new Set([
+      ...list.data.map(({ word }) => word),
+      ...Object.values(others.data.lists).flat(),
+    ])
+    const sorted = [...all].filter(
+      (word) => (savedWords[word]?.status ?? 'unmarked') !== 'unmarked',
+    ).length
+    return { sorted, total: all.size }
+  }, [list.data, savedWords, others.data])
   counts.unmarked = explored.filter(
     ({ word }) => statusOf(word) === 'unmarked',
   ).length
@@ -140,6 +175,7 @@ export function VocabularyView() {
       : words.filter(({ word }) => statusOf(word) === tab)
 
   function pickTab(next: WordStatus) {
+    if (next === 'unmarked' && tab !== 'unmarked') setFinding('list')
     setTab(next)
     setLimit(PAGE)
   }
@@ -181,7 +217,8 @@ export function VocabularyView() {
     save.mutate(marked(entry, status))
   }
 
-  const needsOthers = listId !== 'general' && tab === 'unmarked' && !query
+  const needsOthers =
+    (listId !== 'general' || finding !== null) && tab === 'unmarked' && !query
   const isLoaded = list.data && savedWords && (!needsOthers || others.data)
 
   function renderList() {
@@ -243,6 +280,7 @@ export function VocabularyView() {
               undo && { known: undo.known.length, learn: undo.learn.length }
             }
             onUndo={undoBatch}
+            onOpen={open}
           />
         ) : (
           <ul className="divide-y divide-base-300">
@@ -342,10 +380,12 @@ export function VocabularyView() {
             <WordListPicker
               listId={listId}
               sorted={sortedByList}
+              distinct={distinct}
               onSelect={(id) => {
                 setListId(id)
                 saveListId(id)
                 setGroupIndex(0)
+                setFinding('group')
                 setLimit(PAGE)
               }}
             />
@@ -355,34 +395,50 @@ export function VocabularyView() {
                 aria-label="Words by how often they are used"
                 className="grid grid-cols-3 gap-2"
               >
-                {groups.map((value, i) => (
-                  <button
-                    key={value.from}
-                    type="button"
-                    aria-pressed={i === groupIndex}
-                    onClick={() => {
-                      setGroupIndex(i)
-                      setLimit(PAGE)
-                    }}
-                    className={`btn h-auto min-h-10 flex-col gap-0 rounded-xl px-1 py-1 text-xs font-medium tabular-nums shadow-none ${
-                      i === groupIndex
-                        ? 'border-primary tint-primary/15 text-base-content'
-                        : 'border-base-300 bg-base-100 text-base-content/70'
-                    }`}
-                  >
-                    {value.from === 1
-                      ? `First ${value.to}`
-                      : `${value.from}–${value.to}`}{' '}
-                    <span className="font-normal text-base-content/70">
-                      {
-                        explored
-                          .slice(value.from - 1, value.to)
-                          .filter(({ word }) => isSorted(word)).length
-                      }
-                      /{value.to - value.from + 1}
-                    </span>
-                  </button>
-                ))}
+                {groups.map((value, i) => {
+                  const total = value.to - value.from + 1
+                  const sorted = explored
+                    .slice(value.from - 1, value.to)
+                    .filter(({ word }) => isSorted(word)).length
+                  const isFinished = sorted === total
+                  return (
+                    <button
+                      key={value.from}
+                      type="button"
+                      aria-pressed={i === groupIndex}
+                      onClick={() => {
+                        setGroupIndex(i)
+                        setLimit(PAGE)
+                      }}
+                      className={`btn h-auto min-h-10 flex-col gap-0 rounded-xl px-1 py-1 text-xs font-medium tabular-nums shadow-none ${
+                        i === groupIndex
+                          ? 'border-primary text-base-content'
+                          : isFinished
+                            ? 'tint-border-success/40 text-base-content/70'
+                            : 'border-base-300 text-base-content/70'
+                      } ${
+                        isFinished
+                          ? 'tint-success/15'
+                          : i === groupIndex
+                            ? 'tint-primary/15'
+                            : 'bg-base-100'
+                      }`}
+                    >
+                      {value.from === 1
+                        ? `First ${value.to}`
+                        : `${value.from}–${value.to}`}{' '}
+                      <span className="flex items-center gap-1 font-normal text-base-content/70">
+                        {isFinished && (
+                          <CircleCheck
+                            className="size-3 text-success"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {sorted}/{total}
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
             )}
             <div

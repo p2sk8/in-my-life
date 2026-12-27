@@ -6,6 +6,7 @@ import type * as Router from '@tanstack/react-router'
 
 import { Route as ListRoute } from '../../../routes/vocabulary-builder/index'
 import type * as Cartoons from '../../vocabulary/cartoons'
+import { loadOtherLists } from '../../vocabulary/load-words'
 import { ReviewPage as Review } from '../../vocabulary/review-session'
 import { newSavedWord } from '../../vocabulary/types'
 import type { SavedWord, WordPicture } from '../../vocabulary/types'
@@ -189,9 +190,15 @@ describe('Vocabulary list', () => {
     expect(screen.getAllByRole('group', { name: /^Mark/ })).toHaveLength(1)
 
     await openExplore()
+    // The first group is finished, so the next one opens.
+    expect(await markGroup(wordList[100][0])).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^101–300/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await user.click(screen.getByRole('button', { name: 'First 100 100/100' }))
     expect(screen.getByText(/You have sorted all of these/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /^101–300/ }))
-    expect(await markGroup(wordList[100][0])).toBeInTheDocument()
     // By label and text, as finding 200 rows by role takes many seconds.
     const marks = () => screen.queryAllByLabelText(/^Mark /)
     // Each group has its own words, not those of the one before.
@@ -420,6 +427,45 @@ describe('Vocabulary list', () => {
     ).toBeInTheDocument()
   })
 
+  it('opens a list with words left, and shows which are finished', async () => {
+    const user = userEvent.setup()
+    db.tables.vocabulary_words = wordList.map(([word, meaning]) =>
+      learning(word, meaning, { status: 'known' }),
+    )
+    renderPage(ListPage)
+    await openExplore()
+    const picker = await screen.findByRole(
+      'button',
+      { name: 'Word list: Spoken' },
+      { timeout: 15_000 },
+    )
+    await user.click(picker)
+    expect(
+      screen.getByRole('button', {
+        name: /^General.*All 2,809\/2,809 sorted$/,
+      }),
+    ).toBeInTheDocument()
+
+    // Words on several lists count once.
+    const lists = await loadOtherLists()
+    const all = new Set([
+      ...wordList.map(([word]) => word),
+      ...Object.values(lists.lists).flat(),
+    ])
+    expect(
+      screen.getByText(
+        `2,809/${all.size.toLocaleString('en-US')} distinct words explored`,
+      ),
+    ).toBeInTheDocument()
+
+    // A finished list still opens when it is chosen.
+    await user.click(screen.getByRole('button', { name: /^General/ }))
+    expect(screen.getByText(/You have sorted all of these/)).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Word list: General' }),
+    ).toBeInTheDocument()
+  }, 30_000)
+
   it('takes a pasted link once it proves to be a picture', async () => {
     const user = userEvent.setup()
     db.tables.vocabulary_words = [learning('be', 'to exist')]
@@ -616,6 +662,28 @@ describe('Vocabulary list', () => {
     expect(
       screen.getAllByRole('option').map((option) => option.textContent),
     ).toHaveLength(25)
+  })
+
+  it('opens a meaning card from a batch, and keeps the tapped words', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem('vocabulary-explore-view', 'batches')
+    renderPage(ListPage)
+    await openExplore()
+    await user.click(await screen.findByRole('button', { name: /^be\s?#/ }))
+    await user.click(screen.getByRole('button', { name: 'Meaning of the' }))
+    const dialog = screen.getByRole('dialog')
+    expect(
+      screen.getByRole('button', { name: '4 known, 1 to learn' }),
+    ).toBeInTheDocument()
+
+    // Marked there, it leaves the batch; "be" is still to learn.
+    await user.click(within(dialog).getByRole('button', { name: 'Known' }))
+    await waitFor(() => expect(savedRow('the')?.status).toBe('known'))
+    expect(screen.queryByRole('button', { name: 'Meaning of the' })).toBeNull()
+    expect(screen.getByRole('button', { name: /^be\s?#/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
   })
 
   it('saves a batch in one request, and brings it all back if that fails', async () => {

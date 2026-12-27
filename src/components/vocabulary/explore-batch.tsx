@@ -1,4 +1,4 @@
-import { Check, GraduationCap, Undo2 } from 'lucide-react'
+import { BookOpen, Check, GraduationCap, Undo2 } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 
 import { CartoonMark } from './cartoon-mark'
@@ -53,6 +53,8 @@ interface ExploreBatchProps {
   /** Set after a batch, to take it back. */
   lastBatch: { known: number; learn: number } | null
   onUndo: () => void
+  /** Opens the word's meaning card. */
+  onOpen: (word: string) => void
 }
 
 /** A few words at a time: tap the ones you don't know, then one button. */
@@ -62,6 +64,7 @@ export function ExploreBatch({
   onDone,
   lastBatch,
   onUndo,
+  onOpen,
 }: ExploreBatchProps) {
   const batch = entries.slice(0, size)
   const wordsRef = useRef<HTMLDivElement>(null)
@@ -105,7 +108,12 @@ export function ExploreBatch({
       )}
       <div ref={wordsRef} className="space-y-3">
         {batch.length > 0 && (
-          <Batch batchKey={batchKey} batch={batch} onDone={done} />
+          <Batch
+            batchKey={batchKey}
+            batch={batch}
+            onDone={done}
+            onOpen={onOpen}
+          />
         )}
       </div>
     </div>
@@ -116,18 +124,25 @@ function Batch({
   batchKey,
   batch,
   onDone,
+  onOpen,
 }: {
   batchKey: string
   batch: WordEntry[]
   onDone: ExploreBatchProps['onDone']
+  onOpen: ExploreBatchProps['onOpen']
 }) {
   const [unknown, setUnknown] = useState<ReadonlySet<string>>(new Set())
-  // A new batch starts with nothing tapped. The rows and the button stay on
+  // A new batch starts with nothing tapped, but a word marked in its meaning
+  // card leaves the others as they were tapped. The rows and the button stay on
   // the page, as phones can scroll away when the tapped button is removed.
   const [shownKey, setShownKey] = useState(batchKey)
   if (shownKey !== batchKey) {
     setShownKey(batchKey)
-    setUnknown(new Set())
+    setUnknown(
+      new Set(
+        batch.map(({ word }) => word).filter((word) => unknown.has(word)),
+      ),
+    )
   }
   const learn = batch.filter(({ word }) => unknown.has(word))
   const known = batch.filter(({ word }) => !unknown.has(word))
@@ -149,16 +164,19 @@ function Batch({
           const isUnknown = unknown.has(entry.word)
           return (
             // By place, so the rows stay as the words change.
-            <li key={index}>
+            <li
+              key={index}
+              className={`flex items-stretch overflow-hidden rounded-xl border transition-all duration-200 ${
+                isUnknown
+                  ? 'tint-warning/15 tint-border-warning/50'
+                  : 'border-base-300 bg-base-100'
+              }`}
+            >
               <button
                 type="button"
                 aria-pressed={isUnknown}
                 onClick={() => toggle(entry.word)}
-                className={`flex w-full cursor-pointer touch-manipulation items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 active:scale-[0.99] ${
-                  isUnknown
-                    ? 'tint-warning/15 tint-border-warning/50'
-                    : 'border-base-300 bg-base-100'
-                }`}
+                className="flex min-w-0 flex-1 cursor-pointer touch-manipulation items-center gap-3 rounded-l-xl py-2.5 pr-2 pl-3 text-left -outline-offset-2"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
@@ -195,6 +213,15 @@ function Batch({
                     </>
                   )}
                 </span>
+              </button>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`Meaning of ${showWord(entry.word)}`}
+                onClick={() => onOpen(entry.word)}
+                className="flex w-12 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-r-xl border-l border-base-300 text-primary -outline-offset-2"
+              >
+                <BookOpen className="size-4" aria-hidden="true" />
               </button>
             </li>
           )
