@@ -722,3 +722,11 @@ export const bike = (x, y, size = 1, fill = RED) =>
 export const bench = (x, y, w, fill = BARK, top = WOOD) =>
   rect(x - w / 2 + 6, y, w - 12, 220 - y, fill) +
   rect(x - w / 2, y - 6, w, 10, top, 3)
+/** A moon for any background; `moon` only fits the night. */
+export const crescent = (x, y, r = 15, fill = '#f0bf5a') =>
+  at(
+    x,
+    y,
+    path('M3 -15A15 15 0 1 0 15 5A12.500 12.500 0 0 1 3 -15Z', fill),
+    r / 15,
+  )
