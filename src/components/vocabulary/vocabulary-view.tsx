@@ -16,6 +16,7 @@ import {
   useSaveWord,
   wordListQueryOptions,
 } from '#/queries/vocabulary'
+import { LeaderboardCard } from './leaderboard/leaderboard-card'
 import { ReviewBanner } from './review-banner'
 import { newSavedWord } from './types'
 import type { SavedWord, WordEntry, WordStatus } from './types'
@@ -323,6 +324,7 @@ export function VocabularyView() {
       ) : (
         !saved.isLoadingError && <div className="skeleton h-32 rounded-2xl" />
       )}
+      <LeaderboardCard />
 
       <Card as="section">
         <form

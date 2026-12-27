@@ -26,6 +26,11 @@ export function createFakeSupabase() {
     failures,
     /** The code of those errors, such as that of a missing table. */
     errorCode: '',
+    /** By name: the answers of database functions. */
+    functions: {} as Record<
+      string,
+      (args?: Record<string, unknown>) => unknown
+    >,
     /** By table: columns the database fills in on a new row. */
     defaults: {} as Record<string, Record<string, unknown>>,
     /** As for agents: deleting removes nothing, without an error. */
@@ -35,8 +40,22 @@ export function createFakeSupabase() {
       db.refusesDeletes = false
       db.errorCode = ''
       db.defaults = {}
+      db.functions = {}
       for (const key of Object.keys(tables)) delete tables[key]
       for (const key of Object.keys(failures)) delete failures[key]
+    },
+    /** A function that no test has set up is missing, as in Supabase. */
+    rpc(name: string, args?: Record<string, unknown>) {
+      const failure = failures[`rpc ${name}`]
+      const code = failure ? db.errorCode : 'PGRST202'
+      return Promise.resolve(
+        failure || !(name in db.functions)
+          ? {
+              data: null,
+              error: Object.assign(new Error(failure || 'missing'), { code }),
+            }
+          : { data: db.functions[name](args), error: null },
+      )
     },
     from(table: string) {
       const rows = () => (tables[table] ??= [])

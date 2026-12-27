@@ -25,6 +25,7 @@ import { Route as ExpensesTrackerSummaryRouteImport } from './routes/expenses-tr
 import { Route as ExpensesTrackerTagsRouteImport } from './routes/expenses-tracker/tags'
 import { Route as OauthConsentRouteImport } from './routes/oauth/consent'
 import { Route as VocabularyBuilderIndexRouteImport } from './routes/vocabulary-builder/index'
+import { Route as VocabularyBuilderLeaderboardRouteImport } from './routes/vocabulary-builder/leaderboard'
 import { Route as VocabularyBuilderReviewRouteImport } from './routes/vocabulary-builder/review'
 import { Route as DotwellKnownOauthProtectedResourceMcpRouteImport } from './routes/[.]well-known/oauth-protected-resource.mcp'
 
@@ -110,6 +111,12 @@ const VocabularyBuilderIndexRoute = VocabularyBuilderIndexRouteImport.update({
   path: '/vocabulary-builder/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VocabularyBuilderLeaderboardRoute =
+  VocabularyBuilderLeaderboardRouteImport.update({
+    id: '/vocabulary-builder/leaderboard',
+    path: '/vocabulary-builder/leaderboard',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const VocabularyBuilderReviewRoute = VocabularyBuilderReviewRouteImport.update({
   id: '/vocabulary-builder/review',
   path: '/vocabulary-builder/review',
@@ -137,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/vocabulary-builder/leaderboard': typeof VocabularyBuilderLeaderboardRoute
   '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
@@ -157,6 +165,7 @@ export interface FileRoutesByTo {
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/vocabulary-builder/leaderboard': typeof VocabularyBuilderLeaderboardRoute
   '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder': typeof VocabularyBuilderIndexRoute
@@ -178,6 +187,7 @@ export interface FileRoutesById {
   '/expenses-tracker/summary': typeof ExpensesTrackerSummaryRoute
   '/expenses-tracker/tags': typeof ExpensesTrackerTagsRoute
   '/oauth/consent': typeof OauthConsentRoute
+  '/vocabulary-builder/leaderboard': typeof VocabularyBuilderLeaderboardRoute
   '/vocabulary-builder/review': typeof VocabularyBuilderReviewRoute
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
     | '/oauth/consent'
+    | '/vocabulary-builder/leaderboard'
     | '/vocabulary-builder/review'
     | '/expenses-tracker/'
     | '/vocabulary-builder/'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
     | '/oauth/consent'
+    | '/vocabulary-builder/leaderboard'
     | '/vocabulary-builder/review'
     | '/expenses-tracker'
     | '/vocabulary-builder'
@@ -240,6 +252,7 @@ export interface FileRouteTypes {
     | '/expenses-tracker/summary'
     | '/expenses-tracker/tags'
     | '/oauth/consent'
+    | '/vocabulary-builder/leaderboard'
     | '/vocabulary-builder/review'
     | '/expenses-tracker/'
     | '/vocabulary-builder/'
@@ -261,6 +274,7 @@ export interface RootRouteChildren {
   ExpensesTrackerSummaryRoute: typeof ExpensesTrackerSummaryRoute
   ExpensesTrackerTagsRoute: typeof ExpensesTrackerTagsRoute
   OauthConsentRoute: typeof OauthConsentRoute
+  VocabularyBuilderLeaderboardRoute: typeof VocabularyBuilderLeaderboardRoute
   VocabularyBuilderReviewRoute: typeof VocabularyBuilderReviewRoute
   ExpensesTrackerIndexRoute: typeof ExpensesTrackerIndexRoute
   VocabularyBuilderIndexRoute: typeof VocabularyBuilderIndexRoute
@@ -380,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VocabularyBuilderIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vocabulary-builder/leaderboard': {
+      id: '/vocabulary-builder/leaderboard'
+      path: '/vocabulary-builder/leaderboard'
+      fullPath: '/vocabulary-builder/leaderboard'
+      preLoaderRoute: typeof VocabularyBuilderLeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vocabulary-builder/review': {
       id: '/vocabulary-builder/review'
       path: '/vocabulary-builder/review'
@@ -428,6 +449,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExpensesTrackerSummaryRoute: ExpensesTrackerSummaryRoute,
   ExpensesTrackerTagsRoute: ExpensesTrackerTagsRoute,
   OauthConsentRoute: OauthConsentRoute,
+  VocabularyBuilderLeaderboardRoute: VocabularyBuilderLeaderboardRoute,
   VocabularyBuilderReviewRoute: VocabularyBuilderReviewRoute,
   ExpensesTrackerIndexRoute: ExpensesTrackerIndexRoute,
   VocabularyBuilderIndexRoute: VocabularyBuilderIndexRoute,
@@ -435,3 +457,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

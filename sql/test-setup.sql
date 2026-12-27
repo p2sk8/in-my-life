@@ -1,5 +1,5 @@
 -- For tests only, never for Supabase: the parts of a Supabase project that
--- `subscriptions.sql` needs, in an empty local database.
+-- the other files need, in an empty local database.
 
 create role anon;
 create role authenticated;
@@ -43,4 +43,18 @@ alter table public.expenses enable row level security;
 alter table public.expense_tags enable row level security;
 alter table public.tags enable row level security;
 create policy own on public.expenses to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- For `leaderboard.sql`.
+create table public.vocabulary_words (
+  user_id uuid not null default auth.uid() references auth.users (id),
+  word text not null,
+  status text not null,
+  meaning text not null default '',
+  thai text,
+  note text,
+  primary key (user_id, word)
+);
+alter table public.vocabulary_words enable row level security;
+create policy own on public.vocabulary_words to authenticated
   using ((select auth.uid()) = user_id);
