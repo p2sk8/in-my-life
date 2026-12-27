@@ -62,7 +62,7 @@ Both `#/*` and `@/*` map to `./src/*`.
 
 ```
 e2e/                            # Playwright specs: auth, navigation, preferences
-sql/                            # subscriptions.sql, internships.sql, then internships-priority.sql (run by hand in Supabase), test-setup.sql (tests only)
+sql/                            # subscriptions.sql, internships.sql, then internships-priority.sql, leaderboard.sql (run by hand in Supabase), test-setup.sql (tests only)
 public/                         # Icons, manifest.json, sw.js (service worker), _headers
 src/
   components/
@@ -116,6 +116,7 @@ src/
     app-switcher.tsx            # Name of the current app in the top bar, with a menu of all apps
     unit-converter/             # units.ts (kinds, factors, convert), format.ts, converter-view.tsx, amount-row.tsx, unit-picker.tsx (modal)
     vocabulary/                 # word-list.json (NGSL, generated), schedule.ts, review-queue.ts, hide-word.ts, words.ts, vocabulary-view.tsx, word-modal.tsx, review-session.tsx, review-card.tsx
+      leaderboard/              # leaderboard-view.tsx, board.tsx, learner-panel.tsx (compare), nickname-form.tsx, leaderboard-card.tsx, ranking.ts (pure helpers)
     internships/                # types.ts, applications.ts (labels, filter, order), stage-line, application-form, application-row, undo-toast
     todos/                      # types, todo-form, todo-item, todo-section, placeholders
     __tests__/                  # Vitest tests (components, hooks/, pages/)
@@ -153,6 +154,7 @@ src/
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
     exchange-rates.ts           # exchangeRatesQueryOptions (Frankfurter, not Supabase)
     vocabulary.ts               # wordListQueryOptions, savedWordsQueryOptions, useSaveWord
+    leaderboard.ts              # leaderboardQueryOptions, learnerWordsQueryOptions + nickname hooks
     dictionary.ts               # FreeDictionaryAPI lookups (called from the browser)
     pictures.ts                 # Word pictures, through src/lib/unsplash.ts
     home-layout.ts              # homeLayoutQueryOptions + useSaveHomeLayout (the user's widget grid)
@@ -168,6 +170,7 @@ src/
     vocabulary-builder/
       index.tsx                 # Word list and search (requireAuth)
       review.tsx                # Flashcard review (requireAuth)
+      leaderboard.tsx           # Leaderboard and comparing words (requireAuth)
     unit-converter.tsx          # Unit and currency converter (public)
     calendar.tsx                # Calendar with Thai public holidays (public)
     auth/
@@ -207,7 +210,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['subscriptions']`, `['internships']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']` and `['home-layout']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['subscriptions']`, `['internships']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']`, `['leaderboard']` and `['home-layout']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -316,6 +319,15 @@ src/
 - **Two pictures**: each word shows its main picture (saved, or the first from Unsplash) and one from Wikimedia Commons, to swipe between (`word-pictures.tsx`). Commons is searched from the browser (`queries/wikimedia.ts`): no key, 200 requests a minute for each person, credit the author and license. Its links go in `word_pictures` with `source` `wikimedia`. Search Commons files, not Wikipedia articles, whose pictures seldom fit
 - **Own pictures**: the picture box also takes a pasted `https` link, saved once the browser has loaded it as a picture. Only the link is saved, without an `unsplash` credit, and a link that stops working is hidden
 - **Dictionary**: freedictionaryapi.com, free, 1,000 requests an hour; credit Wiktionary. Tests must not call live services
+
+## Vocabulary leaderboard
+
+- **Route**: `/vocabulary-builder/leaderboard` (requireAuth), with `?learner=<id>` for the person compared with. Until `sql/leaderboard.sql` has been run in Supabase the card on the words page is hidden, and the page says that it is not set up
+- **Who is on it**: only people who chose a nickname (`leaderboard_profiles`), on a form that says what others will see. Leaving deletes the row. Someone without marked words is shown only to themself
+- **Rank**: Known words, however they were marked; as many words share a place. No reset
+- **Privacy**: row security on `vocabulary_words` is unchanged. Two `security definer` functions, `vocabulary_leaderboard()` and `learner_words(id)`, are the only way to other people's words: words and their lists, never notes, own Thai meanings, saved meanings, pictures, emails or user ids. Only people on the leaderboard can call them with a result, and agents cannot. `id` is a random one, not the user id. Keep it so when adding a column
+- **Live**: an open page asks again every 10 seconds (`LIVE_MS`)
+- **Compare**: worked out in the browser (`compareKnown`) from Known words only. Meanings come from the app's own lists
 
 ## AI agents (MCP)
 

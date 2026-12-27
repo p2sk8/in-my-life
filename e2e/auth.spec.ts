@@ -10,6 +10,7 @@ test.describe('Signed-out access', () => {
     '/internship-tracker',
     '/vocabulary-builder',
     '/vocabulary-builder/review',
+    '/vocabulary-builder/leaderboard',
   ]) {
     test(`${path} redirects to login`, async ({ page }) => {
       await page.goto(path)

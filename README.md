@@ -148,6 +148,8 @@ Notes:
 
 **Internship Tracker:** run the whole of [`sql/internships.sql`](sql/internships.sql) once in the SQL editor. It creates `internship_applications` with its row security. Then run [`sql/internships-priority.sql`](sql/internships-priority.sql), which adds the priority stars. Until then the app says that it is not set up, and nothing else changes.
 
+**Vocabulary leaderboard (optional):** run the whole of [`sql/leaderboard.sql`](sql/leaderboard.sql) once in the SQL editor. It creates `leaderboard_profiles` with its row security, and the two functions that show the words of people who chose a nickname to each other. Until then the leaderboard is hidden. Its last section undoes it.
+
 ### 3. Enable Row-Level Security
 
 For each table, enable RLS and add select, insert, update and delete policies on `user_id`. Write `(select auth.uid())`, which is looked up once per query rather than once per row, and index `user_id` unless it leads the primary key. The pattern, shown for `todos`:
