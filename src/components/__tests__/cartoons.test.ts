@@ -11,13 +11,13 @@ describe('Cartoons', () => {
   it.each(words)('%s is described and has no text in it', (word) => {
     const cartoon = cartoonOf(word)
     expect(cartoon?.alt).toBeTruthy()
-    expect(cartoon?.url).toContain(word)
+    expect(decodeURI(cartoon?.url ?? '')).toContain(word)
     // Neither may give the word away.
     expect(hideWord(cartoon?.alt ?? '', word)).toBe(cartoon?.alt)
     expect(readFileSync(`${DIR}/${word}.svg`, 'utf8')).not.toMatch(/<text|NaN/)
   })
 
   it('leaves other words without one', () => {
-    expect(cartoonOf('the')).toBeNull()
+    expect(cartoonOf('zzz')).toBeNull()
   })
 })

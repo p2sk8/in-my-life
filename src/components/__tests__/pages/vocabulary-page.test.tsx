@@ -19,13 +19,14 @@ const unsplash = vi.hoisted(() => ({
   searchPictures: vi.fn(),
   reportPictureUse: vi.fn(),
 }))
-const hiddenCartoon = vi.hoisted(() => ({ word: null as string | null }))
+// Every listed word has a cartoon, so the tests of words without one hide it.
+const hiddenCartoons = vi.hoisted(() => ({ words: [] as Array<string> }))
 vi.mock('../../vocabulary/cartoons', async (importOriginal) => {
   const actual = await importOriginal<typeof Cartoons>()
   return {
     ...actual,
     cartoonOf: (word: string) =>
-      word === hiddenCartoon.word ? null : actual.cartoonOf(word),
+      hiddenCartoons.words.includes(word) ? null : actual.cartoonOf(word),
   }
 })
 vi.mock('#/utils/supabase', () => ({
@@ -111,7 +112,7 @@ const markGroup = (word: string) =>
   screen.findByRole('group', { name: `Mark ${word}` }, { timeout: 15_000 })
 
 beforeEach(() => {
-  hiddenCartoon.word = null
+  hiddenCartoons.words = wordList.slice(0, 10).map(([word]) => String(word))
   stubBrowserApis()
   db.reset()
   db.tables.vocabulary_words = []
@@ -139,7 +140,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  hiddenCartoon.word = null
+  hiddenCartoons.words = []
 })
 
 describe('Vocabulary list', () => {
@@ -295,8 +296,7 @@ describe('Vocabulary list', () => {
   })
 
   it('searches for a scene that fits the meaning, or for nothing', async () => {
-    // Every General word with a scene now has a cartoon.
-    hiddenCartoon.word = 'say'
+    hiddenCartoons.words.push('say')
     const user = userEvent.setup()
     unsplash.searchPictures.mockResolvedValue([picture(1)])
     renderPage(ListPage)
@@ -316,8 +316,7 @@ describe('Vocabulary list', () => {
   })
 
   it('uses the links already saved instead of searching', async () => {
-    // Every General word with a scene now has a cartoon.
-    hiddenCartoon.word = 'say'
+    hiddenCartoons.words.push('say')
     const scene = 'person talking to friend'
     const user = userEvent.setup()
     db.tables.word_pictures = [
@@ -359,8 +358,7 @@ describe('Vocabulary list', () => {
   })
 
   it('finds a second picture on Wikimedia and saves its link', async () => {
-    // Every General word with a scene now has a cartoon.
-    hiddenCartoon.word = 'say'
+    hiddenCartoons.words.push('say')
     const user = userEvent.setup()
     const answer = vi.fn((url: string) =>
       Promise.resolve(
