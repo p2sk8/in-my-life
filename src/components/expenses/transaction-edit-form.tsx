@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { useClickOutside } from '#/hooks/use-click-outside'
 import { dateToString, parseLocalDate } from './types'
 import type { Expense, Tag, TransactionInput } from './types'
+import { PocketPicker } from './pockets/pocket-picker'
+import type { Pocket } from './pockets/types'
 import { CategoryPicker } from '#/components/shared/category-picker'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
 import { EditActions } from '#/components/shared/edit-actions'
@@ -26,6 +28,8 @@ const TYPES = [
 export function TransactionEditForm({
   expense,
   tags,
+  pockets,
+  expenses = [],
   onSave,
   onCancel,
   onDelete,
@@ -34,6 +38,8 @@ export function TransactionEditForm({
 }: {
   expense: Expense
   tags: Tag[]
+  pockets?: Pocket[] | null
+  expenses?: Expense[]
   onSave: (data: TransactionInput) => void
   onCancel: () => void
   onDelete: () => void
@@ -44,6 +50,7 @@ export function TransactionEditForm({
   const [description, setDescription] = useState(expense.description)
   const [category, setCategory] = useState(expense.category)
   const [tagIds, setTagIds] = useState(expense.tag_ids)
+  const [pocketId, setPocketId] = useState(expense.pocket_id ?? null)
   const [date, setDate] = useState(parseLocalDate(expense.date))
   const [type, setType] = useState(expense.type)
   const [dateOpen, setDateOpen] = useState(false)
@@ -60,6 +67,7 @@ export function TransactionEditForm({
       category,
       tag_ids: tagIds,
       date: dateToString(date),
+      ...(pockets && { pocket_id: type === 'expense' ? pocketId : null }),
     })
   }
 
@@ -100,6 +108,15 @@ export function TransactionEditForm({
             onSelect={setCategory}
             showIcon={false}
           />
+          {pockets && type === 'expense' && (
+            <PocketPicker
+              pockets={pockets}
+              expenses={expenses}
+              date={date}
+              selected={pocketId}
+              onSelect={setPocketId}
+            />
+          )}
           <TagPicker tags={tags} selected={tagIds} onChange={setTagIds} />
         </div>
         <div className="flex gap-2">

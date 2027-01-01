@@ -27,6 +27,8 @@ export interface Expense {
   date: string
   /** Added by a subscription. Missing until `sql/subscriptions.sql` is run. */
   from_subscription?: boolean
+  /** Missing until `sql/pockets.sql` is run. */
+  pocket_id?: number | null
   created_at: string
 }
 
@@ -38,6 +40,8 @@ export interface TransactionInput {
   category: string
   tag_ids: number[]
   date: string
+  /** Left out where there are no pockets, which changes nothing saved. */
+  pocket_id?: number | null
 }
 
 export interface Tag {

@@ -244,6 +244,10 @@ export function addExpenseTools({ server, db, today }: ToolContext) {
           ...changes,
           tag_ids: names ? findTagIds(names, tags) : tagIdsOf(row),
         }
+        // Income is never taken from a pocket.
+        if (row.type === 'expense' && input.type === 'income') {
+          input.pocket_id = null
+        }
         await updateTagged(db, 'expenses', id, input)
         return { saved: show(await getOne(id), tags) }
       }),

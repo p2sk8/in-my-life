@@ -6,11 +6,15 @@ import { TransactionCard } from './expense-item'
 import { LIST_CARD } from '#/components/shared/card'
 import { EmptyState } from '#/components/shared/empty-state'
 import { groupByDay } from './sorting'
+import type { Pocket } from './pockets/types'
 import type { Expense, Tag, TransactionInput } from './types'
 
 interface TransactionListProps {
   expenses: Expense[]
   tags: Tag[]
+  pockets?: Pocket[] | null
+  /** Of every month, to show what is left in each pocket. */
+  allExpenses?: Expense[]
   isLoading: boolean
   isMonthEmpty: boolean
   groupByDate: boolean
@@ -26,6 +30,8 @@ interface TransactionListProps {
 export function TransactionList({
   expenses,
   tags,
+  pockets,
+  allExpenses,
   isLoading,
   isMonthEmpty,
   groupByDate,
@@ -48,6 +54,8 @@ export function TransactionList({
             key={expense.id}
             expense={expense}
             tags={tags}
+            pockets={pockets}
+            expenses={allExpenses}
             isEditing={editingId === expense.id}
             isSaving={isSaving}
             saveError={saveError}

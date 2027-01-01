@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Minus, Plus, Calendar } from 'lucide-react'
 
 import { dateToString } from './types'
-import type { Tag, TransactionInput } from './types'
+import type { Expense, Tag, TransactionInput } from './types'
+import { PocketNote, PocketPicker } from './pockets/pocket-picker'
+import type { Pocket } from './pockets/types'
 import { AnimatedDatePicker } from '#/components/shared/animated-date-picker'
 import { Card } from '#/components/shared/card'
 import { CategoryPicker } from '#/components/shared/category-picker'
@@ -13,6 +15,10 @@ interface QuickTransactionProps {
   /** Call `onSaved` once stored, so a failed save keeps the form. */
   onAdd: (data: TransactionInput, onSaved: () => void) => void
   tags: Tag[]
+  /** Without them, no pocket can be chosen. */
+  pockets?: Pocket[] | null
+  /** To show what is left in each pocket. */
+  expenses?: Expense[]
   isPending: boolean
   errorMessage: string | null
   /** Off where the form is not the point of the page, so no keyboard pops up. */
@@ -27,6 +33,8 @@ const SUBMIT =
 export function QuickTransaction({
   onAdd,
   tags,
+  pockets,
+  expenses = [],
   isPending,
   errorMessage,
   autoFocus = true,
@@ -36,10 +44,13 @@ export function QuickTransaction({
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('Other')
   const [tagIds, setTagIds] = useState<number[]>([])
+  const [pocketId, setPocketId] = useState<number | null>(null)
   // Null means today, worked out when saving, as the page can stay open overnight.
   const [date, setDate] = useState<Date | null>(null)
   const [dateOpen, setDateOpen] = useState(false)
   const dateRef = useClickOutside<HTMLDivElement>(() => setDateOpen(false))
+
+  const pocket = pockets?.find(({ id }) => id === pocketId)
 
   function submit(type: 'income' | 'expense') {
     const amt = parseFloat(amount)
@@ -54,6 +65,10 @@ export function QuickTransaction({
         category,
         tag_ids: tagIds,
         date: dateToString(date ?? new Date()),
+        // Income is never taken from a pocket.
+        ...(pockets && {
+          pocket_id: type === 'expense' ? (pocket?.id ?? null) : null,
+        }),
       },
       () => {
         // Keep anything changed while the save was running.
@@ -65,6 +80,7 @@ export function QuickTransaction({
         setDescription(reset(description, ''))
         setCategory(reset(category, 'Other'))
         setTagIds(reset<number[]>(tagIds, []))
+        setPocketId(reset<number | null>(pocketId, null))
         setDate(reset<Date | null>(date, null))
       },
     )
@@ -127,8 +143,26 @@ export function QuickTransaction({
 
         <CategoryPicker selected={category} onSelect={setCategory} />
 
+        {pockets && (
+          <PocketPicker
+            pockets={pockets}
+            expenses={expenses}
+            date={date ?? new Date()}
+            selected={pocketId}
+            onSelect={setPocketId}
+          />
+        )}
+
         <TagPicker tags={tags} selected={tagIds} onChange={setTagIds} />
       </div>
+
+      {pocket && (
+        <PocketNote
+          pocket={pocket}
+          expenses={expenses}
+          date={date ?? new Date()}
+        />
+      )}
 
       <div className="grid grid-cols-2 gap-2">
         <button
