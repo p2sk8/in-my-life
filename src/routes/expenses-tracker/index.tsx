@@ -9,6 +9,7 @@ import {
   useUpdateExpense,
   useDeleteExpense,
 } from '#/queries/expenses'
+import { pocketsQueryOptions } from '#/queries/pockets'
 import { tagsQueryOptions } from '#/queries/tags'
 import {
   useMonthParams,
@@ -20,6 +21,8 @@ import { useMediaQuery } from '#/hooks/use-media-query'
 import { useDeleteConfirmation } from '#/hooks/use-delete-confirmation'
 import { Header } from '#/components/expenses/month-summary'
 import { QuickTransaction } from '#/components/expenses/expense-form'
+import { PocketsCard } from '#/components/expenses/pockets/pockets-card'
+import { spentByPocket } from '#/components/expenses/pockets/types'
 import { FilterBar } from '#/components/expenses/filter-bar'
 import { SortMenu } from '#/components/expenses/sort-menu'
 import { TransactionList } from '#/components/expenses/transaction-list'
@@ -58,6 +61,7 @@ function ExpensesTracker() {
     refetch,
   } = useQuery(expensesQueryOptions)
   const { data: tags } = useQuery(tagsQueryOptions)
+  const { data: pockets } = useQuery(pocketsQueryOptions)
   const monthlyExpenses = useMonthlyExpenses(expenses, currentMonth)
   const {
     total: monthlyTotal,
@@ -141,9 +145,18 @@ function ExpensesTracker() {
           <QuickTransaction
             onAdd={newExpense.add}
             tags={tags ?? []}
+            pockets={pockets}
+            expenses={expenses}
             isPending={newExpense.isPending}
             errorMessage={newExpense.errorMessage}
           />
+
+          {pockets && expenses && (
+            <PocketsCard
+              pockets={pockets}
+              spent={spentByPocket(monthlyExpenses, currentMonth)}
+            />
+          )}
 
           <Link
             to="/expenses-tracker/subscriptions"
@@ -190,6 +203,8 @@ function ExpensesTracker() {
               <TransactionList
                 expenses={visibleExpenses}
                 tags={tags ?? []}
+                pockets={pockets}
+                allExpenses={expenses}
                 isLoading={isLoading}
                 isMonthEmpty={monthlyExpenses.length === 0}
                 groupByDate={sortBy === 'newest' || sortBy === 'oldest'}

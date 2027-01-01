@@ -62,7 +62,7 @@ Both `#/*` and `@/*` map to `./src/*`.
 
 ```
 e2e/                            # Playwright specs: auth, navigation, preferences
-sql/                            # subscriptions.sql, internships.sql, then internships-priority.sql, leaderboard.sql (run by hand in Supabase), test-setup.sql (tests only)
+sql/                            # subscriptions.sql, internships.sql, then internships-priority.sql, leaderboard.sql, pockets.sql (run by hand in Supabase), test-setup.sql (tests only)
 public/                         # Icons, manifest.json, sw.js (service worker), _headers
 src/
   components/
@@ -108,6 +108,7 @@ src/
       summary-dashboard.tsx     # Donut charts + category breakdown
       category-tile.tsx         # Icon square at the start of a row
       subscriptions/            # types.ts, schedule.ts (date rules for the form), subscription-form.tsx, subscription-list.tsx
+      pockets/                  # types.ts (spending, status), pocket-picker.tsx, new-pocket-modal.tsx, pocket-edit-form.tsx, pocket-row.tsx, pockets-card.tsx
       category-picker-provider.tsx # Dropdown or modal category picking
       category-picker-modal.tsx
     shared/                     # Page, Card, SectionTitle, Segmented, EmptyState, MonthNav, DateRow, EditActions, date picker, category picker, confirm delete dialog, editable card
@@ -150,6 +151,7 @@ src/
     expenses.ts                 # expensesQueryOptions + CRUD mutation hooks
     tags.ts                     # tagsQueryOptions + create/delete hooks
     subscriptions.ts            # subscriptionsQueryOptions + create/update/delete hooks
+    pockets.ts                  # pocketsQueryOptions + create/update/delete hooks
     internships.ts              # internshipsQueryOptions + create/update/delete hooks
     todos.ts                    # todosQueryOptions + CRUD mutation hooks
     exchange-rates.ts           # exchangeRatesQueryOptions (Frankfurter, not Supabase)
@@ -181,6 +183,7 @@ src/
       summary.tsx               # Summary full page (requireAuth)
       tags.tsx                  # Manage tags (requireAuth)
       subscriptions.tsx         # Subscriptions (requireAuth)
+      pockets.tsx               # Pockets and their limits (requireAuth)
   themes/                       # Catppuccin daisyUI plugins
   utils/
     supabase.ts                 # Browser Supabase client
@@ -210,7 +213,7 @@ src/
 - **Setup**: `QueryClient` in `src/router.tsx` with 5-min staleTime, `setupRouterSsrQueryIntegration` (auto-wraps with `QueryClientProvider`)
 - **Devtools**: `ReactQueryDevtools` in `__root.tsx` (bottom-right panel)
 - **Query factories**: `src/queries/expenses.ts` (`queryOptions` + `useCreateExpense`/`useUpdateExpense`/`useDeleteExpense`), `src/queries/todos.ts` (same pattern), `src/queries/tags.ts`
-- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['subscriptions']`, `['internships']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']`, `['leaderboard']` and `['home-layout']` — all mutations invalidate their query on success
+- **Keys**: `['todos']`, `['expenses']`, `['tags']`, `['subscriptions']`, `['pockets']`, `['internships']`, `['calendar-events']`, `['calendar-tags']`, `['vocabulary-words']`, `['pictures']`, `['connected-agents']`, `['leaderboard']` and `['home-layout']` — all mutations invalidate their query on success
 - **Usage**: Use `useQuery`/custom mutation hooks anywhere in the component tree
 
 ## Styling & Theming
@@ -260,6 +263,14 @@ src/
 - **Tags** are an array, `tag_ids`, so that a subscription is saved in one step; deleted tags, and tags of others, are left out when an expense is added
 - **Agents** may read subscriptions but not add, change or delete them
 - **Changing the SQL**: `subscriptions.sql` runs once. Put later changes in a new file. `database.test.ts` runs the real file in PGlite (Postgres inside the test), without pg_cron
+
+## Pockets
+
+- **Route**: `/expenses-tracker/pockets` (requireAuth), linked from the tracker. `sql/pockets.sql` must run before this code is deployed; without it, pockets are hidden
+- **What**: a pocket has a name, an icon and an optional monthly limit. An expense is in at most one (`expenses.pocket_id`); income is never in one
+- **Limit**: for a calendar month, by the date of each expense. Going over is allowed on purpose and only shown in red: the money is already spent when it is entered
+- **Ownership**: the foreign key includes `user_id`, so an expense cannot be in someone else's pocket. Deleting a pocket keeps its expenses
+- **Agents** may read pockets but not add, change or delete them
 
 ## Internship tracker
 

@@ -1,4 +1,5 @@
 import type { Expense, Tag, TransactionInput } from './types'
+import type { Pocket } from './pockets/types'
 import { EditableCard } from '#/components/shared/editable-card'
 import { TransactionEditForm } from './transaction-edit-form'
 import { TransactionSummary } from './transaction-summary'
@@ -6,6 +7,9 @@ import { TransactionSummary } from './transaction-summary'
 interface TransactionCardProps {
   expense: Expense
   tags: Tag[]
+  pockets?: Pocket[] | null
+  /** All of them, to show what is left in each pocket. */
+  expenses?: Expense[]
   isEditing: boolean
   isSaving: boolean
   saveError?: string | null
@@ -19,6 +23,8 @@ interface TransactionCardProps {
 export function TransactionCard({
   expense,
   tags,
+  pockets,
+  expenses,
   isEditing,
   isSaving,
   saveError,
@@ -43,6 +49,8 @@ export function TransactionCard({
         <TransactionEditForm
           expense={expense}
           tags={tags}
+          pockets={pockets}
+          expenses={expenses}
           onSave={onSave}
           onCancel={onCancelEdit}
           onDelete={onDelete}

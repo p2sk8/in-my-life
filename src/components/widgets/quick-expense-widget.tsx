@@ -5,11 +5,15 @@ import type { WidgetProps } from './registry'
 import { QuickTransaction } from '#/components/expenses/expense-form'
 import { formatAmount } from '#/components/expenses/types'
 import { useAddExpense } from '#/hooks/use-add-expense'
+import { expensesQueryOptions } from '#/queries/expenses'
+import { pocketsQueryOptions } from '#/queries/pockets'
 import { tagsQueryOptions } from '#/queries/tags'
 
 /** The same full form in one column or two. */
 export function QuickExpenseWidget({ columns }: WidgetProps) {
   const { data: tags } = useQuery(tagsQueryOptions)
+  const { data: pockets } = useQuery(pocketsQueryOptions)
+  const { data: expenses } = useQuery(expensesQueryOptions)
   const { add, added, isPending, errorMessage } = useAddExpense()
 
   return (
@@ -17,6 +21,8 @@ export function QuickExpenseWidget({ columns }: WidgetProps) {
       <QuickTransaction
         onAdd={add}
         tags={tags ?? []}
+        pockets={pockets}
+        expenses={expenses}
         isPending={isPending}
         errorMessage={errorMessage}
         autoFocus={false}
