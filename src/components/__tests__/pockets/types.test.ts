@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Expense } from '../../expenses/types'
 import {
   byUse,
+  moneyIn,
   parseLimit,
   pocketStatus,
   spentByPocket,
@@ -76,4 +77,25 @@ it('reads a limit, where empty is none', () => {
     undefined,
     undefined,
   ])
+})
+
+describe('moneyIn', () => {
+  const at = '2027-01-10T10:00:00+00:00'
+  const filled = (balance: number | null) =>
+    ({ id: 1, balance, balance_set_at: at }) as Pocket
+
+  it('takes off only what was added to the pocket since', () => {
+    const since = '2027-01-10T10:00:01+00:00'
+    const expenses = [
+      expense({ created_at: since, amount: 0.1 }),
+      // By when it was added, whatever its date.
+      expense({ created_at: since, amount: 200, date: '2026-12-01' }),
+      expense({ created_at: '2027-01-10T09:00:00+00:00' }),
+      expense({ created_at: since, pocket_id: 2 }),
+      expense({ created_at: since, type: 'income' }),
+    ]
+    expect(moneyIn(filled(5000), expenses)).toBe(4799.9)
+    expect(moneyIn(filled(100), expenses)).toBe(-100.1)
+    expect(moneyIn(filled(null), expenses)).toBeNull()
+  })
 })

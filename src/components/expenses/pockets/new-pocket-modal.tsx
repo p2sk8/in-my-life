@@ -1,11 +1,12 @@
 import { useId, useState } from 'react'
 import type { RefObject } from 'react'
 
-import { LimitInput } from './limit-input'
-import { POCKET_ICONS, isNameTaken, parseLimit } from './types'
+import { MoneyInput } from './money-input'
+import { PocketIconFields } from './pocket-icon-fields'
+import { isNameTaken, parseLimit, parseMoney } from './types'
 import type { Pocket } from './types'
+import { usePocketIcon } from './use-pocket-icon'
 import { Modal } from '#/components/modal'
-import { getTagIcon } from '#/components/tags/icons'
 import { useCreatePocket } from '#/queries/pockets'
 
 interface NewPocketModalProps {
@@ -22,15 +23,19 @@ export function NewPocketModal({
   const create = useCreatePocket()
   const nameId = useId()
   const [name, setName] = useState('')
-  const [icon, setIcon] = useState(POCKET_ICONS[0])
+  const icon = usePocketIcon()
+  const [balance, setBalance] = useState('')
   const [hasLimit, setHasLimit] = useState(true)
   const [limit, setLimit] = useState('')
 
   const isTaken = isNameTaken(name, pockets)
   const monthlyLimit = hasLimit ? parseLimit(limit) : null
+  const money = parseMoney(balance)
   const canSave =
     name.trim() !== '' &&
     !isTaken &&
+    icon.isValid &&
+    money !== undefined &&
     monthlyLimit !== undefined &&
     (!hasLimit || monthlyLimit !== null)
 
@@ -38,11 +43,17 @@ export function NewPocketModal({
     e.preventDefault()
     if (!canSave || create.isPending) return
     create.mutate(
-      { name: name.trim(), icon, monthly_limit: monthlyLimit },
+      {
+        name: name.trim(),
+        ...icon.values,
+        monthly_limit: monthlyLimit,
+        balance: money,
+      },
       {
         onSuccess: (id) => {
           setName('')
-          setIcon(POCKET_ICONS[0])
+          icon.reset()
+          setBalance('')
           setHasLimit(true)
           setLimit('')
           dialogRef.current?.close()
@@ -76,26 +87,17 @@ export function NewPocketModal({
           )}
         </div>
 
-        <div role="group" aria-label="Icon" className="space-y-2">
-          <p className="text-sm font-medium">Icon</p>
-          <div className="grid grid-cols-6 gap-1">
-            {POCKET_ICONS.map((key) => {
-              const Icon = getTagIcon(key)
-              return (
-                <button
-                  type="button"
-                  key={key}
-                  aria-label={key}
-                  aria-pressed={icon === key}
-                  onClick={() => setIcon(key)}
-                  className={`btn btn-ghost btn-square w-full rounded-xl ${icon === key ? 'tint-primary/10 text-primary' : ''}`}
-                >
-                  <Icon className="size-5" aria-hidden="true" />
-                </button>
-              )
-            })}
-          </div>
-        </div>
+        <PocketIconFields choice={icon} />
+
+        <MoneyInput
+          label="Money in this pocket"
+          value={balance}
+          onChange={setBalance}
+          placeholder="Not set"
+        />
+        <p className="text-xs text-base-content/70">
+          Optional. Expenses you add to the pocket are taken off it.
+        </p>
 
         <label className="flex min-h-11 cursor-pointer items-center justify-between text-sm font-medium">
           Set a limit
@@ -109,7 +111,13 @@ export function NewPocketModal({
 
         {hasLimit && (
           <>
-            <LimitInput value={limit} onChange={setLimit} placeholder="2000" />
+            <MoneyInput
+              label="Monthly limit"
+              value={limit}
+              onChange={setLimit}
+              placeholder="2000"
+              suffix="per month"
+            />
             <p className="text-xs text-base-content/70">
               Starts again on the 1st. You can still spend past it, and the
               pocket turns red.

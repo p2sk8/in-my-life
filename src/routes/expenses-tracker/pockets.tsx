@@ -15,7 +15,7 @@ import { useMonthParams } from '#/hooks/use-month-params'
 import { NewPocketModal } from '#/components/expenses/pockets/new-pocket-modal'
 import { PocketEditForm } from '#/components/expenses/pockets/pocket-edit-form'
 import { PocketRow } from '#/components/expenses/pockets/pocket-row'
-import { spentByPocket } from '#/components/expenses/pockets/types'
+import { moneyIn, spentByPocket } from '#/components/expenses/pockets/types'
 import { getMonthYear } from '#/components/expenses/types'
 import { LIST_CARD } from '#/components/shared/card'
 import { EditableCard } from '#/components/shared/editable-card'
@@ -138,12 +138,14 @@ function PocketsPage() {
                         <PocketRow
                           pocket={pocket}
                           spent={spent.get(pocket.id) ?? 0}
+                          money={moneyIn(pocket, expensesQuery.data ?? [])}
                         />
                       </button>
                     }
                     edit={
                       <PocketEditForm
                         pocket={pocket}
+                        money={moneyIn(pocket, expensesQuery.data ?? [])}
                         others={pockets.filter(({ id }) => id !== pocket.id)}
                         isSaving={update.isPending}
                         error={update.error?.message ?? null}
@@ -166,8 +168,8 @@ function PocketsPage() {
                 ))}
               </div>
               <p className="px-1 text-xs text-base-content/70">
-                Tap a pocket to change its name or limit. Spending is for{' '}
-                {getMonthYear(currentMonth)}.
+                Tap a pocket to change its money, limit, name or icon. Spending
+                is for {getMonthYear(currentMonth)}.
               </p>
             </>
           )}

@@ -1,13 +1,18 @@
 import { useState } from 'react'
 
-import { LimitInput } from './limit-input'
-import { PocketTile } from './pocket-row'
-import { isNameTaken, parseLimit } from './types'
+import { MoneyInput } from './money-input'
+import { PocketIconFields } from './pocket-icon-fields'
+import { isNameTaken, parseLimit, parseMoney } from './types'
 import type { Pocket, PocketInput } from './types'
+import { usePocketIcon } from './use-pocket-icon'
 import { EditActions } from '#/components/shared/edit-actions'
+
+const toText = (amount: number | null) =>
+  amount === null ? '' : String(amount)
 
 export function PocketEditForm({
   pocket,
+  money,
   others,
   onSave,
   onCancel,
@@ -16,6 +21,8 @@ export function PocketEditForm({
   error,
 }: {
   pocket: Pocket
+  /** In the pocket now, or null where that was never set. */
+  money: number | null
   others: Pocket[]
   onSave: (values: PocketInput) => void
   onCancel: () => void
@@ -24,41 +31,62 @@ export function PocketEditForm({
   error: string | null
 }) {
   const [name, setName] = useState(pocket.name)
-  const [limit, setLimit] = useState(
-    pocket.monthly_limit === null ? '' : String(pocket.monthly_limit),
-  )
+  const [limit, setLimit] = useState(toText(pocket.monthly_limit))
+  const [balance, setBalance] = useState(toText(money))
+  const [savedBalance] = useState(balance)
+  const icon = usePocketIcon(pocket)
+
   const isTaken = isNameTaken(name, others)
   const monthlyLimit = parseLimit(limit)
+  const hasNewBalance = balance !== savedBalance
+  const newBalance = parseMoney(balance)
+  const canSave =
+    name.trim() !== '' &&
+    !isTaken &&
+    icon.isValid &&
+    monthlyLimit !== undefined &&
+    (!hasNewBalance || newBalance !== undefined)
 
   return (
     <form
       className="space-y-3 p-4"
       onSubmit={(e) => {
         e.preventDefault()
-        if (name.trim() === '' || isTaken || monthlyLimit === undefined) return
+        if (!canSave) return
         onSave({
           name: name.trim(),
-          icon: pocket.icon,
+          ...icon.values,
           monthly_limit: monthlyLimit,
+          ...(hasNewBalance && { balance: newBalance }),
         })
       }}
     >
-      <div className="flex items-center gap-3">
-        <PocketTile icon={pocket.icon} />
-        <input
-          type="text"
-          aria-label="Pocket name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={40}
-          className="input h-10 min-w-0 flex-1 rounded-xl"
-          autoComplete="off"
-        />
-      </div>
+      <input
+        type="text"
+        aria-label="Pocket name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        maxLength={40}
+        className="input h-10 w-full rounded-xl"
+        autoComplete="off"
+      />
       {isTaken && (
         <p className="text-xs text-danger">A pocket with this name exists.</p>
       )}
-      <LimitInput value={limit} onChange={setLimit} placeholder="No limit" />
+      <MoneyInput
+        label="Money in this pocket"
+        value={balance}
+        onChange={setBalance}
+        placeholder="Not set"
+      />
+      <MoneyInput
+        label="Monthly limit"
+        value={limit}
+        onChange={setLimit}
+        placeholder="No limit"
+        suffix="per month"
+      />
+      <PocketIconFields choice={icon} />
       {error && (
         <p role="alert" className="text-sm text-danger">
           Couldn&rsquo;t save pocket: {error}
@@ -68,7 +96,7 @@ export function PocketEditForm({
         onCancel={onCancel}
         onDelete={onDelete}
         isSaving={isSaving}
-        canSave={name.trim() !== '' && !isTaken && monthlyLimit !== undefined}
+        canSave={canSave}
       />
     </form>
   )
