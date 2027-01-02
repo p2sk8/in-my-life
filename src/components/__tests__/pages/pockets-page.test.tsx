@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ComponentType, ReactNode } from 'react'
@@ -37,7 +37,10 @@ const pocket = (id: number, name: string, monthly_limit: number | null) => ({
   id,
   name,
   icon: 'utensils',
+  logo_url: null,
   monthly_limit,
+  balance: null,
+  balance_set_at: null,
   user_id: '1',
   created_at: '',
 })
@@ -212,5 +215,65 @@ describe('Pockets page', () => {
       "Couldn't load your pockets",
     )
     expect(screen.queryByText('Eating out')).toBeNull()
+  })
+
+  it('saves the money in a pocket only when it was changed', async () => {
+    Object.assign(db.tables.pockets[0], {
+      balance: 5000,
+      balance_set_at: '2026-12-01T00:00:00Z',
+    })
+    db.tables.expenses[0].created_at = '2026-12-02T00:00:00Z'
+    const user = userEvent.setup()
+    renderPage(PocketsPage)
+    expect(await screen.findByText('฿2,420')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /Eating out/ }))
+    await user.type(await screen.findByLabelText('Pocket name'), '!')
+    expect(screen.getAllByLabelText('Money in this pocket')[1]).toHaveValue(
+      2420,
+    )
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() =>
+      expect(db.tables.pockets[0]).toMatchObject({
+        name: 'Eating out!',
+        balance: 5000,
+      }),
+    )
+
+    await user.click(await screen.findByRole('button', { name: /Eating out!/ }))
+    await screen.findByLabelText('Pocket name')
+    const money = screen.getAllByLabelText('Money in this pocket')[1]
+    await user.clear(money)
+    await user.type(money, '0')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() =>
+      expect(db.tables.pockets[0]).toMatchObject({ balance: 0 }),
+    )
+  })
+
+  it('takes a picture link as the icon, and says when it has none', async () => {
+    const user = userEvent.setup()
+    renderPage(PocketsPage)
+    await user.click(await screen.findByRole('button', { name: /Home/ }))
+    await screen.findByLabelText('Pocket name')
+    await user.click(
+      screen.getAllByRole('button', { name: 'Image link' }).at(-1)!,
+    )
+    const link = screen.getByRole('textbox', { name: 'Image link' })
+    const save = screen.getByRole('button', { name: 'Save' })
+
+    await user.type(link, 'javascript:alert(1)')
+    expect(save).toBeDisabled()
+    await user.clear(link)
+    await user.type(link, 'https://example.com/cat.png')
+    fireEvent.error(screen.getByAltText('Preview'))
+    expect(screen.getByRole('status')).toHaveTextContent('No picture loads')
+    await user.click(save)
+    await waitFor(() =>
+      expect(db.tables.pockets[2]).toMatchObject({
+        icon: 'utensils',
+        logo_url: 'https://example.com/cat.png',
+      }),
+    )
   })
 })

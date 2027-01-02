@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-/** Runs the real `sql/pockets.sql` in a Postgres inside this process. */
+/** Runs the real `sql/pockets*.sql` files in a Postgres inside this process. */
 const script = readFileSync('sql/pockets.sql', 'utf8')
+const moneyScript = readFileSync('sql/pockets-money.sql', 'utf8')
 const ALICE = '00000000-0000-0000-0000-00000000000a'
 const BOB = '00000000-0000-0000-0000-00000000000b'
 const AGENT = { client_id: 'agent' }
@@ -25,6 +26,7 @@ beforeAll(async () => {
       overriding system value
       values (1, '${ALICE}', 'Food', 4000), (2, '${BOB}', 'Secret', null);
   `)
+  await pg.exec(moneyScript)
 }, 60_000)
 
 beforeEach(() => pg.exec('begin'))
@@ -115,13 +117,45 @@ describe('pockets.sql', () => {
   })
 
   it('can be undone as its last lines say', async () => {
-    const undo = script
-      .slice(script.indexOf('-- begin;'))
-      .replace(/^-- /gm, '')
-      .replace(/^(begin|commit);$/gm, '')
-    await pg.exec(undo)
+    for (const file of [moneyScript, script]) {
+      const undo = file
+        .slice(file.indexOf('-- begin;'))
+        .replace(/^-- /gm, '')
+        .replace(/^(begin|commit);$/gm, '')
+      await pg.exec(undo)
+    }
     const { rows } = await pg.query('select * from expenses')
     expect(rows).toHaveLength(1)
     expect(rows[0]).not.toHaveProperty('pocket_id')
+  })
+
+  it('notes when the money was saved, also if it is the same', async () => {
+    const old = '2020-01-01'
+    const read = async () =>
+      (
+        await pg.query<{ is_new: boolean | null }>(
+          `select balance_set_at > '${old}' is_new from pockets where id = 1`,
+        )
+      ).rows[0].is_new
+    expect(await read()).toBeNull()
+    await as(ALICE, 'update pockets set balance = 500')
+    expect(await read()).toBe(true)
+
+    await pg.exec(`update pockets set balance_set_at = '${old}' where id = 1`)
+    await as(ALICE, `update pockets set name = 'Meals'`)
+    expect(await read()).toBe(false)
+    await as(ALICE, 'update pockets set balance = 500')
+    expect(await read()).toBe(true)
+    await as(ALICE, 'update pockets set balance = null')
+    expect(await read()).toBeNull()
+  })
+
+  it('refuses other links, negative money and a chosen time', async () => {
+    const set = (change: string) =>
+      refused(() => as(ALICE, `update pockets set ${change}`))
+    expect(await set(`logo_url = 'javascript:alert(1)'`)).toMatch(/check/)
+    expect(await set('balance = -1')).toMatch(/check/)
+    expect(await set('balance_set_at = now()')).toMatch(/permission denied/)
+    expect(await set(`logo_url = 'https://a.b/c.png', balance = 0`)).toBeNull()
   })
 })

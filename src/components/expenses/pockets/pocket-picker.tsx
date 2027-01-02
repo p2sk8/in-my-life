@@ -5,10 +5,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import type { Expense } from '../types'
 import { useCategoryPickerMode } from '../category-picker-provider'
 import { NewPocketModal } from './new-pocket-modal'
-import { pocketStatus, spentByPocket } from './types'
+import { formatMoney, moneyIn, pocketStatus, spentByPocket } from './types'
 import type { Pocket } from './types'
 import { Modal } from '#/components/modal'
-import { getTagIcon } from '#/components/tags/icons'
+import { TagIcon } from '#/components/tags/tag-icon'
 import { useClickOutside } from '#/hooks/use-click-outside'
 import { dropdownSide } from '#/lib/dropdown-side'
 
@@ -65,12 +65,13 @@ export function PocketPicker({
         No pocket
       </button>
       {pockets.map((pocket) => {
-        const Icon = getTagIcon(pocket.icon)
         const isSelected = pocket.id === selected
         const { isOver, label } = pocketStatus(
           pocket,
           spent.get(pocket.id) ?? 0,
         )
+        const money = moneyIn(pocket, expenses)
+        const isShort = isOver || (money !== null && money < 0)
         return (
           <button
             type="button"
@@ -79,18 +80,18 @@ export function PocketPicker({
             onClick={() => pick(pocket.id)}
             className={`${OPTION} font-normal ${isSelected ? 'tint-primary/10 text-primary' : ''}`}
           >
-            <Icon className="size-4 shrink-0" aria-hidden="true" />
+            <TagIcon tag={pocket} className="size-4 shrink-0" />
             <span className="truncate">{pocket.name}</span>
             <span
               className={`ml-auto shrink-0 text-xs tabular-nums ${
-                isOver
+                isShort
                   ? 'font-semibold text-danger'
                   : isSelected
                     ? ''
                     : 'text-base-content/70'
               }`}
             >
-              {label}
+              {money === null ? label : formatMoney(money)}
             </span>
           </button>
         )
@@ -128,7 +129,11 @@ export function PocketPicker({
             : 'border-base-300 bg-base-100 text-base-content/70'
         }`}
       >
-        <Wallet className="size-4" aria-hidden="true" />
+        {chosen ? (
+          <TagIcon tag={chosen} className="size-4" />
+        ) : (
+          <Wallet className="size-4" aria-hidden="true" />
+        )}
         <span className="max-w-32 truncate">{chosen?.name ?? 'Pocket'}</span>
         <ChevronDown className="size-4" aria-hidden="true" />
       </button>
@@ -177,7 +182,9 @@ export function PocketNote({
   expenses: Expense[]
   date: Date
 }) {
-  if (pocket.monthly_limit === null) return null
+  const money = moneyIn(pocket, expenses)
+  const hasLimit = pocket.monthly_limit !== null
+  if (money === null && !hasLimit) return null
   const { isOver, label } = pocketStatus(
     pocket,
     spentByPocket(expenses, date).get(pocket.id) ?? 0,
@@ -186,17 +193,27 @@ export function PocketNote({
   const isThisMonth =
     date.getMonth() === today.getMonth() &&
     date.getFullYear() === today.getFullYear()
+  const amount = (isBad: boolean) =>
+    `font-semibold tabular-nums ${isBad ? 'text-danger' : 'text-base-content'}`
   return (
-    <p className="text-xs text-base-content/70">
-      {pocket.name} {isOver ? 'is' : 'has'}{' '}
-      <span
-        className={`font-semibold tabular-nums ${isOver ? 'text-danger' : 'text-base-content'}`}
-      >
-        {label}
-      </span>{' '}
-      {isThisMonth
-        ? 'this month'
-        : `in ${date.toLocaleDateString('en-US', { month: 'long' })}`}
-    </p>
+    <div className="space-y-0.5 text-xs text-base-content/70">
+      {money !== null && (
+        <p>
+          Money in {pocket.name}:{' '}
+          <span className={amount(money < 0)}>{formatMoney(money)}</span>
+        </p>
+      )}
+      {hasLimit && (
+        <p>
+          {money === null
+            ? `${pocket.name} ${isOver ? 'is' : 'has'}`
+            : 'Limit:'}{' '}
+          <span className={amount(isOver)}>{label}</span>{' '}
+          {isThisMonth
+            ? 'this month'
+            : `in ${date.toLocaleDateString('en-US', { month: 'long' })}`}
+        </p>
+      )}
+    </div>
   )
 }

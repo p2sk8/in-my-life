@@ -2,8 +2,9 @@ import { Link } from '@tanstack/react-router'
 import { ChevronRight, Wallet } from 'lucide-react'
 
 import { PocketRow } from './pocket-row'
-import { byUse } from './types'
+import { byUse, moneyIn } from './types'
 import type { Pocket } from './types'
+import type { Expense } from '../types'
 import { CARD } from '#/components/shared/card'
 import { SectionTitle } from '#/components/shared/section-title'
 
@@ -13,8 +14,11 @@ const SHOWN = 3
 export function PocketsCard({
   pockets,
   spent,
+  expenses,
 }: {
   pockets: Pocket[]
+  /** Of every month, for the money in each pocket. */
+  expenses: Expense[]
   spent: Map<number, number>
 }) {
   if (pockets.length === 0) {
@@ -50,7 +54,11 @@ export function PocketsCard({
           .slice(0, SHOWN)
           .map((pocket) => (
             <li key={pocket.id} className="flex items-center gap-3 p-3">
-              <PocketRow pocket={pocket} spent={spent.get(pocket.id) ?? 0} />
+              <PocketRow
+                pocket={pocket}
+                spent={spent.get(pocket.id) ?? 0}
+                money={moneyIn(pocket, expenses)}
+              />
             </li>
           ))}
       </ul>

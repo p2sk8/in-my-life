@@ -7,13 +7,25 @@ export interface Pocket {
   name: string
   /** A key of `TAG_ICONS`. */
   icon: string
+  /** A picture shown in place of the icon. */
+  logo_url: string | null
   /** Baht for each calendar month, or null for no limit. */
   monthly_limit: number | null
+  /** What the user said is in it, or null. See `moneyIn` for what is now. */
+  balance: number | null
+  /** When `balance` was saved; filled in by the database. */
+  balance_set_at: string | null
   created_at: string
 }
 
 /** Fields the forms submit. */
-export type PocketInput = Pick<Pocket, 'name' | 'icon' | 'monthly_limit'>
+export type PocketInput = Pick<
+  Pocket,
+  'name' | 'icon' | 'logo_url' | 'monthly_limit'
+> & {
+  /** Left out when unchanged, as saving it starts counting expenses anew. */
+  balance?: number | null
+}
 
 /** The icons a pocket can have, from those of the tags. */
 export const POCKET_ICONS = [
@@ -53,6 +65,29 @@ export function spentByPocket(
   return spent
 }
 
+/** The amount last set, less the expenses added since; null if never set. */
+export function moneyIn(
+  { id, balance, balance_set_at }: Pocket,
+  expenses: Expense[],
+): number | null {
+  if (balance == null) return null
+  const since = Date.parse(balance_set_at ?? '')
+  const left = expenses.reduce(
+    (sum, e) =>
+      e.type === 'expense' &&
+      e.pocket_id === id &&
+      Date.parse(e.created_at) > since
+        ? sum - Number(e.amount)
+        : sum,
+    Number(balance),
+  )
+  return Math.round(left * 100) / 100
+}
+
+/** As `formatAmount`, with the sign before the baht. */
+export const formatMoney = (amount: number) =>
+  `${amount < 0 ? '-' : ''}${formatAmount(Math.abs(amount))}`
+
 export interface PocketStatus {
   spent: number
   isOver: boolean
@@ -87,11 +122,16 @@ export const byUse = (pockets: Pocket[], spent: Map<number, number>) => {
   return [...pockets].sort((a, b) => use(b) - use(a))
 }
 
-/** An empty box is no limit; `undefined` is something that cannot be saved. */
-export function parseLimit(text: string): number | null | undefined {
+/** An empty box is null; `undefined` is something that cannot be saved. */
+export function parseMoney(text: string): number | null | undefined {
   if (text.trim() === '') return null
   const value = Math.round(Number(text) * 100) / 100
-  return value > 0 && value <= 1_000_000_000 ? value : undefined
+  return value >= 0 && value <= 1_000_000_000 ? value : undefined
+}
+
+/** As `parseMoney`, but a limit of zero makes no sense. */
+export function parseLimit(text: string): number | null | undefined {
+  return parseMoney(text) === 0 ? undefined : parseMoney(text)
 }
 
 export const isNameTaken = (name: string, others: Pocket[]) =>

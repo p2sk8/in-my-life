@@ -62,7 +62,7 @@ Both `#/*` and `@/*` map to `./src/*`.
 
 ```
 e2e/                            # Playwright specs: auth, navigation, preferences
-sql/                            # subscriptions.sql, internships.sql, then internships-priority.sql, leaderboard.sql, pockets.sql (run by hand in Supabase), test-setup.sql (tests only)
+sql/                            # subscriptions.sql, internships.sql, then internships-priority.sql, leaderboard.sql, pockets.sql, pockets-money.sql (run by hand in Supabase), test-setup.sql (tests only)
 public/                         # Icons, manifest.json, sw.js (service worker), _headers
 src/
   components/
@@ -108,7 +108,7 @@ src/
       summary-dashboard.tsx     # Donut charts + category breakdown
       category-tile.tsx         # Icon square at the start of a row
       subscriptions/            # types.ts, schedule.ts (date rules for the form), subscription-form.tsx, subscription-list.tsx
-      pockets/                  # types.ts (spending, status), pocket-picker.tsx, new-pocket-modal.tsx, pocket-edit-form.tsx, pocket-row.tsx, pockets-card.tsx
+      pockets/                  # types.ts (spending, status), pocket-picker.tsx, new-pocket-modal.tsx, pocket-edit-form.tsx, pocket-row.tsx, pockets-card.tsx, use-pocket-icon.ts, pocket-icon-fields.tsx, money-input.tsx
       category-picker-provider.tsx # Dropdown or modal category picking
       category-picker-modal.tsx
     shared/                     # Page, Card, SectionTitle, Segmented, EmptyState, MonthNav, DateRow, EditActions, date picker, category picker, confirm delete dialog, editable card
@@ -270,6 +270,8 @@ src/
 - **Route**: `/expenses-tracker/pockets` (requireAuth), linked from the tracker. `sql/pockets.sql` must run before this code is deployed; without it, pockets are hidden
 - **What**: a pocket has a name, an icon and an optional monthly limit. An expense is in at most one (`expenses.pocket_id`); income is never in one
 - **Limit**: for a calendar month, by the date of each expense. Going over is allowed on purpose and only shown in red: the money is already spent when it is entered
+- **Money**: `balance` is what the user said is in the pocket, and `moneyIn` takes off its expenses added (`created_at`, not `date`) since `balance_set_at`. A trigger sets that time whenever `balance` is saved, so send it only when it was changed. Both new columns come from `sql/pockets-money.sql`, which must run before this code is deployed
+- **Picture icon**: `logo_url`, as for tags; the chosen icon stays as the fallback
 - **Ownership**: the foreign key includes `user_id`, so an expense cannot be in someone else's pocket. Deleting a pocket keeps its expenses
 - **Agents** may read pockets but not add, change or delete them
 

@@ -154,6 +154,7 @@ function ExpensesTracker() {
           {pockets && expenses && (
             <PocketsCard
               pockets={pockets}
+              expenses={expenses}
               spent={spentByPocket(monthlyExpenses, currentMonth)}
             />
           )}
