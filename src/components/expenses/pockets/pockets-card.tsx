@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, Wallet } from 'lucide-react'
 
+import { MoneyTotal } from './money-total'
 import { PocketRow } from './pocket-row'
+import { TransferButton } from './transfer-button'
 import { byUse, moneyIn } from './types'
 import type { Pocket } from './types'
 import type { Expense } from '../types'
@@ -40,7 +42,12 @@ export function PocketsCard({
   return (
     <section className={CARD}>
       <div className="flex items-center justify-between px-4 pt-3">
-        <SectionTitle>Pockets</SectionTitle>
+        <SectionTitle className="mr-auto">Pockets</SectionTitle>
+        <TransferButton
+          pockets={pockets}
+          expenses={expenses}
+          className="btn btn-ghost btn-sm h-10 gap-1 rounded-xl px-2 text-primary"
+        />
         <Link
           to="/expenses-tracker/pockets"
           className="btn btn-ghost btn-sm h-10 gap-1 rounded-xl px-2 text-primary"
@@ -49,6 +56,7 @@ export function PocketsCard({
           <ChevronRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
+      <MoneyTotal pockets={pockets} expenses={expenses} className="px-4 pb-1" />
       <ul className="px-1 pb-1">
         {byUse(pockets, spent)
           .slice(0, SHOWN)

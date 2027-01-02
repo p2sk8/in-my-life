@@ -12,9 +12,12 @@ import {
 } from '#/queries/pockets'
 import { useDeleteConfirmation } from '#/hooks/use-delete-confirmation'
 import { useMonthParams } from '#/hooks/use-month-params'
+import { MoneyTotal } from '#/components/expenses/pockets/money-total'
 import { NewPocketModal } from '#/components/expenses/pockets/new-pocket-modal'
 import { PocketEditForm } from '#/components/expenses/pockets/pocket-edit-form'
 import { PocketRow } from '#/components/expenses/pockets/pocket-row'
+import { TransferButton } from '#/components/expenses/pockets/transfer-button'
+import { TransferList } from '#/components/expenses/pockets/transfer-list'
 import { moneyIn, spentByPocket } from '#/components/expenses/pockets/types'
 import { getMonthYear } from '#/components/expenses/types'
 import { LIST_CARD } from '#/components/shared/card'
@@ -120,6 +123,11 @@ function PocketsPage() {
             />
           ) : (
             <>
+              <MoneyTotal
+                pockets={pockets}
+                expenses={expensesQuery.data ?? []}
+                className="px-1"
+              />
               <div className={LIST_CARD}>
                 {pockets.map((pocket) => (
                   <EditableCard
@@ -167,10 +175,16 @@ function PocketsPage() {
                   />
                 ))}
               </div>
+              <TransferButton
+                pockets={pockets}
+                expenses={expensesQuery.data ?? []}
+                className="btn btn-soft btn-primary h-11 w-full rounded-xl"
+              />
               <p className="px-1 text-xs text-base-content/70">
                 Tap a pocket to change its money, limit, name or icon. Spending
                 is for {getMonthYear(currentMonth)}.
               </p>
+              <TransferList pockets={pockets} />
             </>
           )}
         </>

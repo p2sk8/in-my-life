@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-/** Runs the real `sql/pockets*.sql` files in a Postgres inside this process. */
+/** Runs the real `sql/pocket*.sql` files in a Postgres inside this process. */
 const script = readFileSync('sql/pockets.sql', 'utf8')
 const moneyScript = readFileSync('sql/pockets-money.sql', 'utf8')
+const transferScript = readFileSync('sql/pocket-transfers.sql', 'utf8')
 const ALICE = '00000000-0000-0000-0000-00000000000a'
 const BOB = '00000000-0000-0000-0000-00000000000b'
 const AGENT = { client_id: 'agent' }
@@ -27,6 +28,7 @@ beforeAll(async () => {
       values (1, '${ALICE}', 'Food', 4000), (2, '${BOB}', 'Secret', null);
   `)
   await pg.exec(moneyScript)
+  await pg.exec(transferScript)
 }, 60_000)
 
 beforeEach(() => pg.exec('begin'))
@@ -117,7 +119,7 @@ describe('pockets.sql', () => {
   })
 
   it('can be undone as its last lines say', async () => {
-    for (const file of [moneyScript, script]) {
+    for (const file of [transferScript, moneyScript, script]) {
       const undo = file
         .slice(file.indexOf('-- begin;'))
         .replace(/^-- /gm, '')
@@ -157,5 +159,68 @@ describe('pockets.sql', () => {
     expect(await set('balance = -1')).toMatch(/check/)
     expect(await set('balance_set_at = now()')).toMatch(/permission denied/)
     expect(await set(`logo_url = 'https://a.b/c.png', balance = 0`)).toBeNull()
+  })
+
+  describe('transfers', () => {
+    const transfer = (from: number | null, to: number | null, claims = {}) =>
+      as(
+        ALICE,
+        `insert into pocket_transfers (from_pocket, to_pocket, amount)
+          values (${from}, ${to}, 50)`,
+        claims,
+      )
+    beforeEach(() =>
+      pg.exec(`insert into pockets (id, user_id, name)
+        overriding system value values (3, '${ALICE}', 'Trips')`),
+    )
+
+    it('are only between two different pockets of the same person', async () => {
+      expect(await refused(() => transfer(1, 3))).toBeNull()
+      expect(await refused(() => transfer(1, 2))).toMatch(/foreign key/)
+      expect(await refused(() => transfer(2, 1))).toMatch(/foreign key/)
+      expect(await refused(() => transfer(1, 1))).toMatch(/check/)
+      expect(await refused(() => transfer(1, null))).toMatch(
+        /row-level security/,
+      )
+    })
+
+    it('are seen and deleted only by their owner, never changed', async () => {
+      await transfer(1, 3)
+      const read = 'select amount from pocket_transfers'
+      expect((await as(BOB, read)).rows).toEqual([])
+      expect((await as(BOB, 'delete from pocket_transfers')).affectedRows).toBe(
+        0,
+      )
+      expect(
+        await refused(() =>
+          as(ALICE, 'update pocket_transfers set amount = 1'),
+        ),
+      ).toMatch(/permission denied/)
+      expect(
+        (await as(ALICE, 'delete from pocket_transfers')).affectedRows,
+      ).toBe(1)
+    })
+
+    it('stay for the other pocket when one is deleted', async () => {
+      await transfer(1, 3)
+      await as(ALICE, 'delete from pockets where id = 1')
+      const { rows } = await pg.query(
+        'select from_pocket, to_pocket from pocket_transfers',
+      )
+      expect(rows).toEqual([{ from_pocket: null, to_pocket: 3 }])
+    })
+
+    it('can be read by agents, but not added or deleted', async () => {
+      expect(await refused(() => transfer(1, 3, AGENT))).toMatch(
+        /row-level security/,
+      )
+      await transfer(1, 3)
+      expect(
+        (await as(ALICE, 'delete from pocket_transfers', AGENT)).affectedRows,
+      ).toBe(0)
+      expect(
+        (await as(ALICE, 'select id from pocket_transfers', AGENT)).rows,
+      ).toHaveLength(1)
+    })
   })
 })

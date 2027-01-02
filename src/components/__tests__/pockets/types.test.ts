@@ -4,6 +4,8 @@ import type { Expense } from '../../expenses/types'
 import {
   byUse,
   moneyIn,
+  movedSince,
+  totalMoney,
   parseLimit,
   pocketStatus,
   spentByPocket,
@@ -98,4 +100,42 @@ describe('moneyIn', () => {
     expect(moneyIn(filled(100), expenses)).toBe(-100.1)
     expect(moneyIn(filled(null), expenses)).toBeNull()
   })
+})
+
+it('counts transfers in and out since the money was set', () => {
+  const transfer = (
+    from_pocket: number | null,
+    to_pocket: number | null,
+    amount: number,
+    created_at = '2027-01-11T00:00:00+00:00',
+  ) => ({ id: 0, from_pocket, to_pocket, amount, created_at })
+  const transfers = [
+    transfer(1, 2, 0.1),
+    transfer(1, 2, 0.2),
+    transfer(2, 1, 500),
+    // The other pocket was deleted.
+    transfer(null, 1, 50),
+    transfer(1, 2, 999, '2027-01-09T00:00:00+00:00'),
+  ]
+  const since = '2027-01-10T00:00:00+00:00'
+  expect(movedSince(1, since, transfers)).toBe(549.7)
+  expect(movedSince(2, since, transfers)).toBe(-499.7)
+  expect(movedSince(1, null, transfers)).toBe(0)
+  const pocket1 = {
+    id: 1,
+    balance: 100,
+    balance_set_at: since,
+    moved: 549.7,
+  } as Pocket
+  expect(moneyIn(pocket1, [])).toBe(649.7)
+})
+
+it('adds up the money of the pockets that have an amount set', () => {
+  const pockets = [
+    { id: 1, balance: 0.1, balance_set_at: '2027-01-10T00:00:00+00:00' },
+    { id: 2, balance: 0.2, balance_set_at: '2027-01-10T00:00:00+00:00' },
+    { id: 3, balance: null, balance_set_at: null },
+  ] as Pocket[]
+  expect(totalMoney(pockets, [])).toEqual({ money: 0.3, unset: 1 })
+  expect(totalMoney(pockets.slice(2), [])).toBeNull()
 })
