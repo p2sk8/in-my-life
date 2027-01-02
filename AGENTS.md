@@ -229,6 +229,7 @@ src/
 - **Theme persistence**: Theme name stored in `localStorage` key `'theme'`. An inline script in `__root.tsx` reads it before React hydrates to prevent flash.
 - **Settings**: The navbar gear opens a modal; `/settings` shows the same `SettingsContent` as a full page.
 - **App names**: English (default) or Thai, chosen in settings and kept in the `name-language` cookie. Both lists are in `src/components/app-names/names.ts`; show names with `useAppNames()`, never as fixed text
+- **App icon**: Original, Theme or Custom, chosen in settings for this device (`localStorage` keys `app-icon`, `app-icon-custom`, `app-icon-colors`). `src/lib/app-icon.ts` puts a manifest link with the colors in its address before the usual one, also from the script in the head; `/app-icon/<colors>/` serves that manifest and its PNGs. The server only swaps the palette of drawings made by `scripts/build-app-icon.mjs`; run it after changing `app-icon/shapes.json`, which the logo uses too. Installed apps do not change at once: Chrome on Android offers the new icon later, iPhones need the app added again
 - **Fonts**: Pair stored in `localStorage` key `'font-pair'` and applied as `data-font-pair`; loaded from Google Fonts.
 - **Reduced motion**: Stored in `localStorage` key `'reducedMotion'`, applied as `data-reduced-motion`.
 - **Category picker mode**: Dropdown or modal, stored in `localStorage` key `'categoryPickerMode'`.

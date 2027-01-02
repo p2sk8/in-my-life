@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ChoiceModal } from './shared/choice-modal'
+import { updateThemeIcon } from '#/lib/app-icon'
 import { applyBrowserColor } from '#/lib/browser-color'
 
 interface ThemeEntry {
@@ -106,6 +107,7 @@ export function ThemeSelector() {
   const handleThemeChange = (themeId: string) => {
     document.documentElement.setAttribute('data-theme', themeId)
     applyBrowserColor(themeId)
+    updateThemeIcon()
     setTheme(themeId)
   }
 

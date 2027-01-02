@@ -1,26 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
+import { SettingRow } from './section'
+import { AppIcon } from '#/components/app-icon/app-icon'
+import { ORIGINAL_COLORS } from '#/components/app-icon/colors'
+import type { IconColors, IconPart } from '#/components/app-icon/colors'
+import { updateSteps } from '#/components/app-icon/update-steps'
 import { ChoiceModal } from '#/components/shared/choice-modal'
 import { Segmented } from '#/components/shared/segmented'
-import { LOGO_COLOR } from '#/components/logo-mark'
-
-type Mode = 'original' | 'theme' | 'custom'
-type Part = 'background' | 'cat' | 'eyes' | 'nose'
-type IconColors = Record<Part, string>
-
-const ORIGINAL: IconColors = {
-  background: '#1e1e2e',
-  cat: '#cba6f7',
-  eyes: '#1e1e2e',
-  nose: '#f38ba8',
-}
-
-const FROM_THEME: IconColors = {
-  background: 'var(--color-base-100)',
-  cat: LOGO_COLOR,
-  eyes: 'var(--color-primary-content)',
-  nose: 'color-mix(in oklab, var(--color-secondary) 50%, var(--color-primary-content))',
-}
+import { THEME_COLORS, readAppIcon, saveAppIcon } from '#/lib/app-icon'
+import type { IconMode } from '#/lib/app-icon'
 
 const MODES = [
   { value: 'original', label: 'Original' },
@@ -28,116 +16,120 @@ const MODES = [
   { value: 'custom', label: 'Custom' },
 ] as const
 
-const PARTS: { id: Part; label: string }[] = [
+const PARTS: { id: IconPart; label: string }[] = [
   { id: 'background', label: 'Background' },
   { id: 'cat', label: 'Cat' },
   { id: 'eyes', label: 'Eyes' },
   { id: 'nose', label: 'Nose' },
 ]
 
-export function AppIcon({
-  colors,
-  className,
-}: {
-  colors: IconColors
-  className?: string
-}) {
-  return (
-    <svg
-      viewBox="-18 -18 136 136"
-      className={className}
-      fill="none"
-      aria-hidden="true"
-    >
-      <rect x="-18" y="-18" width="136" height="136" fill={colors.background} />
-      <path
-        d="M19 46 L17 11 Q18 7 22 9 L40 24 Q50 21 60 24 L78 9 Q82 7 83 11 L81 46 Q88 55 88 65 C88 82 71 91 50 91 C29 91 12 82 12 65 Q12 55 19 46Z"
-        fill={colors.cat}
-      />
-      <path
-        d="M27 59 q7 -9 14 0 M59 59 q7 -9 14 0"
-        stroke={colors.eyes}
-        strokeWidth="5.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M50 79 C40 73 40 65 45 65 Q49 65 50 69 Q51 65 55 65 C60 65 60 73 50 79Z"
-        fill={colors.nose}
-      />
-    </svg>
-  )
+interface Choice {
+  mode: IconMode
+  custom: IconColors
 }
 
-export function AppIconSetting({
-  initialMode = 'original',
-}: {
-  initialMode?: Mode
-}) {
-  const [mode, setMode] = useState<Mode>(initialMode)
-  const [custom, setCustom] = useState<IconColors>({
-    background: '#ffe8d6',
-    cat: '#e07a5f',
-    eyes: '#3d405b',
-    nose: '#ffffff',
+const colorsOf = ({ mode, custom }: Choice) =>
+  mode === 'original'
+    ? ORIGINAL_COLORS
+    : mode === 'theme'
+      ? THEME_COLORS
+      : custom
+
+/** The installed app's icon: the usual one, the theme's, or the user's own. */
+export function AppIconSetting() {
+  const [saved, setSaved] = useState<Choice>({
+    mode: 'original',
+    custom: ORIGINAL_COLORS,
   })
-  const colors =
-    mode === 'original' ? ORIGINAL : mode === 'theme' ? FROM_THEME : custom
+  const [draft, setDraft] = useState(saved)
+  const [steps, setSteps] = useState<string | null>(null)
+
+  useEffect(() => {
+    setSaved(readAppIcon())
+  }, [])
+
+  const change = (changes: Partial<Choice>) => {
+    setDraft({ ...draft, ...changes })
+    setSteps(null)
+  }
 
   return (
-    <ChoiceModal
-      title="App icon"
-      current={
-        <span className="flex items-center gap-3 text-sm">
-          <AppIcon colors={colors} className="size-8 rounded-lg" />
-          {MODES.find((m) => m.value === mode)?.label}
-        </span>
-      }
-    >
-      {() => (
-        <div className="space-y-5">
-          <div className="flex flex-col items-center gap-2">
+    <SettingRow label="App icon" hint="For the installed app, on this device.">
+      <ChoiceModal
+        title="App icon"
+        onOpen={() => {
+          // Settings can be on the page twice: in the dialog and in full.
+          const current = readAppIcon()
+          setSaved(current)
+          setDraft(current)
+          setSteps(null)
+        }}
+        current={
+          <span className="flex items-center gap-3 text-sm">
             <AppIcon
-              colors={colors}
-              className="size-28 rounded-[1.75rem] shadow-md"
+              colors={colorsOf(saved)}
+              className="size-8 shrink-0 rounded-lg"
             />
-            <p className="text-xs text-base-content/70">In My Life</p>
-          </div>
-          <Segmented
-            label="App icon"
-            options={MODES}
-            value={mode}
-            onChange={setMode}
-          />
-          {mode === 'custom' && (
-            <div className="divide-y divide-base-300">
-              {PARTS.map(({ id, label }) => (
-                <label
-                  key={id}
-                  className="flex min-h-12 cursor-pointer items-center justify-between text-sm"
-                >
-                  {label}
-                  <span className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-base-content/70">
-                      {custom[id]}
-                    </span>
+            {MODES.find((m) => m.value === saved.mode)?.label}
+          </span>
+        }
+      >
+        {() => (
+          <div className="mx-auto max-w-sm space-y-4">
+            <div className="flex flex-col items-center gap-2">
+              <AppIcon
+                colors={colorsOf(draft)}
+                className="size-24 rounded-3xl border border-base-content/15"
+              />
+              <p className="text-xs text-base-content/70">In My Life</p>
+            </div>
+            <Segmented
+              label="Icon colors"
+              options={MODES}
+              value={draft.mode}
+              onChange={(mode) => change({ mode })}
+            />
+            {draft.mode === 'custom' && (
+              <div className="divide-y divide-base-300">
+                {PARTS.map(({ id, label }) => (
+                  <label
+                    key={id}
+                    className="flex min-h-11 cursor-pointer items-center justify-between text-sm"
+                  >
+                    {label}
                     <input
                       type="color"
-                      value={custom[id]}
+                      value={draft.custom[id]}
                       onChange={(e) =>
-                        setCustom({ ...custom, [id]: e.target.value })
+                        change({
+                          custom: { ...draft.custom, [id]: e.target.value },
+                        })
                       }
-                      className="size-9 cursor-pointer rounded-lg"
+                      className="h-8 w-12 cursor-pointer"
                     />
-                  </span>
-                </label>
-              ))}
-            </div>
-          )}
-          <button type="button" className="btn btn-primary w-full rounded-xl">
-            Use this icon
-          </button>
-        </div>
-      )}
-    </ChoiceModal>
+                  </label>
+                ))}
+              </div>
+            )}
+            <button
+              type="button"
+              className="btn btn-primary w-full rounded-xl"
+              onClick={() => {
+                saveAppIcon(draft.mode, draft.custom)
+                setSaved(draft)
+                setSteps(
+                  updateSteps(navigator.userAgent, navigator.maxTouchPoints),
+                )
+              }}
+            >
+              Use this icon
+            </button>
+            <p role="status" className="text-sm text-base-content/70">
+              {steps && `Saved. ${steps}`}
+            </p>
+          </div>
+        )}
+      </ChoiceModal>
+    </SettingRow>
   )
 }

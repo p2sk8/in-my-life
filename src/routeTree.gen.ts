@@ -29,6 +29,7 @@ import { Route as VocabularyBuilderIndexRouteImport } from './routes/vocabulary-
 import { Route as VocabularyBuilderLeaderboardRouteImport } from './routes/vocabulary-builder/leaderboard'
 import { Route as VocabularyBuilderReviewRouteImport } from './routes/vocabulary-builder/review'
 import { Route as DotwellKnownOauthProtectedResourceMcpRouteImport } from './routes/[.]well-known/oauth-protected-resource.mcp'
+import { Route as AppIconColorsFileRouteImport } from './routes/app-icon.$colors.$file'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -134,6 +135,11 @@ const DotwellKnownOauthProtectedResourceMcpRoute =
     path: '/mcp',
     getParentRoute: () => DotwellKnownOauthProtectedResourceRoute,
   } as any)
+const AppIconColorsFileRoute = AppIconColorsFileRouteImport.update({
+  id: '/app-icon/$colors/$file',
+  path: '/app-icon/$colors/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
   '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
+  '/app-icon/$colors/$file': typeof AppIconColorsFileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/expenses-tracker': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder': typeof VocabularyBuilderIndexRoute
   '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
+  '/app-icon/$colors/$file': typeof AppIconColorsFileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -201,6 +209,7 @@ export interface FileRoutesById {
   '/expenses-tracker/': typeof ExpensesTrackerIndexRoute
   '/vocabulary-builder/': typeof VocabularyBuilderIndexRoute
   '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
+  '/app-icon/$colors/$file': typeof AppIconColorsFileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/expenses-tracker/'
     | '/vocabulary-builder/'
     | '/.well-known/oauth-protected-resource/mcp'
+    | '/app-icon/$colors/$file'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/expenses-tracker'
     | '/vocabulary-builder'
     | '/.well-known/oauth-protected-resource/mcp'
+    | '/app-icon/$colors/$file'
   id:
     | '__root__'
     | '/'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/expenses-tracker/'
     | '/vocabulary-builder/'
     | '/.well-known/oauth-protected-resource/mcp'
+    | '/app-icon/$colors/$file'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -291,6 +303,7 @@ export interface RootRouteChildren {
   VocabularyBuilderReviewRoute: typeof VocabularyBuilderReviewRoute
   ExpensesTrackerIndexRoute: typeof ExpensesTrackerIndexRoute
   VocabularyBuilderIndexRoute: typeof VocabularyBuilderIndexRoute
+  AppIconColorsFileRoute: typeof AppIconColorsFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -435,6 +448,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotwellKnownOauthProtectedResourceMcpRouteImport
       parentRoute: typeof DotwellKnownOauthProtectedResourceRoute
     }
+    '/app-icon/$colors/$file': {
+      id: '/app-icon/$colors/$file'
+      path: '/app-icon/$colors/$file'
+      fullPath: '/app-icon/$colors/$file'
+      preLoaderRoute: typeof AppIconColorsFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -474,6 +494,7 @@ const rootRouteChildren: RootRouteChildren = {
   VocabularyBuilderReviewRoute: VocabularyBuilderReviewRoute,
   ExpensesTrackerIndexRoute: ExpensesTrackerIndexRoute,
   VocabularyBuilderIndexRoute: VocabularyBuilderIndexRoute,
+  AppIconColorsFileRoute: AppIconColorsFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
