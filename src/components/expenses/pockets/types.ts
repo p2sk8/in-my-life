@@ -15,6 +15,8 @@ export interface Pocket {
   balance: number | null
   /** When `balance` was saved; filled in by the database. */
   balance_set_at: string | null
+  /** Transferred in less transferred out since then; see `movedSince`. */
+  moved?: number
   created_at: string
 }
 
@@ -65,9 +67,43 @@ export function spentByPocket(
   return spent
 }
 
-/** The amount last set, less the expenses added since; null if never set. */
+/** Money moved from one pocket to another. A deleted pocket is null. */
+export interface Transfer {
+  id: number
+  from_pocket: number | null
+  to_pocket: number | null
+  amount: number
+  created_at: string
+}
+
+export type TransferInput = {
+  from_pocket: number
+  to_pocket: number
+  amount: number
+}
+
+/** What transfers brought into a pocket, less what they took, since `since`. */
+export function movedSince(
+  id: number,
+  since: string | null,
+  transfers: Transfer[],
+): number {
+  const start = Date.parse(since ?? '')
+  const moved = transfers.reduce((sum, transfer) => {
+    if (!(Date.parse(transfer.created_at) > start)) return sum
+    if (transfer.to_pocket === id) return sum + Number(transfer.amount)
+    if (transfer.from_pocket === id) return sum - Number(transfer.amount)
+    return sum
+  }, 0)
+  return Math.round(moved * 100) / 100
+}
+
+/**
+ * The amount last set, with what transfers moved and less the expenses added
+ * since; null if never set.
+ */
 export function moneyIn(
-  { id, balance, balance_set_at }: Pocket,
+  { id, balance, balance_set_at, moved = 0 }: Pocket,
   expenses: Expense[],
 ): number | null {
   if (balance == null) return null
@@ -79,7 +115,7 @@ export function moneyIn(
       Date.parse(e.created_at) > since
         ? sum - Number(e.amount)
         : sum,
-    Number(balance),
+    Number(balance) + moved,
   )
   return Math.round(left * 100) / 100
 }
@@ -138,3 +174,19 @@ export const isNameTaken = (name: string, others: Pocket[]) =>
   others.some(
     (other) => other.name.trim().toLowerCase() === name.trim().toLowerCase(),
   )
+
+/** The money in all pockets, and how many have none set; null if all do. */
+export function totalMoney(
+  pockets: Pocket[],
+  expenses: Expense[],
+): { money: number; unset: number } | null {
+  const amounts = pockets
+    .map((pocket) => moneyIn(pocket, expenses))
+    .filter((money) => money !== null)
+  if (amounts.length === 0) return null
+  const sum = amounts.reduce((total, money) => total + money, 0)
+  return {
+    money: Math.round(sum * 100) / 100,
+    unset: pockets.length - amounts.length,
+  }
+}

@@ -3,7 +3,9 @@ import {
   useMutation,
   useQueryClient,
 } from '@tanstack/react-query'
+import { movedSince } from '#/components/expenses/pockets/types'
 import type { Pocket, PocketInput } from '#/components/expenses/pockets/types'
+import { fetchTransfers } from '#/queries/pocket-transfers'
 import { supabase } from '#/utils/supabase'
 
 const queryKey = ['pockets']
@@ -15,15 +17,19 @@ export const pocketsQueryOptions = queryOptions({
   queryKey,
   /** Null until `sql/pockets.sql` has been run. */
   queryFn: async (): Promise<Pocket[] | null> => {
-    const { data, error } = await supabase
-      .from('pockets')
-      .select('*')
-      .order('id')
+    const [{ data, error }, transfers] = await Promise.all([
+      supabase.from('pockets').select('*').order('id'),
+      // Without them the money would be wrong, so this fails as one.
+      fetchTransfers(),
+    ])
     if (error) {
       if (MISSING_TABLE.includes(error.code)) return null
       throw error
     }
-    return data as Pocket[]
+    return (data as Pocket[]).map((pocket) => ({
+      ...pocket,
+      moved: movedSince(pocket.id, pocket.balance_set_at, transfers ?? []),
+    }))
   },
 })
 

@@ -225,7 +225,9 @@ describe('Pockets page', () => {
     db.tables.expenses[0].created_at = '2026-12-02T00:00:00Z'
     const user = userEvent.setup()
     renderPage(PocketsPage)
-    expect(await screen.findByText('฿2,420')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('button', { name: /Eating out.*฿2,420/ }),
+    ).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /Eating out/ }))
     await user.type(await screen.findByLabelText('Pocket name'), '!')
@@ -275,5 +277,91 @@ describe('Pockets page', () => {
         logo_url: 'https://example.com/cat.png',
       }),
     )
+  })
+})
+
+describe('Transfers', () => {
+  const SET = '2026-12-01T00:00:00Z'
+  beforeEach(() => {
+    Object.assign(db.tables.pockets[0], { balance: 1000, balance_set_at: SET })
+    Object.assign(db.tables.pockets[1], { balance: 200, balance_set_at: SET })
+    db.defaults.pocket_transfers = { created_at: '2027-01-02T00:00:00Z' }
+  })
+
+  it('moves money without adding an expense, and can be taken back', async () => {
+    const user = userEvent.setup()
+    renderPage(PocketsPage)
+    await user.click(await screen.findByRole('button', { name: 'Transfer' }))
+    const dialog = within(
+      screen.getByRole('dialog', { name: 'Transfer money' }),
+    )
+    // Home has no amount set, so it cannot take part.
+    expect(dialog.queryByRole('option', { name: /Home/ })).toBeNull()
+    await user.type(dialog.getByLabelText('Amount'), '300')
+    expect(dialog.getByLabelText('After the transfer')).toHaveTextContent(
+      'Eating out฿1,000 → ฿700Shopping฿200 → ฿500',
+    )
+    await user.click(dialog.getByRole('button', { name: 'Transfer' }))
+
+    expect(await screen.findByText('฿700')).toBeInTheDocument()
+    expect(screen.getByText('฿500')).toBeInTheDocument()
+    // The total stays the same.
+    expect(screen.getByText('Total money').parentElement).toHaveTextContent(
+      'Total money฿1,200Without 1 pocket whose money is not set',
+    )
+    expect(db.tables.expenses).toHaveLength(3)
+    expect(db.tables.pocket_transfers[0]).toMatchObject({
+      from_pocket: 1,
+      to_pocket: 2,
+      amount: 300,
+    })
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Delete transfer: ฿300 from Eating out to Shopping',
+      }),
+    )
+    const confirm = screen.getByText(/The money goes back/).closest('dialog')!
+    await user.click(within(confirm).getByRole('button', { name: 'Delete' }))
+    expect(await screen.findByText('฿1,000')).toBeInTheDocument()
+  })
+
+  it('swaps the pockets when the other one is chosen', async () => {
+    const user = userEvent.setup()
+    renderPage(PocketsPage)
+    await user.click(await screen.findByRole('button', { name: 'Transfer' }))
+    await user.selectOptions(screen.getByLabelText('From'), '2')
+    expect(screen.getByLabelText('To')).toHaveValue('1')
+  })
+
+  it('asks for the money of two pockets first', async () => {
+    Object.assign(db.tables.pockets[1], { balance: null })
+    const user = userEvent.setup()
+    renderPage(PocketsPage)
+    await user.click(await screen.findByRole('button', { name: 'Transfer' }))
+    expect(screen.getByText(/at least two pockets first/)).toBeInTheDocument()
+  })
+
+  it('leaves the totals on the tracker alone', async () => {
+    db.tables.pocket_transfers = [
+      {
+        id: 1,
+        from_pocket: 1,
+        to_pocket: 2,
+        amount: 300,
+        created_at: '2027-01-02T00:00:00Z',
+      },
+    ]
+    renderPage(Tracker)
+    expect(await screen.findByText('฿700')).toBeInTheDocument()
+    expect(screen.getByText('3 transactions')).toBeInTheDocument()
+  })
+
+  it('is hidden when transfers are not set up', async () => {
+    db.failures['select pocket_transfers'] = 'missing'
+    db.errorCode = 'PGRST205'
+    renderPage(PocketsPage)
+    expect(await screen.findByText('฿1,000')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Transfer' })).toBeNull()
   })
 })
