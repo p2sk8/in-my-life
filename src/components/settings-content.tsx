@@ -2,6 +2,7 @@ import { FontSelector } from './font-selector'
 import { AboutSection } from './settings/about-section'
 import { AccountSection } from './settings/account-section'
 import { AgentsSection } from './settings/agents-section'
+import { AppIconSetting } from './settings/app-icon-setting'
 import { AppNamesSetting } from './settings/app-names-setting'
 import { CategoryPickerSetting } from './settings/category-picker-setting'
 import { ReducedMotionSetting } from './settings/reduced-motion-setting'
@@ -26,6 +27,7 @@ export function SettingsContent({
         <SettingRow label="Font">
           <FontSelector />
         </SettingRow>
+        <AppIconSetting />
         <ReducedMotionSetting />
       </Section>
       <Section title="Apps">

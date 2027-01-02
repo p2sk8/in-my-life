@@ -85,6 +85,53 @@ test.describe('Preferences', () => {
     ).toHaveAttribute('href', 'https://github.com/p2sk8/in-my-life')
   })
 
+  test('app icon follows the theme or takes custom colors', async ({
+    page,
+    request,
+  }) => {
+    const manifest = page.locator('link[rel="manifest"]').first()
+    const dialog = page.getByRole('dialog', { name: 'App icon' })
+    const chooseTheme = async (name: string) => {
+      await page.getByRole('button', { name: 'Change theme' }).click()
+      await page
+        .getByRole('dialog', { name: 'Theme' })
+        .getByRole('button', { name })
+        .click()
+    }
+    await gotoHydrated(page, '/settings')
+    await expect(manifest).toHaveAttribute('href', '/manifest.json')
+
+    await chooseTheme('P2SK8 Cobalt')
+    await page.getByRole('button', { name: 'Change app icon' }).click()
+    await dialog.getByRole('button', { name: 'Theme' }).click()
+    await dialog.getByRole('button', { name: 'Use this icon' }).click()
+    await expect(dialog.getByRole('status')).toContainText('Saved')
+    await expect(manifest).toHaveAttribute('href', /^\/app-icon\/091145-/)
+    await dialog.getByRole('button', { name: 'Close' }).first().click()
+
+    await chooseTheme('Dracula')
+    await expect(manifest).toHaveAttribute('href', /^\/app-icon\/282a36-/)
+
+    await page.getByRole('button', { name: 'Change app icon' }).click()
+    await dialog.getByRole('button', { name: 'Custom' }).click()
+    await dialog.getByLabel('Background').fill('#ffe8d6')
+    await dialog.getByRole('button', { name: 'Use this icon' }).click()
+    await page.reload()
+    const custom = '/app-icon/ffe8d6-cba6f7-1e1e2e-f38ba8'
+    await expect(manifest).toHaveAttribute('href', `${custom}/manifest.json`)
+    await expect(
+      page.locator('link[rel="apple-touch-icon"]').first(),
+    ).toHaveAttribute('href', `${custom}/180.png`)
+    const icon = await request.get(`${custom}/192.png`)
+    expect(icon.headers()['content-type']).toBe('image/png')
+
+    await gotoHydrated(page, '/settings')
+    await page.getByRole('button', { name: 'Change app icon' }).click()
+    await dialog.getByRole('button', { name: 'Original' }).click()
+    await dialog.getByRole('button', { name: 'Use this icon' }).click()
+    await expect(manifest).toHaveAttribute('href', '/manifest.json')
+  })
+
   test('reduce motion survives a reload', async ({ page }) => {
     await gotoHydrated(page, '/settings')
     await page.getByRole('main').getByRole('checkbox').first().check()
